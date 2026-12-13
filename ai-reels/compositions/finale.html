@@ -1,0 +1,128 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #f-title {
+      position: absolute;
+      left: 90px;
+      right: 90px;
+      top: 340px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1;
+    }
+    #f-title .row {
+      display: block;
+      font-size: 120px;
+    }
+    #f-l2 {
+      color: #8a93b8;
+    }
+    #f-l3 {
+      font-size: 138px !important;
+      background: linear-gradient(90deg, #38f2ff 0%, #a98bff 60%, #ff7bd5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 30px rgba(56, 242, 255, 0.45));
+    }
+    #f-emb {
+      position: absolute;
+      left: 240px;
+      top: 880px;
+      width: 600px;
+      height: 240px;
+    }
+    #f-sub {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 1150px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 34px;
+      letter-spacing: 0.32em;
+      color: #9ff8ff;
+    }
+    #f-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 52%, rgba(255, 255, 255, 1), rgba(160, 240, 255, 0.6) 30%, rgba(0, 0, 0, 0) 70%);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="finale" data-width="1080" data-height="1920">
+    <svg id="f-emb" viewBox="0 0 600 240" data-layout-allow-overflow>
+      <defs>
+        <radialGradient id="f-orb" cx="36%" cy="30%" r="70%">
+          <stop offset="0" stop-color="#ffffff" />
+          <stop offset="0.25" stop-color="#38f2ff" />
+          <stop offset="0.65" stop-color="#6a4dff" />
+          <stop offset="1" stop-color="#1a0f4a" />
+        </radialGradient>
+        <linearGradient id="f-link" x1="0" x2="1">
+          <stop offset="0" stop-color="#38f2ff" />
+          <stop offset="1" stop-color="#a98bff" />
+        </linearGradient>
+      </defs>
+      <g id="f-human">
+        <circle cx="130" cy="88" r="44" fill="#141a44" stroke="#38f2ff" stroke-width="5" />
+        <path d="M46 240 C46 176 84 146 130 146 C176 146 214 176 214 240" fill="#141a44" stroke="#38f2ff" stroke-width="5" />
+      </g>
+      <path id="f-bridge" d="M190 120 C260 40 340 40 410 120" fill="none" stroke="url(#f-link)" stroke-width="6" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320" />
+      <circle id="f-spark" cx="300" cy="60" r="9" fill="#fff" />
+      <g id="f-ai" data-layout-ignore>
+        <circle cx="470" cy="120" r="92" fill="rgba(56,242,255,0.12)" />
+        <circle cx="470" cy="120" r="62" fill="url(#f-orb)" />
+        <text x="470" y="136" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="44" fill="#fff">AI</text>
+      </g>
+    </svg>
+
+    <div id="f-title">
+      <span class="row" id="f-l1">Vaqtingizni</span>
+      <span class="row" id="f-l2">ishga emas,</span>
+      <span class="row" id="f-l3">g‘oyalarga</span>
+      <span class="row" id="f-l4">sarflang.</span>
+    </div>
+    <div id="f-sub">SUN’IY INTELLEKT BILAN.</div>
+    <div id="f-flash" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // everything has converged (fx canvas); burst at 0.62
+      tl.fromTo("#f-flash", { opacity: 0 }, { opacity: 0.9, duration: 0.07, ease: "power2.in" }, 0.56);
+      tl.to("#f-flash", { opacity: 0, duration: 0.5, ease: "power2.out" }, 0.63);
+
+      // human and AI arrive from the centre point and link up
+      tl.fromTo("#f-human", { x: 170, scale: 0.2, opacity: 0, svgOrigin: "130 150" }, { x: 0, scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, 0.62);
+      tl.fromTo("#f-ai", { x: -170, scale: 0.2, opacity: 0, svgOrigin: "470 120" }, { x: 0, scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, 0.62);
+      tl.to("#f-bridge", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out" }, 1.0);
+      tl.fromTo("#f-spark", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.4);
+      tl.fromTo("#f-spark", { attr: { cx: 190, cy: 120 } }, { attr: { cx: 410, cy: 120 }, duration: 1.4, ease: "power1.inOut" }, 1.4);
+      tl.to("#f-spark", { attr: { cy: 60 }, duration: 0.7, ease: "power1.out" }, 1.4);
+      tl.to("#f-spark", { attr: { cy: 120 }, duration: 0.7, ease: "power1.in" }, 2.1);
+
+      // final line: heavy slam per line
+      const rows = ["#f-l1", "#f-l2", "#f-l3", "#f-l4"];
+      rows.forEach((r, i) => {
+        const at = 0.62 + i * 0.09;
+        tl.fromTo(r, { opacity: 0, scale: 1.5, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, at);
+      });
+      tl.fromTo("#f-l3", { scaleX: 1.25 }, { scaleX: 1, duration: 0.45, ease: "expo.out", immediateRender: false }, 0.8);
+
+      // signature line
+      tl.fromTo("#f-sub", { opacity: 0, scale: 1.25, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.9);
+
+      window.__timelines["finale"] = tl;
+    })();
+  </script>
+</template>

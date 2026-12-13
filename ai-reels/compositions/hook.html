@@ -1,0 +1,291 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #h-tint {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(90% 60% at 50% 70%, rgba(255, 40, 70, 0.28), rgba(0, 0, 0, 0) 70%);
+    }
+    #h-cam {
+      position: absolute;
+      inset: 0;
+    }
+    #h-cards {
+      position: absolute;
+      inset: 0;
+    }
+    .h-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 300px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(34, 38, 66, 0.96), rgba(16, 18, 36, 0.96));
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(0, 0, 0, 0.4);
+      color: #e8ecff;
+      font-family: var(--font-ui);
+    }
+    .h-card .hd {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 22px;
+    }
+    .h-card .ic {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .h-card .ln {
+      height: 10px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.16);
+      margin-top: 12px;
+    }
+    .h-card .tag {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      color: #ff8091;
+    }
+    #h-person {
+      position: absolute;
+      left: 290px;
+      top: 1180px;
+      width: 500px;
+      height: 620px;
+    }
+    #h-title {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 340px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-align: center;
+      line-height: 0.98;
+    }
+    .h-line {
+      display: block;
+      font-size: 158px;
+      letter-spacing: -0.01em;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    }
+    #h-l3 {
+      color: var(--hot);
+      text-shadow:
+        -6px 0 0 rgba(56, 242, 255, 0.85),
+        6px 0 0 rgba(255, 0, 90, 0.6),
+        0 10px 40px rgba(0, 0, 0, 0.8);
+    }
+    #h-l4 {
+      font-size: 132px;
+    }
+    #h-flash {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="h-tint"></div>
+    <div id="h-cam" data-layout-allow-overflow>
+      <div id="h-cards" data-layout-ignore></div>
+      <svg id="h-person" viewBox="0 0 500 620" data-layout-ignore>
+        <defs>
+          <linearGradient id="h-pg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a1830" />
+            <stop offset="1" stop-color="#0a0812" />
+          </linearGradient>
+        </defs>
+        <g id="h-stress" stroke="#ff3d5a" stroke-width="7" stroke-linecap="round" fill="none">
+          <path d="M150 70 L110 40" />
+          <path d="M350 70 L390 40" />
+          <path d="M250 18 L250 -20" />
+          <path d="M120 140 L72 132" />
+          <path d="M380 140 L428 132" />
+        </g>
+        <circle cx="250" cy="170" r="105" fill="url(#h-pg)" stroke="#ff3d5a" stroke-width="5" />
+        <path
+          d="M30 620 C30 420 120 330 250 330 C380 330 470 420 470 620 Z"
+          fill="url(#h-pg)"
+          stroke="#ff3d5a"
+          stroke-width="5"
+        />
+        <g id="h-spin" transform="translate(250 170)">
+          <circle r="140" fill="none" stroke="rgba(255,61,90,0.25)" stroke-width="6" />
+          <path d="M0 -140 A140 140 0 0 1 121 70" fill="none" stroke="#ff3d5a" stroke-width="8" stroke-linecap="round" />
+        </g>
+      </svg>
+      <div id="h-title">
+        <span id="h-l1" class="h-line">Hali ham</span>
+        <span id="h-l2" class="h-line">bularni</span>
+        <span id="h-l3" class="h-line">qo‘lda</span>
+        <span id="h-l4" class="h-line">bajaryapsizmi?</span>
+      </div>
+    </div>
+    <div id="h-flash" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      function mulberry32(a) {
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rnd = mulberry32(77);
+      const ICON = {
+        mail: ['#ff3d5a', '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'],
+        sheet: ['#1fbf6b', '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>'],
+        doc: ['#3d7bff', '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg>'],
+        bell: ['#ffb547', '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>'],
+        task: ['#8a5cff', '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg>'],
+        cal: ['#ff6b3d', '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'],
+      };
+      const KINDS = [
+        ["mail", "Yangi xat", "+38"],
+        ["sheet", "Hisobot.xlsx", "!"],
+        ["bell", "Eslatma", "247"],
+        ["doc", "Shartnoma.pdf", "12"],
+        ["task", "Vazifa #418", "BUGUN"],
+        ["cal", "Uchrashuv", "09:00"],
+        ["mail", "Javob kutilmoqda", "+17"],
+        ["sheet", "Ma’lumotlar.csv", "3.2k"],
+        ["doc", "Ariza.docx", "!"],
+        ["bell", "Muddat o‘tdi", "!!"],
+        ["task", "Tekshirish", "x9"],
+        ["mail", "Muhim!", "+64"],
+      ];
+      const host = document.getElementById("h-cards");
+      const cards = [];
+      const N = 24;
+      for (let i = 0; i < N; i++) {
+        const k = KINDS[i % KINDS.length];
+        const el = document.createElement("div");
+        el.className = "h-card";
+        el.id = "h-card-" + i;
+        const lines = 1 + Math.floor(rnd() * 3);
+        let html =
+          '<div class="hd"><div class="ic" style="background:' +
+          ICON[k[0]][0] +
+          '">' +
+          ICON[k[0]][1] +
+          "</div><span>" +
+          k[1] +
+          '</span><span class="tag">' +
+          k[2] +
+          "</span></div>";
+        for (let l = 0; l < lines; l++) html += '<div class="ln" style="width:' + (50 + rnd() * 50) + '%"></div>';
+        el.innerHTML = html;
+        host.appendChild(el);
+        // target: ring around the person, some behind the title (dimmed by depth)
+        const ang = ((i * 7) % N) / N * Math.PI * 2 + (rnd() - 0.5) * 0.4;
+        const rad = 250 + rnd() * 360;
+        const tx = 540 + Math.cos(ang) * rad * 1.05 - 150;
+        const ty = 1290 + Math.sin(ang) * rad * 0.95 - 70;
+        const depth = 0.7 + rnd() * 0.5;
+        const from = Math.floor(rnd() * 4);
+        const fx = from === 0 ? -700 : from === 1 ? 1500 : tx + (rnd() - 0.5) * 600;
+        const fy = from === 2 ? -500 : from === 3 ? 2300 : ty + (rnd() - 0.5) * 600;
+        cards.push({ el, tx, ty, fx, fy, depth, rot: (rnd() - 0.5) * 34, t: i < 10 ? -1 : 0.05 + (i - 10) * 0.13 });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+
+      // cards: first seven already on screen at frame 0, the rest pile in
+      cards.forEach((c, i) => {
+        gsap.set(c.el, { zIndex: Math.round(c.depth * 10) });
+        if (c.t < 0) {
+          tl.fromTo(
+            c.el,
+            { x: c.tx, y: c.ty, rotation: c.rot, scale: c.depth, opacity: 1 },
+            { x: c.tx + (rnd() - 0.5) * 40, y: c.ty - 20 - rnd() * 40, rotation: c.rot * 0.6, duration: 2.95, ease: "none" },
+            0,
+          );
+        } else {
+          tl.fromTo(
+            c.el,
+            { x: c.fx, y: c.fy, rotation: c.rot * 3, scale: c.depth * 1.3, opacity: 0, filter: "blur(10px)" },
+            {
+              x: c.tx,
+              y: c.ty,
+              rotation: c.rot,
+              scale: c.depth,
+              opacity: 1,
+              filter: "blur(0px)",
+              duration: 0.42,
+              ease: "power4.out",
+            },
+            c.t,
+          );
+        }
+      });
+
+      // spinner + stress marks around the head
+      tl.fromTo("#h-spin", { rotation: 0, svgOrigin: "0 0" }, { rotation: 1080, duration: 3.0, ease: "none" }, 0);
+      [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6].forEach((t, i) => {
+        tl.set("#h-stress", { opacity: i % 2 ? 0.25 : 1 }, t);
+      });
+
+      // title slams: line 1 is already on screen at frame 0 (thumbnail)
+      tl.fromTo("#h-l1", { scale: 1.06, opacity: 1 }, { scale: 1, duration: 0.25, ease: "expo.out" }, 0);
+      const slam = (sel, at) => {
+        tl.fromTo(
+          sel,
+          { scale: 1.9, opacity: 0, filter: "blur(16px)" },
+          { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "expo.out" },
+          at,
+        );
+        // impact shake on the camera
+        tl.to(
+          "#h-cam",
+          {
+            keyframes: [
+              { x: -16, y: 10, duration: 0.03 },
+              { x: 12, y: -8, duration: 0.03 },
+              { x: -6, y: 4, duration: 0.04 },
+              { x: 0, y: 0, duration: 0.05 },
+            ],
+          },
+          at + 0.05,
+        );
+      };
+      slam("#h-l2", 0.3);
+      slam("#h-l3", 0.62);
+      slam("#h-l4", 0.94);
+      // glitch the hot word
+      [1.35, 1.42, 2.05, 2.1, 2.55].forEach((t, i) => {
+        tl.set("#h-l3", { x: i % 2 ? 10 : -14, skewX: i % 2 ? -8 : 10 }, t);
+        tl.set("#h-l3", { x: 0, skewX: 0 }, t + 0.05);
+      });
+
+      // camera: push into the pile, then zoom through
+      tl.fromTo("#h-cards", { scale: 1, transformOrigin: "540px 1290px" }, { scale: 1.12, duration: 2.95, ease: "none" }, 0);
+      tl.to("#h-cam", { scale: 2.8, filter: "blur(18px)", opacity: 0, duration: 0.42, ease: "power3.in", transformOrigin: "540px 760px" }, 2.95);
+      tl.fromTo("#h-flash", { opacity: 0 }, { opacity: 0.22, duration: 0.06 }, 0.62);
+      tl.to("#h-flash", { opacity: 0, duration: 0.18 }, 0.68);
+
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

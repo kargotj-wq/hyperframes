@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="uz" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #04050b;
+        --ink: #f2f5ff;
+        --muted: #8a93b8;
+        --cyan: #38f2ff;
+        --violet: #8a5cff;
+        --hot: #ff3d5a;
+        --amber: #ffb547;
+        --mint: #3dffb0;
+        --font-display: "Oswald", sans-serif;
+        --font-ui: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: var(--font-ui);
+        background:
+          radial-gradient(120% 70% at 50% 45%, #0d1230 0%, #060816 55%, #020308 100%);
+      }
+      #fx {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      #vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(130% 85% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.75) 100%);
+      }
+      #grain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.07;
+        background-image: repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.5) 0px,
+          rgba(255, 255, 255, 0.5) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+        mix-blend-mode: overlay;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <canvas id="fx" width="1080" height="1920" style="z-index: 1" data-layout-ignore></canvas>
+
+      <div
+        id="hook"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="3.4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 3"
+      ></div>
+      <div
+        id="problem"
+        data-composition-id="problem"
+        data-composition-src="compositions/problem.html"
+        data-start="3.3"
+        data-duration="4.9"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 4"
+      ></div>
+      <div
+        id="aicore"
+        data-composition-id="aicore"
+        data-composition-src="compositions/aicore.html"
+        data-start="8.1"
+        data-duration="6.95"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 5"
+      ></div>
+      <div
+        id="automate"
+        data-composition-id="automate"
+        data-composition-src="compositions/automate.html"
+        data-start="15"
+        data-duration="8.1"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 6"
+      ></div>
+      <div
+        id="result"
+        data-composition-id="result"
+        data-composition-src="compositions/result.html"
+        data-start="22.9"
+        data-duration="4.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 7"
+      ></div>
+      <div
+        id="finale"
+        data-composition-id="finale"
+        data-composition-src="compositions/finale.html"
+        data-start="27"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 8"
+      ></div>
+
+      <div id="vignette" style="z-index: 20" data-layout-ignore></div>
+      <div id="grain" style="z-index: 21" data-layout-ignore></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // the root timeline spans the film so the global fx canvas has a clock
+      tl.set({}, {}, 30);
+      window.__timelines["main"] = tl;
+
+      // ---------- Global FX layer: dust, grid floor, neural net, data streams, convergence ----------
+      (function () {
+        const W = 1080;
+        const H = 1920;
+        const cv = document.getElementById("fx");
+        const ctx = cv.getContext("2d");
+
+        function mulberry32(a) {
+          return function () {
+            a |= 0;
+            a = (a + 0x6d2b79f5) | 0;
+            let t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+        const rnd = mulberry32(20261213);
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const lerp = (a, b, k) => a + (b - a) * k;
+        const smooth = (a, b, v) => {
+          const k = clamp((v - a) / (b - a), 0, 1);
+          return k * k * (3 - 2 * k);
+        };
+        const win = (t, a, b, fin, fout) => smooth(a, a + fin, t) * (1 - smooth(b - fout, b, t));
+        const ease3in = (k) => k * k * k;
+        const easeOut4 = (k) => 1 - Math.pow(1 - k, 4);
+
+        // dust
+        const dust = [];
+        for (let i = 0; i < 260; i++) {
+          dust.push({
+            x: rnd() * W,
+            y: rnd() * H,
+            z: 0.25 + rnd() * 0.95,
+            r: 0.6 + rnd() * 2.2,
+            hue: rnd(),
+            ph: rnd() * 6.283,
+          });
+        }
+
+        // neural net nodes around a centre
+        const nodes = [];
+        for (let i = 0; i < 58; i++) {
+          const a = rnd() * Math.PI * 2;
+          const rr = 230 + Math.pow(rnd(), 0.8) * 560;
+          nodes.push({
+            a,
+            rr,
+            ox: Math.cos(a) * rr,
+            oy: Math.sin(a) * rr * 1.25,
+            sp: (rnd() - 0.5) * 0.12,
+            s: 2 + rnd() * 3.5,
+          });
+        }
+        const edges = [];
+        for (let i = 0; i < nodes.length; i++) {
+          const d = [];
+          for (let j = 0; j < nodes.length; j++) {
+            if (i === j) continue;
+            const dx = nodes[i].ox - nodes[j].ox;
+            const dy = nodes[i].oy - nodes[j].oy;
+            d.push([Math.hypot(dx, dy), j]);
+          }
+          d.sort((p, q) => p[0] - q[0]);
+          for (let k = 0; k < 3; k++) {
+            const j = d[k][1];
+            if (i < j) edges.push({ i, j, ph: rnd(), sp: 0.35 + rnd() * 0.8, pulse: rnd() < 0.55 });
+          }
+        }
+        // spokes from inner nodes to the core
+        const spokes = nodes
+          .map((n, i) => ({ n, i }))
+          .filter((o) => o.n.rr < 420)
+          .map((o) => ({ i: o.i, ph: rnd(), sp: 0.6 + rnd() * 0.9 }));
+
+        // data stream particles (flow into the core)
+        const streams = [];
+        for (let i = 0; i < 120; i++) {
+          const side = Math.floor(rnd() * 4);
+          let sx, sy;
+          if (side === 0) {
+            sx = -40;
+            sy = rnd() * H;
+          } else if (side === 1) {
+            sx = W + 40;
+            sy = rnd() * H;
+          } else if (side === 2) {
+            sx = rnd() * W;
+            sy = -40;
+          } else {
+            sx = rnd() * W;
+            sy = H + 40;
+          }
+          streams.push({
+            sx,
+            sy,
+            bend: (rnd() - 0.5) * 700,
+            t0: 8.7 + rnd() * 5.4,
+            life: 0.9 + rnd() * 0.7,
+            c: rnd() < 0.6 ? "56,242,255" : "138,92,255",
+            w: 1.5 + rnd() * 2.5,
+          });
+        }
+
+        function coreCenter(t) {
+          // core sits mid-frame in the AI scene, rises to the top for the automation scene
+          const k = smooth(14.45, 15.05, t);
+          const k2 = smooth(20.2, 20.8, t);
+          return { x: 540, y: lerp(lerp(930, 330, k), 1010, k2) };
+        }
+
+        function drawGrid(t, alpha, rgb, speed, shake) {
+          if (alpha <= 0.001) return;
+          const horizon = 1180;
+          const vx = 540 + shake * Math.sin(t * 53.0) * 14;
+          ctx.save();
+          ctx.lineWidth = 1.4;
+          // receding lines
+          for (let i = -14; i <= 14; i++) {
+            const x0 = vx + i * 150;
+            const g = ctx.createLinearGradient(0, horizon, 0, H);
+            g.addColorStop(0, `rgba(${rgb},0)`);
+            g.addColorStop(1, `rgba(${rgb},${0.55 * alpha})`);
+            ctx.strokeStyle = g;
+            ctx.beginPath();
+            ctx.moveTo(vx + i * 6, horizon);
+            ctx.lineTo(x0 * 1 + i * 120, H + 40);
+            ctx.stroke();
+          }
+          // horizontal lines flowing toward the viewer
+          const off = (t * speed) % 1;
+          for (let k = 0; k < 16; k++) {
+            const z = (k + off) / 16;
+            const y = horizon + Math.pow(z, 2.6) * (H - horizon + 60);
+            ctx.strokeStyle = `rgba(${rgb},${alpha * 0.5 * z})`;
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(W, y);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        function renderAt(t) {
+          ctx.clearRect(0, 0, W, H);
+          ctx.globalCompositeOperation = "source-over";
+
+          // section weights
+          const wChaos = win(t, -1, 3.45, 0.01, 0.35);
+          const wDull = win(t, 3.3, 8.3, 0.3, 0.4);
+          const wNet = win(t, 8.35, 23.2, 1.0, 0.5);
+          const wFinal = smooth(26.9, 27.1, t);
+
+          // grid floor
+          drawGrid(t, wChaos * 0.9, "255,70,95", 2.4, 1);
+          drawGrid(t, wDull * 0.5, "120,130,170", 0.35, 0);
+          drawGrid(t, wNet * 0.6, "56,242,255", 0.9, 0);
+          drawGrid(t, wFinal * 0.55, "138,92,255", 0.5, 0);
+
+          // glitch bars in the hook
+          if (wChaos > 0.01) {
+            const fr = Math.floor(t * 30);
+            const g = mulberry32(fr * 7919 + 13);
+            for (let i = 0; i < 7; i++) {
+              if (g() < 0.45) continue;
+              const y = g() * H;
+              const h = 2 + g() * 26;
+              ctx.fillStyle = g() < 0.5 ? `rgba(255,61,90,${0.16 * wChaos})` : `rgba(56,242,255,${0.1 * wChaos})`;
+              ctx.fillRect(0, y, W, h);
+            }
+          }
+
+          // dust with parallax; converges to a point in the finale, then bursts
+          const conv = ease3in(smooth(27.0, 27.62, t));
+          const burst = easeOut4(clamp((t - 27.62) / 1.4, 0, 1));
+          const fc = { x: 540, y: 1000 };
+          for (let i = 0; i < dust.length; i++) {
+            const d = dust[i];
+            const vy = t < 3.4 ? 160 : 34;
+            let x = d.x + Math.sin(t * 0.6 + d.ph) * 14 * d.z;
+            let y = (((d.y - t * vy * d.z) % H) + H) % H;
+            let a = 0.18 + 0.5 * d.z;
+            if (t > 27) {
+              x = lerp(x, fc.x, conv);
+              y = lerp(y, fc.y, conv);
+              if (t > 27.62) {
+                const ang = d.ph + i * 0.37;
+                const R = burst * (380 + d.z * 700);
+                x = fc.x + Math.cos(ang) * R;
+                y = fc.y + Math.sin(ang) * R * 1.1;
+                a *= 1 - burst * 0.55;
+              }
+            }
+            if (t > 27 && t < 27.62) {
+              // streaks toward the convergence point
+              ctx.strokeStyle = `rgba(160,240,255,${0.55 * conv + 0.25})`;
+              ctx.lineWidth = d.r * 1.4;
+              ctx.beginPath();
+              ctx.moveTo(x + (x - fc.x) * 0.25, y + (y - fc.y) * 0.25);
+              ctx.lineTo(x, y);
+              ctx.stroke();
+              a = Math.min(1, a + 0.4);
+            }
+            const col = d.hue < 0.5 ? "56,242,255" : d.hue < 0.8 ? "170,150,255" : "255,255,255";
+            const tint = t < 3.4 && d.hue > 0.7 ? "255,90,110" : col;
+            ctx.fillStyle = `rgba(${tint},${a})`;
+            ctx.beginPath();
+            ctx.arc(x, y, d.r * (t > 27 ? 1 + conv : 1), 0, 6.283);
+            ctx.fill();
+          }
+
+          // neural network
+          if (wNet > 0.01) {
+            const c = coreCenter(t);
+            const reveal = (n) => smooth(8.5 + (n.rr / 800) * 1.4, 8.9 + (n.rr / 800) * 1.4, t);
+            const sc = lerp(1, 0.78, smooth(14.45, 15.05, t));
+            const netA = wNet * lerp(1, 0.5, smooth(15, 16, t));
+            const pos = nodes.map((n) => {
+              const a = n.a + t * n.sp;
+              return {
+                x: c.x + Math.cos(a) * n.rr * sc,
+                y: c.y + Math.sin(a) * n.rr * 1.25 * sc,
+              };
+            });
+            ctx.globalCompositeOperation = "lighter";
+            ctx.lineWidth = 1.2;
+            for (const e of edges) {
+              const r = Math.min(reveal(nodes[e.i]), reveal(nodes[e.j]));
+              if (r <= 0) continue;
+              const p = pos[e.i];
+              const q = pos[e.j];
+              ctx.strokeStyle = `rgba(110,170,255,${0.22 * r * netA})`;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p.x + (q.x - p.x) * r, p.y + (q.y - p.y) * r);
+              ctx.stroke();
+              if (e.pulse && r >= 1) {
+                const k = (t * e.sp + e.ph) % 1;
+                const px = lerp(p.x, q.x, k);
+                const py = lerp(p.y, q.y, k);
+                const gr = ctx.createRadialGradient(px, py, 0, px, py, 12);
+                gr.addColorStop(0, `rgba(120,250,255,${0.95 * netA})`);
+                gr.addColorStop(1, "rgba(120,250,255,0)");
+                ctx.fillStyle = gr;
+                ctx.fillRect(px - 12, py - 12, 24, 24);
+              }
+            }
+            for (const s of spokes) {
+              const r = reveal(nodes[s.i]);
+              if (r <= 0) continue;
+              const p = pos[s.i];
+              ctx.strokeStyle = `rgba(138,92,255,${0.25 * r * netA})`;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(lerp(p.x, c.x, r), lerp(p.y, c.y, r));
+              ctx.stroke();
+              const k = (t * s.sp + s.ph) % 1;
+              const px = lerp(p.x, c.x, k);
+              const py = lerp(p.y, c.y, k);
+              ctx.fillStyle = `rgba(200,180,255,${0.9 * r * netA})`;
+              ctx.beginPath();
+              ctx.arc(px, py, 2.6, 0, 6.283);
+              ctx.fill();
+            }
+            nodes.forEach((n, i) => {
+              const r = reveal(n);
+              if (r <= 0) return;
+              const p = pos[i];
+              const gl = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, n.s * 5);
+              gl.addColorStop(0, `rgba(56,242,255,${0.55 * r * netA})`);
+              gl.addColorStop(1, "rgba(56,242,255,0)");
+              ctx.fillStyle = gl;
+              ctx.fillRect(p.x - n.s * 5, p.y - n.s * 5, n.s * 10, n.s * 10);
+              ctx.fillStyle = `rgba(230,250,255,${0.95 * r * netA})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, n.s * 0.6 * r, 0, 6.283);
+              ctx.fill();
+            });
+
+            // data streams flowing into the core
+            for (const s of streams) {
+              const k = (t - s.t0) / s.life;
+              if (k <= 0 || k >= 1) continue;
+              const e = k * k;
+              const mx = (s.sx + c.x) / 2 + s.bend;
+              const my = (s.sy + c.y) / 2 - s.bend * 0.4;
+              const pt = (u) => ({
+                x: (1 - u) * (1 - u) * s.sx + 2 * (1 - u) * u * mx + u * u * c.x,
+                y: (1 - u) * (1 - u) * s.sy + 2 * (1 - u) * u * my + u * u * c.y,
+              });
+              const a = pt(Math.max(0, e - 0.12));
+              const b = pt(e);
+              const fade = Math.sin(k * Math.PI);
+              const gr = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+              gr.addColorStop(0, `rgba(${s.c},0)`);
+              gr.addColorStop(1, `rgba(${s.c},${0.9 * fade * wNet})`);
+              ctx.strokeStyle = gr;
+              ctx.lineWidth = s.w;
+              ctx.lineCap = "round";
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+            ctx.globalCompositeOperation = "source-over";
+          }
+
+          // gathering light at the convergence point
+          if (t > 26.95 && t < 27.75) {
+            const k = smooth(26.95, 27.62, t) * (1 - smooth(27.62, 27.75, t));
+            const R = 40 + 260 * k;
+            const g = ctx.createRadialGradient(fc.x, fc.y, 0, fc.x, fc.y, R);
+            g.addColorStop(0, `rgba(255,255,255,${0.95 * k})`);
+            g.addColorStop(0.3, `rgba(120,240,255,${0.6 * k})`);
+            g.addColorStop(1, "rgba(120,240,255,0)");
+            ctx.globalCompositeOperation = "lighter";
+            ctx.fillStyle = g;
+            ctx.fillRect(fc.x - R, fc.y - R, R * 2, R * 2);
+            ctx.globalCompositeOperation = "source-over";
+          }
+
+          // finale shock ring
+          if (t > 27.6 && t < 29.2) {
+            const k = clamp((t - 27.62) / 1.2, 0, 1);
+            const R = easeOut4(k) * 900;
+            ctx.globalCompositeOperation = "lighter";
+            for (let i = 0; i < 3; i++) {
+              ctx.strokeStyle = `rgba(${i === 1 ? "138,92,255" : "56,242,255"},${(1 - k) * (0.8 - i * 0.2)})`;
+              ctx.lineWidth = 10 - i * 3;
+              ctx.beginPath();
+              ctx.ellipse(fc.x, fc.y, R * (1 - i * 0.12), R * (1 - i * 0.12) * 1.05, 0, 0, 6.283);
+              ctx.stroke();
+            }
+            ctx.globalCompositeOperation = "source-over";
+          }
+        }
+
+        window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+        renderAt(0);
+      })();
+    </script>
+  </body>
+</html>

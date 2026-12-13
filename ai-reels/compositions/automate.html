@@ -1,0 +1,527 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #u-core {
+      position: absolute;
+      left: 430px;
+      top: 220px;
+      width: 220px;
+      height: 220px;
+    }
+    #u-core .glow {
+      position: absolute;
+      left: -170px;
+      top: -170px;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 242, 255, 0.45) 0%, rgba(138, 92, 255, 0.2) 32%, rgba(0, 0, 0, 0) 64%);
+    }
+    #u-sphere {
+      position: absolute;
+      left: 55px;
+      top: 55px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 36% 30%, #ffffff 0%, #b9fbff 12%, #38f2ff 32%, #6a4dff 64%, #1a0f4a 100%);
+      box-shadow:
+        0 0 50px rgba(56, 242, 255, 0.8),
+        0 0 100px rgba(138, 92, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 42px;
+      color: #fff;
+      text-shadow: 0 0 16px rgba(56, 242, 255, 0.9);
+    }
+    #u-ring {
+      position: absolute;
+      inset: 0;
+      width: 220px;
+      height: 220px;
+    }
+    #u-beams {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .u-card {
+      position: absolute;
+      width: 350px;
+      height: 210px;
+      border-radius: 26px;
+      background: linear-gradient(165deg, rgba(26, 32, 64, 0.94), rgba(10, 13, 30, 0.96));
+      border: 1.5px solid rgba(56, 242, 255, 0.35);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        0 0 30px rgba(56, 242, 255, 0.12);
+      overflow: hidden;
+      font-family: var(--font-ui);
+      color: var(--ink);
+    }
+    .u-card .hd {
+      position: absolute;
+      left: 22px;
+      right: 18px;
+      top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 23px;
+      line-height: 1.1;
+    }
+    .u-card .ic {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      flex: none;
+      background: rgba(56, 242, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .u-card .bd {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: 74px;
+      height: 84px;
+    }
+    .u-card .ft {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .u-card .trk {
+      flex: 1;
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .u-card .fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #38f2ff, #8a5cff);
+      transform-origin: 0 50%;
+    }
+    .u-card .st {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: #9ff8ff;
+      width: 64px;
+      text-align: right;
+    }
+    .u-card .ok {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #3dffb0;
+      box-shadow: 0 0 24px rgba(61, 255, 176, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mrow {
+      position: absolute;
+      left: 0;
+      width: 150px;
+      height: 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .bucket {
+      position: absolute;
+      top: 6px;
+      width: 40px;
+      height: 70px;
+      border-radius: 10px;
+      border: 2px solid;
+    }
+    .dline {
+      position: absolute;
+      left: 0;
+      height: 9px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .hl {
+      position: absolute;
+      height: 13px;
+      border-radius: 4px;
+      background: rgba(56, 242, 255, 0.45);
+      transform-origin: 0 50%;
+    }
+    .sbar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 30px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(0deg, #6a4dff, #38f2ff);
+    }
+    .fchip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 34px;
+      height: 42px;
+      border-radius: 6px;
+      background: #e9f2ff;
+    }
+    .fold {
+      position: absolute;
+      top: 20px;
+      width: 92px;
+      height: 62px;
+      border-radius: 10px;
+      background: linear-gradient(170deg, #ffcb6b, #e2962a);
+    }
+    #u-gen {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      line-height: 1.35;
+      color: #dfe6ff;
+    }
+    #u-title {
+      position: absolute;
+      left: 90px;
+      right: 90px;
+      top: 340px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1;
+    }
+    #u-title .row {
+      display: block;
+      font-size: 96px;
+    }
+    #u-t1 {
+      color: var(--cyan);
+    }
+    #u-stat {
+      position: absolute;
+      left: 190px;
+      width: 700px;
+      top: 1140px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      font-family: var(--font-mono);
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    #u-stat .old {
+      color: #ff6b80;
+      text-decoration: line-through;
+      text-decoration-thickness: 4px;
+    }
+    #u-stat .new {
+      color: #3dffb0;
+    }
+  </style>
+  <div id="root" data-composition-id="automate" data-width="1080" data-height="1920">
+    <svg id="u-beams" viewBox="0 0 1080 1920" data-layout-ignore></svg>
+    <div id="u-cards"></div>
+
+    <div id="u-core" data-layout-allow-overflow>
+      <div class="glow"></div>
+      <svg id="u-ring" viewBox="0 0 220 220">
+        <g id="u-ring-g" fill="none" stroke="#38f2ff" stroke-width="3">
+          <ellipse cx="110" cy="110" rx="100" ry="34" stroke-opacity="0.85" />
+          <circle cx="210" cy="110" r="6" fill="#38f2ff" />
+        </g>
+        <g id="u-ring-h" fill="none" stroke="#8a5cff" stroke-width="3">
+          <ellipse cx="110" cy="110" rx="92" ry="46" />
+        </g>
+      </svg>
+      <div id="u-sphere" data-layout-ignore>AI</div>
+    </div>
+
+    <div id="u-title">
+      <span class="row" id="u-t1">Vaqtni tejang.</span>
+      <span class="row" id="u-t2">Ishni</span>
+      <span class="row" id="u-t3">avtomatlashtiring.</span>
+    </div>
+    <div id="u-stat"><span class="old">8 soat</span><span>→</span><span class="new">4 daqiqa</span></div>
+  </div>
+  <script>
+    (function () {
+      const ICON = [
+        '<path d="M3 5h18v14H3z M3 7l9 6 9-6"/>',
+        '<path d="M6 2h9l5 5v15H6z M9 13h8 M9 17h8"/>',
+        '<path d="M4 6h16 M4 12h10 M4 18h6"/>',
+        '<path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/>',
+        '<path d="M3 7h7l2 2h9v11H3z"/>',
+        '<path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/>',
+      ];
+      const NAMES = [
+        "Xatlarni qayta<br>ishlash",
+        "Hujjatlarni<br>tahlil qilish",
+        "Ma’lumotlarni<br>saralash",
+        "Hisobot<br>yaratish",
+        "Fayllarni<br>tartiblash",
+        "Matn<br>yaratish",
+      ];
+      const POS = [
+        [150, 480],
+        [580, 480],
+        [150, 710],
+        [580, 710],
+        [150, 940],
+        [580, 940],
+      ];
+      const host = document.getElementById("u-cards");
+      const cards = NAMES.map((n, i) => {
+        const el = document.createElement("div");
+        el.className = "u-card";
+        el.id = "u-card-" + i;
+        el.style.left = POS[i][0] + "px";
+        el.style.top = POS[i][1] + "px";
+        el.innerHTML =
+          '<div class="hd"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9ff8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          ICON[i] +
+          "</svg></div><span>" +
+          n +
+          '</span></div><div class="bd" id="u-bd-' +
+          i +
+          '"></div><div class="ft"><div class="trk"><div class="fill" id="u-fill-' +
+          i +
+          '"></div></div><div class="st" id="u-st-' +
+          i +
+          '">0%</div></div><div class="ok" id="u-ok-' +
+          i +
+          '"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#062a1c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>';
+        host.appendChild(el);
+        return el;
+      });
+      // beams from the core to each card
+      const svg = document.getElementById("u-beams");
+      const NS = "http://www.w3.org/2000/svg";
+      const beams = POS.map((p, i) => {
+        const path = document.createElementNS(NS, "path");
+        const x2 = p[0] + 175;
+        const y2 = p[1];
+        const d = "M540 330 C540 " + (330 + (y2 - 330) * 0.5) + " " + x2 + " " + (y2 - 120) + " " + x2 + " " + y2;
+        path.setAttribute("d", d);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", i % 2 ? "#8a5cff" : "#38f2ff");
+        path.setAttribute("stroke-width", "3");
+        path.setAttribute("stroke-opacity", "0.7");
+        path.setAttribute("stroke-dasharray", "14 10");
+        path.id = "u-beam-" + i;
+        svg.appendChild(path);
+        return path;
+      });
+
+      // --- micro scenes ---
+      const bd = (i) => document.getElementById("u-bd-" + i);
+      // 0 mail sorting
+      const mrows = [];
+      for (let k = 0; k < 4; k++) {
+        const r = document.createElement("div");
+        r.className = "mrow";
+        r.style.top = 4 + k * 20 + "px";
+        bd(0).appendChild(r);
+        mrows.push(r);
+      }
+      ["#ff3d5a", "#38f2ff", "#3dffb0"].forEach((c, k) => {
+        const b = document.createElement("div");
+        b.className = "bucket";
+        b.style.left = 180 + k * 50 + "px";
+        b.style.borderColor = c;
+        bd(0).appendChild(b);
+      });
+      // 1 doc analysis
+      [0.95, 0.8, 0.9, 0.6, 0.85].forEach((w, k) => {
+        const l = document.createElement("div");
+        l.className = "dline";
+        l.style.top = 4 + k * 16 + "px";
+        l.style.width = w * 100 + "%";
+        bd(1).appendChild(l);
+      });
+      const hls = [
+        [0, 2, 0.35],
+        [12, 34, 0.4],
+        [50, 66, 0.3],
+      ].map((h, k) => {
+        const e = document.createElement("div");
+        e.className = "hl";
+        e.style.left = h[0] + "%";
+        e.style.top = 2 + (k * 2) * 16 + "px";
+        e.style.width = h[2] * 100 + "%";
+        bd(1).appendChild(e);
+        return e;
+      });
+      const scan = document.createElement("div");
+      scan.style.cssText = "position:absolute;left:-6px;right:-6px;height:3px;background:#38f2ff;box-shadow:0 0 14px #38f2ff;top:0";
+      bd(1).appendChild(scan);
+      // 2 sorting bars
+      const hs = [60, 25, 80, 40, 70, 15, 50];
+      const sorted = hs.map((h, k) => k).sort((a, b) => hs[a] - hs[b]);
+      const sbars = hs.map((h, k) => {
+        const e = document.createElement("div");
+        e.className = "sbar";
+        e.style.height = h + "px";
+        bd(2).appendChild(e);
+        return e;
+      });
+      // 3 chart
+      const csvg = document.createElementNS(NS, "svg");
+      csvg.setAttribute("viewBox", "0 0 306 84");
+      csvg.setAttribute("width", "306");
+      csvg.setAttribute("height", "84");
+      csvg.innerHTML =
+        '<path id="u-area" d="M0 70 L50 58 L100 62 L150 40 L200 44 L250 20 L306 8 L306 84 L0 84Z" fill="rgba(56,242,255,0.18)"/>' +
+        '<path id="u-line" d="M0 70 L50 58 L100 62 L150 40 L200 44 L250 20 L306 8" fill="none" stroke="#38f2ff" stroke-width="4" stroke-linejoin="round" stroke-dasharray="400" stroke-dashoffset="400"/>';
+      bd(3).appendChild(csvg);
+      // 4 files into folders
+      [40, 190].forEach((x) => {
+        const f = document.createElement("div");
+        f.className = "fold";
+        f.style.left = x + "px";
+        bd(4).appendChild(f);
+      });
+      const fchips = [];
+      for (let k = 0; k < 6; k++) {
+        const e = document.createElement("div");
+        e.className = "fchip";
+        bd(4).appendChild(e);
+        fchips.push(e);
+      }
+      // 5 text generation
+      const gen = document.createElement("div");
+      gen.id = "u-gen";
+      bd(5).appendChild(gen);
+      const GEN = "Hurmatli mijoz, buyurtmangiz tayyor. Hisobot ilova qilindi.";
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#u-ring-g", { rotation: 0, svgOrigin: "110 110" }, { rotation: 300, duration: 8, ease: "none" }, 0);
+      tl.fromTo("#u-ring-h", { rotation: 0, svgOrigin: "110 110" }, { rotation: -220, duration: 8, ease: "none" }, 0);
+
+      // beams draw out of the core, then cards spawn at their ends
+      beams.forEach((b, i) => {
+        const L = 900;
+        tl.fromTo(b, { attr: { "stroke-dasharray": "0 " + L } }, { attr: { "stroke-dasharray": L + " 0" }, duration: 0.35, ease: "power2.out" }, 0.05 + i * 0.06);
+        tl.set(b, { attr: { "stroke-dasharray": "14 10" } }, 0.45 + i * 0.06);
+        tl.fromTo(b, { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -360 }, duration: 4.2, ease: "none" }, 0.45 + i * 0.06);
+      });
+      cards.forEach((c, i) => {
+        const at = 0.25 + i * 0.08;
+        tl.fromTo(
+          c,
+          { x: 540 - POS[i][0] - 175, y: 330 - POS[i][1] - 105, scale: 0.15, opacity: 0, filter: "blur(12px)" },
+          { x: 0, y: 0, scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" },
+          at,
+        );
+        tl.set("#u-ok-" + i, { scale: 0, opacity: 0 }, 0);
+      });
+
+      // progress per card
+      const done = [3.55, 3.7, 3.85, 4.0, 4.15, 4.3];
+      cards.forEach((c, i) => {
+        const st = document.getElementById("u-st-" + i);
+        const o = { p: 0 };
+        tl.fromTo(
+          o,
+          { p: 0 },
+          {
+            p: 100,
+            duration: done[i] - 0.9,
+            ease: "power1.inOut",
+            onUpdate: () => {
+              st.textContent = Math.round(o.p) + "%";
+            },
+          },
+          0.9,
+        );
+        tl.fromTo("#u-fill-" + i, { scaleX: 0 }, { scaleX: 1, duration: done[i] - 0.9, ease: "power1.inOut" }, 0.9);
+        tl.fromTo("#u-ok-" + i, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, done[i]);
+        tl.to(c, { borderColor: "rgba(61,255,176,0.9)", duration: 0.2 }, done[i]);
+        tl.to(st, { color: "#3dffb0", duration: 0.1 }, done[i]);
+        tl.fromTo("#u-sphere", { scale: 1.15 }, { scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, done[i]);
+      });
+
+      // 0: mails fly into buckets, twice
+      for (let pass = 0; pass < 2; pass++) {
+        mrows.forEach((r, k) => {
+          const at = 1.0 + pass * 1.2 + k * 0.22;
+          tl.fromTo(r, { x: 0, y: 0, scaleX: 1, opacity: 1 }, { x: 160 + (k % 3) * 50, y: 30 - k * 20 + 10, scaleX: 0.2, opacity: 0, duration: 0.35, ease: "power3.in", immediateRender: pass === 0 }, at);
+          tl.set(r, { x: 0, y: 0, scaleX: 1, opacity: 1 }, at + 0.9);
+        });
+      }
+      // 1: scan line + highlights
+      tl.fromTo(scan, { y: 0 }, { y: 80, duration: 0.8, ease: "power1.inOut", yoyo: true, repeat: 3 }, 0.95);
+      hls.forEach((h, k) => {
+        tl.fromTo(h, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 1.4 + k * 0.6);
+      });
+      // 2: bars sort themselves
+      sbars.forEach((b, k) => {
+        tl.set(b, { x: k * 44 }, 0);
+        const target = sorted.indexOf(k) * 44;
+        tl.to(b, { x: target, y: -18, duration: 0.22, ease: "power2.out" }, 1.4 + k * 0.18);
+        tl.to(b, { y: 0, duration: 0.2, ease: "power2.in" }, 1.62 + k * 0.18);
+      });
+      // 3: chart draws
+      tl.to("#u-line", { attr: { "stroke-dashoffset": 0 }, duration: 2.4, ease: "power1.inOut" }, 1.1);
+      tl.fromTo("#u-area", { opacity: 0 }, { opacity: 1, duration: 1.0 }, 2.4);
+      // 4: files fly into folders
+      fchips.forEach((e, k) => {
+        const at = 1.0 + k * 0.4;
+        tl.fromTo(e, { x: 300 - (k % 2) * 20, y: -10, rotation: 25, opacity: 1 }, { x: k % 2 ? 220 : 70, y: 26, rotation: 0, opacity: 0.0, duration: 0.45, ease: "power2.in" }, at);
+      });
+      // 5: text writes itself
+      const g = { n: 0 };
+      tl.fromTo(
+        g,
+        { n: 0 },
+        {
+          n: GEN.length,
+          duration: 2.9,
+          ease: "none",
+          onUpdate: () => {
+            gen.textContent = GEN.slice(0, Math.round(g.n)) + (g.n < GEN.length ? "▍" : "");
+          },
+        },
+        1.0,
+      );
+
+      // collapse: cards are pulled back into the core, which drops to centre stage
+      tl.to(beams, { opacity: 0, duration: 0.2 }, 4.8);
+      cards.forEach((c, i) => {
+        tl.to(c, { x: 540 - POS[i][0] - 175, y: 330 - POS[i][1] - 105, scale: 0.1, opacity: 0, filter: "blur(10px)", duration: 0.42, ease: "power3.in" }, 4.8 + i * 0.04);
+      });
+      tl.to("#u-core", { y: 1010 - 330, scale: 1.7, duration: 0.6, ease: "power3.inOut" }, 5.2);
+
+      // title + stat
+      tl.fromTo("#u-t1", { opacity: 0, scale: 1.4, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 5.35);
+      tl.fromTo("#u-t2", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 5.75);
+      tl.fromTo("#u-t3", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 5.85);
+      tl.fromTo("#u-stat", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 6.25);
+
+      window.__timelines["automate"] = tl;
+    })();
+  </script>
+</template>

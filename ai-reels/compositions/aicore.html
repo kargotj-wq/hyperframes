@@ -1,0 +1,310 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #a-title {
+      position: absolute;
+      left: 100px;
+      right: 100px;
+      top: 336px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1;
+    }
+    #a-title .row {
+      display: block;
+      font-size: 112px;
+    }
+    #a-ai {
+      background: linear-gradient(90deg, #38f2ff, #8a5cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    #a-coregrp {
+      position: absolute;
+      left: 290px;
+      top: 680px;
+      width: 500px;
+      height: 500px;
+    }
+    #a-glow {
+      position: absolute;
+      left: -250px;
+      top: -250px;
+      width: 1000px;
+      height: 1000px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 242, 255, 0.42) 0%, rgba(138, 92, 255, 0.22) 30%, rgba(0, 0, 0, 0) 62%);
+    }
+    #a-sphere {
+      position: absolute;
+      left: 120px;
+      top: 120px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 36% 30%, #ffffff 0%, #b9fbff 12%, #38f2ff 32%, #6a4dff 64%, #1a0f4a 100%);
+      box-shadow:
+        0 0 80px rgba(56, 242, 255, 0.8),
+        0 0 160px rgba(138, 92, 255, 0.6),
+        inset -30px -40px 80px rgba(10, 0, 60, 0.7);
+    }
+    #a-sphere-txt {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 96px;
+      color: rgba(255, 255, 255, 0.92);
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 30px rgba(56, 242, 255, 0.9);
+    }
+    #a-rings {
+      position: absolute;
+      inset: 0;
+      width: 500px;
+      height: 500px;
+    }
+    .a-chip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: 12px 20px;
+      border-radius: 16px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 26px;
+      color: #fff;
+      background: rgba(20, 24, 50, 0.9);
+      border: 1.5px solid rgba(56, 242, 255, 0.6);
+      box-shadow: 0 0 24px rgba(56, 242, 255, 0.35);
+      white-space: nowrap;
+    }
+    .a-hud {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      color: #9ff8ff;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .a-hud b {
+      color: #fff;
+    }
+    .a-hud::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #38f2ff;
+      margin-right: 10px;
+      box-shadow: 0 0 10px #38f2ff;
+    }
+    #a-bar {
+      position: absolute;
+      left: 290px;
+      top: 1196px;
+      width: 500px;
+      height: 10px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    #a-barfill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #38f2ff, #8a5cff);
+      transform-origin: 0 50%;
+    }
+    .a-task {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: rgba(14, 18, 42, 0.95);
+      border: 2px solid #38f2ff;
+      box-shadow: 0 0 26px rgba(56, 242, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #a-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(190, 250, 255, 0.95), rgba(56, 242, 255, 0) 60%);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="aicore" data-width="1080" data-height="1920">
+    <div id="a-chips" data-layout-ignore></div>
+
+    <div id="a-coregrp" data-layout-allow-overflow>
+      <div id="a-glow"></div>
+      <svg id="a-rings" viewBox="0 0 500 500">
+        <g id="a-r1" fill="none" stroke="#38f2ff" stroke-width="3">
+          <ellipse cx="250" cy="250" rx="215" ry="70" stroke-opacity="0.8" />
+          <circle cx="465" cy="250" r="8" fill="#38f2ff" />
+        </g>
+        <g id="a-r2" fill="none" stroke="#8a5cff" stroke-width="3">
+          <ellipse cx="250" cy="250" rx="200" ry="95" stroke-opacity="0.85" />
+          <circle cx="50" cy="250" r="7" fill="#b89cff" />
+        </g>
+        <g id="a-r3" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 14">
+          <circle cx="250" cy="250" r="236" stroke-opacity="0.5" />
+        </g>
+        <g id="a-r4" fill="none" stroke="#38f2ff" stroke-width="10" stroke-dasharray="2 22">
+          <circle cx="250" cy="250" r="190" stroke-opacity="0.35" />
+        </g>
+      </svg>
+      <div id="a-sphere"><div id="a-sphere-txt" data-layout-ignore>AI</div></div>
+    </div>
+
+    <div id="a-hud1" class="a-hud" style="left: 120px; top: 680px">NEYRON TARMOQ: <b>FAOL</b></div>
+    <div id="a-hud2" class="a-hud" style="left: 600px; top: 730px">MA’LUMOT: <b id="a-gb">0.0 GB</b></div>
+    <div id="a-hud3" class="a-hud" style="left: 290px; top: 1150px">TAHLIL: <b id="a-pct">0%</b></div>
+    <div id="a-bar"><div id="a-barfill"></div></div>
+
+    <div id="a-tasks" data-layout-ignore></div>
+
+    <div id="a-title">
+      <span class="row" id="a-row1"><span id="a-ai">AI</span> buni</span>
+      <span class="row" id="a-row2">avtomatlashtira</span>
+      <span class="row" id="a-row3">oladi.</span>
+    </div>
+    <div id="a-flash" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const CX = 540;
+      const CY = 930;
+      // incoming data chips
+      const chipTxt = ["@ xat.eml", "XLSX", "PDF", "CSV", "DOCX", "JSON", "@ inbox", "📅 09:00", "IMG", "SQL", "TXT", "@ 248"];
+      const chipFrom = [
+        [-260, 560],
+        [1180, 640],
+        [-240, 1300],
+        [1160, 1380],
+        [180, 1980],
+        [860, 2000],
+        [-280, 900],
+        [1200, 1040],
+        [420, 2040],
+        [-250, 1650],
+        [1180, 1720],
+        [700, 1990],
+      ];
+      const host = document.getElementById("a-chips");
+      const chips = chipTxt.map((t, i) => {
+        const el = document.createElement("div");
+        el.className = "a-chip";
+        el.id = "a-chip-" + i;
+        el.textContent = t.replace("📅 ", "");
+        host.appendChild(el);
+        return el;
+      });
+      // task glyphs that the AI detects (foreshadow the six tasks)
+      const glyph = [
+        '<path d="M3 5h18v14H3z M3 7l9 6 9-6"/>',
+        '<path d="M6 2h9l5 5v15H6z M9 13h8 M9 17h8"/>',
+        '<path d="M4 6h16 M4 12h10 M4 18h6"/>',
+        '<path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/>',
+        '<path d="M3 7h7l2 2h9v11H3z"/>',
+        '<path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/>',
+      ];
+      const tHost = document.getElementById("a-tasks");
+      const tasks = glyph.map((g, i) => {
+        const el = document.createElement("div");
+        el.className = "a-task";
+        el.id = "a-task-" + i;
+        el.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9ff8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + g + "</svg>";
+        tHost.appendChild(el);
+        return el;
+      });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // birth: point of light explodes into the core
+      tl.fromTo("#a-flash", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0.02);
+      tl.to("#a-flash", { opacity: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+      tl.fromTo("#a-coregrp", { scale: 0.05, opacity: 0.2 }, { scale: 1, opacity: 1, duration: 0.9, ease: "expo.out" }, 0.02);
+      tl.fromTo("#a-r1", { rotation: -40, svgOrigin: "250 250" }, { rotation: 320, duration: 6.9, ease: "none" }, 0);
+      tl.fromTo("#a-r2", { rotation: 30, svgOrigin: "250 250" }, { rotation: -250, duration: 6.9, ease: "none" }, 0);
+      tl.fromTo("#a-r3", { rotation: 0, svgOrigin: "250 250" }, { rotation: 120, duration: 6.9, ease: "none" }, 0);
+      tl.fromTo("#a-r4", { rotation: 0, svgOrigin: "250 250" }, { rotation: -90, duration: 6.9, ease: "none" }, 0);
+
+      // title: line by line, whole-line blur in
+      tl.fromTo("#a-row1", { opacity: 0, filter: "blur(10px)", y: 30 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "expo.out" }, 0.75);
+      tl.fromTo("#a-row2", { opacity: 0, filter: "blur(10px)", y: 30 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "expo.out" }, 0.9);
+      tl.fromTo("#a-row3", { opacity: 0, filter: "blur(10px)", y: 30 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "expo.out" }, 1.05);
+      tl.fromTo("#a-ai", { filter: "brightness(1)" }, { filter: "brightness(1.8)", duration: 0.12, yoyo: true, repeat: 1 }, 1.2);
+
+      // chips fly into the core and are absorbed; the core pulses on each
+      chips.forEach((c, i) => {
+        const at = 0.7 + i * 0.2;
+        const f = chipFrom[i];
+        tl.fromTo(
+          c,
+          { x: f[0], y: f[1], scale: 1.1, opacity: 1, rotation: (i % 2 ? 1 : -1) * 12 },
+          { x: CX - 60, y: CY - 25, scale: 0.1, opacity: 0.0, rotation: 0, duration: 0.85, ease: "power3.in" },
+          at,
+        );
+        tl.fromTo("#a-sphere", { scale: 1.08 }, { scale: 1, duration: 0.25, ease: "power2.out" }, at + 0.85);
+      });
+
+      // HUD: analysis
+      ["#a-hud1", "#a-hud2", "#a-hud3", "#a-bar"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0, x: i % 2 ? 30 : -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 1.6 + i * 0.12);
+      });
+      const pct = document.getElementById("a-pct");
+      const gb = document.getElementById("a-gb");
+      const st = { p: 0 };
+      tl.fromTo(
+        st,
+        { p: 0 },
+        {
+          p: 100,
+          duration: 2.6,
+          ease: "power1.inOut",
+          onUpdate: () => {
+            pct.textContent = Math.round(st.p) + "%";
+            gb.textContent = ((st.p / 100) * 12.4).toFixed(1) + " GB";
+          },
+        },
+        1.9,
+      );
+      tl.fromTo("#a-barfill", { scaleX: 0 }, { scaleX: 1, duration: 2.6, ease: "power1.inOut" }, 1.9);
+      tl.set("#a-hud3", { color: "#3dffb0" }, 4.5);
+
+      // six tasks detected: they pop out of the core onto an orbit
+      tasks.forEach((el, i) => {
+        const ang = -Math.PI / 2 + (i / 6) * Math.PI * 2 + Math.PI / 6;
+        const R = 300;
+        const tx = CX + Math.cos(ang) * R - 39;
+        const ty = CY + Math.sin(ang) * R * 0.95 - 39;
+        tl.fromTo(el, { x: CX - 39, y: CY - 39, scale: 0.2, opacity: 0 }, { x: tx, y: ty, scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 4.55 + i * 0.07);
+      });
+
+      // exit: title and HUD clear, tasks fly up and out, core rises to the top
+      tl.to("#a-title", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 6.25);
+      tl.to(["#a-hud1", "#a-hud2", "#a-hud3", "#a-bar"], { opacity: 0, duration: 0.18 }, 6.25);
+      tasks.forEach((el, i) => {
+        tl.to(el, { y: "+=" + (420 + i * 20), opacity: 0, scale: 0.6, duration: 0.45, ease: "power3.in" }, 6.3 + i * 0.03);
+      });
+      tl.to("#a-coregrp", { y: 330 - CY, scale: 0.42, duration: 0.6, ease: "power3.inOut" }, 6.35);
+
+      window.__timelines["aicore"] = tl;
+    })();
+  </script>
+</template>

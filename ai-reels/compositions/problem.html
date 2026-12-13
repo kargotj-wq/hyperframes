@@ -1,0 +1,486 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #p-cam {
+      position: absolute;
+      inset: 0;
+    }
+    #p-title {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 330px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1;
+    }
+    #p-title .row {
+      display: block;
+      font-size: 100px;
+    }
+    #p-title .w {
+      display: inline-block;
+    }
+    #p-w4 {
+      color: var(--hot);
+    }
+    #p-stage {
+      position: absolute;
+      left: 140px;
+      top: 560px;
+      width: 800px;
+      height: 540px;
+      border-radius: 34px;
+      background: linear-gradient(170deg, rgba(30, 33, 58, 0.92), rgba(12, 13, 28, 0.94));
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+    #p-head {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      top: 26px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 24px;
+      color: var(--muted);
+    }
+    #p-rep {
+      margin-left: auto;
+      color: var(--hot);
+      font-weight: 700;
+    }
+    .p-panel {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      top: 92px;
+      bottom: 30px;
+      opacity: 0;
+    }
+    .p-label {
+      font-family: var(--font-ui);
+      font-weight: 800;
+      font-size: 40px;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .p-label b {
+      font-family: var(--font-mono);
+      color: var(--hot);
+      font-size: 26px;
+      margin-right: 14px;
+      vertical-align: middle;
+    }
+    .mail-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 58px;
+      padding: 0 16px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .mail-row .av {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .mail-row .tx {
+      flex: 1;
+    }
+    .mail-row .tx i {
+      display: block;
+      height: 9px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.28);
+      margin: 6px 0;
+    }
+    .mail-row .tx i + i {
+      background: rgba(255, 255, 255, 0.12);
+      width: 70%;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .cell {
+      height: 56px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 22px;
+      color: #b8ffd8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cell.hd {
+      background: rgba(31, 191, 107, 0.25);
+      color: #fff;
+      font-weight: 700;
+    }
+    .docx {
+      position: absolute;
+      width: 110px;
+      height: 140px;
+      border-radius: 12px;
+      background: #e9edff;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      padding: 16px 14px;
+    }
+    .docx i {
+      display: block;
+      height: 8px;
+      border-radius: 4px;
+      background: #9aa6d6;
+      margin-bottom: 9px;
+    }
+    .docx .tg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 10px;
+      border-radius: 12px 12px 0 0;
+    }
+    .bar {
+      position: absolute;
+      bottom: 30px;
+      width: 70px;
+      border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(0deg, #3d7bff, #8a5cff);
+      transform-origin: 50% 100%;
+    }
+    .fname {
+      position: absolute;
+      left: 0;
+      top: 64px;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      color: #ffb547;
+    }
+    .folder {
+      position: absolute;
+      bottom: 20px;
+      width: 190px;
+      height: 140px;
+      border-radius: 14px;
+      background: linear-gradient(170deg, #ffcb6b, #e2962a);
+    }
+    .folder::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -18px;
+      width: 80px;
+      height: 30px;
+      border-radius: 10px 10px 0 0;
+      background: #e9a63c;
+    }
+    .file {
+      position: absolute;
+      width: 64px;
+      height: 80px;
+      border-radius: 8px;
+      background: #f4f6ff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+    .cursor {
+      position: absolute;
+      width: 40px;
+      height: 50px;
+      z-index: 5;
+    }
+    #p-meter {
+      position: absolute;
+      left: 140px;
+      width: 800px;
+      top: 1134px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    #p-clock {
+      width: 84px;
+      height: 84px;
+      flex: none;
+    }
+    #p-meter .lbl {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    #p-time {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 52px;
+      color: var(--ink);
+    }
+    #p-track {
+      margin-left: auto;
+      width: 230px;
+      height: 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    #p-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff3d5a, #ffb547);
+      transform-origin: 0 50%;
+    }
+    #p-dot {
+      position: absolute;
+      left: 520px;
+      top: 910px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #9ff8ff 40%, rgba(56, 242, 255, 0) 72%);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="problem" data-width="1080" data-height="1920">
+    <div id="p-cam" data-layout-allow-overflow>
+      <div id="p-title">
+        <span class="row"><span id="p-w1" class="w">Takroriy</span> <span id="p-w2" class="w">ishlar</span></span>
+        <span class="row"><span id="p-w3" class="w">vaqtni</span> <span id="p-w4" class="w">yutadi.</span></span>
+      </div>
+
+      <div id="p-stage" data-layout-allow-overflow>
+        <div id="p-head"><span id="p-idx">01 / 05</span><span id="p-rep">TAKROR ×1</span></div>
+
+        <div id="p-pan1" class="p-panel">
+          <div class="p-label"><b>01</b>Elektron xatlar</div>
+          <div id="p-mails"></div>
+        </div>
+        <div id="p-pan2" class="p-panel">
+          <div class="p-label"><b>02</b>Jadvalga kiritish</div>
+          <div id="p-grid" class="grid"></div>
+        </div>
+        <div id="p-pan3" class="p-panel">
+          <div class="p-label"><b>03</b>Hujjatlarni saralash</div>
+          <div id="p-docs" style="position: relative; height: 290px"></div>
+        </div>
+        <div id="p-pan4" class="p-panel">
+          <div class="p-label"><b>04</b>Hisobot tayyorlash</div>
+          <div id="p-bars" style="position: absolute; left: 0; right: 0; top: 70px; bottom: 0">
+            <div class="fname">Hisobot_v7_FINAL(2).docx</div>
+          </div>
+        </div>
+        <div id="p-pan5" class="p-panel">
+          <div class="p-label"><b>05</b>Fayllarni tartiblash</div>
+          <div id="p-files" style="position: absolute; left: 0; right: 0; top: 70px; bottom: 0"></div>
+        </div>
+        <svg id="p-cursor" class="cursor" viewBox="0 0 40 50">
+          <path d="M4 2 L4 40 L14 31 L21 47 L28 44 L21 28 L35 28 Z" fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div id="p-meter">
+        <svg id="p-clock" viewBox="0 0 84 84">
+          <circle cx="42" cy="42" r="36" fill="none" stroke="#ff3d5a" stroke-width="6" />
+          <line id="p-hand-h" x1="42" y1="42" x2="42" y2="22" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+          <line id="p-hand-m" x1="42" y1="42" x2="42" y2="14" stroke="#ff3d5a" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <div>
+          <div class="lbl">SARFLANGAN VAQT</div>
+          <div id="p-time">00:00:00</div>
+        </div>
+        <div id="p-track"><div id="p-fill"></div></div>
+      </div>
+    </div>
+    <div id="p-dot" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      // ---- build repetitive panel contents (decorative, deterministic) ----
+      const mails = document.getElementById("p-mails");
+      const avc = ["#ff3d5a", "#3d7bff", "#ffb547", "#1fbf6b", "#8a5cff"];
+      for (let i = 0; i < 5; i++) {
+        const r = document.createElement("div");
+        r.className = "mail-row";
+        r.id = "p-mail-" + i;
+        r.innerHTML = '<div class="av" style="background:' + avc[i] + '"></div><div class="tx"><i></i><i></i></div>';
+        mails.appendChild(r);
+      }
+      const grid = document.getElementById("p-grid");
+      const heads = ["Sana", "Mijoz", "Soni", "Narx", "Jami"];
+      const vals = ["12.03", "A-118", "24", "15 000", "360k", "12.03", "B-204", "7", "42 500", "297k", "13.03", "C-311", "51", "9 900", "504k"];
+      heads.forEach((h) => {
+        const c = document.createElement("div");
+        c.className = "cell hd";
+        c.textContent = h;
+        grid.appendChild(c);
+      });
+      const cells = [];
+      vals.forEach((v, i) => {
+        const c = document.createElement("div");
+        c.className = "cell";
+        c.id = "p-cell-" + i;
+        c.dataset.v = v;
+        grid.appendChild(c);
+        cells.push(c);
+      });
+      const docs = document.getElementById("p-docs");
+      const tagc = ["#ff3d5a", "#3d7bff", "#1fbf6b", "#ff3d5a", "#3d7bff", "#1fbf6b"];
+      const docEls = [];
+      for (let i = 0; i < 6; i++) {
+        const d = document.createElement("div");
+        d.className = "docx";
+        d.id = "p-doc-" + i;
+        d.innerHTML = '<div class="tg" style="background:' + tagc[i] + '"></div><i></i><i style="width:70%"></i><i></i><i style="width:50%"></i>';
+        docs.appendChild(d);
+        docEls.push(d);
+      }
+      const bars = document.getElementById("p-bars");
+      const barEls = [];
+      [0.45, 0.7, 0.35, 0.85, 0.6, 0.95].forEach((h, i) => {
+        const b = document.createElement("div");
+        b.className = "bar";
+        b.id = "p-bar-" + i;
+        b.style.left = 20 + i * 118 + "px";
+        b.style.height = h * 230 + "px";
+        bars.appendChild(b);
+        barEls.push(b);
+      });
+      const files = document.getElementById("p-files");
+      for (let i = 0; i < 3; i++) {
+        const f = document.createElement("div");
+        f.className = "folder";
+        f.style.left = 20 + i * 245 + "px";
+        files.appendChild(f);
+      }
+      const fileEls = [];
+      for (let i = 0; i < 6; i++) {
+        const f = document.createElement("div");
+        f.className = "file";
+        f.id = "p-file-" + i;
+        files.appendChild(f);
+        fileEls.push(f);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+
+      // entry: arrive from depth out of the hook's zoom-through
+      tl.fromTo("#p-cam", { scale: 0.7, opacity: 0, filter: "blur(14px)", transformOrigin: "540px 860px" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.0);
+
+      // title per word
+      ["#p-w1", "#p-w2", "#p-w3", "#p-w4"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, 0.25 + i * 0.09);
+      });
+      tl.fromTo("#p-w4", { scale: 1.35 }, { scale: 1, duration: 0.3, ease: "expo.out" }, 0.52);
+
+      // panels: one task every 0.8 s, vertical whip between them
+      const P = ["#p-pan1", "#p-pan2", "#p-pan3", "#p-pan4", "#p-pan5"];
+      const T0 = 0.3;
+      const STEP = 0.82;
+      P.forEach((p, i) => {
+        const at = T0 + i * STEP;
+        tl.fromTo(p, { y: 150, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, at);
+        if (i < P.length - 1) {
+          tl.to(p, { y: -150, opacity: 0, filter: "blur(10px)", duration: 0.14, ease: "power3.in" }, at + STEP - 0.12);
+        }
+        tl.set("#p-idx", { textContent: "0" + (i + 1) + " / 05" }, at);
+      });
+
+      // repeat counter + time counter + draining free-time bar
+      const rep = document.getElementById("p-rep");
+      const tm = document.getElementById("p-time");
+      const st = { r: 1, s: 0 };
+      tl.fromTo(
+        st,
+        { r: 1, s: 0 },
+        {
+          r: 128,
+          s: 7 * 3600 + 42 * 60 + 17,
+          duration: 4.1,
+          ease: "power2.in",
+          onUpdate: () => {
+            rep.textContent = "TAKROR ×" + Math.round(st.r);
+            const s = Math.round(st.s);
+            const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+            const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+            const ss = String(s % 60).padStart(2, "0");
+            tm.textContent = hh + ":" + mm + ":" + ss;
+          },
+        },
+        0.3,
+      );
+      tl.fromTo("#p-fill", { scaleX: 1 }, { scaleX: 0.04, duration: 4.1, ease: "power2.in" }, 0.3);
+      tl.fromTo("#p-hand-m", { rotation: 0, svgOrigin: "42 42" }, { rotation: 360 * 7, duration: 4.1, ease: "power2.in" }, 0.3);
+      tl.fromTo("#p-hand-h", { rotation: 0, svgOrigin: "42 42" }, { rotation: 230, duration: 4.1, ease: "power2.in" }, 0.3);
+
+      // 01 mail: cursor clicks through rows, each gets "answered"
+      const a1 = T0;
+      tl.fromTo("#p-cursor", { x: 700, y: 480, opacity: 1 }, { x: 640, y: 160, duration: 0.15, ease: "power3.out" }, a1 + 0.05);
+      for (let i = 0; i < 5; i++) {
+        tl.to("#p-cursor", { y: 150 + i * 66, x: 600 - i * 8, duration: 0.09, ease: "power2.inOut" }, a1 + 0.15 + i * 0.11);
+        tl.fromTo("#p-mail-" + i, { backgroundColor: "rgba(255,255,255,0.04)" }, { backgroundColor: "rgba(255,61,90,0.28)", duration: 0.06 }, a1 + 0.22 + i * 0.11);
+      }
+
+      // 02 sheet: cells typed one by one
+      const a2 = T0 + STEP;
+      cells.forEach((c, i) => {
+        tl.set(c, { textContent: c.dataset.v, backgroundColor: "rgba(31,191,107,0.22)" }, a2 + 0.12 + i * 0.038);
+        tl.set(c, { backgroundColor: "rgba(255,255,255,0.05)" }, a2 + 0.2 + i * 0.038);
+      });
+      tl.fromTo("#p-cursor", { x: 120, y: 200 }, { x: 680, y: 330, duration: 0.6, ease: "none" }, a2 + 0.1);
+
+      // 03 docs: shuffled into colour piles
+      const a3 = T0 + STEP * 2;
+      docEls.forEach((d, i) => {
+        const sx = 20 + ((i * 3) % 6) * 112;
+        const sy = 20 + (i % 2) * 70;
+        const pile = i % 3;
+        tl.fromTo(
+          d,
+          { x: sx, y: sy, rotation: (i % 2 ? 1 : -1) * (8 + i * 3) },
+          { x: 40 + pile * 250, y: 120 - Math.floor(i / 3) * 26, rotation: (i % 2 ? 4 : -4), duration: 0.3, ease: "power3.inOut" },
+          a3 + 0.15 + i * 0.05,
+        );
+      });
+      tl.fromTo("#p-cursor", { x: 300, y: 260 }, { x: 560, y: 360, duration: 0.55, ease: "power1.inOut" }, a3 + 0.1);
+
+      // 04 report: bars dragged up slowly, file renamed again
+      const a4 = T0 + STEP * 3;
+      barEls.forEach((b, i) => {
+        tl.fromTo(b, { scaleY: 0.05 }, { scaleY: 1, duration: 0.35, ease: "power2.out" }, a4 + 0.12 + i * 0.06);
+      });
+      tl.fromTo("#p-cursor", { x: 150, y: 420 }, { x: 640, y: 210, duration: 0.6, ease: "none" }, a4 + 0.1);
+
+      // 05 files: dropped into folders
+      const a5 = T0 + STEP * 4;
+      fileEls.forEach((f, i) => {
+        const fx = 80 + (i % 3) * 245 + (i > 2 ? 30 : -10);
+        tl.fromTo(f, { x: fx + (i % 2 ? 60 : -60), y: -40, rotation: i % 2 ? 20 : -20, opacity: 1 }, { x: fx, y: 150, rotation: 0, duration: 0.28, ease: "power2.in" }, a5 + 0.1 + i * 0.07);
+        tl.to(f, { opacity: 0, duration: 0.05 }, a5 + 0.38 + i * 0.07);
+      });
+      tl.fromTo("#p-cursor", { x: 600, y: 160 }, { x: 260, y: 260, duration: 0.5, ease: "power1.inOut" }, a5 + 0.1);
+
+      // collapse: the whole mess implodes into one point of light
+      tl.to("#p-cam", { scale: 0.03, opacity: 0, filter: "blur(10px) saturate(0)", rotation: 8, duration: 0.42, ease: "power3.in", transformOrigin: "540px 930px" }, 4.38);
+      tl.fromTo("#p-dot", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.6, duration: 0.25, ease: "power2.out" }, 4.6);
+
+      window.__timelines["problem"] = tl;
+    })();
+  </script>
+</template>

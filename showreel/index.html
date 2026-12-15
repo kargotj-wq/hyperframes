@@ -1,0 +1,75 @@
+<!doctype html>
+<html
+  lang="en"
+  data-resolution="portrait"
+  data-composition-variables='[
+  {"id":"paper","type":"color","label":"Paper","default":"#F1F1EF"},
+  {"id":"ink","type":"color","label":"Ink","default":"#0B0B0B"},
+  {"id":"accent","type":"color","label":"Accent","default":"#FF4D17"},
+  {"id":"font-display","type":"string","label":"Display font","default":"League Gothic"}
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root {
+        --paper: #f1f1ef;
+        --ink: #0b0b0b;
+        --accent: #ff4d17;
+        --font-display: "League Gothic", sans-serif;
+        --font-ui: "Inter", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--paper);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--paper);
+        font-family: var(--font-ui);
+      }
+      #grain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.06;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div id="type" class="clip" data-composition-id="type" data-composition-src="compositions/type.html" data-start="0" data-duration="1.55" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="shape" class="clip" data-composition-id="shape" data-composition-src="compositions/shape.html" data-start="1.5" data-duration="2.1" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="ease" class="clip" data-composition-id="ease" data-composition-src="compositions/ease.html" data-start="3.55" data-duration="1.95" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <div id="rhythm" class="clip" data-composition-id="rhythm" data-composition-src="compositions/rhythm.html" data-start="5.5" data-duration="2.05" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 4"></div>
+      <div id="cube" class="clip" data-composition-id="cube" data-composition-src="compositions/cube.html" data-start="7.55" data-duration="2.05" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="halftone" class="clip" data-composition-id="halftone" data-composition-src="compositions/halftone.html" data-start="9.55" data-duration="2.0" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 6"></div>
+      <div id="montage" class="clip" data-composition-id="montage" data-composition-src="compositions/montage.html" data-start="11.55" data-duration="1.15" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 7"></div>
+      <div id="end" class="clip" data-composition-id="end" data-composition-src="compositions/end.html" data-start="12.7" data-duration="2.3" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 8"></div>
+
+      <audio id="sfx" class="clip" src="assets/sfx/sfx.mp3" data-start="0" data-duration="15" data-media-start="0" data-volume="1" data-track-index="10"></audio>
+
+      <div id="grain" style="z-index: 30" data-layout-ignore></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 15);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>

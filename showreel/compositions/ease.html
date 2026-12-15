@@ -1,0 +1,104 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    #e-title {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 300px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 220px;
+      line-height: 220px;
+      color: var(--paper);
+    }
+    #e-title span {
+      display: inline-block;
+    }
+    #e-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .e-dot {
+      position: absolute;
+      left: -34px;
+      top: -34px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+  </style>
+  <div id="root" data-composition-id="ease" data-width="1080" data-height="1920">
+
+  <div id="e-title"><span id="e-l1">E</span><span id="e-l2">A</span><span id="e-l3">S</span><span id="e-l4">E</span></div>
+  <svg id="e-svg" viewBox="0 0 1080 1920" data-layout-ignore>
+    <line id="e-ax" x1="150" y1="1450" x2="940" y2="1450" stroke="#3a3a38" stroke-width="4" />
+    <line id="e-ay" x1="170" y1="1470" x2="170" y2="600" stroke="#3a3a38" stroke-width="4" />
+    <path id="e-curve" d="" fill="none" stroke="#F1F1EF" stroke-width="12" stroke-linecap="round" />
+  </svg>
+  <div id="e-g3" class="e-dot" style="opacity: 0.12" data-layout-ignore></div>
+  <div id="e-g2" class="e-dot" style="opacity: 0.22" data-layout-ignore></div>
+  <div id="e-g1" class="e-dot" style="opacity: 0.4" data-layout-ignore></div>
+  <div id="e-dot" class="e-dot" data-layout-ignore></div>
+
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const X0 = 170, Y0 = 1450, W = 740, H = 830;
+      const f = (u) => 1 - Math.pow(1 - u, 4); // power4.out — the curve on screen is the ease itself
+      const P = (u) => ({ x: X0 + W * u, y: Y0 - H * f(u) });
+
+      // build the curve path (deterministic)
+      let d = "";
+      for (let i = 0; i <= 80; i++) {
+        const p = P(i / 80);
+        d += (i ? " L" : "M") + p.x.toFixed(1) + " " + p.y.toFixed(1);
+      }
+      const path = document.getElementById("e-curve");
+      path.setAttribute("d", d);
+      const len = 1500;
+      path.setAttribute("stroke-dasharray", len);
+
+      // title: per letter grey to paper
+      for (let i = 1; i <= 4; i++) {
+        tl.fromTo("#e-l" + i, { opacity: 0.2, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, 0.08 + (i - 1) * 0.06);
+      }
+      // axes then the curve draws itself
+      tl.fromTo("#e-ax", { attr: { x2: 150 } }, { attr: { x2: 940 }, duration: 0.35, ease: "power4.out" }, 0.05);
+      tl.fromTo("#e-ay", { attr: { y2: 1470 } }, { attr: { y2: 600 }, duration: 0.35, ease: "power4.out" }, 0.1);
+      tl.fromTo("#e-curve", { attr: { "stroke-dashoffset": len } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.55, ease: "power2.inOut" }, 0.18);
+
+      // the dot rides the curve on a constant clock, so the ease reads as speed
+      const N = 24;
+      const ride = 0.8;
+      const frames = [];
+      for (let i = 1; i <= N; i++) {
+        const p = P(i / N);
+        frames.push({ x: p.x, y: p.y, duration: ride / N, ease: "none" });
+      }
+      const ids = ["#e-dot", "#e-g1", "#e-g2", "#e-g3"];
+      ids.forEach((id, k) => {
+        const t0 = 0.7 + k * 0.035;
+        tl.fromTo(id, { x: X0, y: Y0, scale: 0 }, { x: X0, y: Y0, scale: 1, duration: 0.18, ease: "back.out(2)" }, 0.55 + k * 0.035);
+        tl.to(id, { keyframes: frames }, t0);
+        // whip off to the right, stretching into a streak
+        tl.to(id, { x: 1500, scaleX: 3.2, scaleY: 0.7, duration: 0.3, ease: "power3.in" }, 1.55 + k * 0.025);
+      });
+      tl.to("#e-title", { opacity: 0, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 1.6);
+      tl.to("#e-svg", { x: -260, opacity: 0, filter: "blur(16px)", duration: 0.28, ease: "power3.in" }, 1.62);
+
+      window.__timelines["ease"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,94 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--accent);
+    }
+    #h-cv {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #h-title {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 300px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 220px;
+      line-height: 220px;
+      color: var(--ink);
+    }
+    #h-title span {
+      display: inline-block;
+    }
+  </style>
+  <div id="root" data-composition-id="halftone" data-width="1080" data-height="1920">
+
+  <canvas id="h-cv" width="1080" height="1920" data-layout-ignore></canvas>
+  <div id="h-title"><span id="h-l1">S</span><span id="h-l2">Y</span><span id="h-l3">S</span><span id="h-l4">T</span><span id="h-l5">E</span><span id="h-l6">M</span><span id="h-l7">S</span></div>
+
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const cv = document.getElementById("h-cv");
+      const ctx = cv.getContext("2d");
+      const CX = 540, CY = 1010, R = 450, STEP = 40, RMAX = 19.5;
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const smooth = (a, b, v) => {
+        const k = clamp((v - a) / (b - a), 0, 1);
+        return k * k * (3 - 2 * k);
+      };
+      const outExpo = (k) => (k >= 1 ? 1 : 1 - Math.pow(2, -10 * k));
+
+      function draw(t) {
+        ctx.clearRect(0, 0, 1080, 1920);
+        ctx.fillStyle = "#0B0B0B";
+        const grow = outExpo(clamp(t / 0.55, 0, 1)); // sphere opens out of the orange face
+        const rad = R * grow;
+        const a = -0.6 + t * 1.9; // the light turns around the sphere
+        const L = [Math.cos(a) * 0.82, -0.45, Math.sin(a) * 0.82];
+        const ll = Math.hypot(L[0], L[1], L[2]);
+        for (let gy = 0; gy < 1920 / STEP + 1; gy++) {
+          for (let gx = 0; gx < 1080 / STEP + 1; gx++) {
+            const x = gx * STEP + (gy % 2 ? STEP / 2 : 0);
+            const y = gy * STEP;
+            const dx = (x - CX) / Math.max(rad, 1);
+            const dy = (y - CY) / Math.max(rad, 1);
+            const d2 = dx * dx + dy * dy;
+            if (d2 > 1) continue;
+            const nz = Math.sqrt(1 - d2);
+            const shade = clamp((dx * L[0] + dy * L[1] + nz * L[2]) / ll, 0, 1); // 1 = lit
+            let r = RMAX * (0.12 + 0.88 * (1 - shade));
+            // ripple wipe: a wave travels out from the centre and takes the dots with it
+            const dist = Math.hypot(x - CX, y - CY);
+            const wipe = smooth(1.35 + dist / 1400, 1.6 + dist / 1400, t);
+            r *= 1 - wipe;
+            r *= 1 + 0.35 * Math.exp(-Math.pow((t - 1.35 - dist / 1400) * 9, 2));
+            if (r < 0.6) continue;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      const st = { t: 0 };
+      draw(0);
+      tl.to(st, { t: 2.0, duration: 2.0, ease: "none", onUpdate: () => draw(st.t) }, 0);
+
+      for (let i = 1; i <= 7; i++) {
+        tl.fromTo("#h-l" + i, { opacity: 0.15, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, 0.2 + (i - 1) * 0.045);
+      }
+      tl.to("#h-title", { opacity: 0, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 1.55);
+
+      window.__timelines["halftone"] = tl;
+    })();
+  </script>
+</template>

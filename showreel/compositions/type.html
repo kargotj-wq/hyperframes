@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .t-word {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 420px;
+      height: 540px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 540px;
+      line-height: 540px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .t-word span {
+      display: inline-block;
+    }
+    #t-strips .t-word {
+      will-change: transform;
+    }
+    #t-strips {
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="type" data-width="1080" data-height="1920">
+
+  <div id="t-strips" data-layout-allow-overlap>
+    <div id="t-s1" class="t-word" style="clip-path: inset(0 0 83.1% 0)">MOVE</div>
+    <div id="t-s2" class="t-word" style="clip-path: inset(16.5% 0 66.4% 0)" aria-hidden="true">MOVE</div>
+    <div id="t-s3" class="t-word" style="clip-path: inset(33.1% 0 49.8% 0)" aria-hidden="true">MOVE</div>
+    <div id="t-s4" class="t-word" style="clip-path: inset(49.8% 0 33.1% 0)" aria-hidden="true">MOVE</div>
+    <div id="t-s5" class="t-word" style="clip-path: inset(66.4% 0 16.5% 0)" aria-hidden="true">MOVE</div>
+    <div id="t-s6" class="t-word" style="clip-path: inset(83.1% 0 0 0)" aria-hidden="true">MOVE</div>
+  </div>
+  <div id="t-clean" class="t-word" data-layout-allow-overflow><span id="t-m">M</span><span id="t-o">O</span><span id="t-v">V</span><span id="t-e">E</span></div>
+
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // slit-scan: six strips shear apart on one long-tailed move, then snap home
+      const shifts = [78, -96, 54, -70, 112, -48];
+      shifts.forEach((dx, i) => {
+        const id = "#t-s" + (i + 1);
+        tl.fromTo(id, { x: 0 }, { x: dx, duration: 0.34, ease: "expo.out" }, 0.18 + i * 0.025);
+        tl.to(id, { x: 0, duration: 0.22, ease: "power3.inOut" }, 0.62);
+      });
+      // swap to the clean word (identical pixels) once the strips are home
+      tl.set("#t-strips", { opacity: 1 }, 0.17);
+      tl.set("#t-clean", { opacity: 0 }, 0.17);
+      tl.set("#t-strips", { opacity: 0 }, 0.9);
+      tl.set("#t-clean", { opacity: 1 }, 0.9);
+
+      // M V E drop out of frame, the O stays
+      [["#t-m", -14], ["#t-v", 10], ["#t-e", 18]].forEach(([id, rot], i) => {
+        tl.to(id, { y: 900, rotation: rot, duration: 0.42, ease: "power3.in" }, 0.92 + i * 0.04);
+      });
+      // the O becomes the accent and the camera dives through its left stroke
+      tl.to("#t-o", { color: "#FF4D17", duration: 0.12, ease: "none" }, 0.95);
+      tl.fromTo("#t-o", { scale: 1 }, { scale: 46, duration: 0.42, ease: "power3.in", transformOrigin: "12% 52%" }, 1.1);
+
+      window.__timelines["type"] = tl;
+    })();
+  </script>
+</template>

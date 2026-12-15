@@ -1,0 +1,121 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--accent);
+    }
+    #s-title {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 300px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 220px;
+      line-height: 220px;
+      color: var(--ink);
+    }
+    #s-title span {
+      display: inline-block;
+    }
+    #s-sq {
+      position: absolute;
+      left: 360px;
+      top: 640px;
+      width: 360px;
+      height: 360px;
+      background: var(--ink);
+    }
+    .s-tile {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      background: var(--ink);
+    }
+  </style>
+  <div id="root" data-composition-id="shape" data-width="1080" data-height="1920">
+
+  <div id="s-title"><span id="s-l1">S</span><span id="s-l2">H</span><span id="s-l3">A</span><span id="s-l4">P</span><span id="s-l5">E</span><span id="s-l6">.</span></div>
+  <div id="s-sq"></div>
+  <div id="s-tiles" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="s-t0" class="s-tile" style="left: 391px; top: 554px"></div>
+    <div id="s-t1" class="s-tile" style="left: 469px; top: 554px"></div>
+    <div id="s-t2" class="s-tile" style="left: 547px; top: 554px"></div>
+    <div id="s-t3" class="s-tile" style="left: 625px; top: 554px"></div>
+    <div id="s-t4" class="s-tile" style="left: 391px; top: 632px"></div>
+    <div id="s-t5" class="s-tile" style="left: 469px; top: 632px"></div>
+    <div id="s-t6" class="s-tile" style="left: 547px; top: 632px"></div>
+    <div id="s-t7" class="s-tile" style="left: 625px; top: 632px"></div>
+    <div id="s-t8" class="s-tile" style="left: 391px; top: 710px"></div>
+    <div id="s-t9" class="s-tile" style="left: 469px; top: 710px"></div>
+    <div id="s-t10" class="s-tile" style="left: 547px; top: 710px"></div>
+    <div id="s-t11" class="s-tile" style="left: 625px; top: 710px"></div>
+    <div id="s-t12" class="s-tile" style="left: 391px; top: 788px"></div>
+    <div id="s-t13" class="s-tile" style="left: 469px; top: 788px"></div>
+    <div id="s-t14" class="s-tile" style="left: 547px; top: 788px"></div>
+    <div id="s-t15" class="s-tile" style="left: 625px; top: 788px"></div>
+    <div id="s-t16" class="s-tile" style="left: 391px; top: 866px"></div>
+    <div id="s-t17" class="s-tile" style="left: 469px; top: 866px"></div>
+    <div id="s-t18" class="s-tile" style="left: 547px; top: 866px"></div>
+    <div id="s-t19" class="s-tile" style="left: 625px; top: 866px"></div>
+    <div id="s-t20" class="s-tile" style="left: 391px; top: 944px"></div>
+    <div id="s-t21" class="s-tile" style="left: 469px; top: 944px"></div>
+    <div id="s-t22" class="s-tile" style="left: 547px; top: 944px"></div>
+    <div id="s-t23" class="s-tile" style="left: 625px; top: 944px"></div>
+    <div id="s-t24" class="s-tile" style="left: 391px; top: 1022px"></div>
+    <div id="s-t25" class="s-tile" style="left: 469px; top: 1022px"></div>
+    <div id="s-t26" class="s-tile" style="left: 547px; top: 1022px"></div>
+    <div id="s-t27" class="s-tile" style="left: 625px; top: 1022px"></div>
+  </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // title: per letter from faint to ink, no translate
+      for (let i = 1; i <= 6; i++) {
+        tl.fromTo("#s-l" + i, { opacity: 0.15, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, 0.18 + (i - 1) * 0.05);
+      }
+
+      // square springs in out of the orange flood
+      tl.fromTo("#s-sq", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.6)" }, 0.05);
+      // squash and morph into a circle
+      tl.to("#s-sq", { borderRadius: "180px", duration: 0.3, ease: "power2.inOut" }, 0.55);
+      tl.to("#s-sq", { scaleX: 1.28, scaleY: 0.76, duration: 0.14, ease: "power2.out" }, 0.55);
+      tl.to("#s-sq", { scaleX: 1, scaleY: 1, duration: 0.45, ease: "elastic.out(1, 0.55)" }, 0.69);
+
+      // the circle shatters into a 4x7 tile grid, cascading out from the centre
+      tl.to("#s-sq", { scale: 0.2, opacity: 0, duration: 0.16, ease: "power3.in" }, 1.0);
+      const cols = 4;
+      const tiles = [];
+      for (let i = 0; i < 28; i++) {
+        const c = i % cols;
+        const r = Math.floor(i / cols);
+        const d = Math.hypot(c - 1.5, r - 3);
+        tiles.push({ id: "#s-t" + i, c, r, d });
+      }
+      tiles.forEach((t) => {
+        tl.fromTo(t.id, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.06 + t.d * 0.045);
+      });
+      // tiles turn a quarter, row by row
+      tiles.forEach((t) => {
+        tl.to(t.id, { rotation: 90, duration: 0.24, ease: "expo.out" }, 1.42 + t.r * 0.03);
+      });
+      // title blurs away, then tiles fly out to tile the whole frame -> black world
+      tl.to("#s-title", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 1.62);
+      tiles.forEach((t) => {
+        const fx = 135 + 270 * t.c;
+        const fy = 137.15 + 274.3 * t.r;
+        const ix = 391 + 32 + 78 * t.c;
+        const iy = 554 + 32 + 78 * t.r;
+        tl.to(t.id, { x: fx - ix, y: fy - iy, scaleX: 4.4, scaleY: 4.48, rotation: 180, duration: 0.36, ease: "power3.inOut" }, 1.68 + t.d * 0.012);
+      });
+
+      window.__timelines["shape"] = tl;
+    })();
+  </script>
+</template>

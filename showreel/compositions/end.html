@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    #n-flood {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      clip-path: circle(26px at 540px 960px);
+    }
+    #n-type {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 330px;
+      text-align: center;
+      font-family: var(--font-display);
+      color: var(--ink);
+    }
+    #n-l1 {
+      display: block;
+      font-size: 300px;
+      line-height: 270px;
+    }
+    #n-l1 span {
+      display: inline-block;
+    }
+    #n-l2 {
+      display: block;
+      font-size: 420px;
+      line-height: 400px;
+    }
+    #n-sub {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1080px;
+      text-align: center;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 44px;
+      line-height: 56px;
+      color: var(--ink);
+    }
+    #n-rule {
+      position: absolute;
+      left: 390px;
+      top: 1040px;
+      width: 300px;
+      height: 10px;
+      background: var(--ink);
+      transform-origin: 50% 50%;
+    }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+
+  <div id="n-flood" data-layout-ignore></div>
+  <div id="n-type">
+    <span id="n-l1"><span id="n-w1">MAKE</span>&nbsp;<span id="n-w2">IT</span></span>
+    <span id="n-l2">MOVE.</span>
+  </div>
+  <div id="n-rule"></div>
+  <div id="n-sub">Motion design showreel</div>
+
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // impact: the gathered point irises open into the orange world
+      tl.fromTo("#n-flood", { clipPath: "circle(26px at 540px 960px)" }, { clipPath: "circle(1250px at 540px 960px)", duration: 0.2, ease: "power2.out" }, 0);
+
+      // words slam in one by one, then hold dead still
+      tl.fromTo("#n-w1", { opacity: 0, scale: 1.7, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 0.05);
+      tl.fromTo("#n-w2", { opacity: 0, scale: 1.7, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 0.11);
+      tl.fromTo("#n-l2", { opacity: 0, scale: 1.45, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 0.18);
+      // impact shake on the type block, settles before anything is read
+      tl.fromTo("#n-type", { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 8, duration: 0.04 }, { x: 10, y: -6, duration: 0.04 }, { x: -5, y: 3, duration: 0.05 }, { x: 0, y: 0, duration: 0.06 }] }, 0.2);
+
+      tl.fromTo("#n-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power4.out" }, 0.26);
+      tl.fromTo("#n-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.22);
+
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

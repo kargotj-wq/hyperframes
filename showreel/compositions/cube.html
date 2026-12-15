@@ -1,0 +1,104 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    #c-title {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 300px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 220px;
+      line-height: 220px;
+      color: var(--ink);
+    }
+    #c-title span {
+      display: inline-block;
+    }
+    #c-shadow {
+      position: absolute;
+      left: 250px;
+      top: 1210px;
+      width: 580px;
+      height: 70px;
+      border-radius: 50%;
+      background: rgba(11, 11, 11, 0.18);
+    }
+    #c-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1500px;
+      perspective-origin: 540px 840px;
+    }
+    #c-cube {
+      position: absolute;
+      left: 290px;
+      top: 590px;
+      width: 500px;
+      height: 500px;
+      transform-style: preserve-3d;
+    }
+    .c-face {
+      position: absolute;
+      inset: 0;
+      background: var(--ink);
+      border: 6px solid var(--paper);
+      backface-visibility: hidden;
+    }
+    #c-front { transform: translateZ(250px); }
+    #c-back { transform: rotateY(180deg) translateZ(250px); background: var(--accent); border-color: var(--accent); }
+    #c-right { transform: rotateY(90deg) translateZ(250px); background: #2a2a28; }
+    #c-left { transform: rotateY(-90deg) translateZ(250px); background: #1a1a19; }
+    #c-top { transform: rotateX(90deg) translateZ(250px); background: #3a3a38; }
+    #c-bottom { transform: rotateX(-90deg) translateZ(250px); }
+  </style>
+  <div id="root" data-composition-id="cube" data-width="1080" data-height="1920">
+
+  <div id="c-title"><span id="c-w1">D</span><span id="c-w2">E</span><span id="c-w3">P</span><span id="c-w4">T</span><span id="c-w5">H</span></div>
+  <div id="c-shadow" data-layout-ignore></div>
+  <div id="c-stage" data-layout-ignore>
+    <div id="c-cube">
+      <div id="c-front" class="c-face"></div>
+      <div id="c-back" class="c-face"></div>
+      <div id="c-right" class="c-face"></div>
+      <div id="c-left" class="c-face"></div>
+      <div id="c-top" class="c-face"></div>
+      <div id="c-bottom" class="c-face"></div>
+    </div>
+  </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // the cube grows out of the collapsed line
+      tl.fromTo("#c-cube", { scaleX: 0.9, scaleY: 0.02, rotationX: -28, rotationY: -40 }, { scaleX: 1, scaleY: 1, duration: 0.55, ease: "expo.out" }, 0);
+      tl.fromTo("#c-shadow", { scaleX: 0.2, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.05);
+      // one orbit move: it turns until the orange face fronts the camera
+      tl.to("#c-cube", { rotationX: 0, rotationY: 180 + 360, duration: 1.5, ease: "power2.inOut" }, 0.08);
+      tl.to("#c-shadow", { scaleX: 0.86, duration: 1.0, ease: "power2.inOut" }, 0.58);
+
+      // title: per letter
+      for (let i = 1; i <= 5; i++) {
+        tl.fromTo("#c-w" + i, { opacity: 0.15, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, 0.15 + (i - 1) * 0.05);
+      }
+      tl.to("#c-title", { opacity: 0, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 1.55);
+      tl.to("#c-shadow", { opacity: 0, duration: 0.15, ease: "power2.in" }, 1.6);
+
+      // camera dives into the orange face -> orange world
+      tl.to("#c-cube", { scaleX: 7, scaleY: 7, duration: 0.42, ease: "power3.in" }, 1.6);
+
+      window.__timelines["cube"] = tl;
+    })();
+  </script>
+</template>

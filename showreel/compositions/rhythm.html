@@ -1,0 +1,124 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .r-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .r-big {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: var(--font-display);
+      white-space: nowrap;
+    }
+    .r-big span {
+      display: inline-block;
+    }
+    #r-f1 { background: var(--paper); }
+    #r-f2 { background: var(--ink); opacity: 0; visibility: hidden; }
+    #r-f3 { background: var(--accent); opacity: 0; visibility: hidden; }
+    #r-f4 { background: var(--paper); opacity: 0; visibility: hidden; }
+    #r-time { top: 330px; font-size: 600px; line-height: 600px; color: var(--ink); }
+    #r-bar {
+      position: absolute;
+      left: 180px;
+      top: 980px;
+      width: 720px;
+      height: 44px;
+      background: var(--accent);
+      transform-origin: 0 50%;
+    }
+    #r-space { top: 470px; font-size: 340px; line-height: 340px; color: var(--paper); }
+    #r-rhy { top: 300px; font-size: 460px; line-height: 420px; color: var(--ink); }
+    #r-thm { top: 720px; font-size: 460px; line-height: 420px; color: var(--ink); }
+    #r-win {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 640px;
+      height: 400px;
+      overflow: hidden;
+    }
+    #r-roll {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+    }
+    .r-word {
+      height: 400px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 400px;
+      line-height: 400px;
+      color: var(--ink);
+    }
+  </style>
+  <div id="root" data-composition-id="rhythm" data-width="1080" data-height="1920">
+
+  <div id="r-f1" class="r-layer">
+    <div id="r-time" class="r-big">TIME</div>
+    <div id="r-bar"></div>
+  </div>
+  <div id="r-f2" class="r-layer">
+    <div id="r-space" class="r-big"><span id="r-p1">S</span><span id="r-p2">P</span><span id="r-p3">A</span><span id="r-p4">C</span><span id="r-p5">E</span></div>
+  </div>
+  <div id="r-f3" class="r-layer">
+    <div id="r-rhy" class="r-big">RHY</div>
+    <div id="r-thm" class="r-big">THM</div>
+  </div>
+  <div id="r-f4" class="r-layer">
+    <div id="r-win" data-layout-allow-overflow>
+      <div id="r-roll">
+        <div class="r-word" aria-hidden="true">TIME</div>
+        <div class="r-word" aria-hidden="true">SPACE</div>
+        <div class="r-word" aria-hidden="true">RHYTHM</div>
+        <div id="r-w4" class="r-word">FEEL</div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // beat 1 — TIME: punch-in, orange bar sweeps
+      tl.fromTo("#r-time", { scale: 1.14 }, { scale: 1, duration: 0.3, ease: "expo.out" }, 0);
+      tl.fromTo("#r-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power4.out" }, 0.08);
+
+      // beat 2 — SPACE: letters start packed and spread apart
+      tl.set("#r-f2", { autoAlpha: 1 }, 0.5);
+      tl.set("#r-f1", { autoAlpha: 0 }, 0.5);
+      [-150, -75, 0, 75, 150].forEach((dx, i) => {
+        tl.fromTo("#r-p" + (i + 1), { x: -dx * 0.9 }, { x: dx * 0.18, duration: 0.34, ease: "expo.out" }, 0.5);
+      });
+
+      // beat 3 — RHY / THM whip in from opposite sides
+      tl.set("#r-f3", { autoAlpha: 1 }, 1.0);
+      tl.set("#r-f2", { autoAlpha: 0 }, 1.0);
+      tl.fromTo("#r-rhy", { x: -760, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.26, ease: "expo.out" }, 1.0);
+      tl.fromTo("#r-thm", { x: 760, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.26, ease: "expo.out" }, 1.05);
+
+      // beat 4 — slot machine rolls through the words and lands on FEEL
+      tl.set("#r-f4", { autoAlpha: 1 }, 1.5);
+      tl.set("#r-f3", { autoAlpha: 0 }, 1.5);
+      tl.fromTo("#r-roll", { y: 0 }, { y: -400, duration: 0.08, ease: "power2.inOut" }, 1.56);
+      tl.to("#r-roll", { y: -800, duration: 0.08, ease: "power2.inOut" }, 1.65);
+      tl.to("#r-roll", { y: -1200, duration: 0.1, ease: "back.out(1.4)" }, 1.74);
+      // FEEL collapses into a thin line — the cube grows out of it
+      tl.to("#r-w4", { scaleY: 0.02, scaleX: 0.5, duration: 0.18, ease: "power3.in", transformOrigin: "50% 50%" }, 1.86);
+
+      window.__timelines["rhythm"] = tl;
+    })();
+  </script>
+</template>

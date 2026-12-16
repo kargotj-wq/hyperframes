@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .sub {
+      position: absolute;
+      left: 120px;
+      top: 1040px;
+      width: 660px;
+      height: 200px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      text-align: center;
+      overflow: visible;
+    }
+    .sub span {
+      display: inline-block;
+      padding: 10px 28px 14px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.55);
+      font-family: var(--font-display);
+      font-size: 56px;
+      line-height: 1.15;
+      color: #fff;
+      -webkit-text-stroke: 3px #111;
+      paint-order: stroke fill;
+    }
+    .sub em {
+      font-style: normal;
+      color: var(--accent);
+    }
+  </style>
+  <div id="root" data-composition-id="subs" data-width="1080" data-height="1920">
+    <div class="sub clip" id="s1" data-start="3.0" data-duration="4.4" data-track-index="0"><span><em>Noob:</em> miya yuklanmoqda...</span></div>
+    <div class="sub clip" id="s2" data-start="7.8" data-duration="2.6" data-track-index="0"><span>Ruchkani tishlaydi...</span></div>
+    <div class="sub clip" id="s3" data-start="10.5" data-duration="3.1" data-track-index="0"><span>...va rasm chizadi</span></div>
+    <div class="sub clip" id="s4" data-start="14.0" data-duration="3.2" data-track-index="0"><span><em>John Doe</em> tizimni buzdi</span></div>
+    <div class="sub clip" id="s5" data-start="17.3" data-duration="2.8" data-track-index="0"><span>1 soniyada <em>100%</em>!</span></div>
+    <div class="sub clip" id="s6" data-start="20.5" data-duration="2.6" data-track-index="0"><span><em>Bacon Hair</em>da R$ 0</span></div>
+    <div class="sub clip" id="s7" data-start="23.2" data-duration="2.0" data-track-index="0"><span>Lekin u kitob o'qiydi</span></div>
+    <div class="sub clip" id="s8" data-start="25.3" data-duration="2.1" data-track-index="0"><span><em>PROMO-KOD</em> topdi!</span></div>
+    <div class="sub clip" id="s9" data-start="27.5" data-duration="1.4" data-track-index="0"><span><em>TEKIN</em> bonuslar!</span></div>
+    <div class="sub clip" id="s10" data-start="29.0" data-duration="2.3" data-track-index="0"><span>Natija: <em>5</em>!</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      document.querySelectorAll(".sub.clip").forEach((g) => {
+        const start = parseFloat(g.dataset.start);
+        const end = start + parseFloat(g.dataset.duration);
+        const span = g.querySelector("span");
+        tl.fromTo(span, { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: "back.out(2.5)" }, start);
+        tl.to(span, { opacity: 0, duration: 0.12, ease: "power2.in" }, end - 0.12);
+        tl.set(span, { opacity: 0 }, end);
+      });
+      window.__timelines["subs"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "KQ Display";
+        font-weight: 900;
+        src: url("assets/fonts/montserrat-cyrillic-ext-900-normal.woff2") format("woff2");
+        unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+      }
+      @font-face {
+        font-family: "KQ Display";
+        font-weight: 900;
+        src: url("assets/fonts/montserrat-cyrillic-900-normal.woff2") format("woff2");
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "KQ Display";
+        font-weight: 900;
+        src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F;
+      }
+      :root {
+        --ground: #12081f;
+        --ink: #ffffff;
+        --accent: #ffd23f;
+        --hot: #ff3b2f;
+        --font-display: "KQ Display", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: var(--font-display);
+      }
+
+      /* ---------- Blokli qahramon (CSS) ---------- */
+      .av {
+        position: absolute;
+        width: 460px;
+        height: 620px;
+      }
+      .av > div {
+        position: absolute;
+      }
+      .av-head {
+        left: 150px;
+        top: 0;
+        width: 160px;
+        height: 140px;
+        background: var(--skin);
+        border-radius: 24px;
+        box-shadow: inset -14px -12px 0 rgba(0, 0, 0, 0.15);
+        z-index: 3;
+      }
+      .av-torso {
+        left: 110px;
+        top: 140px;
+        width: 240px;
+        height: 240px;
+        background: var(--shirt);
+        border-radius: 10px;
+        box-shadow: inset -18px -14px 0 rgba(0, 0, 0, 0.18);
+        z-index: 2;
+      }
+      .av-arm {
+        top: 140px;
+        width: 108px;
+        height: 240px;
+        background: var(--arm, var(--skin));
+        border-radius: 10px;
+        transform-origin: 50% 12%;
+        box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.16);
+        z-index: 1;
+      }
+      .av-arm.l {
+        left: 0;
+      }
+      .av-arm.r {
+        left: 352px;
+      }
+      .av-leg {
+        top: 380px;
+        width: 118px;
+        height: 240px;
+        background: var(--pants);
+        border-radius: 8px;
+        box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.18);
+      }
+      .av-leg.l {
+        left: 112px;
+      }
+      .av-leg.r {
+        left: 230px;
+      }
+      .eye {
+        position: absolute;
+        top: 42px;
+        width: 20px;
+        height: 30px;
+        background: #111;
+        border-radius: 10px;
+      }
+      .eye.l {
+        left: 44px;
+      }
+      .eye.r {
+        left: 96px;
+      }
+      .mouth {
+        position: absolute;
+        left: 48px;
+        top: 84px;
+        width: 64px;
+        height: 28px;
+        border: 7px solid #111;
+        border-top: none;
+        border-radius: 0 0 44px 44px;
+      }
+      .mouth.sad {
+        top: 92px;
+        border: 7px solid #111;
+        border-bottom: none;
+        border-radius: 44px 44px 0 0;
+      }
+      .mouth.o {
+        left: 62px;
+        top: 86px;
+        width: 36px;
+        height: 36px;
+        border: 7px solid #111;
+        border-radius: 50%;
+      }
+      .noob {
+        --skin: #f5cd30;
+        --shirt: #0d69ac;
+        --pants: #a4bd47;
+      }
+      .bacon {
+        --skin: #eac79b;
+        --shirt: #3c9a4a;
+        --pants: #2b2b33;
+      }
+      .pro {
+        --skin: #3a3f4f;
+        --shirt: #1c1f2b;
+        --arm: #2b3040;
+        --pants: #151821;
+      }
+      .shadow {
+        --skin: #08080c;
+        --shirt: #08080c;
+        --arm: #0d0d14;
+        --pants: #08080c;
+      }
+      .shadow .eye {
+        background: #fff;
+        box-shadow: 0 0 18px #fff, 0 0 40px #c9b8ff;
+      }
+      .bacon-hair {
+        position: absolute;
+        left: -10px;
+        top: -26px;
+        width: 180px;
+        height: 62px;
+        border-radius: 30px 30px 10px 10px;
+        background: repeating-linear-gradient(90deg, #7a4a26 0 22px, #a8693a 22px 34px, #5e3519 34px 46px);
+      }
+      .visor {
+        position: absolute;
+        left: 18px;
+        top: 40px;
+        width: 124px;
+        height: 34px;
+        border-radius: 8px;
+        background: #3ff6ff;
+        box-shadow: 0 0 26px #3ff6ff;
+      }
+      .pro-stripe {
+        left: 172px;
+        top: 160px;
+        width: 116px;
+        height: 14px;
+        background: #3ff6ff;
+        box-shadow: 0 0 20px #3ff6ff;
+        border-radius: 6px;
+        z-index: 2;
+      }
+      .sword {
+        position: absolute;
+        left: 30px;
+        top: 200px;
+        width: 46px;
+        height: 330px;
+        border-radius: 20px;
+        background: linear-gradient(#e9feff, #3ff6ff);
+        box-shadow: 0 0 40px #3ff6ff, 0 0 90px #3ff6ff;
+      }
+
+      .big-type {
+        font-family: var(--font-display);
+        font-weight: 900;
+        color: var(--ink);
+        text-transform: uppercase;
+        line-height: 1.02;
+        -webkit-text-stroke: 5px #111;
+        paint-order: stroke fill;
+        text-shadow: 0 9px 0 #111;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="45"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="arena"
+        data-composition-id="arena"
+        data-composition-src="compositions/arena.html"
+        data-start="0"
+        data-duration="45"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="titles"
+        data-composition-id="titles"
+        data-composition-src="compositions/titles.html"
+        data-start="0"
+        data-duration="45"
+        data-track-index="1"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 10"
+      ></div>
+
+      <!-- Hikoyachi ovozi (AnyToSpeech, Gemini "Fenrir"; 14 bo'lak sahnalarga joylangan, 45 s) -->
+      <audio id="vo-fenrir" class="clip" src="assets/voice/fenrir-narration.wav" data-start="0" data-media-start="0" data-duration="45" data-track-index="2" data-volume="1"></audio>
+
+      <!-- SFX: start va fayl; davomiylik va qator skript bilan to'ldiriladi -->
+      <audio id="sfx-hook" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="0.03" data-duration="2.12" data-track-index="3" data-volume="0.32"></audio>
+      <audio id="sfx-tick2" class="clip" src="assets/sfx/click-soft.mp3" data-start="2.03" data-duration="0.37" data-track-index="4" data-volume="0.28"></audio>
+      <audio id="sfx-in-noob" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="3.0" data-duration="0.57" data-track-index="3" data-volume="0.21"></audio>
+      <audio id="sfx-in-pro" class="clip" src="assets/sfx/whoosh.mp3" data-start="3.7" data-duration="0.57" data-track-index="3" data-volume="0.21"></audio>
+      <audio id="sfx-tick1" class="clip" src="assets/sfx/click-soft.mp3" data-start="4.03" data-duration="0.37" data-track-index="4" data-volume="0.28"></audio>
+      <audio id="sfx-in-bacon" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="4.4" data-duration="0.57" data-track-index="3" data-volume="0.21"></audio>
+      <audio id="sfx-in-shadow" class="clip" src="assets/sfx/glitch-1.mp3" data-start="5.1" data-duration="2.64" data-track-index="3" data-volume="0.21"></audio>
+      <audio id="sfx-round1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="6.03" data-duration="2.12" data-track-index="4" data-volume="0.32"></audio>
+      <audio id="sfx-crack1" class="clip" src="assets/sfx/click-soft.mp3" data-start="10.03" data-duration="0.37" data-track-index="3" data-volume="0.32"></audio>
+      <audio id="sfx-bacon-fall" class="clip" src="assets/sfx/whoosh.mp3" data-start="11.3" data-duration="0.57" data-track-index="3" data-volume="0.24"></audio>
+      <audio id="sfx-splash1" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="12.0" data-duration="2.59" data-track-index="3" data-volume="0.24"></audio>
+      <audio id="sfx-sword" class="clip" src="assets/sfx/sparkle.mp3" data-start="14.3" data-duration="1.8" data-track-index="4" data-volume="0.24"></audio>
+      <audio id="sfx-slash" class="clip" src="assets/sfx/whoosh.mp3" data-start="15.6" data-duration="0.57" data-track-index="3" data-volume="0.24"></audio>
+      <audio id="sfx-shock" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="15.73" data-duration="2.12" data-track-index="5" data-volume="0.32"></audio>
+      <audio id="sfx-dissolve" class="clip" src="assets/sfx/glitch-2.mp3" data-start="18.2" data-duration="3.5" data-track-index="3" data-volume="0.21"></audio>
+      <audio id="sfx-appear" class="clip" src="assets/sfx/glitch-1.mp3" data-start="19.43" data-duration="2.64" data-track-index="4" data-volume="0.24"></audio>
+      <audio id="sfx-push" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="22.33" data-duration="2.12" data-track-index="3" data-volume="0.32"></audio>
+      <audio id="sfx-pro-fall" class="clip" src="assets/sfx/whoosh.mp3" data-start="22.45" data-duration="0.57" data-track-index="4" data-volume="0.21"></audio>
+      <audio id="sfx-riser" class="clip" src="assets/sfx/riser.mp3" data-start="23.97" data-duration="10.03" data-track-index="5" data-volume="0.21"></audio>
+      <audio id="sfx-splash2" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="23.4" data-duration="2.59" data-track-index="4" data-volume="0.24"></audio>
+      <audio id="sfx-crack2" class="clip" src="assets/sfx/click-soft.mp3" data-start="30.23" data-duration="0.37" data-track-index="3" data-volume="0.32"></audio>
+      <audio id="sfx-noob-fall" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="30.8" data-duration="0.57" data-track-index="3" data-volume="0.21"></audio>
+      <audio id="sfx-balloon" class="clip" src="assets/sfx/pop.mp3" data-start="34.03" data-duration="0.72" data-track-index="3" data-volume="0.32"></audio>
+      <audio id="sfx-hope" class="clip" src="assets/sfx/sparkle.mp3" data-start="34.4" data-duration="1.8" data-track-index="4" data-volume="0.24"></audio>
+      <audio id="sfx-crack3" class="clip" src="assets/sfx/click-soft.mp3" data-start="38.23" data-duration="0.37" data-track-index="3" data-volume="0.32"></audio>
+      <audio id="sfx-boom" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="39.43" data-duration="2.12" data-track-index="3" data-volume="0.35"></audio>
+      <audio id="sfx-win" class="clip" src="assets/sfx/chime.mp3" data-start="39.7" data-duration="2.5" data-track-index="4" data-volume="0.24"></audio>
+      <audio id="sfx-rise" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="42.0" data-duration="0.57" data-track-index="3" data-volume="0.21"></audio>
+      <audio id="sfx-spawn1" class="clip" src="assets/sfx/pop.mp3" data-start="43.03" data-duration="0.72" data-track-index="3" data-volume="0.24"></audio>
+      <audio id="sfx-spawn2" class="clip" src="assets/sfx/pop.mp3" data-start="43.33" data-duration="0.72" data-track-index="4" data-volume="0.24"></audio>
+      <audio id="sfx-loop" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="44.33" data-duration="0.67" data-track-index="3" data-volume="0.32"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .ttl {
+      position: absolute;
+      left: 120px;
+      top: 312px;
+      width: 768px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: visible;
+    }
+    .ttl span {
+      display: inline-block;
+      font-size: 72px;
+    }
+    .ttl em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .ttl .hot {
+      color: var(--hot);
+    }
+    #k1 span {
+      font-size: 66px;
+    }
+  </style>
+  <div id="root" data-composition-id="titles" data-width="1080" data-height="1920">
+    <div class="ttl clip" id="k1" data-start="0" data-duration="3" data-track-index="0"><span class="big-type">Фақат биттаси<br /><em class="hot">қолади</em></span></div>
+    <div class="ttl clip" id="k2" data-start="3.0" data-duration="2.9" data-track-index="0"><span class="big-type">Сен кимга<br /><em>тикасан?</em></span></div>
+    <div class="ttl clip" id="k3" data-start="6.2" data-duration="3.6" data-track-index="0"><span class="big-type"><em>1-раунд</em></span></div>
+    <div class="ttl clip" id="k4" data-start="11.6" data-duration="2.4" data-track-index="0"><span class="big-type">Бекон<br /><em class="hot">кетди!</em></span></div>
+    <div class="ttl clip" id="k5" data-start="14.2" data-duration="3.8" data-track-index="0"><span class="big-type">Про<br /><em>ҳужумда</em></span></div>
+    <div class="ttl clip" id="k6" data-start="18.6" data-duration="3.4" data-track-index="0"><span class="big-type">У қаерда?!</span></div>
+    <div class="ttl clip" id="k7" data-start="23.0" data-duration="3.0" data-track-index="0"><span class="big-type">Про ҳам<br /><em class="hot">кетди!</em></span></div>
+    <div class="ttl clip" id="k8" data-start="26.2" data-duration="3.8" data-track-index="0"><span class="big-type"><em>Нооб</em> vs <em class="hot">Соя</em></span></div>
+    <div class="ttl clip" id="k9" data-start="30.8" data-duration="3.1" data-track-index="0"><span class="big-type">Тамом<br />бўлдими?..</span></div>
+    <div class="ttl clip" id="k10" data-start="34.4" data-duration="3.6" data-track-index="0"><span class="big-type">Шар бор<br /><em>экан!</em></span></div>
+    <div class="ttl clip" id="k11" data-start="39.4" data-duration="2.6" data-track-index="0"><span class="big-type">Ғолиб —<br /><em>Нооб!</em></span></div>
+    <div class="ttl clip" id="k12" data-start="42.6" data-duration="1.65" data-track-index="0"><span class="big-type">Кейинги<br /><em>раунд?</em></span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      document.querySelectorAll(".ttl.clip").forEach((g, i) => {
+        const start = parseFloat(g.dataset.start);
+        const end = start + parseFloat(g.dataset.duration);
+        const span = g.querySelector("span");
+        const tilt = i % 2 ? 3 : -3;
+        if (start === 0) {
+          // 0-kadrda allaqachon ekranda: zarba bilan
+          tl.fromTo(span, { scale: 1.25, rotation: 0 }, { scale: 1, rotation: tilt, duration: 0.35, ease: "back.out(3)" }, 0);
+        } else {
+          tl.fromTo(span, { opacity: 0, scale: 1.6, rotation: 0 }, { opacity: 1, scale: 1, rotation: tilt, duration: 0.18, ease: "back.out(2.5)" }, start);
+        }
+        tl.to(span, { opacity: 0, scale: 0.9, duration: 0.12, ease: "power2.in" }, end - 0.12);
+        tl.set(span, { opacity: 0 }, end);
+      });
+      window.__timelines["titles"] = tl;
+    })();
+  </script>
+</template>

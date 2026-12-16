@@ -1,0 +1,1323 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #05020d;
+    }
+    #shake,
+    #cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #cam {
+      transform-origin: 540px 960px;
+    }
+    .abs {
+      position: absolute;
+    }
+
+    /* ---------- osmon, o'rmon, yer ---------- */
+    #sky {
+      left: -200px;
+      top: -200px;
+      width: 1480px;
+      height: 1700px;
+      background: linear-gradient(#04010a 0%, #0d0524 38%, #1c0b3d 62%, #2a1052 78%, #170a2e 100%);
+    }
+    #moon {
+      left: 120px;
+      top: 210px;
+      width: 150px;
+      height: 150px;
+      background: #e9e0ff;
+      border-radius: 14px;
+      box-shadow: 0 0 80px 30px rgba(190, 160, 255, 0.45), inset -22px -18px 0 rgba(120, 90, 200, 0.35);
+    }
+    .star {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #d9ccff;
+    }
+    .tree {
+      position: absolute;
+      transform-origin: 50% 100%;
+    }
+    .tree .trunk {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      margin-left: -22px;
+      width: 44px;
+      background: linear-gradient(90deg, #1a1030, #0e0820);
+    }
+    .tree .leaf {
+      position: absolute;
+      left: 50%;
+      border-radius: 10px;
+      box-shadow: inset -14px -12px 0 rgba(0, 0, 0, 0.28);
+    }
+    .fog {
+      position: absolute;
+      left: -400px;
+      width: 1900px;
+      height: 260px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(140, 100, 230, 0.34), rgba(140, 100, 230, 0) 70%);
+    }
+    #ground {
+      left: -200px;
+      top: 1400px;
+      width: 1480px;
+      height: 700px;
+      background: linear-gradient(#18122e 0%, #0b0818 30%, #05030c 100%);
+    }
+    #ground-lip {
+      left: -200px;
+      top: 1392px;
+      width: 1480px;
+      height: 22px;
+      background: repeating-linear-gradient(90deg, #1f2a3c 0 46px, #2a3850 46px 70px, #18202f 70px 118px);
+    }
+    .stone {
+      position: absolute;
+      background: #2c2646;
+      border-radius: 8px;
+      box-shadow: inset -8px -6px 0 rgba(0, 0, 0, 0.35), 0 0 22px rgba(160, 100, 255, 0.18);
+    }
+    .glow-ground {
+      position: absolute;
+      left: 130px;
+      top: 1370px;
+      width: 820px;
+      height: 150px;
+      background: radial-gradient(ellipse at 50% 30%, rgba(190, 120, 255, 0.55), rgba(190, 120, 255, 0) 70%);
+    }
+    .rock {
+      position: absolute;
+      background: #342d52;
+      border-radius: 6px;
+      box-shadow: inset -6px -5px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    /* ---------- eshik ---------- */
+    #halo {
+      left: -60px;
+      top: 440px;
+      width: 1200px;
+      height: 1200px;
+      background: radial-gradient(circle at 50% 50%, rgba(168, 85, 255, 0.85), rgba(110, 40, 220, 0.35) 36%, rgba(110, 40, 220, 0) 66%);
+    }
+    #door {
+      left: 280px;
+      top: 560px;
+      width: 520px;
+      height: 840px;
+    }
+    #frame {
+      left: 0;
+      top: 0;
+      width: 520px;
+      height: 840px;
+      border-radius: 36px 36px 8px 8px;
+      background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 4px, rgba(0, 0, 0, 0) 4px 78px),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0 4px, rgba(0, 0, 0, 0) 4px 104px),
+        linear-gradient(#3a2d62, #241845);
+      box-shadow: 0 0 60px rgba(160, 90, 255, 0.55), inset 0 0 0 6px #4a3a80;
+    }
+    #opening {
+      left: 50px;
+      top: 70px;
+      width: 420px;
+      height: 770px;
+      overflow: hidden;
+      border-radius: 12px 12px 0 0;
+      background: #12002b;
+    }
+    #swirl {
+      left: -240px;
+      top: -130px;
+      width: 900px;
+      height: 900px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #12002b, #7a2cff, #12002b, #d9a6ff, #12002b, #5b1fd1, #12002b, #b66dff, #12002b);
+    }
+    #swirl-core {
+      left: 60px;
+      top: 160px;
+      width: 300px;
+      height: 460px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.95), rgba(210, 150, 255, 0.55) 40%, rgba(120, 40, 220, 0) 72%);
+    }
+    #sil {
+      left: 120px;
+      top: 250px;
+      width: 180px;
+      height: 520px;
+      opacity: 0;
+      transform-origin: 50% 100%;
+    }
+    #sil div {
+      position: absolute;
+      background: #000;
+      box-shadow: 0 0 26px 6px rgba(190, 120, 255, 0.85);
+    }
+    .leaf-door {
+      top: 70px;
+      width: 211px;
+      height: 770px;
+      background:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0 4px, rgba(0, 0, 0, 0) 4px 52px),
+        linear-gradient(#3c1d68, #26104a);
+      box-shadow: 0 0 36px rgba(190, 120, 255, 0.9), inset 0 0 0 5px rgba(180, 110, 255, 0.6);
+    }
+    #dl {
+      left: 50px;
+      transform-origin: 0% 50%;
+      clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    #dr {
+      left: 259px;
+      transform-origin: 100% 50%;
+      clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    #seam {
+      left: 254px;
+      top: 70px;
+      width: 12px;
+      height: 770px;
+      background: linear-gradient(#fff, #d9a6ff);
+      box-shadow: 0 0 40px 16px rgba(220, 160, 255, 0.95);
+      border-radius: 6px;
+    }
+    .rune {
+      position: absolute;
+      width: 30px;
+      height: 12px;
+      background: #d9a6ff;
+      border-radius: 4px;
+      box-shadow: 0 0 16px #c77dff;
+    }
+    #hand {
+      left: 700px;
+      top: 880px;
+      width: 160px;
+      height: 200px;
+      opacity: 0;
+    }
+    #hand div {
+      position: absolute;
+      background: #0b0a12;
+      border-radius: 8px;
+      box-shadow: 0 0 18px rgba(190, 120, 255, 0.7), inset -5px -5px 0 rgba(120, 80, 200, 0.3);
+      transform-origin: 100% 50%;
+    }
+
+    /* ---------- bloksimon qahramonlar ---------- */
+    .fig {
+      position: absolute;
+      width: 460px;
+      height: 620px;
+      transform-origin: 50% 100%;
+    }
+    .fig > div {
+      position: absolute;
+    }
+    .fig .head {
+      left: 150px;
+      top: 0;
+      width: 160px;
+      height: 140px;
+      background: var(--skin);
+      border-radius: 24px;
+      box-shadow: inset -14px -12px 0 rgba(0, 0, 0, 0.15);
+      z-index: 4;
+      transform-origin: 50% 100%;
+    }
+    .fig .torso {
+      left: 110px;
+      top: 140px;
+      width: 240px;
+      height: 240px;
+      background: var(--shirt);
+      border-radius: 10px;
+      box-shadow: inset -18px -14px 0 rgba(0, 0, 0, 0.2);
+      z-index: 2;
+    }
+    .fig .arm {
+      top: 140px;
+      width: 108px;
+      height: 250px;
+      background: var(--sleeve);
+      border-radius: 10px;
+      transform-origin: 50% 10%;
+      box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.18);
+      z-index: 3;
+    }
+    .fig .arm.l {
+      left: 0;
+    }
+    .fig .arm.r {
+      left: 352px;
+    }
+    .fig .arm i {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 66px;
+      background: var(--hand);
+      border-radius: 8px;
+      box-shadow: inset -8px -8px 0 rgba(0, 0, 0, 0.15);
+    }
+    .fig .leg {
+      top: 380px;
+      width: 118px;
+      height: 240px;
+      background: var(--pants);
+      border-radius: 8px;
+      transform-origin: 50% 4%;
+      box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.2);
+      z-index: 1;
+    }
+    .fig .leg.l {
+      left: 112px;
+    }
+    .fig .leg.r {
+      left: 230px;
+    }
+    .fig .leg i {
+      position: absolute;
+      left: -8px;
+      bottom: -4px;
+      width: 134px;
+      height: 62px;
+      background: var(--shoe);
+      border-radius: 12px 12px 8px 8px;
+      box-shadow: inset 0 -14px 0 var(--sole), inset -10px 0 0 rgba(0, 0, 0, 0.12);
+    }
+    .eye {
+      position: absolute;
+      top: 46px;
+      width: 20px;
+      height: 30px;
+      background: #111;
+      border-radius: 10px;
+      transform-origin: 50% 50%;
+    }
+    .eye.l {
+      left: 40px;
+    }
+    .eye.r {
+      left: 100px;
+    }
+    .mouth {
+      position: absolute;
+      left: 52px;
+      top: 92px;
+      width: 56px;
+      height: 14px;
+      border-bottom: 7px solid #111;
+      border-radius: 0 0 30px 30px;
+    }
+    .mouth.o {
+      left: 62px;
+      top: 88px;
+      width: 36px;
+      height: 40px;
+      border: 7px solid #111;
+      border-radius: 50%;
+      background: #3a0d12;
+      opacity: 0;
+    }
+    .mouth.grin {
+      left: 46px;
+      top: 88px;
+      width: 68px;
+      height: 30px;
+      border: 7px solid #111;
+      border-top: none;
+      border-radius: 0 0 44px 44px;
+      background: #fff;
+      opacity: 0;
+    }
+    .sweat {
+      position: absolute;
+      left: 128px;
+      top: 6px;
+      width: 18px;
+      height: 28px;
+      background: #8fe3ff;
+      border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+      opacity: 0;
+    }
+
+    #alex {
+      --skin: #f2c48d;
+      --shirt: #2f6df6;
+      --sleeve: #2f6df6;
+      --hand: #f2c48d;
+      --pants: #15151d;
+      --shoe: #ffffff;
+      --sole: #c9d3e6;
+    }
+    #max {
+      --skin: #dba26a;
+      --shirt: #e03131;
+      --sleeve: #e03131;
+      --hand: #dba26a;
+      --pants: #2a2f45;
+      --shoe: #1f2233;
+      --sole: #0e101a;
+    }
+    #shadow {
+      --skin: #000;
+      --shirt: #07070b;
+      --sleeve: #0a0a10;
+      --hand: #15101f;
+      --pants: #07070b;
+      --shoe: #000;
+      --sole: #000;
+    }
+    .spike {
+      position: absolute;
+      background: #0a0a0f;
+      clip-path: polygon(50% 0, 0 100%, 100% 100%);
+    }
+    #alex .hair {
+      position: absolute;
+      left: -8px;
+      top: -24px;
+      width: 176px;
+      height: 58px;
+      border-radius: 14px 14px 6px 6px;
+      background: #0a0a0f;
+      box-shadow: inset -12px -8px 0 rgba(255, 255, 255, 0.06);
+    }
+    #alex .hood {
+      left: 90px;
+      top: 118px;
+      width: 280px;
+      height: 76px;
+      border-radius: 38px;
+      background: #2459d0;
+      box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.22);
+      z-index: 3;
+    }
+    #alex .pocket {
+      left: 150px;
+      top: 290px;
+      width: 160px;
+      height: 70px;
+      border-radius: 10px;
+      background: #2459d0;
+      z-index: 3;
+      box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.2);
+    }
+    #alex .string {
+      width: 8px;
+      height: 56px;
+      background: #fff;
+      border-radius: 4px;
+      z-index: 3;
+      top: 188px;
+    }
+    #max .capcrown {
+      position: absolute;
+      left: -6px;
+      top: -32px;
+      width: 172px;
+      height: 70px;
+      border-radius: 40px 40px 6px 6px;
+      background: #e11d2e;
+      box-shadow: inset -12px -8px 0 rgba(0, 0, 0, 0.2);
+    }
+    #max .capbrim {
+      position: absolute;
+      left: -16px;
+      top: 26px;
+      width: 192px;
+      height: 22px;
+      border-radius: 10px;
+      background: #a3121f;
+    }
+    #max .capdot {
+      position: absolute;
+      left: 66px;
+      top: -12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #fff;
+      opacity: 0.9;
+    }
+    #max .zip {
+      left: 224px;
+      top: 150px;
+      width: 12px;
+      height: 230px;
+      background: #f4d4d4;
+      z-index: 3;
+    }
+    #max .collar {
+      left: 150px;
+      top: 140px;
+      width: 160px;
+      height: 34px;
+      background: #8b1a1a;
+      border-radius: 6px;
+      z-index: 3;
+    }
+    #shadow .hoodS {
+      position: absolute;
+      left: -50px;
+      top: -42px;
+      width: 260px;
+      height: 232px;
+      border-radius: 80px 80px 30px 30px;
+      background: #060609;
+      box-shadow: 0 0 40px rgba(150, 70, 255, 0.35), inset -18px -14px 0 rgba(90, 50, 160, 0.18);
+    }
+    #shadow .void {
+      position: absolute;
+      left: 4px;
+      top: 22px;
+      width: 152px;
+      height: 112px;
+      border-radius: 30px;
+      background: #000;
+    }
+    #shadow .eyeS {
+      position: absolute;
+      top: 54px;
+      width: 26px;
+      height: 38px;
+      border-radius: 6px;
+      background: #d79bff;
+      box-shadow: 0 0 22px #b44dff, 0 0 56px #8a2be2;
+    }
+    #shadow .cloak {
+      left: 70px;
+      top: 150px;
+      width: 320px;
+      height: 460px;
+      background: linear-gradient(#0b0b12, #020204);
+      clip-path: polygon(10% 0, 90% 0, 100% 100%, 88% 94%, 76% 100%, 64% 94%, 52% 100%, 40% 94%, 28% 100%, 16% 94%, 0 100%);
+      z-index: 2;
+    }
+    #shadow .arm {
+      box-shadow: 0 0 18px rgba(150, 70, 255, 0.25), inset -10px -10px 0 rgba(0, 0, 0, 0.4);
+    }
+    #shadow .torso,
+    #shadow .leg {
+      opacity: 0;
+    }
+
+    /* ---------- bot ---------- */
+    #bot {
+      left: 430px;
+      top: 1180px;
+      width: 220px;
+      height: 270px;
+      opacity: 0;
+      transform-origin: 50% 50%;
+    }
+    #bot div {
+      position: absolute;
+    }
+    .b-head {
+      left: 40px;
+      top: 52px;
+      width: 140px;
+      height: 112px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #fffdf0, #f2cf5c 70%, #d9a92e);
+      box-shadow: inset -12px -10px 0 rgba(150, 100, 0, 0.22), 0 0 26px rgba(255, 220, 120, 0.5);
+    }
+    .b-visor {
+      left: 58px;
+      top: 80px;
+      width: 104px;
+      height: 56px;
+      border-radius: 14px;
+      background: #0a1a38;
+      box-shadow: inset 0 0 14px #000;
+    }
+    .b-eye {
+      top: 92px;
+      width: 22px;
+      height: 30px;
+      border-radius: 8px;
+      background: #3fe0ff;
+      box-shadow: 0 0 16px #3fe0ff, 0 0 40px #1ea8ff;
+    }
+    .b-ant {
+      left: 106px;
+      top: 22px;
+      width: 8px;
+      height: 32px;
+      background: #d9a92e;
+    }
+    .b-bulb {
+      left: 98px;
+      top: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #3fe0ff;
+      box-shadow: 0 0 20px #3fe0ff, 0 0 46px #1ea8ff;
+    }
+    .b-body {
+      left: 64px;
+      top: 170px;
+      width: 92px;
+      height: 70px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fffdf0, #f0cb55 75%, #cf9f28);
+      box-shadow: inset -10px -8px 0 rgba(150, 100, 0, 0.22);
+    }
+    .b-chest {
+      left: 94px;
+      top: 190px;
+      width: 32px;
+      height: 22px;
+      border-radius: 6px;
+      background: #3fe0ff;
+      box-shadow: 0 0 14px #3fe0ff;
+    }
+    .b-arm {
+      top: 176px;
+      width: 26px;
+      height: 58px;
+      border-radius: 10px;
+      background: #f0cb55;
+      box-shadow: inset -6px -6px 0 rgba(150, 100, 0, 0.25);
+      transform-origin: 50% 10%;
+    }
+    .b-flame {
+      left: 76px;
+      top: 232px;
+      width: 68px;
+      height: 44px;
+      background: radial-gradient(ellipse at 50% 20%, #bff6ff, rgba(63, 224, 255, 0.7) 40%, rgba(63, 224, 255, 0) 72%);
+    }
+
+    /* ---------- gologramma ---------- */
+    #holo {
+      left: 320px;
+      top: 760px;
+      width: 440px;
+      height: 430px;
+      opacity: 0;
+    }
+    #holo-beam {
+      left: 440px;
+      top: 1170px;
+      width: 200px;
+      height: 130px;
+      opacity: 0;
+      background: linear-gradient(0deg, rgba(63, 224, 255, 0.75), rgba(63, 224, 255, 0));
+      clip-path: polygon(40% 100%, 60% 100%, 100% 0, 0 0);
+    }
+    #holo svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 440px;
+      height: 430px;
+      overflow: visible;
+    }
+    #holo-scan {
+      left: 0;
+      top: 0;
+      width: 440px;
+      height: 430px;
+      background: repeating-linear-gradient(0deg, rgba(63, 224, 255, 0.14) 0 3px, rgba(63, 224, 255, 0) 3px 9px);
+      border-radius: 12px;
+    }
+    #holo-bg {
+      left: 0;
+      top: 0;
+      width: 440px;
+      height: 430px;
+      border-radius: 14px;
+      background: rgba(20, 90, 140, 0.28);
+      border: 3px solid rgba(63, 224, 255, 0.85);
+      box-shadow: 0 0 34px rgba(63, 224, 255, 0.55), inset 0 0 40px rgba(63, 224, 255, 0.25);
+    }
+
+    /* ---------- energiya, chaqmoq ---------- */
+    .orbit {
+      position: absolute;
+      left: 540px;
+      top: 1500px;
+      width: 0;
+      height: 0;
+      opacity: 0;
+    }
+    .orbit .spin {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+    }
+    .pt {
+      position: absolute;
+      background: #e2b8ff;
+      box-shadow: 0 0 14px #c77dff;
+    }
+    #energy-ring {
+      left: 150px;
+      top: 1590px;
+      width: 780px;
+      height: 200px;
+      border-radius: 50%;
+      border: 8px solid rgba(215, 150, 255, 0.9);
+      box-shadow: 0 0 50px rgba(190, 110, 255, 0.9), inset 0 0 60px rgba(190, 110, 255, 0.6);
+      opacity: 0;
+    }
+    #column {
+      left: 230px;
+      top: 700px;
+      width: 620px;
+      height: 940px;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(190, 120, 255, 0), rgba(190, 120, 255, 0.4) 30%, rgba(255, 255, 255, 0.45) 50%, rgba(190, 120, 255, 0.4) 70%, rgba(190, 120, 255, 0));
+    }
+    .bolt {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0;
+    }
+    .bolt polyline {
+      fill: none;
+      stroke: #f1d9ff;
+      stroke-width: 7;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 10px #c77dff) drop-shadow(0 0 26px #a855ff);
+    }
+    #beam {
+      left: 330px;
+      top: 1320px;
+      width: 420px;
+      height: 14px;
+      opacity: 0;
+      transform-origin: 100% 50%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), #e9b8ff 40%, #ffffff);
+      box-shadow: 0 0 30px #b44dff, 0 0 70px #8a2be2;
+      border-radius: 8px;
+    }
+    .puff {
+      position: absolute;
+      width: 90px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(140, 120, 190, 0.55);
+      opacity: 0;
+    }
+
+    /* ---------- ustki qatlamlar ---------- */
+    #vig {
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.72) 100%);
+      z-index: 20;
+    }
+    #flash {
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background: radial-gradient(circle at 50% 50%, #ffffff, #e4c8ff 60%, #b374ff);
+      opacity: 0;
+      z-index: 30;
+    }
+    #red {
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #7a1bff;
+      mix-blend-mode: screen;
+      opacity: 0;
+      z-index: 25;
+    }
+    #black {
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #000;
+      opacity: 0;
+      z-index: 40;
+    }
+    #eyes {
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0;
+      z-index: 50;
+      transform-origin: 540px 960px;
+      filter: drop-shadow(0 0 28px #b44dff) drop-shadow(0 0 90px #8a2be2);
+    }
+    .big-eye {
+      position: absolute;
+      top: 900px;
+      width: 190px;
+      height: 96px;
+      background: #e3a8ff;
+      box-shadow: 0 0 40px 10px #b44dff, 0 0 120px 40px rgba(138, 43, 226, 0.8);
+    }
+    .big-eye.l {
+      left: 230px;
+      clip-path: polygon(0 0, 100% 24%, 92% 100%, 8% 82%);
+    }
+    .big-eye.r {
+      left: 660px;
+      clip-path: polygon(0 24%, 100% 0, 92% 82%, 8% 100%);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-start="0" data-duration="45" data-width="1080" data-height="1920">
+    <div id="shake" data-layout-ignore>
+      <div id="cam" data-layout-ignore>
+        <div id="sky" class="abs"></div>
+        <div id="moon" class="abs"></div>
+        <div id="stars" class="abs" style="left:0;top:0"></div>
+        <div id="trees-far" class="abs" style="left:0;top:0"></div>
+        <div id="fog1" class="fog" style="top:1080px"></div>
+        <div id="trees-near" class="abs" style="left:0;top:0"></div>
+        <div id="halo" class="abs"></div>
+
+        <!-- eshik -->
+        <div id="door" class="abs">
+          <div id="frame" class="abs"></div>
+          <div id="opening" class="abs">
+            <div id="swirl" class="abs"></div>
+            <div id="swirl-core" class="abs"></div>
+            <div id="sil" class="abs">
+              <div style="left:34px;top:0;width:112px;height:104px;border-radius:30px 30px 8px 8px"></div>
+              <div style="left:8px;top:96px;width:164px;height:300px;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)"></div>
+              <div style="left:-12px;top:110px;width:34px;height:190px"></div>
+              <div style="left:158px;top:110px;width:34px;height:190px"></div>
+              <div style="left:0;top:380px;width:180px;height:140px;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)"></div>
+            </div>
+          </div>
+          <div id="seam" class="abs"></div>
+          <div id="dl" class="leaf-door abs"></div>
+          <div id="dr" class="leaf-door abs"></div>
+          <div id="runes" class="abs" style="left:0;top:0"></div>
+        </div>
+        <div id="hand" class="abs">
+          <div id="f1" style="left:30px;top:20px;width:92px;height:30px"></div>
+          <div id="f2" style="left:26px;top:58px;width:100px;height:32px"></div>
+          <div id="f3" style="left:30px;top:96px;width:94px;height:30px"></div>
+          <div id="f4" style="left:42px;top:134px;width:78px;height:26px"></div>
+          <div id="palm" style="left:110px;top:14px;width:44px;height:156px;transform-origin:50% 50%"></div>
+        </div>
+
+        <div id="ground" class="abs"></div>
+        <div id="ground-lip" class="abs"></div>
+        <div class="glow-ground" id="glow-ground"></div>
+        <div id="stones" class="abs" style="left:0;top:0"></div>
+        <div id="rocks" class="abs" style="left:0;top:0"></div>
+        <div id="fireflies" class="abs" style="left:0;top:0"></div>
+
+        <!-- shadow: portaldan chiqadi -->
+        <div id="shadow" class="fig" style="left:310px;top:760px;opacity:0"></div>
+
+        <!-- qahramonlar -->
+        <div id="alex" class="fig" style="left:100px;top:1080px"></div>
+        <div id="max" class="fig" style="left:410px;top:1080px"></div>
+        <div id="column" class="abs"></div>
+        <div id="energy-ring" class="abs"></div>
+        <div id="orbit1" class="orbit"><div class="spin" id="spin1"></div></div>
+        <div id="orbit2" class="orbit"><div class="spin" id="spin2"></div></div>
+        <div id="orbit3" class="orbit"><div class="spin" id="spin3"></div></div>
+        <div id="dust" class="abs" style="left:0;top:0"></div>
+
+        <!-- bot va gologramma -->
+        <div id="holo-beam" class="abs"></div>
+        <div id="holo" class="abs">
+          <div id="holo-bg" class="abs"></div>
+          <svg viewBox="0 0 440 430">
+            <g id="h-warn" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <polygon points="220,70 350,300 90,300" stroke="#ffcf3f" stroke-width="16" fill="rgba(255,207,63,0.18)" />
+              <line x1="220" y1="140" x2="220" y2="230" stroke="#ffcf3f" stroke-width="20" />
+              <circle cx="220" cy="266" r="11" fill="#ffcf3f" stroke="none" />
+            </g>
+            <g id="h-door" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="0">
+              <path d="M130 340 V130 Q130 70 220 70 Q310 70 310 130 V340 Z" stroke="#3fe0ff" stroke-width="14" fill="rgba(63,224,255,0.14)" />
+              <line x1="220" y1="90" x2="220" y2="340" stroke="#3fe0ff" stroke-width="8" />
+              <line x1="150" y1="130" x2="290" y2="300" stroke="#ff5d6c" stroke-width="16" />
+              <line x1="290" y1="130" x2="150" y2="300" stroke="#ff5d6c" stroke-width="16" />
+            </g>
+            <g stroke="#3fe0ff" stroke-width="6" fill="none" opacity="0.9">
+              <polyline points="26,60 26,26 60,26" />
+              <polyline points="380,26 414,26 414,60" />
+              <polyline points="26,370 26,404 60,404" />
+              <polyline points="380,404 414,404 414,370" />
+            </g>
+            <g id="h-bars" fill="#3fe0ff">
+              <rect x="40" y="360" width="90" height="10" rx="4" />
+              <rect x="150" y="360" width="60" height="10" rx="4" />
+              <rect x="230" y="360" width="120" height="10" rx="4" />
+            </g>
+          </svg>
+          <div id="holo-scan" class="abs"></div>
+        </div>
+        <div id="bot" class="abs">
+          <div class="b-flame" id="b-flame"></div>
+          <div class="b-ant"></div>
+          <div class="b-bulb" id="b-bulb"></div>
+          <div class="b-arm" id="b-al" style="left:26px"></div>
+          <div class="b-arm" id="b-ar" style="left:168px"></div>
+          <div class="b-body"></div>
+          <div class="b-chest" id="b-chest"></div>
+          <div class="b-head"></div>
+          <div class="b-visor"></div>
+          <div class="b-eye" id="b-e1" style="left:76px"></div>
+          <div class="b-eye" id="b-e2" style="left:122px"></div>
+        </div>
+
+        <svg id="bolts" class="bolt" viewBox="0 0 1080 1920">
+          <polyline id="bolt1" points="540,820 500,980 560,1060 480,1190 540,1300 470,1450" opacity="0" />
+        </svg>
+        <svg class="bolt" id="boltsB" viewBox="0 0 1080 1920">
+          <polyline id="bolt2" points="560,820 620,960 560,1080 650,1210 590,1330 690,1480" opacity="0" />
+          <polyline id="bolt3" points="520,830 430,950 480,1060 380,1180 430,1300 330,1440" opacity="0" />
+        </svg>
+        <div id="beam" class="abs"></div>
+      </div>
+    </div>
+    <div id="vig" class="abs"></div>
+    <div id="red" class="abs"></div>
+    <div id="flash" class="abs"></div>
+    <div id="black" class="abs"></div>
+    <div id="eyes" class="abs">
+      <div class="big-eye l"></div>
+      <div class="big-eye r"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- seeded tasodifiy (har renderda bir xil) ----
+      let seed = 20261216;
+      const rnd = () => {
+        seed |= 0;
+        seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      const mk = (parent, cls, css, html) => {
+        const d = document.createElement("div");
+        d.className = cls;
+        d.style.cssText = css;
+        if (html) d.innerHTML = html;
+        parent.appendChild(d);
+        return d;
+      };
+      const $ = (s) => document.querySelector(s);
+
+      // ---- yulduzlar ----
+      const stars = $("#stars");
+      for (let i = 0; i < 46; i++) {
+        mk(stars, "star", `left:${Math.floor(rnd() * 1080)}px;top:${Math.floor(rnd() * 760)}px;opacity:${(0.35 + rnd() * 0.65).toFixed(2)}`);
+      }
+
+      // ---- daraxtlar (blokli) ----
+      const makeTree = (parent, x, base, h, shades, w) => {
+        const t = mk(parent, "tree", `left:${x - w / 2}px;top:${base - h}px;width:${w}px;height:${h}px`);
+        mk(t.appendChild(document.createElement("span")).parentNode, "trunk", `height:${h * 0.55}px;background:${shades[3]}`);
+        const tiers = 3;
+        for (let k = 0; k < tiers; k++) {
+          const lw = w * (1 - k * 0.22);
+          const lh = h * 0.24;
+          mk(t, "leaf", `width:${lw}px;height:${lh}px;margin-left:${-lw / 2}px;top:${h * 0.12 + k * lh * 0.78}px;background:${shades[k % 3]}`);
+        }
+        return t;
+      };
+      const far = $("#trees-far");
+      const near = $("#trees-near");
+      const farShades = ["#1b1245", "#150e38", "#1f1650", "#0f0a26"];
+      const nearShades = ["#0f1f2e", "#0a1824", "#13283a", "#080614"];
+      const treesAll = [];
+      [-20, 140, 280, 410, 690, 800, 930, 1090].forEach((x, i) => {
+        treesAll.push(makeTree(far, x, 1400, 520 + Math.floor(rnd() * 160), farShades, 210 + Math.floor(rnd() * 50)));
+      });
+      [-60, 90, 960, 1110].forEach((x, i) => {
+        treesAll.push(makeTree(near, x, 1470, 800 + Math.floor(rnd() * 140), nearShades, 300));
+      });
+      treesAll.forEach((el, i) => {
+        tl.fromTo(el, { rotation: -1.2 }, { rotation: 1.2, duration: 2.4 + (i % 3) * 0.5, ease: "sine.inOut", yoyo: true, repeat: 20, immediateRender: false }, 0);
+      });
+
+      // ---- sukut paytidagi tosh yo'lak ----
+      const stones = $("#stones");
+      [[420, 1400, 240, 26], [380, 1452, 320, 30], [330, 1520, 420, 36], [260, 1610, 560, 44], [170, 1720, 740, 54], [60, 1850, 960, 64]].forEach((s) => {
+        mk(stones, "stone", `left:${s[0]}px;top:${s[1]}px;width:${s[2]}px;height:${s[3]}px`);
+      });
+
+      // ---- toshlar (silkinishda sakraydi) ----
+      const rocks = $("#rocks");
+      const rockEls = [];
+      for (let i = 0; i < 12; i++) {
+        const sz = 20 + Math.floor(rnd() * 34);
+        rockEls.push(mk(rocks, "rock", `left:${60 + Math.floor(rnd() * 960)}px;top:${1500 + Math.floor(rnd() * 330)}px;width:${sz}px;height:${Math.floor(sz * 0.7)}px`));
+      }
+
+      // ---- yorug' qurtlar ----
+      const ff = $("#fireflies");
+      for (let i = 0; i < 16; i++) {
+        const e = mk(ff, "pt", `left:${40 + Math.floor(rnd() * 1000)}px;top:${900 + Math.floor(rnd() * 600)}px;width:8px;height:8px;background:#fff6b0;box-shadow:0 0 12px #ffe66b;opacity:0`);
+        tl.fromTo(e, { opacity: 0, x: 0, y: 0 }, { opacity: 0.9, x: (rnd() - 0.5) * 160, y: -60 - rnd() * 120, duration: 1.6 + rnd() * 1.4, ease: "sine.inOut", yoyo: true, repeat: 22, immediateRender: false }, rnd() * 2);
+      }
+
+      // ---- eshik runalari ----
+      const runes = $("#runes");
+      const runeEls = [];
+      [[236, 18], [150, 30], [330, 30], [60, 70], [410, 70], [30, 200], [458, 200], [30, 420], [458, 420], [30, 640], [458, 640], [236, 800]].forEach((p) => {
+        runeEls.push(mk(runes, "rune", `left:${p[0]}px;top:${p[1]}px;opacity:0.35`));
+      });
+      tl.fromTo(runeEls, { opacity: 0.25 }, { opacity: 1, duration: 0.5, ease: "sine.inOut", stagger: 0.08, yoyo: true, repeat: 40, immediateRender: false }, 0.2);
+
+      // ---- qahramon qismlari (JS shablon) ----
+      const figParts = (extraHead, extraTorso, mouth) => `
+        <div class="leg l" data-p="ll"><i></i></div>
+        <div class="leg r" data-p="lr"><i></i></div>
+        <div class="arm l" data-p="al"><i></i></div>
+        <div class="arm r" data-p="ar"><i></i></div>
+        <div class="torso"></div>${extraTorso}
+        <div class="head" data-p="head">${extraHead}
+          <div class="eye l" data-p="el"></div><div class="eye r" data-p="er"></div>
+          <div class="mouth" data-p="m1"></div><div class="mouth o" data-p="mo"></div><div class="mouth grin" data-p="mg"></div>
+          <div class="sweat" data-p="sw"></div>
+        </div>`;
+      $("#alex").innerHTML = figParts(
+        `<div class="hair"></div>
+         <div class="spike" style="left:-6px;top:-58px;width:40px;height:42px"></div>
+         <div class="spike" style="left:34px;top:-76px;width:44px;height:60px"></div>
+         <div class="spike" style="left:80px;top:-84px;width:44px;height:68px"></div>
+         <div class="spike" style="left:122px;top:-70px;width:42px;height:56px"></div>
+         <div class="spike" style="left:150px;top:-48px;width:30px;height:36px"></div>`,
+        `<div class="hood"></div><div class="pocket"></div><div class="string" style="left:204px"></div><div class="string" style="left:246px"></div>`
+      );
+      $("#max").innerHTML = figParts(
+        `<div class="capcrown"></div><div class="capbrim"></div><div class="capdot"></div>`,
+        `<div class="zip"></div><div class="collar"></div>`
+      );
+      $("#shadow").innerHTML = `
+        <div class="cloak"></div>
+        <div class="arm l" data-p="al"><i></i></div>
+        <div class="arm r" data-p="ar"><i></i></div>
+        <div class="torso"></div>
+        <div class="leg l"><i></i></div><div class="leg r"><i></i></div>
+        <div class="head" data-p="head" style="background:transparent;box-shadow:none">
+          <div class="hoodS"></div><div class="void"></div>
+          <div class="eyeS" style="left:36px" id="s-e1"></div><div class="eyeS" style="left:98px" id="s-e2"></div>
+        </div>`;
+      const P = (id, p) => document.querySelector("#" + id + ' [data-p="' + p + '"]');
+      const A = { head: P("alex", "head"), al: P("alex", "al"), ar: P("alex", "ar"), ll: P("alex", "ll"), lr: P("alex", "lr"), el: P("alex", "el"), er: P("alex", "er"), m1: P("alex", "m1"), mo: P("alex", "mo"), mg: P("alex", "mg"), sw: P("alex", "sw") };
+      const M = { head: P("max", "head"), al: P("max", "al"), ar: P("max", "ar"), ll: P("max", "ll"), lr: P("max", "lr"), el: P("max", "el"), er: P("max", "er"), m1: P("max", "m1"), mo: P("max", "mo"), mg: P("max", "mg"), sw: P("max", "sw") };
+      const S = { head: P("shadow", "head"), al: P("shadow", "al"), ar: P("shadow", "ar") };
+
+      // ---- orbit zarralari ----
+      [[1, 300, 10], [2, 390, 12], [3, 470, 14]].forEach(([n, r, cnt]) => {
+        const spin = $("#spin" + n);
+        for (let i = 0; i < cnt; i++) {
+          const a = (i / cnt) * Math.PI * 2 + rnd() * 0.3;
+          const s = 12 + Math.floor(rnd() * 16);
+          mk(spin, "pt", `left:${Math.round(Math.cos(a) * r)}px;top:${Math.round(Math.sin(a) * r)}px;width:${s}px;height:${s}px;opacity:${(0.6 + rnd() * 0.4).toFixed(2)}`);
+        }
+        $("#orbit" + n).style.transform = "scaleY(0.3)";
+      });
+
+      // ---- chang bulutchalari ----
+      const dust = $("#dust");
+      const puffs = [];
+      for (let i = 0; i < 10; i++) puffs.push(mk(dust, "puff", `left:${100 + i * 90}px;top:${1620 + (i % 3) * 70}px`));
+
+      // ---- kamera ----
+      const cam = (t, px, py, s, d, ease) => tl.to("#cam", { x: -(px - 540) * s, y: -(py - 960) * s, scale: s, duration: d, ease: ease || "power2.inOut" }, t);
+      const shake = (t, amp, n, target) => {
+        tl.fromTo("#shake", { x: 0, y: 0 }, { x: amp, y: -amp * 0.6, duration: 0.045, yoyo: true, repeat: n * 2 - 1, ease: "none", immediateRender: false }, t);
+        tl.set("#shake", { x: 0, y: 0 }, t + n * 0.09);
+      };
+      const flash = (t, peak, d) => {
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: peak, duration: 0.05, ease: "none", immediateRender: false }, t);
+        tl.to("#flash", { opacity: 0, duration: d, ease: "power2.out" }, t + 0.06);
+      };
+
+      // =============== BOSHLANG'ICH HOLAT ===============
+      tl.set(".fig", { scale: 0.5, transformOrigin: "50% 100%" }, 0);
+      tl.set("#shadow", { scale: 0.34, x: 0, y: 0 }, 0);
+      tl.set("#cam", { scale: 1, x: 0, y: -90 }, 0);
+      tl.set("#bot", { scale: 0.9 }, 0);
+      tl.set([A.mo, A.mg, M.mo, M.mg], { opacity: 0 }, 0);
+      tl.set("#halo", { opacity: 0.35 }, 0);
+      tl.set("#seam", { opacity: 0.25 }, 0);
+      tl.set(".fog", { opacity: 0.8 }, 0);
+
+      // ceylon fog drift
+      tl.fromTo("#fog1", { x: -120 }, { x: 160, duration: 40, ease: "none", immediateRender: false }, 0);
+
+      // ================= SAHNA 1 (0–3): kashf =================
+      // 0.2 — eshik yonadi (flash), kamera tez zoom
+      flash(0.2, 0.95, 0.55);
+      tl.to("#halo", { opacity: 1, duration: 0.2 }, 0.2);
+      tl.to("#seam", { opacity: 1, duration: 0.2 }, 0.2);
+      cam(0.2, 540, 980, 1.85, 0.55, "power4.out");
+      // qahramonlar sapchib orqaga cho'chiydi
+      [["#alex", A], ["#max", M]].forEach(([id, C], k) => {
+        tl.to(id, { y: -26, duration: 0.12, ease: "power3.out" }, 0.22);
+        tl.to(id, { y: 0, duration: 0.25, ease: "bounce.out" }, 0.34);
+        tl.to([C.mo], { opacity: 1, duration: 0.04 }, 0.22);
+        tl.to([C.m1], { opacity: 0, duration: 0.04 }, 0.22);
+        tl.to(C.al, { rotation: 38, duration: 0.15 }, 0.22);
+        tl.to(C.ar, { rotation: -38, duration: 0.15 }, 0.22);
+        tl.to([C.el, C.er], { scaleY: 1.35, duration: 0.1 }, 0.22);
+      });
+      // 1.2 — qo'l eshik orqasidan chiqadi
+      tl.to("#hand", { opacity: 1, duration: 0.15 }, 1.15);
+      tl.fromTo("#hand", { x: 60 }, { x: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, 1.15);
+      cam(1.2, 760, 960, 2.4, 1.1, "power1.inOut");
+      ["#f1", "#f2", "#f3", "#f4"].forEach((id, i) => {
+        tl.fromTo(id, { rotation: 0 }, { rotation: -26 - i * 4, duration: 0.18, ease: "power2.out", immediateRender: false }, 1.4 + i * 0.16);
+        tl.to(id, { rotation: -12 - i * 2, duration: 0.14, yoyo: true, repeat: 3 }, 2.0 + i * 0.05);
+      });
+      tl.to("#halo", { opacity: 0.6, duration: 0.2, yoyo: true, repeat: 5, ease: "sine.inOut" }, 1.2);
+      // 2.4 — ikkinchi chaqnash, qo'l yo'qoladi
+      flash(2.38, 1, 0.5);
+      tl.set("#hand", { opacity: 0 }, 2.46);
+      tl.set("#cam", { scale: 1.12, x: -(540 - 540) * 1.12, y: -(1150 - 960) * 1.12 }, 2.46);
+      shake(2.4, 22, 5);
+      tl.to([A.mo, M.mo], { opacity: 0, duration: 0.05 }, 2.9);
+      tl.to([A.m1, M.m1], { opacity: 1, duration: 0.05 }, 2.9);
+
+      // ================= SAHNA 2 (3–12): Max yaqinlashadi, yer titraydi =================
+      // Max eshik tomon yuradi (3.4–6.4)
+      const walk = (C, t0, steps, dur) => {
+        tl.fromTo(C.ll, { rotation: 0 }, { rotation: 24, duration: dur, yoyo: true, repeat: steps, ease: "sine.inOut", immediateRender: false }, t0);
+        tl.fromTo(C.lr, { rotation: 0 }, { rotation: -24, duration: dur, yoyo: true, repeat: steps, ease: "sine.inOut", immediateRender: false }, t0);
+        tl.fromTo(C.al, { rotation: 0 }, { rotation: -22, duration: dur, yoyo: true, repeat: steps, ease: "sine.inOut", immediateRender: false }, t0);
+        tl.fromTo(C.ar, { rotation: 0 }, { rotation: 22, duration: dur, yoyo: true, repeat: steps, ease: "sine.inOut", immediateRender: false }, t0);
+      };
+      cam(3.0, 540, 1240, 1.18, 1.2, "power2.out");
+      tl.to("#max", { x: -80, y: -230, scale: 0.33, duration: 3.0, ease: "none" }, 3.4);
+      tl.to(M.head, { y: -16, duration: 0.2, yoyo: true, repeat: 15, ease: "sine.inOut" }, 3.4);
+      walk(M, 3.4, 11, 0.27);
+      tl.to([M.el, M.er], { scaleY: 1, duration: 0.1 }, 3.0);
+      tl.to([A.el, A.er], { scaleY: 1, duration: 0.1 }, 3.0);
+      // Max to'xtab, eshikka ishora qiladi (6.4)
+      tl.to(M.ar, { rotation: -168, duration: 0.3, ease: "back.out(2)" }, 6.5);
+      tl.to(M.ll, { rotation: 0, duration: 0.1 }, 6.4);
+      tl.to(M.lr, { rotation: 0, duration: 0.1 }, 6.4);
+      tl.to(M.al, { rotation: 0, duration: 0.1 }, 6.4);
+      tl.to(M.mg, { opacity: 1, duration: 0.05 }, 6.6);
+      tl.to(M.m1, { opacity: 0, duration: 0.05 }, 6.6);
+      tl.to("#max", { y: "-=24", duration: 0.18, yoyo: true, repeat: 5, ease: "sine.inOut" }, 6.6);
+      // Alex to'xtatishga uriadi (4.6–6.3)
+      tl.to("#alex", { x: 140, y: -150, scale: 0.43, duration: 1.7, ease: "power1.in" }, 4.5);
+      walk(A, 4.5, 6, 0.14);
+      tl.to([A.mo], { opacity: 1, duration: 0.05 }, 4.5);
+      tl.to([A.m1], { opacity: 0, duration: 0.05 }, 4.5);
+      tl.to(A.ar, { rotation: -105, duration: 0.25, ease: "power2.out" }, 6.3);
+      tl.to(A.ar, { rotation: -88, duration: 0.18, yoyo: true, repeat: 5 }, 6.6);
+      tl.to(A.al, { rotation: 50, duration: 0.2, yoyo: true, repeat: 7 }, 6.5);
+      tl.to(A.head, { rotation: -13, duration: 0.2, yoyo: true, repeat: 9, ease: "sine.inOut" }, 6.6);
+      tl.to(A.sw, { opacity: 1, duration: 0.05 }, 6.6);
+      tl.fromTo(A.sw, { y: 0 }, { y: 50, duration: 0.8, repeat: 2, ease: "power1.in", immediateRender: false }, 6.7);
+      tl.to(A.ll, { rotation: 0, duration: 0.1 }, 6.3);
+      tl.to(A.lr, { rotation: 0, duration: 0.1 }, 6.3);
+      // Max Alexni itarib yuboradi (8.2)
+      tl.to(M.al, { rotation: 70, duration: 0.2, ease: "power3.out" }, 8.2);
+      tl.to("#alex", { x: 100, duration: 0.3, ease: "power2.out" }, 8.3);
+      tl.to(M.al, { rotation: 0, duration: 0.3 }, 8.7);
+      tl.to(M.head, { rotation: 8, duration: 0.3 }, 8.2);
+      // yer titray boshlaydi (8.4 →)
+      shake(8.4, 6, 6);
+      shake(9.4, 12, 8);
+      shake(10.6, 20, 8);
+      tl.to("#halo", { opacity: 1, duration: 0.3, yoyo: true, repeat: 7 }, 8.4);
+      rockEls.forEach((r, i) => {
+        tl.to(r, { y: -36 - (i % 4) * 14, duration: 0.18, yoyo: true, repeat: 17, ease: "power1.out" }, 8.4 + (i % 5) * 0.04);
+      });
+      puffs.forEach((p, i) => {
+        tl.fromTo(p, { opacity: 0, scale: 0.4, y: 0 }, { opacity: 0.7, scale: 1.6, y: -70, duration: 0.9, ease: "power1.out", immediateRender: false }, 8.7 + i * 0.12);
+        tl.to(p, { opacity: 0, duration: 0.5 }, 9.4 + i * 0.12);
+      });
+      tl.to("#cam", { rotation: 1.4, duration: 0.12, yoyo: true, repeat: 13, ease: "sine.inOut" }, 9.6);
+      // Alex yiqiladi (10.8)
+      tl.to("#alex", { rotation: 72, y: "+=34", duration: 0.35, ease: "power2.in" }, 10.8);
+      tl.to([A.mo], { opacity: 1, duration: 0.05 }, 10.8);
+      tl.to(A.al, { rotation: 150, duration: 0.2 }, 10.8);
+      tl.to(A.ar, { rotation: -150, duration: 0.2 }, 10.8);
+      cam(10.0, 540, 1180, 1.05, 1.8, "power1.inOut");
+
+      // ================= SAHNA 3 (12–22): Bot, ogohlantirish, eshik ochiladi =================
+      // Alex o'rnidan turadi
+      tl.to("#alex", { rotation: 0, y: "-=34", duration: 0.5, ease: "back.out(1.6)" }, 12.4);
+      tl.to(A.al, { rotation: 0, duration: 0.3 }, 12.5);
+      tl.to(A.ar, { rotation: 0, duration: 0.3 }, 12.5);
+      // Bot paydo bo'ladi (12.0): ko'k uchqun, yoy bo'ylab uchib keladi
+      tl.set("#bot", { x: -420, y: -520, opacity: 0, scale: 0.3 }, 0);
+      tl.to("#bot", { opacity: 1, duration: 0.1 }, 12.0);
+      tl.to("#bot", { x: -150, y: -330, scale: 0.85, rotation: -12, duration: 0.7, ease: "power3.out" }, 12.0);
+      tl.to("#bot", { x: -10, y: -90, scale: 0.9, rotation: 6, duration: 0.8, ease: "power2.inOut" }, 12.7);
+      tl.to("#bot", { rotation: 0, duration: 0.4 }, 13.5);
+      // havoda suzib turadi
+      tl.to("#bot", { y: "-=26", duration: 0.7, yoyo: true, repeat: 14, ease: "sine.inOut" }, 13.6);
+      tl.to("#b-flame", { scaleY: 1.4, opacity: 0.7, duration: 0.12, yoyo: true, repeat: 90, ease: "none" }, 12.0);
+      tl.to(["#b-e1", "#b-e2"], { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, repeatDelay: 0.02 }, 14.6);
+      tl.to(["#b-e1", "#b-e2"], { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, repeatDelay: 0.02 }, 19.1);
+      // kameraga qaraydi, kuchli ko'k chaqnash
+      tl.to("#b-bulb", { scale: 1.6, duration: 0.2, yoyo: true, repeat: 40, ease: "sine.inOut" }, 12.0);
+      cam(12.3, 540, 1150, 1.22, 1.2, "power2.inOut");
+      // qahramonlar Botga qaraydi, hayron
+      tl.to([A.mo, M.mo], { opacity: 1, duration: 0.05 }, 12.4);
+      tl.to([A.m1, M.m1, M.mg], { opacity: 0, duration: 0.05 }, 12.4);
+      tl.to(M.ar, { rotation: 0, duration: 0.3 }, 12.6);
+      // gologramma (13.8): nur → panel → glitch
+      tl.to("#holo-beam", { opacity: 0.95, duration: 0.12 }, 13.7);
+      tl.fromTo("#holo", { opacity: 0, scale: 0.4, y: 120 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, 13.85);
+      tl.to("#holo", { opacity: 0.35, duration: 0.05, yoyo: true, repeat: 5 }, 14.4);
+      tl.to("#holo", { opacity: 0.85, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, 15.0);
+      tl.to("#h-warn", { scale: 1.05, transformOrigin: "220px 200px", duration: 0.35, yoyo: true, repeat: 20, ease: "sine.inOut" }, 14.4);
+      tl.to("#holo-beam", { opacity: 0.55, duration: 0.3, yoyo: true, repeat: 23 }, 14.2);
+      // Bot ogohlantirish ishorasi
+      tl.to("#b-al", { rotation: 35, duration: 0.22, yoyo: true, repeat: 15 }, 14.0);
+      tl.to("#b-ar", { rotation: -35, duration: 0.22, yoyo: true, repeat: 15 }, 14.12);
+      // 17.0 — belgi o'zgaradi: yopiq eshik + qizil X (glitch bilan)
+      tl.to("#holo", { opacity: 0.1, duration: 0.05, yoyo: true, repeat: 7 }, 17.4);
+      tl.set("#h-warn", { opacity: 0 }, 17.65);
+      tl.set("#h-door", { opacity: 1 }, 17.65);
+      tl.to("#h-door", { scale: 1.04, transformOrigin: "220px 210px", duration: 0.3, yoyo: true, repeat: 11, ease: "sine.inOut" }, 17.7);
+      // eshik o'zi ochila boshlaydi (17.0 →)
+      tl.to("#seam", { scaleX: 2.2, duration: 1.0, ease: "power2.in" }, 16.6);
+      tl.to("#halo", { opacity: 1, scale: 1.1, transformOrigin: "50% 50%", duration: 2, ease: "power1.in" }, 16.6);
+      shake(16.8, 5, 8);
+      tl.to("#dl", { clipPath: "polygon(0% 0%, 22% 7%, 22% 93%, 0% 100%)", duration: 3.8, ease: "power2.inOut" }, 17.4);
+      tl.to("#dr", { clipPath: "polygon(78% 7%, 100% 0%, 100% 100%, 78% 93%)", duration: 3.8, ease: "power2.inOut" }, 17.4);
+      tl.to("#seam", { opacity: 0, duration: 0.6 }, 18.2);
+      tl.to("#swirl", { rotation: 720, duration: 28, ease: "none" }, 17.0);
+      tl.fromTo("#swirl", { opacity: 0.0 }, { opacity: 1, duration: 1.0, immediateRender: false }, 17.0);
+      tl.set("#swirl", { rotation: 0 }, 0);
+      tl.set("#swirl", { opacity: 0 }, 0);
+      cam(17.0, 540, 1050, 1.38, 3.2, "power1.inOut");
+      // qahramonlar sekin orqaga tisariladi, Bot titraydi
+      tl.to("#max", { x: -40, y: -170, scale: 0.4, duration: 2.0, ease: "power2.inOut" }, 18.4);
+      tl.to("#alex", { x: 60, y: -110, scale: 0.46, duration: 2.0, ease: "power2.inOut" }, 18.4);
+      tl.to([A.mo, M.mo], { opacity: 1, duration: 0.05 }, 18.4);
+      tl.to("#bot", { x: "-=12", duration: 0.06, yoyo: true, repeat: 40, ease: "none" }, 19.0);
+      tl.to("#holo", { opacity: 0, scale: 0.9, duration: 0.5 }, 21.5);
+      tl.set("#holo", { display: "none" }, 22.05);
+      tl.to("#holo-beam", { opacity: 0, duration: 0.4 }, 21.5);
+
+      // ================= SAHNA 4 (22–35): binafsha energiya, siluet =================
+      flash(21.95, 0.8, 0.6);
+      tl.to("#red", { opacity: 0.18, duration: 0.6, yoyo: true, repeat: 25, ease: "sine.inOut" }, 22.0);
+      tl.to("#glow-ground", { opacity: 1, duration: 0.5 }, 22.0);
+      tl.to("#column", { opacity: 0.9, duration: 0.8 }, 22.2);
+      tl.to("#energy-ring", { opacity: 1, duration: 0.6 }, 22.2);
+      tl.to("#energy-ring", { scaleX: 1.08, scaleY: 1.2, duration: 0.5, yoyo: true, repeat: 22, ease: "sine.inOut" }, 22.8);
+      [1, 2, 3].forEach((n, i) => {
+        tl.to("#orbit" + n, { opacity: 1, duration: 0.8 }, 22.3 + i * 0.3);
+        tl.fromTo("#spin" + n, { rotation: 0 }, { rotation: n % 2 ? 360 : -360, duration: 3.2 + i * 0.9, ease: "none", repeat: 4, immediateRender: false }, 22.3);
+      });
+      // qahramonlar ko'tariladi, uchib ketayotgandek
+      tl.to("#alex", { y: "-=70", rotation: -4, duration: 1.4, ease: "sine.inOut" }, 22.6);
+      tl.to("#max", { y: "-=90", rotation: 4, duration: 1.4, ease: "sine.inOut" }, 22.6);
+      tl.to(A.head, { y: -14, duration: 0.9, yoyo: true, repeat: 11, ease: "sine.inOut" }, 24.2);
+      tl.to(M.head, { y: -14, duration: 1.0, yoyo: true, repeat: 9, ease: "sine.inOut" }, 24.2);
+      tl.to([A.al, M.al], { rotation: 28, duration: 0.8, yoyo: true, repeat: 13, ease: "sine.inOut" }, 23);
+      tl.to([A.ar, M.ar], { rotation: -28, duration: 0.8, yoyo: true, repeat: 13, ease: "sine.inOut" }, 23);
+      tl.to([A.head, M.head], { rotation: 5, duration: 0.7, yoyo: true, repeat: 15, ease: "sine.inOut" }, 23);
+      tl.to("#bot", { x: -60, y: -150, scale: 0.75, duration: 1.4, ease: "power2.inOut" }, 23.2);
+      // chaqmoqlar
+      const bolt = (id, t) => {
+        tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.04, immediateRender: false }, t);
+        tl.to(id, { opacity: 0.2, duration: 0.05, yoyo: true, repeat: 3 }, t + 0.04);
+        tl.to(id, { opacity: 0, duration: 0.1 }, t + 0.26);
+      };
+      [[24.5, "#bolt1"], [26.3, "#bolt2"], [28.0, "#bolt3"], [29.7, "#bolt1"], [31.5, "#bolt2"], [33.0, "#bolt3"], [34.4, "#bolt1"]].forEach(([t, id]) => {
+        bolt(id, t);
+        flash(t, 0.35, 0.25);
+        shake(t, 9, 3);
+      });
+      // siluet (26 →): portal ichida paydo bo'ladi va yaqinlashadi
+      tl.fromTo("#sil", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 0.62, duration: 2.4, ease: "power1.out", immediateRender: false }, 26.0);
+      tl.to("#sil", { scale: 0.9, duration: 7.0, ease: "power1.in" }, 28.4);
+      tl.to("#swirl-core", { opacity: 0.6, duration: 0.5, yoyo: true, repeat: 20 }, 22);
+      // kamera: asta surilish + biroz qiyshayish
+      cam(22.0, 540, 1100, 1.28, 1.6, "power2.out");
+      tl.to("#cam", { rotation: 2.6, duration: 6, ease: "sine.inOut" }, 24);
+      tl.to("#cam", { scale: 1.62, x: -(540 - 540) * 1.62, y: -(1060 - 960) * 1.62, duration: 11, ease: "none" }, 24);
+
+      // ================= SAHNA 5 (35–45): Shadow, ishora, qora ekran, ko'zlar =================
+      // energiya so'nadi, sukunat
+      tl.to(["#column", "#energy-ring", "#orbit1", "#orbit2", "#orbit3"], { opacity: 0, duration: 1.4 }, 35.0);
+      tl.to("#red", { opacity: 0, duration: 1.2 }, 35.0);
+      tl.to("#alex", { y: "+=84", x: -40, rotation: 0, duration: 1.4, ease: "power2.inOut" }, 35.0);
+      tl.to("#max", { y: "+=104", x: 230, rotation: 0, duration: 1.4, ease: "power2.inOut" }, 35.0);
+      tl.to([A.al, A.ar, M.al, M.ar], { rotation: 0, duration: 0.6 }, 35.0);
+      tl.to(["#bot"], { x: 220, y: -170, duration: 1.4, ease: "power2.inOut" }, 35.0);
+      tl.to("#cam", { rotation: 0, duration: 1.6, ease: "power2.inOut" }, 35.0);
+      cam(35.2, 540, 1160, 1.25, 1.6, "power2.inOut");
+      // siluet → Shadow
+      tl.to("#sil", { opacity: 0, duration: 0.5 }, 35.9);
+      tl.set("#shadow", { x: 0, y: 0 }, 0);
+      tl.fromTo("#shadow", { opacity: 0, scale: 0.34, y: 0 }, { opacity: 1, scale: 0.4, duration: 0.5, immediateRender: false }, 35.8);
+      // Shadow chiqib keladi — sekin qadamlar (36–40)
+      tl.to("#shadow", { y: 290, scale: 0.82, duration: 3.8, ease: "power1.inOut" }, 36.0);
+      tl.to("#shadow", { rotation: 1.5, duration: 0.5, yoyo: true, repeat: 7, ease: "sine.inOut" }, 36.0);
+      tl.to("#s-e1,#s-e2", { scaleY: 0.2, duration: 0.07, yoyo: true, repeat: 1 }, 38.0);
+      tl.to("#halo", { opacity: 0.5, duration: 1.0 }, 36.0);
+      // qadamlarda titroq
+      [36.6, 37.6, 38.6, 39.6].forEach((t) => shake(t, 7, 2));
+      // Alex & Max qo'rqib qotadi
+      tl.to([A.mo, M.mo], { opacity: 1, duration: 0.05 }, 36.0);
+      tl.to([A.el, A.er, M.el, M.er], { scaleY: 1.4, scaleX: 1.2, duration: 0.2 }, 36.0);
+      tl.to(A.sw, { opacity: 1, duration: 0.05 }, 37);
+      cam(38.4, 540, 1260, 1.5, 2.0, "power1.inOut");
+      // Shadow Alexga ishora qiladi (39.7 →)
+      tl.to(S.al, { rotation: 98, duration: 0.5, ease: "back.out(1.4)" }, 39.7);
+      tl.to("#s-e1,#s-e2", { scale: 1.35, duration: 0.3, yoyo: true, repeat: 5 }, 39.8);
+      // kamera Alexning yuziga (40.2) va qaytadi (41.5)
+      cam(40.2, 290, 1480, 2.7, 0.35, "power4.out");
+      tl.to("#cam", { x: -(290 - 540) * 2.75, y: -(1480 - 960) * 2.75, scale: 2.75, duration: 1.0, ease: "none" }, 40.55);
+      tl.to([A.mo], { opacity: 1, duration: 0.05 }, 40.2);
+      tl.to(A.head, { x: 4, duration: 0.05, yoyo: true, repeat: 17 }, 40.4);
+      cam(41.55, 540, 1260, 1.55, 0.28, "power4.out");
+      flash(41.95, 0.55, 0.3);
+      shake(41.95, 20, 3);
+      // 42.4 — qora ekran
+      tl.set("#black", { opacity: 1 }, 42.4);
+      tl.set("#eyes", { opacity: 0 }, 0);
+      // 43.0 — ikki binafsha ko'z
+      tl.fromTo("#eyes", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 0.7, duration: 0.5, ease: "power2.out", immediateRender: false }, 43.0);
+      tl.to("#eyes", { scale: 0.85, duration: 1.2, ease: "power1.in" }, 43.5);
+      tl.to("#eyes", { scaleY: 0.08, duration: 0.08, yoyo: true, repeat: 1, transformOrigin: "540px 948px" }, 44.1);
+      tl.to("#eyes", { scale: 1.5, duration: 0.9, ease: "power3.in", transformOrigin: "540px 948px" }, 44.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,189 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: linear-gradient(#f1e4c8 0 66%, #c9a77c 66% 100%);
+    }
+    #g-builder {
+      left: 310px;
+      top: 640px;
+    }
+    #g-tdesk {
+      position: absolute;
+      left: 250px;
+      top: 890px;
+      width: 580px;
+      height: 110px;
+      background: #8b5a2b;
+      border-radius: 14px;
+      box-shadow: inset 0 -16px 0 rgba(0, 0, 0, 0.2);
+      z-index: 4;
+    }
+    #g-tag {
+      position: absolute;
+      left: 0;
+      top: 30px;
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 40px;
+      color: #ffe7c2;
+    }
+    #g-noob {
+      left: -20px;
+      top: 1110px;
+    }
+    #g-bacon {
+      left: 460px;
+      top: 1110px;
+    }
+    .g-grade {
+      position: absolute;
+      top: 1070px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: #fff;
+      border: 12px solid;
+      font-family: var(--font-display);
+      font-size: 115px;
+      line-height: 146px;
+      text-align: center;
+      opacity: 0;
+      z-index: 6;
+    }
+    #g-two {
+      left: 300px;
+      color: #e63946;
+      border-color: #e63946;
+    }
+    #g-five {
+      left: 470px;
+      color: #0d7a33;
+      border-color: #0d7a33;
+    }
+    .g-tear {
+      position: absolute;
+      top: 70px;
+      width: 18px;
+      height: 26px;
+      background: #4fb3ff;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      opacity: 0;
+    }
+    #g-t1,
+    #g-t3 {
+      left: 46px;
+    }
+    #g-t2,
+    #g-t4 {
+      left: 98px;
+    }
+    #g-end {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      width: 768px;
+      text-align: center;
+      font-size: 82px;
+      opacity: 0;
+      z-index: 8;
+    }
+    #g-end span {
+      display: block;
+      margin-top: 14px;
+      font-size: 60px;
+      color: var(--accent);
+    }
+  </style>
+  <div id="root" data-composition-id="grades" data-width="1080" data-height="1920">
+    <div id="g-builder" class="av builder">
+      <div class="av-arm l" id="g-b-arm-l"></div>
+      <div class="av-arm r" id="g-b-arm-r"></div>
+      <div class="av-torso"></div>
+      <div class="av-head">
+        <div class="hard-hat"></div>
+        <div class="eye l"></div>
+        <div class="eye r"></div>
+        <div class="mouth flat"></div>
+      </div>
+    </div>
+    <div id="g-tdesk"><div id="g-tag">BUILDERMAN</div></div>
+
+    <div id="g-noob" class="av noob">
+      <div class="av-arm l" id="g-n-arm-l"></div>
+      <div class="av-arm r" id="g-n-arm-r"></div>
+      <div class="av-torso"></div>
+      <div class="av-leg l"></div>
+      <div class="av-leg r"></div>
+      <div class="av-head" id="g-n-head">
+        <div class="eye l"></div>
+        <div class="eye r"></div>
+        <div class="mouth sad"></div>
+        <div class="g-tear" id="g-t1"></div>
+        <div class="g-tear" id="g-t2"></div>
+        <div class="g-tear" id="g-t3"></div>
+        <div class="g-tear" id="g-t4"></div>
+      </div>
+    </div>
+
+    <div id="g-bacon" class="av bacon">
+      <div class="av-arm l" id="g-c-arm-l"></div>
+      <div class="av-arm r" id="g-c-arm-r"></div>
+      <div class="av-torso"></div>
+      <div class="av-leg l" id="g-c-leg-l"></div>
+      <div class="av-leg r" id="g-c-leg-r"></div>
+      <div class="av-head" id="g-c-head">
+        <div class="bacon-hair"></div>
+        <div class="eye l"></div>
+        <div class="eye r"></div>
+        <div class="mouth"></div>
+      </div>
+    </div>
+
+    <div class="g-grade" id="g-two">2</div>
+    <div class="g-grade" id="g-five">5</div>
+
+    <div id="g-end" class="big-type">Sen kimsan?<span>Izohda yoz!</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set(["#g-builder"], { scale: 0.6, transformOrigin: "50% 0%" }, 0);
+      tl.set(["#g-noob", "#g-bacon"], { scale: 0.72, transformOrigin: "50% 0%" }, 0);
+
+      // Builderman muhr bosadi (chapga, keyin o'ngga)
+      tl.to("#g-b-arm-l", { rotation: 40, duration: 0.25, ease: "power2.out" }, 0.25);
+      tl.to("#g-b-arm-l", { rotation: 20, duration: 0.1, ease: "power4.in" }, 0.5);
+      tl.to("#g-b-arm-l", { rotation: 0, duration: 0.3 }, 0.9);
+      tl.fromTo("#g-two", { opacity: 0, scale: 2.4, rotation: -25 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.15, ease: "power4.in" }, 0.5);
+
+      // Noob yig'laydi
+      tl.to("#g-noob", { y: 18, duration: 0.2, ease: "power2.out" }, 0.75);
+      tl.to("#g-n-head", { rotation: -6, duration: 0.25, yoyo: true, repeat: 9, ease: "sine.inOut" }, 1.0);
+      ["#g-t1", "#g-t2", "#g-t3", "#g-t4"].forEach((id, i) => {
+        tl.fromTo(id, { opacity: 1, y: 0 }, { opacity: 0, y: 160, duration: 0.7, ease: "power1.in", repeat: 4, immediateRender: false }, 1.0 + i * 0.18);
+      });
+
+      tl.to("#g-b-arm-r", { rotation: -40, duration: 0.25, ease: "power2.out" }, 1.6);
+      tl.to("#g-b-arm-r", { rotation: -20, duration: 0.1, ease: "power4.in" }, 1.95);
+      tl.to("#g-b-arm-r", { rotation: 0, duration: 0.3 }, 2.4);
+      tl.fromTo("#g-five", { opacity: 0, scale: 2.4, rotation: 25 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.15, ease: "power4.in" }, 1.95);
+
+      // Bacon raqsga tushadi
+      tl.to("#g-c-arm-l", { rotation: 160, duration: 0.2, yoyo: true, repeat: 9, ease: "sine.inOut" }, 2.25);
+      tl.to("#g-c-arm-r", { rotation: -160, duration: 0.25, yoyo: true, repeat: 7, ease: "sine.inOut" }, 2.35);
+      tl.to("#g-bacon", { y: -40, duration: 0.2, yoyo: true, repeat: 9, ease: "power2.out" }, 2.25);
+      tl.to("#g-c-head", { rotation: 10, duration: 0.2, yoyo: true, repeat: 9, ease: "sine.inOut" }, 2.3);
+      tl.to("#g-five", { rotation: -6, scale: 1.1, duration: 0.2, yoyo: true, repeat: 7 }, 2.4);
+
+      // Yakuniy savol
+      tl.to("#g-builder", { opacity: 0.25, duration: 0.3 }, 3.3);
+      tl.fromTo("#g-end", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 3.3);
+
+      window.__timelines["grades"] = tl;
+    })();
+  </script>
+</template>

@@ -40,6 +40,16 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
   - `check` da 3 ta craft ogohlantirishi (`first_frame_empty`, 2 ta `dead_stretch`) — ular namuna olish bilan bog'liq, amalda sahna harakatda.
   - Keyingi epizod uchun `compositions/scene.html` dagi qahramon CSS ini (`#alex`, `#max`, `#shadow`, `#bot`) o'zgartirmang — dizayn izchilligi talab qilinadi.
 
+### 4) `videos/house13` — «13-уй сири» (45 s, 9:16) — TUGAGAN, foydalanuvchiga yuborilgan
+- Render: `renders/13-uy-siri.mp4`. Fenrir ovozi (5 bo'lak `assets/voice/seg1-5.mp3`), musiqa/SFX `scripts/make-audio.py` dan.
+- Foydalanuvchi: «Video juda zo'r chiqqan» — dizayn va uslubni (blokli Roblox, Alex qahramon, studlar, soyalar, oldingi reja) saqlang.
+
+## KEYINGI VIDEOLAR UCHUN DOIMIY QOIDALAR (foydalanuvchi talabi, 2026-12-17)
+1. **Har bir gap ekranda yozuv (subtitr) bo'lib chiqsin** — hikoyachi aytgan har bir jumla ovoz bilan sinxron, o'qiladigan katta shriftda (xavfsiz zona y 288–1248, x 120–888; shrift `Montserrat 900`, kirill+lotin fayllar `videos/house13/assets/fonts/`).
+2. **Oxirida «Keyingi qismini ko'rmoqchi bo'lsangiz menga obuna bo'ling» yozuvi chiqsin va shu reklama matni ovozda ham o'qilsin** (Fenrir, `uz-UZ`). Obuna tugmasi/CTA kartasi ekranda ko'rinsin.
+3. Bu 45 s ichiga sig'ishi kerak: hikoyani ~36–38 s ga qisqartiring, oxirgi ~6–8 s CTA uchun.
+4. Ertangi video — yangi hikoya (davomi emas, agar foydalanuvchi boshqacha demasa); skriptni avval foydalanuvchiga ko'rsating.
+
 ## Ulangan xizmatlar (muhitda)
 - AnyToSpeech (TTS; `music_generate` faqat pullik reja), ElevenLabs (bepul reja, kredit deyarli tugagan), HeyGen (o'zbek tili yo'q), vidIQ.
 - Tarmoq ruxsat ro'yxatiga qo'shilgan hostlar: `resource2.heygen.ai`, `anytospeech.com`, huggingface hostlari.

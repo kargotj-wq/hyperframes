@@ -1,0 +1,50 @@
+# HANDOFF — video loyihalari holati
+
+Bu fayl ishni boshqa agent (yoki odam) davom ettirishi uchun yozilgan. Branch: `claude/pensive-shannon-5cqn6z`.
+Foydalanuvchi o'zbek tilida (kirill va lotin aralash) yozadi — javoblar o'zbekcha, foydalanuvchi yozuviga mos.
+
+## Umumiy qoidalar
+
+- Barcha loyihalar HyperFrames (HTML → video). Avval `skills/hyperframes/SKILL.md` va loyiha ichidagi `CLAUDE.md`/`AGENTS.md` ni o'qing.
+- CLI: `node /home/user/hyperframes/skills/hyperframes/scripts/plugin-cli.mjs <buyruq>` (v0.10.46).
+  - `check --json` — lint + brauzer tekshiruvi (xatosiz o'tishi shart). Hisobot: `.hyperframes/artifacts/checks/*.json` (eng yangisini **mtime** bo'yicha oling, nomi bo'yicha emas).
+  - `snapshot --at 1,5,10 -o DIR` — kadrlarni PNG qilib ko'rish.
+  - `render -o renders/NOM.mp4 --skill=hyperframes` — render (Portal ~3,7 daqiqa).
+- Kompozitsiya qoidalari: har kompozitsiyaga bitta pauzadagi GSAP timeline `window.__timelines[id]`; `Date.now()`/`Math.random()` yo'q (seeded `rnd()` ishlating); GSAP faqat transform/opacity; bir xil elementda bir vaqtda ikki yozuvchi tween bo'lmasin (nisbiy `"+=…"` qiymatlar lint xatosi beradi).
+- Git: `videos/` gitignore'da → `git add -f`. Commit xabari oxirida attributsiya qatorlari. PR faqat so'ralsa.
+- **Hech qachon** `git add` qilmang: `packages/producer/tests/style-4-prod/output/compiled.html` va `style-7-prod/output/compiled.html`. Bular Git LFS fayllari; bu muhitda `smudge --skip` tufayli "o'zgargan" ko'rinadi, aslida mazmuni HEAD bilan bir xil. Stop-hook shu sababli ogohlantiradi — bu soxta signal.
+- Sirlar (API kalitlar) chatga yozilmaydi va commit qilinmaydi. Foydalanuvchining shaxsiy ovoz yozuvi commit qilinmagan (maxfiy).
+
+## Loyihalar
+
+### 1) `videos/kim-qoladi` — «Faqat bittasi qoladi» (45 s, 9:16) — TUGAGAN
+- Yakuniy render: `renders/faqat-bittasi-qoladi-fenrir.mp4` (foydalanuvchi tanlagan; AnyToSpeech Gemini «Fenrir», `uz-UZ`).
+- Ovoz: `assets/voice/fenrir-narration.wav`, `index.html` ichida `<audio id="vo-fenrir">`. Commit qilingan (`395d6ec`).
+- Qolgan ish: yo'q.
+
+### 2) `videos/roblox-imtihon` — «Roblox imtihoni» — OVOZ KUTILMOQDA
+- Ovozsiz render bor: `renders/roblox-imtihon-ovozsiz.mp4`.
+- Foydalanuvchi ovoz yozuvini yuklashi yoki TTS so'rashi kerak. Ovoz tayyor bo'lgach `index.html` ga `<audio>` qo'shib qayta render qiling.
+
+### 3) `videos/portal` — «Portal» 1-epizod (45 s, 9:16) — TUGAGAN (v1)
+Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k hoodie/qora tikanli soch; Max — qizil kepka/kurtka; Shadow — qora kapyushon/binafsha ko'zlar; Bot — oltin-oq robot/ko'k ko'zlar), 5 sahna, dialog/hikoyachi yo'q, faqat musiqa va SFX, shok cliffhanger bilan tugaydi.
+- Render: `renders/portal-ep1.mp4` (1080×1920, 30 fps, −13,5 LUFS). Foydalanuvchiga yuborilgan. Commit: `1ffc02b`.
+- Fayllar:
+  - `index.html` — root `main`, `scene` sub-kompozitsiyasi, `score.wav` + ~40 ta `<audio>` SFX klipi.
+  - `compositions/scene.html` — butun vizual (o'rmon, eshik, qahramonlar CSS bilan, Bot, gologramma, energiya, kamera `cam()`/`shake()` yordamchilari). Sahna vaqtlari fayl ichida izohlangan: S1 0–3, S2 3–12, S3 12–22, S4 22–35, S5 35–45.
+  - `scripts/make-audio.py` — musiqa va 5 ta maxsus SFX ni numpy/scipy bilan sintez qiladi (`python3 -I scripts/make-audio.py`, deterministik, seed 20261216). Natija: `assets/music/score.wav`, `assets/sfx/{rumble,creak,thud,zap,hum}.wav`.
+  - Musiqa vaqtlari: 41,95 s Shadow zarbasi, 42,46 s dan **qasddan sukut** (qora ekran), 42,85/43,55/44,15/44,65 s yurak urishlari, 45 s da keskin kesilish. Vizual `#black` 42,4 s da, ko'zlar 43,0 s dan.
+- Mumkin yaxshilashlar (ixtiyoriy):
+  - 0–3 s zoomida qahramonlar kesilib qoladi (kamera `cam(0.2, 540, 980, 1.85…)`).
+  - Shadow ishora qilgan qo'li qora blok ko'rinishida; kontur/yorug'lik qo'shish mumkin.
+  - `check` da 3 ta craft ogohlantirishi (`first_frame_empty`, 2 ta `dead_stretch`) — ular namuna olish bilan bog'liq, amalda sahna harakatda.
+  - Keyingi epizod uchun `compositions/scene.html` dagi qahramon CSS ini (`#alex`, `#max`, `#shadow`, `#bot`) o'zgartirmang — dizayn izchilligi talab qilinadi.
+
+## Ulangan xizmatlar (muhitda)
+- AnyToSpeech (TTS; `music_generate` faqat pullik reja), ElevenLabs (bepul reja, kredit deyarli tugagan), HeyGen (o'zbek tili yo'q), vidIQ.
+- Tarmoq ruxsat ro'yxatiga qo'shilgan hostlar: `resource2.heygen.ai`, `anytospeech.com`, huggingface hostlari.
+- Whisper: `~/.cache/hyperframes/whisper/whisper-cli` (large-v3) — ovozni tekshirish uchun.
+
+## Boshqa
+- `/home/user/tnotesjs/en-words` — foydalanuvchi so'raganidek klon qilingan ingliz so'zlari lug'ati (faqat o'qish; maqsadi hali aytilmagan).
+- Ochiq savollar foydalanuvchiga: (a) ikkala `compiled.html` ga `git update-index --assume-unchanged` qo'yilsinmi (javob yo'q); (b) `en-words` nima uchun kerak.

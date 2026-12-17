@@ -3,6 +3,22 @@
 Bu fayl ishni boshqa agent (yoki odam) davom ettirishi uchun yozilgan. Branch: `claude/pensive-shannon-5cqn6z`.
 Foydalanuvchi o'zbek tilida (kirill va lotin aralash) yozadi — javoblar o'zbekcha, foydalanuvchi yozuviga mos.
 
+## SERIAL QOIDALARI (foydalanuvchi talabi, 2026-12-17 dan boshlab — BUZILMAYDI)
+Har kun yangi video chiqadi. Bugundan boshlab:
+1. **Personajlar o'zgarmaydi.** Hech qachon qayta dizayn qilinmaydi. Dizayn manbasi — CSS kodning o'zi, uni nusxalang:
+   - **Alex** (bosh qahramon, «13-уй сири»dagi hikoyachi ham u): ko'k hoodie (kapyushon, cho'ntak, ikki oq ip), qora tikanli soch, qora shim, oq krossovka. CSS: `videos/house13/compositions/scene.html` (`.fig`, `heroHTML`) yoki `videos/portal/compositions/scene.html` (`#alex`).
+   - **Max**: qizil kepka (oq nuqtali, jigarrang soyabon), qizil kurtka (oq zip), to'q shim. CSS: `videos/portal/compositions/scene.html` (`#max`).
+   - **Shadow**: qora kapyushon, yuz o'rniga bo'shliq, yorqin binafsha ko'zlar, qora plash. CSS: portal `#shadow`.
+   - **Bot**: kichik uchuvchi oltin-oq robot, ko'k yonuvchi ko'zlar, antenna. CSS: portal `#bot`.
+   - Uslub: blokli 2D (Roblox ilhomi), plastik yaltiroqlik (`::before` gradient), yerdagi soya, «stud» tekstura, oldingi reja siluetlari, kinematik yorug'lik. Hech qachon 3D/foto-realizm emas.
+2. **Ovoz o'zgarmaydi:** hikoyachi — AnyToSpeech Gemini **«Fenrir»**, `uz-UZ`, `vibe`: hushed/tense storyteller. Boshqa ovoz sinab ko'rilmaydi (foydalanuvchi tanlagan).
+3. **Videolar uzluksiz bog'lanadi (serial).** Har yangi video oldingi video cliffhangeridan boshlanadi (yoki unga aniq ishora qiladi) va o'zi ham cliffhanger bilan tugaydi. Davomiylik tartibi hozircha:
+   - «Faqat bittasi qoladi» (arena, mustaqil), «Portal» 1-ep (Alex, Max, Shadow, Bot; Shadow Alexga ishora qiladi, qora ekran, binafsha ko'zlar), «13-уй сири» 1-qism (Alex 13-uy yerto'lasiga tushadi, lyuk yopiladi, **ikki qizil ko'z**).
+   - Keyingi video: «13-уй сири» 2-qismi bo'lishi kerak — qizil ko'zlar nima ekanini ochadi (qora ekrandan davom). Agar foydalanuvchi boshqacha demasa shunday qiling.
+   - Har videoda kimdir/nimadir avvalgisiga ulanadi (masalan Bot yoki Shadow cameo) — bu «umumiy olam» (shared universe) tuyg'usini beradi.
+4. Har video oxirida: keyingi qism uchun **obuna bo'ling** CTA (yozuv + ovoz) — yuqoridagi qoida bilan birga.
+5. Har videodan keyin shu faylni yangilang: nima bo'ldi, qaysi cliffhanger, keyingi qism nimadan boshlanadi.
+
 ## Umumiy qoidalar
 
 - Barcha loyihalar HyperFrames (HTML → video). Avval `skills/hyperframes/SKILL.md` va loyiha ichidagi `CLAUDE.md`/`AGENTS.md` ni o'qing.

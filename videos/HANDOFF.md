@@ -74,3 +74,12 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
 ## Boshqa
 - `/home/user/tnotesjs/en-words` — foydalanuvchi so'raganidek klon qilingan ingliz so'zlari lug'ati (faqat o'qish; maqsadi hali aytilmagan).
 - Ochiq savollar foydalanuvchiga: (a) ikkala `compiled.html` ga `git update-index --assume-unchanged` qo'yilsinmi (javob yo'q); (b) `en-words` nima uchun kerak.
+
+
+## «13-уй сири» 2-қисм (videos/house13-p2) — TAYYOR
+- 54.5 s, 1080x1920, Fenrir ovozi (13 ta jumla, har biri alohida mp3), qahramon nomi: **Ойбек** (dizayn Alex bilan bir xil).
+- Har bir gap subtitr sifatida ekranda; oxirida yozma + ovozli "Keyingi qismini ko'rmoqchi bo'lsangiz, menga obuna bo'ling!" (CTA).
+- Syujet: lyuk yopiladi, qizil ko'zlar -> eski o'yinchoq robot -> yashirin laboratoriya -> katta monitorda "ОЙБЕК" kartochkasi va "ДИҚҚАТ: ОЙБЕК ИЧКАРИДА" -> orqadan kimdir yelkasiga qo'l qo'yadi, qora kadr.
+- CLIFFHANGER (3-qism shundan boshlanadi): Ойбек yelkasidagi qo'lni sezib orqasiga o'giriladi, noma'lum shaxs kim ekani ochilmagan.
+- Qayta yig'ish: `python3 -I scripts/build.py` (shablon: scripts/scene.tpl.html, vaqtlar: scripts/timings.json), audio: `python3 -I scripts/make-audio.py`.
+- Render: videos/house13-p2/renders/13-uy-siri-2.mp4 (gitga qo'shilmaydi).

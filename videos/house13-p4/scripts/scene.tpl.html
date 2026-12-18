@@ -1,0 +1,667 @@
+<template>
+  <style>
+    @font-face { font-family: "H13 Display"; font-weight: 900; src: url("assets/fonts/montserrat-cyrillic-900-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "H13 Display"; font-weight: 900; src: url("assets/fonts/montserrat-cyrillic-ext-900-normal.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+    @font-face { font-family: "H13 Display"; font-weight: 900; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; font-family: "H13 Display", sans-serif; }
+    .abs { position: absolute; }
+    .stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+    #shake { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+    /* ---------- subtitr (har bir gap ekranda) ---------- */
+    #badge { left: 250px; top: 284px; width: 580px; padding: 4px 0; border-radius: 16px; background: rgba(0, 0, 0, 0.55); text-align: center; font-size: 30px; letter-spacing: 3px; color: #ff4d4d; text-shadow: 0 0 16px rgba(255, 40, 40, 0.7); z-index: 61; }
+    .cap { position: absolute; left: 120px; top: 352px; width: 768px; text-align: center; font-size: 50px; line-height: 1.16; color: #fff; z-index: 60; opacity: 0; padding: 16px 22px; border-radius: 26px; background: rgba(0, 0, 0, 0.55); -webkit-text-stroke: 0; text-shadow: 0 3px 0 #000, 0 0 18px rgba(0, 0, 0, 0.9); }
+
+    /* ---------- qahramon (Alex dizayni; bu serialda ismi — Oybek) ---------- */
+    .fig { position: absolute; width: 460px; height: 620px; transform-origin: 50% 100%; --skin: #f2c48d; --shirt: #2f6df6; --sleeve: #2f6df6; --hand: #f2c48d; --pants: #15151d; --shoe: #ffffff; --sole: #c9d3e6; }
+    .fig > div { position: absolute; }
+    .fig .head { left: 150px; top: 0; width: 160px; height: 140px; background: var(--skin); border-radius: 24px; box-shadow: inset -14px -12px 0 rgba(0, 0, 0, 0.15); z-index: 4; transform-origin: 50% 100%; }
+    .fig .torso { left: 110px; top: 140px; width: 240px; height: 240px; background: var(--shirt); border-radius: 10px; box-shadow: inset -18px -14px 0 rgba(0, 0, 0, 0.2); z-index: 2; transform-origin: 50% 100%; }
+    .fig .arm { top: 140px; width: 108px; height: 250px; background: var(--sleeve); border-radius: 10px; transform-origin: 50% 10%; box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.18); z-index: 3; }
+    .fig .arm.l { left: 0; }
+    .fig .arm.r { left: 352px; }
+    .fig .arm i { position: absolute; left: 0; bottom: 0; width: 100%; height: 66px; background: var(--hand); border-radius: 8px; box-shadow: inset -8px -8px 0 rgba(0, 0, 0, 0.15); }
+    .fig .leg { top: 380px; width: 118px; height: 240px; background: var(--pants); border-radius: 8px; transform-origin: 50% 4%; box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.2); z-index: 1; }
+    .fig .leg.l { left: 112px; }
+    .fig .leg.r { left: 230px; }
+    .fig .leg i { position: absolute; left: -8px; bottom: -4px; width: 134px; height: 62px; background: var(--shoe); border-radius: 12px 12px 8px 8px; box-shadow: inset 0 -14px 0 var(--sole), inset -10px 0 0 rgba(0, 0, 0, 0.12); }
+    .fig .head::before, .fig .torso::before, .fig .arm::before, .fig .leg::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, 0.14)); pointer-events: none; }
+    .fig .shadow { left: 20px; top: 590px; width: 420px; height: 60px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 70%); z-index: 0; }
+    .eye { position: absolute; top: 46px; width: 20px; height: 30px; background: #111; border-radius: 10px; }
+    .eye.l { left: 40px; }
+    .eye.r { left: 100px; }
+    .mouth { position: absolute; left: 52px; top: 92px; width: 56px; height: 14px; border-bottom: 7px solid #111; border-radius: 0 0 30px 30px; }
+    .mouth.o { left: 62px; top: 88px; width: 36px; height: 40px; border: 7px solid #111; border-radius: 50%; background: #3a0d12; opacity: 0; }
+    .spike { position: absolute; background: #0a0a0f; clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+    .fig .hair { position: absolute; left: -8px; top: -24px; width: 176px; height: 58px; border-radius: 14px 14px 6px 6px; background: #0a0a0f; box-shadow: inset -12px -8px 0 rgba(255, 255, 255, 0.06); }
+    .fig .hood { left: 90px; top: 118px; width: 280px; height: 76px; border-radius: 38px; background: #2459d0; box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.22); z-index: 3; }
+    .fig .pocket { left: 150px; top: 290px; width: 160px; height: 70px; border-radius: 10px; background: #2459d0; z-index: 3; box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.2); }
+    .fig .string { width: 8px; height: 56px; background: #fff; border-radius: 4px; z-index: 3; top: 188px; }
+    .fig .torch { left: 372px; top: 360px; width: 40px; height: 110px; background: #444b5c; border-radius: 8px; z-index: 5; opacity: 0; box-shadow: inset -6px 0 0 rgba(0, 0, 0, 0.3); }
+    .fig .torch::before { content: ""; position: absolute; left: -8px; top: -14px; width: 56px; height: 28px; background: #ffe9a8; border-radius: 8px; }
+    .cone { position: absolute; left: 392px; top: 342px; width: 720px; height: 420px; opacity: 0; z-index: 6; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(255, 240, 190, 0.85), rgba(255, 240, 190, 0.28) 55%, rgba(255, 240, 190, 0)); clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%); }
+
+    /* ---------- umumiy ---------- */
+    .bl { position: absolute; }
+    .emb { position: absolute; width: 200px; height: 200px; transform-origin: 0 0; --ec: #6b4506; }
+    .emb i { position: absolute; background: var(--ec); }
+    .sky { position: absolute; left: -200px; top: -400px; width: 1480px; height: 2000px; background: linear-gradient(#1c0306 0%, #5a0f10 38%, #d8431f 72%, #ff8a3d 82%, #ff7a30 100%); }
+    .sun { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, #fff0b0 0 22%, #ffb060 40%, rgba(255, 90, 40, 0.5) 62%, rgba(255, 60, 30, 0) 72%); }
+    .gnd { position: absolute; left: -300px; width: 1680px; }
+
+    /* ---------- H: ilgak (yon ko'rinish) ---------- */
+    #wallH { left: 0; top: -300px; width: 455px; height: 1750px; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 4px, rgba(0, 0, 0, 0) 4px 120px), linear-gradient(90deg, #262c3a, #1b202c); box-shadow: 8px 0 30px rgba(0, 0, 0, 0.6); }
+    #tunH { left: 0; top: 940px; width: 455px; height: 510px; background: linear-gradient(90deg, #04060b, #0b101a 60%, #121926); box-shadow: inset 0 14px 30px rgba(0, 0, 0, 0.8); }
+    #gndH { left: -300px; top: 1450px; width: 1680px; height: 900px; background: linear-gradient(#2a1c24, #120c12 40%, #0a070b); }
+    #gndH2 { left: 0; top: 1450px; width: 455px; height: 900px; background: linear-gradient(#303a50, #151a28 40%, #0b0e17); }
+    #gclipH { left: 395px; top: 940px; width: 60px; height: 510px; overflow: hidden; z-index: 3; }
+    #gateH { left: 0; top: 0; width: 60px; height: 510px; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 6px, rgba(0, 0, 0, 0) 6px 60px), linear-gradient(90deg, #8a96ad, #47536b 55%, #262d3f); }
+    #gateH i { position: absolute; left: 0; bottom: 0; width: 100%; height: 64px; background: repeating-linear-gradient(-45deg, #ffd23f 0 16px, #14161d 16px 32px); box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.25); }
+    #hsgH { left: 375px; top: 896px; width: 100px; height: 50px; background: linear-gradient(#3a4358, #1b2130); border-radius: 6px; z-index: 4; }
+    .spark { position: absolute; width: 10px; height: 10px; background: #ffd23f; box-shadow: 0 0 12px #ff9a1f; border-radius: 2px; opacity: 0; z-index: 6; }
+
+    /* ---------- S: ko'cha ---------- */
+    .car { position: absolute; top: 1520px; width: 420px; height: 200px; }
+    .car > div { position: absolute; }
+    .cbody { left: 0; top: 76px; width: 420px; height: 82px; border-radius: 18px; box-shadow: inset -14px -12px 0 rgba(0, 0, 0, 0.22), inset 0 10px 0 rgba(255, 255, 255, 0.22); }
+    .ccab { left: 70px; top: 18px; width: 280px; height: 72px; border-radius: 26px 26px 0 0; box-shadow: inset -12px -8px 0 rgba(0, 0, 0, 0.2), inset 0 8px 0 rgba(255, 255, 255, 0.2); }
+    .cwin { left: 16px; top: 12px; width: 114px; height: 46px; background: #1d2536; border-radius: 10px 10px 0 0; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.12); }
+    .cwh { top: 118px; width: 78px; height: 78px; border-radius: 50%; background: #0b0b10; border: 14px solid #50566a; }
+    .chz { top: 92px; width: 24px; height: 30px; background: #ffa11f; border-radius: 6px; box-shadow: 0 0 22px 8px rgba(255, 150, 20, 0.7); }
+    .cshd { left: 6px; top: 176px; width: 408px; height: 30px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0) 70%); }
+    .lamp2 { position: absolute; width: 18px; background: linear-gradient(90deg, #4a4256, #231e2c); }
+    .paper { position: absolute; width: 46px; height: 32px; background: #f1ecdf; border-radius: 3px; opacity: 0.85; box-shadow: inset -6px -4px 0 rgba(0, 0, 0, 0.12); }
+
+    /* ---------- K: kalit ---------- */
+    #stK { background: radial-gradient(ellipse at 50% 38%, #4a0b10, #14030a 70%, #07010a); }
+    #kz { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 760px; }
+    #kg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 760px; filter: drop-shadow(0 0 40px rgba(255, 200, 60, 0.55)); }
+    #kg > div { position: absolute; }
+    .gold { background: linear-gradient(90deg, #c58a12, #ffe27a 42%, #a8730a); }
+
+    /* ---------- B: bank ---------- */
+    #bankB { left: 160px; top: 760px; width: 760px; height: 690px; background: linear-gradient(90deg, #cfc4ae, #efe6d2 40%, #a79c86); box-shadow: inset -20px 0 0 rgba(0, 0, 0, 0.18); }
+    .col { position: absolute; width: 74px; background: linear-gradient(90deg, #a79c86, #f6efdd 45%, #8d8370); box-shadow: 8px 0 14px rgba(0, 0, 0, 0.3); }
+    #pedB { left: 130px; top: 540px; width: 820px; height: 230px; background: linear-gradient(#efe6d2, #bdb29b); clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+    #doorB { left: 450px; top: 1130px; width: 180px; height: 240px; background: linear-gradient(#3a2810, #140c05); box-shadow: inset 0 0 0 8px #6b4a14, 0 0 40px rgba(255, 200, 80, 0.4); }
+    #embB { left: 440px; top: 640px; }
+    .stp { position: absolute; background: linear-gradient(#cfc4ae, #8d8370); }
+
+    /* ---------- L: lobbi ---------- */
+    #wallL { left: -100px; top: -300px; width: 1280px; height: 1750px; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0 4px, rgba(0, 0, 0, 0) 4px 160px), linear-gradient(#3a2a2f, #241a22); }
+    #floorL { left: -100px; top: 1450px; width: 1280px; height: 900px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 90px, rgba(0, 0, 0, 0) 90px 180px), linear-gradient(#5a4a52, #1d151c); }
+    .pil { position: absolute; top: 0; width: 120px; height: 1450px; background: linear-gradient(90deg, #2a1f26, #6a5560 45%, #241a21); }
+    .cntr { position: absolute; top: 1190px; width: 460px; height: 260px; background: linear-gradient(#6b5640, #3a2c20); box-shadow: inset 0 10px 0 #d9b97a; }
+    .cglass { position: absolute; top: 880px; width: 460px; height: 310px; background: linear-gradient(rgba(150, 190, 220, 0.16), rgba(150, 190, 220, 0.04)); box-shadow: inset 0 0 0 5px rgba(220, 230, 240, 0.25); }
+    #liftD { top: 1100px; width: 280px; height: 350px; background: linear-gradient(90deg, #b9a15a, #f3e3a0 50%, #8f7a3a); box-shadow: 0 0 0 10px #4a3a1a; }
+
+    /* ---------- E: lift ---------- */
+    #shaftE { left: -100px; top: -300px; width: 1280px; height: 2400px; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.14) 0 6px, rgba(0, 0, 0, 0) 6px 90px), #04060c; }
+    #carE { left: 140px; top: 760px; width: 800px; height: 690px; background: linear-gradient(90deg, #6e7790, #aab3c8 40%, #566078); box-shadow: 0 0 0 14px #1b2030, 0 0 80px rgba(0, 0, 0, 0.8); overflow: hidden; }
+    #dispE { left: 300px; top: 70px; width: 200px; height: 130px; background: #05090f; border-radius: 12px; box-shadow: 0 0 0 8px #232a3c, 0 0 30px rgba(255, 70, 70, 0.4); color: #ff4d4d; font-size: 100px; line-height: 130px; text-align: center; }
+    #doorEL, #doorER { top: 0; width: 100px; height: 690px; background: linear-gradient(90deg, #8f98ad, #c8d0e0 50%, #6e7790); }
+
+    /* ---------- V/O: seyf xonasi ---------- */
+    .vroom { left: -100px; top: -300px; width: 1280px; height: 1750px; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0 4px, rgba(0, 0, 0, 0) 4px 140px), linear-gradient(#0f1626, #1b2540); }
+    .vfloor { left: -100px; top: 1450px; width: 1280px; height: 900px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 60px, rgba(0, 0, 0, 0) 60px 120px), linear-gradient(#2a3350, #0a0e19); }
+    .vcirc { position: absolute; border-radius: 50%; }
+    .bolt { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #d9deea, #5a647c); box-shadow: 0 6px 8px rgba(0, 0, 0, 0.5); }
+    .spoke { position: absolute; width: 330px; height: 26px; border-radius: 13px; background: linear-gradient(#e7ecf7, #6a7590); box-shadow: 0 6px 8px rgba(0, 0, 0, 0.5); }
+
+    /* ---------- X: qulf ---------- */
+    #stX { background: radial-gradient(ellipse at 50% 45%, #1a2236, #07090f 75%); }
+    #plate { left: 320px; top: 750px; width: 440px; height: 450px; border-radius: 36px; background: linear-gradient(135deg, #9aa5bd, #4b5670 55%, #2a3145); box-shadow: 0 0 0 10px #1a2030, 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 0 0 6px rgba(255, 255, 255, 0.15); }
+    .scr2 { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e7ecf7, #566078); }
+    #cyl { left: 497px; top: 930px; width: 86px; height: 190px; transform-origin: 43px 43px; }
+    #kh { position: absolute; left: 0; top: 0; width: 86px; height: 86px; border-radius: 50%; background: #05060a; border: 8px solid #ffd23f; box-shadow: 0 0 24px rgba(255, 200, 60, 0.7); }
+    #ks { position: absolute; left: 26px; top: 70px; width: 34px; height: 110px; background: #05060a; border-radius: 6px; }
+    #kx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 975px; }
+    #kx > div { position: absolute; }
+
+    /* ---------- O: ochilish ---------- */
+    #stO { background: #000; }
+    #bloom { left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(circle at 730px 1100px, rgba(255, 255, 255, 1), rgba(255, 244, 200, 0.9) 35%, rgba(255, 220, 140, 0.5) 70%, rgba(255, 200, 100, 0.25)); opacity: 0; z-index: 20; }
+    #rays { left: -470px; top: -100px; width: 2400px; height: 2400px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255, 246, 200, 0.85) 0 5deg, rgba(255, 246, 200, 0) 5deg 15deg); -webkit-mask-image: radial-gradient(circle, #000 0, rgba(0, 0, 0, 0.6) 40%, transparent 70%); mask-image: radial-gradient(circle, #000 0, rgba(0, 0, 0, 0.6) 40%, transparent 70%); opacity: 0; z-index: 19; }
+    #qm { left: 530px; top: 840px; width: 400px; text-align: center; font-size: 380px; line-height: 1; color: #fff; text-shadow: 0 0 40px #ffb347, 0 0 90px #ff8a1f; opacity: 0; z-index: 22; }
+
+    /* ---------- CTA ---------- */
+    #subBtn { left: 90px; top: 900px; width: 900px; height: 210px; border-radius: 34px; background: #ff1f1f; color: #fff; font-size: 60px; white-space: nowrap; text-align: center; line-height: 210px; box-shadow: 0 0 80px rgba(255, 30, 30, 0.6), inset 0 -12px 0 rgba(0, 0, 0, 0.25); opacity: 0; }
+    #bell { left: 890px; top: 790px; width: 100px; height: 100px; opacity: 0; transform-origin: 50% 0; }
+    #bell i { position: absolute; left: 14px; top: 12px; width: 72px; height: 64px; background: #ffd23f; border-radius: 36px 36px 8px 8px; }
+    #bell b { position: absolute; left: 38px; top: 72px; width: 24px; height: 18px; background: #ffd23f; border-radius: 0 0 12px 12px; }
+    #cursor { left: 760px; top: 1300px; width: 70px; height: 90px; background: #fff; clip-path: polygon(0 0, 0 100%, 28% 76%, 48% 100%, 64% 92%, 46% 68%, 82% 68%); filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.5)); opacity: 0; z-index: 5; }
+    #next { left: 0; top: 1330px; width: 1080px; text-align: center; color: #fff; font-size: 52px; line-height: 1.25; opacity: 0; }
+    #next em { color: #ff4d4d; font-style: normal; }
+
+    /* ---------- ustki qatlamlar ---------- */
+    #vig { left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.7) 100%); z-index: 20; }
+    #dip { left: 0; top: 0; width: 1080px; height: 1920px; background: #000; opacity: 0; z-index: 30; }
+    #flashW { left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; z-index: 32; }
+    #flashR { left: 0; top: 0; width: 1080px; height: 1920px; background: #ff1e1e; opacity: 0; z-index: 31; mix-blend-mode: screen; }
+  </style>
+
+
+  <div id="root" data-composition-id="scene" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="shake" data-layout-ignore>
+      <!-- H: ilgak (yon ko'rinish) -->
+      <div id="stH" class="stage" data-layout-ignore>
+        <div id="camH" class="cam">
+          <div class="sky"></div>
+          <div class="sun" style="left:620px;top:830px"></div>
+          <div id="skylH" class="abs" style="left:0;top:0;width:1080px;height:1450px"></div>
+          <div id="gndH" class="abs"></div>
+          <div id="wallH" class="abs"></div>
+          <div id="tunH" class="abs"></div>
+          <div id="gndH2" class="abs"></div>
+          <div id="hsgH" class="abs"></div>
+          <div id="gclipH" class="abs"><div id="gateH"><i></i></div></div>
+          <div id="sparksH" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+          <div id="heroH" class="fig" style="left:0;top:830px;z-index:5"></div>
+        </div>
+      </div>
+
+      <!-- S: bo'm-bo'sh ko'cha -->
+      <div id="stS" class="stage" data-layout-ignore>
+        <div id="camS" class="cam">
+          <div class="sky"></div>
+          <div class="sun" style="left:560px;top:790px"></div>
+          <div id="farS" class="abs" style="left:0;top:0;width:3000px;height:1920px"></div>
+          <div id="midS" class="abs" style="left:0;top:0;width:4800px;height:1920px"></div>
+          <div class="gnd abs" style="top:1380px;height:70px;background:linear-gradient(#52424c,#3a2e38)"></div>
+          <div class="gnd abs" style="top:1450px;height:900px;background:linear-gradient(#241a22,#120c13 50%,#0a070b)"></div>
+          <div id="heroS" class="fig" style="left:70px;top:830px"></div>
+          <div id="nearS" class="abs" style="left:0;top:0;width:6800px;height:1920px"></div>
+          <div id="papers" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+        </div>
+        <div id="redS" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 50%,rgba(255,40,30,0),rgba(120,0,10,.35));z-index:9"></div>
+      </div>
+
+      <!-- K: kalit -->
+      <div id="stK" class="stage" data-layout-ignore>
+        <div id="kz">
+          <div id="kg">
+            <div id="khead" style="left:375px;top:595px;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b8,#ffd23f 40%,#c58a12 80%,#8a5a06);box-shadow:inset 0 0 0 14px rgba(120,76,6,.55)"></div>
+            <div style="left:420px;top:640px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f2c04a,#c58a12 70%,#a8730a);box-shadow:inset 0 0 0 8px rgba(255,255,255,.18),inset -10px -10px 0 rgba(0,0,0,.18)"></div>
+            <div id="embK" class="emb" style="left:440px;top:665px"></div>
+            <div style="left:375px;top:595px;width:330px;height:330px;border-radius:50%;overflow:hidden"><div id="kshine" style="position:absolute;left:-200px;top:-100px;width:90px;height:560px;transform:rotate(25deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0))"></div></div>
+            <div class="gold" style="left:505px;top:925px;width:70px;height:560px;border-radius:14px"></div>
+            <div class="gold" style="left:575px;top:1340px;width:92px;height:60px;border-radius:8px"></div>
+            <div class="gold" style="left:575px;top:1430px;width:62px;height:50px;border-radius:8px"></div>
+            <div style="left:470px;top:1250px;width:140px;height:160px;border-radius:18px;background:#f2c48d;box-shadow:inset -14px -12px 0 rgba(0,0,0,.15)"></div>
+            <div style="left:446px;top:1286px;width:46px;height:90px;border-radius:14px;background:#f2c48d;box-shadow:inset -8px -8px 0 rgba(0,0,0,.15)"></div>
+            <div style="left:430px;top:1390px;width:220px;height:600px;border-radius:14px;background:#2f6df6;box-shadow:inset -18px -14px 0 rgba(0,0,0,.2)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B: bank (tashqi) -->
+      <div id="stB" class="stage" data-layout-ignore>
+        <div id="camB" class="cam">
+          <div class="sky"></div>
+          <div class="sun" style="left:60px;top:760px"></div>
+          <div id="skylB" class="abs" style="left:0;top:0;width:1080px;height:1450px"></div>
+          <div class="gnd abs" style="top:1450px;height:900px;background:linear-gradient(#2a1c24,#120c12 40%,#0a070b)"></div>
+          <div id="stepsB" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+          <div id="pedB" class="abs"></div>
+          <div id="embB" class="abs emb"></div>
+          <div id="bankB" class="abs"></div>
+          <div id="colsB" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+          <div id="doorB" class="abs"></div>
+          <div id="heroB" class="fig" style="left:0;top:830px;z-index:8"></div>
+        </div>
+      </div>
+
+      <!-- L: lobbi -->
+      <div id="stL" class="stage" data-layout-ignore>
+        <div id="wallL" class="abs"></div>
+        <div id="lobMid" class="abs" style="left:0;top:0;width:4400px;height:1920px"></div>
+        <div id="floorL" class="abs"></div>
+        <div id="heroL" class="fig" style="left:70px;top:830px;z-index:3"></div>
+        <div id="lobNear" class="abs" style="left:0;top:0;width:5200px;height:1920px;z-index:2"></div>
+        <div id="sirL" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 45%,rgba(255,20,40,.1),rgba(255,0,30,.5));opacity:0;z-index:6"></div>
+      </div>
+
+      <!-- E: lift -->
+      <div id="stE" class="stage" data-layout-ignore style="background:#05070d">
+        <div id="camE" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+          <div id="shaftE" class="abs"></div>
+          <div id="carE" class="abs">
+            <div id="dispE" class="abs"><span id="flE">-1</span></div>
+            <div class="abs" style="left:0;top:0;width:800px;height:46px;background:#e9f4ff;box-shadow:0 0 50px 14px rgba(200,230,255,.55)"></div>
+            <div class="abs" style="left:700px;top:0;width:100px;height:690px;background:#0a0e18"></div>
+            <div id="outE" class="abs" style="left:700px;top:0;width:100px;height:690px;background:linear-gradient(90deg,#1d4a38,#7dffc0);opacity:0"></div>
+            <div id="doorEL" class="abs" style="left:700px"></div>
+            <div id="doorER" class="abs" style="left:700px;width:100px;opacity:0"></div>
+            <div id="heroE" class="fig" style="left:90px;top:70px;z-index:3"></div>
+          </div>
+        </div>
+        <div id="sirE" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 45%,rgba(255,20,40,.08),rgba(255,0,30,.4));opacity:0;z-index:6"></div>
+      </div>
+
+      <!-- V: seyf xonasi -->
+      <div id="stV" class="stage" data-layout-ignore>
+        <div id="camV" class="cam">
+          <div id="roomV" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+          <div id="heroV" class="fig" style="left:70px;top:830px;z-index:5"></div>
+        </div>
+      </div>
+
+      <!-- X: qulf -->
+      <div id="stX" class="stage" data-layout-ignore>
+        <div id="camX" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+          <div id="bgX" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+          <div id="plate" class="abs"></div>
+          <div id="cyl" class="abs"><div id="kh"></div><div id="ks"></div></div>
+          <div id="kx">
+            <div id="kxs" class="gold" style="left:150px;top:957px;width:392px;height:36px;border-radius:8px"></div>
+            <div class="gold" style="left:440px;top:990px;width:38px;height:44px;border-radius:6px"></div>
+            <div class="gold" style="left:492px;top:990px;width:24px;height:30px;border-radius:6px"></div>
+            <div style="left:25px;top:890px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b8,#ffd23f 40%,#c58a12 80%,#8a5a06);box-shadow:inset 0 0 0 9px rgba(120,76,6,.55)"></div>
+            <div id="embX" class="emb" style="left:60px;top:925px"></div>
+            <div style="left:-280px;top:930px;width:300px;height:110px;border-radius:12px;background:#2f6df6;box-shadow:inset -14px -12px 0 rgba(0,0,0,.2)"></div>
+            <div style="left:10px;top:925px;width:130px;height:120px;border-radius:16px;background:#f2c48d;box-shadow:inset -12px -10px 0 rgba(0,0,0,.15)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- O: seyf ochilishi -->
+      <div id="stO" class="stage" data-layout-ignore>
+        <div id="camO" class="cam">
+          <div id="roomO" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+          <div id="holeO" class="vcirc abs" style="left:390px;top:760px;width:680px;height:680px;background:#030408"></div>
+          <div id="litO" class="vcirc abs" style="left:390px;top:760px;width:680px;height:680px;background:radial-gradient(circle,#fff,#fff4c0 45%,#ffd88a);opacity:0"></div>
+          <div id="doorO" class="vcirc abs" style="left:390px;top:760px;width:680px;height:680px;transform-origin:0 50%"></div>
+          <div id="rays" class="abs"></div>
+          <div id="heroO" class="fig" style="left:70px;top:830px;z-index:25"></div>
+          <div id="bloom" class="abs"></div>
+          <div id="qm" class="abs">?</div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div id="stCTA" class="stage" data-layout-ignore style="background:#05060c">
+        <div id="next" class="abs">13-УЙ СИРИ · <em>5-ҚИСМ</em><br>ЭРТАГА!</div>
+        <div id="subBtn" class="abs">ОБУНА БЎЛИНГ</div>
+        <div id="bell" class="abs"><i></i><b></b></div>
+        <div id="cursor" class="abs"></div>
+      </div>
+    </div>
+
+    <div id="badge" class="abs">13-УЙ СИРИ | 4-КУН</div>
+    <div id="caps"></div>
+    <div id="vig" class="abs"></div>
+    <div id="flashR" class="abs"></div>
+    <div id="dip" class="abs"></div>
+    <div id="flashW" class="abs"></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      let seed = 20261220;
+      const rnd = () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const $ = (s) => document.querySelector(s);
+      const mk = (parent, cls, css, html) => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; if (html) d.innerHTML = html; parent.appendChild(d); return d; };
+      const CAPS = __CAPS__;
+
+      // ---- qahramon (Ойбек = Alex dizayni, o'zgarmaydi) ----
+      const heroHTML = `
+        <div class="shadow"></div>
+        <div class="leg l" data-p="ll"><i></i></div><div class="leg r" data-p="lr"><i></i></div>
+        <div class="arm l" data-p="al"><i></i></div><div class="arm r" data-p="ar"><i></i></div>
+        <div class="torso" data-p="to"></div>
+        <div class="hood"></div><div class="pocket"></div><div class="string" style="left:204px"></div><div class="string" style="left:246px"></div>
+        <div class="torch" data-p="tc"></div><div class="cone" data-p="cn"></div>
+        <div class="head" data-p="head">
+          <div class="hair"></div>
+          <div class="spike" style="left:-6px;top:-58px;width:40px;height:42px"></div><div class="spike" style="left:34px;top:-76px;width:44px;height:60px"></div>
+          <div class="spike" style="left:80px;top:-84px;width:44px;height:68px"></div><div class="spike" style="left:122px;top:-70px;width:42px;height:56px"></div>
+          <div class="spike" style="left:150px;top:-48px;width:30px;height:36px"></div>
+          <div class="eye l" data-p="el"></div><div class="eye r" data-p="er"></div>
+          <div class="mouth" data-p="m1"></div><div class="mouth o" data-p="mo"></div>
+        </div>`;
+      const part = (id, p) => document.querySelector("#" + id + ' [data-p="' + p + '"]');
+      const parts = (id) => ({ head: part(id, "head"), al: part(id, "al"), ar: part(id, "ar"), ll: part(id, "ll"), lr: part(id, "lr"), el: part(id, "el"), er: part(id, "er"), m1: part(id, "m1"), mo: part(id, "mo"), tc: part(id, "tc"), cn: part(id, "cn"), to: part(id, "to") });
+      const IDS = ["H", "S", "B", "L", "E", "V", "O"];
+      IDS.forEach((k) => { $("#hero" + k).innerHTML = heroHTML; });
+      const P = {};
+      IDS.forEach((k) => { P[k] = parts("hero" + k); });
+      const scared = (H, t) => { tl.to(H.mo, { opacity: 1, duration: 0.05 }, t); tl.to(H.m1, { opacity: 0, duration: 0.05 }, t); tl.to([H.el, H.er], { scaleY: 1.4, scaleX: 1.2, duration: 0.15 }, t); };
+      const calm = (H, t) => { tl.to(H.mo, { opacity: 0, duration: 0.1 }, t); tl.to(H.m1, { opacity: 1, duration: 0.1 }, t); tl.to([H.el, H.er], { scaleY: 1, scaleX: 1, duration: 0.2 }, t); };
+      const gaze = (H, x, y, t, d) => tl.to([H.el, H.er], { x: x, y: y, duration: d || 0.2 }, t);
+      // yugurish: oyoqlar (n toq) va qo'llar
+      const run = (H, t0, n, dur, amp) => {
+        tl.fromTo(H.ll, { rotation: 0 }, { rotation: amp, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+        tl.fromTo(H.lr, { rotation: 0 }, { rotation: -amp, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+        tl.fromTo(H.al, { rotation: 0 }, { rotation: -amp * 1.3, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+        tl.fromTo(H.ar, { rotation: 0 }, { rotation: amp * 1.3, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+      };
+      const shake = (t, amp, n) => { tl.fromTo("#shake", { x: 0, y: 0 }, { x: amp, y: -amp * 0.6, duration: 0.045, yoyo: true, repeat: n * 2 - 1, ease: "none", immediateRender: false }, t); tl.set("#shake", { x: 0, y: 0 }, t + n * 0.09); };
+      const cam = (id, t, cx, cy, s, d, ease) => tl.to(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s, duration: d, ease: ease || "power2.inOut" }, t);
+      const camSet = (id, t, cx, cy, s) => tl.set(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s }, t);
+      const cut = (t, toShow, toHide, back) => {
+        tl.set("#dip", { opacity: 1 }, t - 0.05);
+        tl.set(toHide, { opacity: 0 }, t);
+        tl.set(toShow, { opacity: 1 }, t);
+        tl.to("#dip", { opacity: 0, duration: back || 0.2 }, t + 0.02);
+      };
+      const emblem = (el, scale, color) => {
+        el.style.transform = "scale(" + scale + ")";
+        el.style.setProperty("--ec", color);
+        el.innerHTML = '<i style="left:18px;top:14px;width:164px;height:58px;clip-path:polygon(50% 0,0 100%,100% 100%)"></i><i style="left:18px;top:78px;width:164px;height:14px"></i><i style="left:34px;top:98px;width:30px;height:72px"></i><i style="left:85px;top:98px;width:30px;height:72px"></i><i style="left:136px;top:98px;width:30px;height:72px"></i><i style="left:18px;top:176px;width:164px;height:16px"></i>';
+      };
+
+      // ---- subtitrlar (har bir gap ekranda) ----
+      const capsEl = $("#caps");
+      CAPS.forEach((c) => {
+        const e = mk(capsEl, "cap", "", c[2]);
+        tl.set(e, { opacity: 0 }, 0);
+        tl.fromTo(e, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out", immediateRender: false }, c[0]);
+        tl.to(e, { opacity: 0, duration: 0.08 }, c[1] - 0.04);
+      });
+
+      // ================= dunyo yasash =================
+      // shahar siluetlari (ilgak va bank uchun, statik)
+      const skyline = (el, x0, x1, base) => { let x = x0; while (x < x1) { const w = 90 + Math.floor(rnd() * 130), h = 160 + Math.floor(rnd() * 420); mk(el, "bl", `left:${x}px;top:${base - h}px;width:${w}px;height:${h}px;background:linear-gradient(#4a1216,#2b0a10)`); x += w + Math.floor(rnd() * 16); } };
+      skyline($("#skylH"), 470, 1100, 1450);
+      skyline($("#skylB"), -20, 1100, 1450);
+
+      // ko'cha: uzoq qatlam
+      const farS = $("#farS");
+      (() => { let x = 0; while (x < 3000) { const w = 110 + Math.floor(rnd() * 140), h = 240 + Math.floor(rnd() * 380); mk(farS, "bl", `left:${x}px;top:${1390 - h}px;width:${w}px;height:${h}px;background:linear-gradient(#4a1216,#2b0a10)`); x += w + Math.floor(rnd() * 20); } })();
+      // o'rta qatlam
+      const midS = $("#midS");
+      (() => {
+        const cols = ["#1d1219", "#221421", "#18121c", "#271620"];
+        let x = 0;
+        while (x < 4800) {
+          const w = 220 + Math.floor(rnd() * 170), h = 520 + Math.floor(rnd() * 520);
+          const b = mk(midS, "bl", `left:${x}px;top:${1445 - h}px;width:${w}px;height:${h}px;background:${cols[Math.floor(rnd() * 4)]};box-shadow:inset -16px 0 0 rgba(0,0,0,.25)`);
+          mk(b, "bl", "left:18px;top:24px;right:18px;bottom:60px;background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 34px,rgba(8,5,12,.92) 34px 62px),repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 24px,rgba(8,5,12,.92) 24px 46px)");
+          for (let k = 0; k < 5; k++) mk(b, "bl", `left:${24 + Math.floor(rnd() * Math.floor((w - 60) / 46)) * 46}px;top:${30 + Math.floor(rnd() * Math.floor((h - 120) / 62)) * 62}px;width:22px;height:34px;background:#ffb347;opacity:.45`);
+          mk(b, "bl", `left:0;bottom:0;width:${w}px;height:70px;background:#0d0810`);
+          x += w + 14;
+        }
+        const bb = mk(midS, "bl", "left:2300px;top:640px;width:760px;height:230px;background:#150a10;box-shadow:0 0 0 10px #2a1a22,0 0 60px rgba(255,60,40,.5);color:#ff5a3a;font-size:110px;line-height:230px;text-align:center;letter-spacing:4px;text-shadow:0 0 30px rgba(255,60,40,.8)", "BROOKHAVEN");
+        mk(midS, "bl", "left:2420px;top:870px;width:26px;height:580px;background:#241a22");
+        mk(midS, "bl", "left:2900px;top:870px;width:26px;height:580px;background:#241a22");
+      })();
+      // yaqin qatlam: chiroqlar, svetoforlar, mashinalar, chiziqlar
+      const nearS = $("#nearS");
+      for (let x = 0; x < 6700; x += 160) mk(nearS, "bl", `left:${x}px;top:1396px;width:60px;height:10px;background:rgba(0,0,0,.28)`);
+      for (let x = 0; x < 6700; x += 300) mk(nearS, "bl", `left:${x}px;top:1800px;width:130px;height:14px;background:#d9c46a;opacity:.55`);
+      for (let i = 0; i < 9; i++) {
+        const x = 260 + i * 740;
+        mk(nearS, "lamp2", `left:${x}px;top:900px;height:550px`);
+        mk(nearS, "bl", `left:${x - 10}px;top:884px;width:100px;height:20px;background:#2c2634;border-radius:6px`);
+        const gl = mk(nearS, "bl", `left:${x - 18}px;top:900px;width:120px;height:300px;background:linear-gradient(rgba(255,210,150,.5),rgba(255,210,150,0));clip-path:polygon(24% 0,76% 0,100% 100%,0 100%)`);
+        tl.fromTo(gl, { opacity: 0.35 }, { opacity: 0.9, duration: 0.12 + rnd() * 0.3, yoyo: true, repeat: 140, ease: "none", immediateRender: false }, rnd() * 2);
+      }
+      [1500, 4100].forEach((x) => {
+        mk(nearS, "lamp2", `left:${x}px;top:800px;height:650px`);
+        mk(nearS, "bl", `left:${x - 26}px;top:700px;width:70px;height:200px;background:#17131c;border-radius:12px;box-shadow:0 0 0 5px #2c2634`);
+        mk(nearS, "bl", `left:${x - 6}px;top:716px;width:30px;height:30px;border-radius:50%;background:#ff2b2b;box-shadow:0 0 30px 10px rgba(255,40,40,.8)`);
+        mk(nearS, "bl", `left:${x - 6}px;top:756px;width:30px;height:30px;border-radius:50%;background:#3a3010`);
+        mk(nearS, "bl", `left:${x - 6}px;top:796px;width:30px;height:30px;border-radius:50%;background:#0e2a14`);
+      });
+      // skameyka va tashlab ketilgan sumka (odamlar yo'q)
+      mk(nearS, "bl", "left:2150px;top:1360px;width:200px;height:20px;background:#6b4a2a");
+      mk(nearS, "bl", "left:2160px;top:1380px;width:14px;height:70px;background:#3a2a1a");
+      mk(nearS, "bl", "left:2326px;top:1380px;width:14px;height:70px;background:#3a2a1a");
+      mk(nearS, "bl", "left:3330px;top:1400px;width:80px;height:50px;background:#c63b3b;border-radius:10px;box-shadow:inset -8px -8px 0 rgba(0,0,0,.25)");
+      const carCols = ["#d6a21e", "#2f6df6", "#c63b3b", "#e8e8ee", "#3b8f5c", "#6a3fb5", "#e8742a"];
+      [760, 1680, 2480, 3360, 4180, 4960, 5760].forEach((x, i) => {
+        const c = mk(nearS, "car", `left:${x}px`, '<div class="cshd"></div><div class="cwh" style="left:56px"></div><div class="cwh" style="left:286px"></div><div class="cbody" style="background:' + carCols[i] + '"></div><div class="ccab" style="background:' + carCols[i] + '"><div class="cwin"></div><div class="cwin" style="left:150px"></div></div><div class="chz" style="left:-8px"></div><div class="chz" style="left:404px"></div>');
+      });
+      tl.fromTo(".chz", { opacity: 0.1 }, { opacity: 1, duration: 0.42, yoyo: true, repeat: 123, ease: "none", immediateRender: false }, 0);
+      // qog'ozlar (shamol)
+      const papers = $("#papers");
+      for (let k = 0; k < 6; k++) {
+        const p = mk(papers, "paper", `left:0;top:${1200 + Math.floor(rnd() * 200)}px`);
+        const t0 = 5.4 + k * 0.9 + rnd() * 0.5;
+        tl.fromTo(p, { x: 1200, y: 0, rotation: 0 }, { x: -300, y: -120 - Math.floor(rnd() * 160), rotation: 540, duration: 3.6 + rnd(), ease: "none", repeat: 3, immediateRender: false }, t0);
+      }
+
+      // bank binosi
+      const colsB = $("#colsB"), stepsB = $("#stepsB");
+      for (let k = 0; k < 6; k++) mk(colsB, "col", `left:${190 + k * 130}px;top:830px;height:540px`);
+      mk(colsB, "bl", "left:150px;top:770px;width:780px;height:70px;background:linear-gradient(#efe6d2,#b8ad96);box-shadow:0 10px 18px rgba(0,0,0,.4)");
+      for (let k = 0; k < 5; k++) mk(stepsB, "stp", `left:${150 - k * 24}px;top:${1370 + k * 16}px;width:${780 + k * 48}px;height:18px`);
+      emblem($("#embB"), 1.0, "#ffd23f");
+      emblem($("#embK"), 1.0, "#6b4506");
+      emblem($("#embX"), 0.5, "#6b4506");
+      $("#embB").style.left = "440px"; $("#embB").style.top = "615px";
+      $("#embB").style.cssText += ";background:#1c1208;border-radius:50%;box-shadow:0 0 50px rgba(255,200,60,.8)";
+
+      // lobbi
+      const lobMid = $("#lobMid");
+      for (let x = 100; x < 4300; x += 520) { mk(lobMid, "pil", `left:${x}px`); }
+      mk(lobMid, "bl", "left:700px;top:520px;width:1000px;white-space:nowrap;height:90px;color:#ffd23f;font-size:70px;line-height:90px;letter-spacing:8px;text-align:center;text-shadow:0 0 18px rgba(255,200,60,.5)", "BROOKHAVEN BANK");
+      const lobNear = $("#lobNear");
+      [[300, 0], [1200, 0], [2050, 0]].forEach((a) => { mk(lobNear, "cglass", `left:${a[0]}px`); mk(lobNear, "cntr", `left:${a[0]}px`); });
+      mk(lobNear, "bl", "left:2640px;top:1190px;width:12px;height:260px;background:#d9b97a");
+      mk(lobNear, "bl", "left:2900px;top:1190px;width:12px;height:260px;background:#d9b97a");
+      mk(lobNear, "bl", "left:2652px;top:1250px;width:248px;height:10px;background:#c63b3b");
+      const liftDoor = mk(lobNear, "bl", "left:3060px", "");
+      liftDoor.id = "liftD";
+      mk(liftDoor, "bl", "left:134px;top:0;width:12px;height:100%;background:#4a3a1a");
+
+      // seyf xonasi (ikki marta: V va O)
+      const buildRoom = (el) => {
+        mk(el, "vroom bl", "");
+        mk(el, "vfloor bl", "");
+        [150, 700, 1150].forEach((x) => mk(el, "bl", `left:${x}px;top:0;width:300px;height:22px;background:#d8e6ff;box-shadow:0 0 60px 18px rgba(170,200,255,.4)`));
+        mk(el, "vcirc", "left:360px;top:730px;width:740px;height:740px;background:radial-gradient(circle,#10141f,#080b13);box-shadow:0 0 0 14px #2a3145,inset 0 0 40px rgba(0,0,0,.8)");
+        for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2; mk(el, "bolt", `left:${730 + Math.cos(a) * 345 - 17}px;top:${1100 + Math.sin(a) * 345 - 17}px`); }
+      };
+      buildRoom($("#roomV"));
+      buildRoom($("#roomO"));
+      // eshik (V da yopiq, O da ochiladi)
+      const doorHTML = '<div class="vcirc" style="inset:0;background:radial-gradient(circle at 40% 36%,#9aa6bf,#56607a 55%,#323a50);box-shadow:inset 0 0 0 10px rgba(255,255,255,.15),inset 0 0 0 38px rgba(0,0,0,.2),inset 0 0 0 44px rgba(255,255,255,.08)"></div><div class="vcirc" style="left:215px;top:215px;width:250px;height:250px;background:radial-gradient(circle at 40% 36%,#c5cee2,#6a7590);box-shadow:0 8px 14px rgba(0,0,0,.5)"></div><div id="wheelO" class="abs" style="left:0;top:0;width:680px;height:680px"><div class="spoke" style="left:175px;top:327px"></div><div class="spoke" style="left:175px;top:327px;transform:rotate(60deg)"></div><div class="spoke" style="left:175px;top:327px;transform:rotate(120deg)"></div><div class="vcirc" style="left:290px;top:290px;width:100px;height:100px;background:radial-gradient(circle at 40% 36%,#ffe27a,#a8730a)"></div></div><div class="vcirc" style="left:445px;top:455px;width:76px;height:76px;background:radial-gradient(circle,#ffd23f,#8a5a06);box-shadow:0 0 18px rgba(255,200,60,.7)"></div>';
+      $("#doorO").innerHTML = doorHTML;
+      const dv = mk($("#roomV"), "abs", "left:390px;top:760px;width:680px;height:680px", doorHTML.replace('id="wheelO"', 'id="wheelV"'));
+      // E: lift
+      // (statik, koʻrsatkich faqat matn)
+
+      // ================= BOSHLANG'ICH HOLAT =================
+      tl.set(".fig", { scale: 0.75 }, 0);
+      tl.set("#heroH", { scale: 0.66, x: -380 }, 0);
+      tl.set("#heroB", { scale: 0.36, x: -140 }, 0);
+      tl.set(["#heroV", "#heroO"], { scale: 0.5 }, 0);
+      tl.set("#heroE", { scale: 0.7, x: 0 }, 0);
+      tl.set("#heroS", { x: 240 }, 0);
+      tl.set("#heroL", { x: 100 }, 0);
+      tl.set("#kx", { x: -230 }, 0);
+      tl.set("#heroV", { x: -260 }, 0);
+      tl.set("#heroO", { x: 90 }, 0);
+      tl.set(Object.values(P).map((H) => H.mo), { opacity: 0 }, 0);
+      tl.set(Object.values(P).map((H) => H.tc), { opacity: 0 }, 0);
+      tl.set(Object.values(P).map((H) => H.cn), { opacity: 0 }, 0);
+      tl.set(".stage", { opacity: 0 }, 0);
+      tl.set("#stH", { opacity: 1 }, 0);
+      tl.set("#gateH", { y: -510 }, 0);
+      tl.set("#dip", { opacity: 1 }, 0);
+      tl.to("#dip", { opacity: 0, duration: 0.3 }, 0.02);
+
+      // ================= 0.3–5.3: ilgak ostidan sirg'alib chiqish =================
+      tl.to("#gateH", { y: -215, duration: 1.6, ease: "power1.in" }, 0.3);
+      tl.to("#gateH", { y: -190, duration: 0.6, ease: "none" }, 1.9);
+      tl.to("#gateH", { y: 0, duration: 0.2, ease: "power4.in" }, 2.5);
+      tl.fromTo("#heroH", { x: -380 }, { x: -15, duration: 1.55, ease: "none", immediateRender: false }, 0.3);
+      tl.fromTo("#heroH", { y: 0 }, { y: -8, duration: 0.13, yoyo: true, repeat: 10, ease: "sine.inOut", immediateRender: false }, 0.3);
+      run(P.H, 0.3, 5, 0.26, 26);
+      scared(P.H, 0.8);
+      gaze(P.H, 14, 6, 0.8, 0.2);
+      // sho'ng'ish
+      tl.to("#heroH", { rotation: 90, y: -85, duration: 0.3, ease: "power2.in" }, 1.9);
+      tl.to(P.H.head, { rotation: -90, duration: 0.3 }, 1.9);
+      tl.to([P.H.al, P.H.ar], { rotation: 180, duration: 0.3 }, 1.9);
+      tl.set("#heroH .shadow", { opacity: 0 }, 1.95);
+      tl.to("#heroH", { x: 380, duration: 1.05, ease: "power2.out" }, 2.0);
+      // shaq! panjara yopiladi
+      shake(2.7, 18, 6);
+      tl.fromTo("#flashW", { opacity: 0 }, { opacity: 0.4, duration: 0.04, immediateRender: false }, 2.7);
+      tl.to("#flashW", { opacity: 0, duration: 0.3 }, 2.75);
+      const sp = $("#sparksH");
+      for (let k = 0; k < 10; k++) {
+        const e = mk(sp, "spark", `left:${405 + Math.floor(rnd() * 40)}px;top:${1430 + Math.floor(rnd() * 14)}px`);
+        tl.fromTo(e, { opacity: 1, x: 0, y: 0 }, { opacity: 0, x: (rnd() - 0.3) * 260, y: -60 - rnd() * 200, duration: 0.5 + rnd() * 0.3, ease: "power2.out", immediateRender: false }, 2.7);
+      }
+      // o'rnidan turadi
+      tl.to("#heroH", { rotation: 0, y: 0, duration: 0.6, ease: "power2.out" }, 3.3);
+      tl.to(P.H.head, { rotation: 0, duration: 0.6, ease: "power2.out" }, 3.3);
+      tl.to([P.H.al, P.H.ar], { rotation: 0, duration: 0.6, ease: "power2.out" }, 3.3);
+      tl.set("#heroH .shadow", { opacity: 1 }, 3.9);
+      gaze(P.H, -14, 0, 4.0, 0.2);
+      tl.to(P.H.head, { rotation: -5, duration: 0.4 }, 4.0);
+      cam("#camH", 4.2, 590, 1130, 1.4, 1.0, "power2.inOut");
+      gaze(P.H, 14, 2, 4.9, 0.3);
+      tl.to(P.H.head, { rotation: 0, duration: 0.3 }, 4.9);
+
+      // ================= 5.35–19.45: bo'm-bo'sh shahar =================
+      cut(5.35, "#stS", "#stH", 0.25);
+      camSet("#camS", 5.3, 540, 1100, 1.5);
+      scared(P.S, 5.4);
+      tl.to(P.S.head, { rotation: -6, duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut" }, 5.8);
+      gaze(P.S, -14, 0, 6.2, 0.3);
+      gaze(P.S, 14, 0, 7.4, 0.3);
+      cam("#camS", 7.6, 540, 960, 1.0, 1.2, "power2.inOut");
+      gaze(P.S, 0, -6, 8.3, 0.3);
+      // yugurish: qatlamlar chapga suriladi
+      const D = 3000;
+      tl.to("#farS", { x: -D * 0.12, duration: 8.2, ease: "sine.inOut" }, 9.0);
+      tl.to("#midS", { x: -D * 0.5, duration: 8.2, ease: "sine.inOut" }, 9.0);
+      tl.to("#nearS", { x: -D, duration: 8.2, ease: "sine.inOut" }, 9.0);
+      tl.to("#papers", { x: -60, duration: 8.2, ease: "none" }, 9.0);
+      run(P.S, 9.0, 33, 0.24, 30);
+      tl.fromTo("#heroS", { y: 0 }, { y: -10, duration: 0.12, yoyo: true, repeat: 67, ease: "sine.inOut", immediateRender: false }, 9.0);
+      calm(P.S, 8.9);
+      gaze(P.S, 14, 0, 9.0, 0.2);
+      scared(P.S, 9.2);
+      cam("#camS", 9.2, 540, 1150, 1.1, 4.5, "power1.inOut");
+      cam("#camS", 14.0, 540, 1170, 1.3, 0.9, "power2.inOut");
+      cam("#camS", 17.1, 540, 960, 1.0, 1.3, "power2.inOut");
+      // 17.2 to'xtaydi, atrofga qaraydi
+      gaze(P.S, -14, 0, 17.6, 0.3);
+      tl.to(P.S.head, { rotation: -8, duration: 0.4 }, 17.6);
+      gaze(P.S, 14, 0, 18.5, 0.3);
+      tl.to(P.S.head, { rotation: 8, duration: 0.4 }, 18.5);
+      tl.fromTo("#redS", { opacity: 0.5 }, { opacity: 1, duration: 0.7, yoyo: true, repeat: 30, ease: "sine.inOut", immediateRender: false }, 5.4);
+
+      // ================= 19.45–25.3: oltin kalit =================
+      cut(19.45, "#stK", "#stS", 0.25);
+      tl.fromTo("#kg", { y: 700, rotation: -12 }, { y: 0, rotation: -12, duration: 0.8, ease: "power3.out", immediateRender: false }, 19.5);
+      tl.to("#kg", { y: -14, duration: 0.9, yoyo: true, repeat: 3, ease: "sine.inOut" }, 20.35);
+      tl.fromTo("#kshine", { x: 0 }, { x: 640, duration: 0.7, ease: "power1.inOut", immediateRender: false }, 20.5);
+      tl.fromTo("#kshine", { x: 0 }, { x: 640, duration: 0.7, ease: "power1.inOut", immediateRender: false }, 22.0);
+      tl.fromTo("#kz", { scale: 1 }, { scale: 1.18, duration: 3.0, ease: "power1.inOut", immediateRender: false }, 20.3);
+      tl.to("#kz", { scale: 2.5, duration: 1.1, ease: "power3.inOut" }, 23.5);
+      tl.fromTo("#embK", { opacity: 1 }, { opacity: 0.35, duration: 0.22, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, 23.7);
+      tl.fromTo("#flashW", { opacity: 0 }, { opacity: 0.55, duration: 0.05, immediateRender: false }, 24.7);
+      tl.to("#flashW", { opacity: 0, duration: 0.4 }, 24.76);
+
+      // ================= 25.35–28.95: bank oldida =================
+      cut(25.35, "#stB", "#stK", 0.2);
+      tl.fromTo("#flashW", { opacity: 0 }, { opacity: 0.35, duration: 0.05, immediateRender: false }, 25.35);
+      tl.to("#flashW", { opacity: 0, duration: 0.3 }, 25.42);
+      camSet("#camB", 25.3, 540, 960, 1.0);
+      tl.fromTo("#embB", { opacity: 0.55 }, { opacity: 1, duration: 0.3, yoyo: true, repeat: 11, ease: "sine.inOut", immediateRender: false }, 25.4);
+      tl.fromTo("#heroB", { x: -140 }, { x: 270, duration: 2.7, ease: "none", immediateRender: false }, 25.6);
+      run(P.B, 25.6, 17, 0.16, 30);
+      scared(P.B, 25.6);
+      tl.to("#heroB", { y: -80, duration: 0.4, ease: "none" }, 27.9);
+      cam("#camB", 25.4, 540, 1180, 1.45, 3.4, "power1.inOut");
+      tl.to("#heroB", { opacity: 0, duration: 0.25 }, 28.55);
+
+      // ================= 28.95–31.15: lobbi =================
+      cut(28.95, "#stL", "#stB", 0.2);
+      tl.to("#lobMid", { x: -950, duration: 2.1, ease: "sine.inOut" }, 29.0);
+      tl.to("#lobNear", { x: -2450, duration: 2.1, ease: "sine.inOut" }, 29.0);
+      run(P.L, 29.0, 7, 0.26, 30);
+      scared(P.L, 29.0);
+      gaze(P.L, 14, 0, 29.0, 0.2);
+      tl.fromTo("#sirL", { opacity: 0 }, { opacity: 0.55, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 29.0);
+
+      // ================= 31.15–33.15: lift pastga =================
+      cut(31.15, "#stE", "#stL", 0.2);
+      tl.fromTo("#shaftE", { y: 0 }, { y: -180, duration: 0.18, repeat: 10, ease: "none", immediateRender: false }, 31.2);
+      shake(31.3, 5, 10);
+      tl.fromTo("#sirE", { opacity: 0 }, { opacity: 0.5, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 31.2);
+      tl.set("#flE", { textContent: "-2" }, 31.9);
+      tl.set("#flE", { textContent: "-3" }, 32.6);
+      tl.fromTo("#heroE", { y: 0 }, { y: 3, duration: 0.07, yoyo: true, repeat: 20, ease: "none", immediateRender: false }, 31.3);
+      scared(P.E, 31.4);
+      gaze(P.E, 14, 0, 31.4, 0.2);
+      tl.to("#outE", { opacity: 1, duration: 0.1 }, 33.0);
+      tl.to("#doorEL", { x: 100, duration: 0.5, ease: "power2.inOut" }, 33.0);
+
+      // ================= 33.15–35.25: seyf xonasi =================
+      cut(33.15, "#stV", "#stE", 0.2);
+      camSet("#camV", 33.1, 540, 1000, 1.0);
+      tl.fromTo("#heroV", { x: -260 }, { x: 90, duration: 1.9, ease: "power1.out", immediateRender: false }, 33.3);
+      run(P.V, 33.3, 7, 0.24, 26);
+      cam("#camV", 33.5, 540, 1050, 1.12, 1.7, "power2.inOut");
+      tl.fromTo("#wheelV", { rotation: 0 }, { rotation: 20, duration: 1.2, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 34.0);
+
+      // ================= 35.25–38.75: kalit qulfda =================
+      cut(35.25, "#stX", "#stV", 0.2);
+      const bgX = $("#bgX");
+      for (let r = 0; r < 12; r++) for (let c = 0; c < 8; c++) mk(bgX, "scr2", `left:${40 + c * 140}px;top:${60 + r * 160}px;width:18px;height:18px;opacity:.5`);
+      [[16, 16], [394, 16], [16, 404], [394, 404]].forEach((q) => mk($("#plate"), "scr2", `left:${q[0]}px;top:${q[1]}px`));
+      tl.fromTo("#kx", { y: -4 }, { y: 4, duration: 0.07, yoyo: true, repeat: 15, ease: "none", immediateRender: false }, 35.3);
+      tl.to("#kx", { x: 0, duration: 0.55, ease: "power2.inOut" }, 36.4);
+      tl.fromTo("#kx", { y: -3 }, { y: 3, duration: 0.07, yoyo: true, repeat: 9, ease: "none", immediateRender: false }, 36.95);
+      tl.to("#kx", { rotation: 70, duration: 0.8, ease: "power2.inOut" }, 37.4);
+      tl.to("#cyl", { rotation: 70, duration: 0.8, ease: "power2.inOut" }, 37.4);
+      tl.fromTo("#flashW", { opacity: 0 }, { opacity: 0.35, duration: 0.05, immediateRender: false }, 38.25);
+      tl.to("#flashW", { opacity: 0, duration: 0.3 }, 38.3);
+      shake(38.25, 10, 4);
+      tl.fromTo("#camX", { scale: 1 }, { scale: 1.12, duration: 3.4, ease: "power1.inOut", immediateRender: false }, 35.3);
+
+      // ================= 38.75–48.15: seyf ochiladi =================
+      cut(38.75, "#stO", "#stX", 0.2);
+      camSet("#camO", 38.7, 540, 1000, 1.05);
+      scared(P.O, 38.8);
+      gaze(P.O, 14, 0, 38.8, 0.2);
+      tl.to("#wheelO", { rotation: 360, duration: 1.1, ease: "power2.inOut" }, 38.85);
+      tl.to("#litO", { opacity: 1, duration: 0.5, ease: "power2.in" }, 39.9);
+      tl.to("#doorO", { scaleX: 0.12, duration: 1.3, ease: "power3.in" }, 40.0);
+      tl.to("#doorO", { opacity: 0, duration: 0.2 }, 41.3);
+      tl.to("#rays", { opacity: 1, duration: 1.2, ease: "power2.in" }, 40.3);
+      tl.fromTo("#rays", { rotation: 0 }, { rotation: 120, duration: 9, ease: "none", immediateRender: false }, 40.3);
+      shake(40.0, 8, 12);
+      cam("#camO", 39.9, 560, 1080, 1.1, 1.4, "power2.in");
+      // qahramon orqaga yiqiladi
+      tl.to(P.O.al, { rotation: 130, duration: 0.3 }, 40.5);
+      tl.to(P.O.ar, { rotation: -130, duration: 0.3 }, 40.5);
+      tl.to("#heroO", { rotation: -86, y: -60, duration: 0.55, ease: "power2.in" }, 41.0);
+      tl.to(P.O.head, { rotation: 86, duration: 0.55, ease: "power2.in" }, 41.0);
+      tl.to("#bloom", { opacity: 0.6, duration: 1.0, ease: "power2.in" }, 41.0);
+      tl.to("#heroO", { filter: "brightness(0.18)", duration: 1.0, ease: "power2.in" }, 41.2);
+      tl.fromTo("#flashW", { opacity: 0 }, { opacity: 0.8, duration: 0.06, immediateRender: false }, 41.05);
+      tl.to("#flashW", { opacity: 0, duration: 0.8 }, 41.12);
+      shake(41.55, 16, 5);
+      tl.fromTo("#rays", { scale: 1 }, { scale: 1.1, duration: 2.5, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 42.0);
+      tl.fromTo("#qm", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)", immediateRender: false }, 43.3);
+      tl.to("#qm", { scale: 1.12, duration: 0.6, yoyo: true, repeat: 5, ease: "sine.inOut" }, 43.9);
+
+      // ================= CTA =================
+      cut(48.15, "#stCTA", "#stO", 0.3);
+      tl.fromTo("#next", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 48.4);
+      tl.fromTo("#subBtn", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 48.5);
+      tl.fromTo("#bell", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 48.8);
+      tl.to("#subBtn", { scale: 1.05, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, 49.1);
+      tl.fromTo("#cursor", { opacity: 0, x: 120, y: 160 }, { opacity: 1, x: -240, y: -240, duration: 1.1, ease: "power2.inOut", immediateRender: false }, 48.9);
+      tl.to("#cursor", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 50.1);
+      tl.to("#subBtn", { backgroundColor: "#3a3f4d", color: "#cfd6e6", duration: 0.2 }, 50.2);
+      tl.set("#subBtn", { textContent: "ОБУНА БЎЛДИНГИЗ ✓" }, 50.2);
+      tl.to("#bell", { rotation: 22, duration: 0.1, yoyo: true, repeat: 9, ease: "sine.inOut" }, 50.4);
+      tl.to("#cursor", { opacity: 0, duration: 0.3 }, 50.9);
+      tl.to("#next", { scale: 1.06, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, 50.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene"] = tl;
+    })();
+  </script>
+</template>

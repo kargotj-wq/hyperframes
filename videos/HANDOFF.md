@@ -91,3 +91,11 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
 - Syujet: qo'l yelkaga -> xaker ko'rinadi (zarar yetkazmaydi) -> yangiliklar (izsiz yo'qolgan xaker) -> oltin kalit -> yashirin ventilyatsiya -> ikkalasi quvurda emaklaydi -> qizil sirena -> temir panjara tusha boshlaydi.
 - CLIFFHANGER (4-qism shundan boshlanadi): temir panjara yopilmoqda, Ойбек va xaker quvur ichida panjara tomon emaklayapti; ulguradilarmi — noma'lum. Oltin kalit Ойбекда.
 - Qayta yig'ish: `python3 -I scripts/make-timings.py && python3 -I scripts/make-audio.py && python3 -I scripts/build.py`.
+
+
+## «13-уй сири» 4-қисм / 4-КУН «Бўм-бўш шаҳар» (videos/house13-p4) — TAYYOR
+- 52.8 s, 1080x1920, Fenrir (12 jumla), tepada "13-УЙ СИРИ | 4-КУН", har bir gap subtitr, oxirida yozma + ovozli obuna CTA ("5-ҚИСМ ЭРТАГА!"). Ovoz −13.2 LUFS.
+- Syujet: Ойбек panjara ostidan sirg'alib chiqadi (yon ko'rinish) -> qizil osmonli bo'm-bo'sh Brookhaven (to'xtab qolgan mashinalar, odamlar yo'q) -> oltin kalitdagi bank belgisi (uch ustunli bino) -> bank binosi -> lobbi -> lift (-3) -> seyf xonasi -> qulfga kalit -> seyf ochiladi.
+- Xaker bu qismda KO'RSATILMAGAN (skriptda yo'q) — taqdiri ochiq; foydalanuvchidan so'rash kerak.
+- CLIFFHANGER (5-qism shundan boshlanadi): seyf eshigi ochilib, kuchli nur chiqadi, Ойбек orqaga yiqiladi; ichida nima borligi ko'rsatilmagan (faqat "?" va yorug'lik). Kalit Ойбекda.
+- Qayta yig'ish: `python3 -I scripts/make-timings.py && python3 -I scripts/make-audio.py && python3 -I scripts/build.py`. Shablon: scripts/scene.tpl.html (sahnalar: stH ilgak, stS ko'cha, stK kalit, stB bank, stL lobbi, stE lift, stV seyf xonasi, stX qulf, stO ochilish, stCTA).

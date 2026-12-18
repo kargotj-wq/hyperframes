@@ -99,3 +99,10 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
 - Xaker bu qismda KO'RSATILMAGAN (skriptda yo'q) — taqdiri ochiq; foydalanuvchidan so'rash kerak.
 - CLIFFHANGER (5-qism shundan boshlanadi): seyf eshigi ochilib, kuchli nur chiqadi, Ойбек orqaga yiqiladi; ichida nima borligi ko'rsatilmagan (faqat "?" va yorug'lik). Kalit Ойбекda.
 - Qayta yig'ish: `python3 -I scripts/make-timings.py && python3 -I scripts/make-audio.py && python3 -I scripts/build.py`. Shablon: scripts/scene.tpl.html (sahnalar: stH ilgak, stS ko'cha, stK kalit, stB bank, stL lobbi, stE lift, stV seyf xonasi, stX qulf, stO ochilish, stCTA).
+
+
+## «13-уй сири» 5-қисм / ФИНАЛ «Ҳақиқат» (videos/house13-p5) — TAYYOR
+- 49.5 s, 1080x1920, Fenrir (10 jumla, oxirgisi CTA), tepada "13-УЙ СИРИ | ФИНАЛ", har bir gap subtitr, oxirida yozma + ovozli obuna CTA ("2-МАВСУМ ТЕЗДА!"). Ovoz −12.4 LUFS, peak −1.0 dBFS.
+- Syujet: seyf nuri so'nadi, ichida katta yashil tugma va ekran -> ekranda XAKER paydo bo'lib kuladi, hammasi shaharni qutqarish uchun sinov bo'lganini aytadi (u qaytdi, dizayni o'zgarmagan) -> Ойбек yashil tugmani bosadi -> qizil osmon ko'k bo'ladi, odamlar va mashinalar qaytadi -> bankdan xursand chiqadi -> telefonga "2-СИНОВ БОШЛАНДИ" xabari -> kameraga qaraydi, orqada uzoqda 13-uy (2-mavsum ishorasi), layk/izoh chaqirig'i.
+- Hikoya yakunlandi; 2-mavsum uchun ochiq ilgak: telefondagi "2-СИНОВ БОШЛАНДИ" xabari va 13-uy.
+- Qayta yig'ish: `python3 -I scripts/make-timings.py && python3 -I scripts/make-audio.py && python3 -I scripts/build.py`. Sahnalar: stA seyf xonasi, stC seyf ichi/ekran, stP tugma, stD shahar, stB bank, stPh telefon, stF final, stCTA.

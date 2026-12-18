@@ -1,0 +1,335 @@
+<template>
+  <style>
+    @font-face { font-family: "H13 Display"; font-weight: 900; src: url("assets/fonts/montserrat-cyrillic-900-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "H13 Display"; font-weight: 900; src: url("assets/fonts/montserrat-cyrillic-ext-900-normal.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+    @font-face { font-family: "H13 Display"; font-weight: 900; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F; }
+    @font-face { font-family: "H13 KR"; font-weight: 900; src: url("assets/fonts/noto-sans-kr-113-900-normal.woff2") format("woff2"); unicode-range: U+5e,U+25b2,U+25b6,U+314e,U+ac24,U+ace1,U+ace4,U+ae68,U+af2d,U+b0d0,U+b0e5,U+b150,U+b155,U+b193,U+b2c9,U+b2dd,U+b3c8,U+b3fc,U+b410,U+b458,U+b4dd,U+b5a0,U+b5a4,U+b5bb,U+b7b5,U+b838,U+b840,U+b86f,U+b8f9,U+b960,U+b9e5,U+bab8,U+bb50,U+bc1d,U+bc24-bc25,U+bca8,U+bcbd,U+bd04,U+bd10,U+bd24,U+be48,U+be5b,U+be68,U+c05c,U+c12c,U+c140,U+c15c,U+c168,U+c194,U+c219,U+c27d,U+c2a8,U+c2f1,U+c2f8,U+c368,U+c554-c555,U+c559,U+c564,U+c5d8,U+c5fc,U+c625,U+c65c,U+c6b1,U+c728,U+c794,U+c84c,U+c88c,U+c8e0,U+c8fd,U+c998,U+c9dd,U+cc0d,U+cc30,U+ceec,U+cf13,U+cf1c,U+cf5c,U+d050,U+d07c,U+d0a8,U+d134,U+d138,U+d154,U+d1f4,U+d2bc,U+d329,U+d32c,U+d3d0,U+d3f4,U+d3fc,U+d56b,U+d5cc,U+d600-d601,U+d639,U+d6c8,U+d754,U+d765; }
+    @font-face { font-family: "H13 KR"; font-weight: 900; src: url("assets/fonts/noto-sans-kr-117-900-normal.woff2") format("woff2"); unicode-range: U+d,U+48,U+7c,U+ac10,U+ac15,U+ac74,U+ac80,U+ac83,U+acc4,U+ad11,U+ad50,U+ad6d,U+adfc,U+ae00,U+ae08,U+ae4c,U+b0a8,U+b124,U+b144,U+b178,U+b274,U+b2a5,U+b2e8,U+b2f9,U+b354,U+b370,U+b418,U+b41c,U+b4f1,U+b514,U+b798,U+b808,U+b824-b825,U+b8cc,U+b978,U+b9d0,U+b9e4,U+baa9,U+bb3c,U+bc18,U+bc1c,U+bc30,U+bc84,U+bcf5,U+bcf8,U+bd84,U+be0c,U+be14,U+c0b0,U+c0c9,U+c0dd,U+c124,U+c2dd,U+c2e4,U+c2ec,U+c54c,U+c57c-c57d,U+c591,U+c5c5-c5c6,U+c5ed,U+c608,U+c640,U+c6b8,U+c6d4,U+c784,U+c7ac,U+c800-c801,U+c9c1,U+c9d1,U+cc28,U+cc98,U+cc9c,U+ccad,U+cd5c,U+cd94,U+cd9c,U+cde8,U+ce68,U+cf54,U+d0dc,U+d14c,U+d1a0,U+d1b5,U+d2f0,U+d30c,U+d310,U+d398,U+d45c,U+d50c,U+d53c,U+d560,U+d568,U+d589,U+d604,U+d6c4,U+d788; }
+    @font-face { font-family: "H13 KR"; font-weight: 900; src: url("assets/fonts/noto-sans-kr-118-900-normal.woff2") format("woff2"); unicode-range: U+39,U+49,U+4d-4e,U+a0,U+ac04,U+ac1c,U+ac70,U+ac8c,U+acbd,U+acf5,U+acfc,U+ad00,U+ad6c,U+adf8,U+b098,U+b0b4,U+b294,U+b2c8,U+b300,U+b3c4,U+b3d9,U+b4dc,U+b4e4,U+b77c,U+b7ec,U+b85d,U+b97c,U+b9c8,U+b9cc,U+ba54,U+ba74,U+ba85,U+baa8,U+bb34,U+bb38,U+bbf8,U+bc14,U+bc29,U+bc88,U+bcf4,U+bd80,U+be44,U+c0c1,U+c11c,U+c120,U+c131,U+c138,U+c18c,U+c218,U+c2b5,U+c2e0,U+c544,U+c548,U+c5b4,U+c5d0,U+c5ec,U+c5f0,U+c601,U+c624,U+c694,U+c6a9,U+c6b0,U+c6b4,U+c6d0,U+c704,U+c720,U+c73c,U+c740,U+c744,U+c74c,U+c758,U+c77c,U+c785,U+c788,U+c790-c791,U+c7a5,U+c804,U+c815,U+c81c,U+c870,U+c8fc,U+c911,U+c9c4,U+ccb4,U+ce58,U+ce74,U+d06c,U+d0c0,U+d130,U+d2b8,U+d3ec,U+d504,U+d55c,U+d569,U+d574,U+d638,U+d654,U+d68c; }
+    @font-face { font-family: "H13 KR"; font-weight: 900; src: url("assets/fonts/noto-sans-kr-119-900-normal.woff2") format("woff2"); unicode-range: U+20-22,U+27-2a,U+2c-38,U+3a-3b,U+3f,U+41-47,U+4a-4c,U+4f-5d,U+61-7b,U+7d,U+a1,U+ab,U+ae,U+b7,U+bb,U+bf,U+2013-2014,U+201c-201d,U+2122,U+ac00,U+ace0,U+ae30,U+b2e4,U+b85c,U+b9ac,U+c0ac,U+c2a4,U+c2dc,U+c774,U+c778,U+c9c0,U+d558; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; font-family: "H13 Display", sans-serif; }
+    .abs { position: absolute; }
+    .stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+    #shake { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+    /* ---------- subtitr (har bir gap ekranda) ---------- */
+    #badge { left: 250px; top: 284px; width: 580px; padding: 4px 0; border-radius: 16px; background: rgba(0, 0, 0, 0.75); text-align: center; font-size: 30px; letter-spacing: 3px; color: #ffd23f; z-index: 61; }
+    .cap { position: absolute; left: 120px; top: 352px; width: 768px; text-align: center; font-size: 50px; line-height: 1.16; color: #fff; z-index: 60; opacity: 0; padding: 16px 22px; border-radius: 26px; background: rgba(0, 0, 0, 0.55); -webkit-text-stroke: 0; text-shadow: 0 3px 0 #000, 0 0 18px rgba(0, 0, 0, 0.9); }
+
+    /* ---------- qahramon (Alex dizayni; bu serialda ismi — Oybek) ---------- */
+    .fig { position: absolute; width: 460px; height: 620px; transform-origin: 50% 100%; --skin: #f2c48d; --shirt: #2f6df6; --sleeve: #2f6df6; --hand: #f2c48d; --pants: #15151d; --shoe: #ffffff; --sole: #c9d3e6; }
+    .fig > div { position: absolute; }
+    .fig .head { left: 150px; top: 0; width: 160px; height: 140px; background: var(--skin); border-radius: 24px; box-shadow: inset -14px -12px 0 rgba(0, 0, 0, 0.15); z-index: 4; transform-origin: 50% 100%; }
+    .fig .torso { left: 110px; top: 140px; width: 240px; height: 240px; background: var(--shirt); border-radius: 10px; box-shadow: inset -18px -14px 0 rgba(0, 0, 0, 0.2); z-index: 2; transform-origin: 50% 100%; }
+    .fig .arm { top: 140px; width: 108px; height: 250px; background: var(--sleeve); border-radius: 10px; transform-origin: 50% 10%; box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.18); z-index: 3; }
+    .fig .arm.l { left: 0; }
+    .fig .arm.r { left: 352px; }
+    .fig .arm i { position: absolute; left: 0; bottom: 0; width: 100%; height: 66px; background: var(--hand); border-radius: 8px; box-shadow: inset -8px -8px 0 rgba(0, 0, 0, 0.15); }
+    .fig .leg { top: 380px; width: 118px; height: 240px; background: var(--pants); border-radius: 8px; transform-origin: 50% 4%; box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.2); z-index: 1; }
+    .fig .leg.l { left: 112px; }
+    .fig .leg.r { left: 230px; }
+    .fig .leg i { position: absolute; left: -8px; bottom: -4px; width: 134px; height: 62px; background: var(--shoe); border-radius: 12px 12px 8px 8px; box-shadow: inset 0 -14px 0 var(--sole), inset -10px 0 0 rgba(0, 0, 0, 0.12); }
+    .fig .head::before, .fig .torso::before, .fig .arm::before, .fig .leg::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, 0.14)); pointer-events: none; }
+    .fig .shadow { left: 20px; top: 590px; width: 420px; height: 60px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 70%); z-index: 0; }
+    .eye { position: absolute; top: 46px; width: 20px; height: 30px; background: #111; border-radius: 10px; }
+    .eye.l { left: 40px; }
+    .eye.r { left: 100px; }
+    .mouth { position: absolute; left: 52px; top: 92px; width: 56px; height: 14px; border-bottom: 7px solid #111; border-radius: 0 0 30px 30px; }
+    .mouth.o { left: 62px; top: 88px; width: 36px; height: 40px; border: 7px solid #111; border-radius: 50%; background: #3a0d12; opacity: 0; }
+    .spike { position: absolute; background: #0a0a0f; clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+    .fig .hair { position: absolute; left: -8px; top: -24px; width: 176px; height: 58px; border-radius: 14px 14px 6px 6px; background: #0a0a0f; box-shadow: inset -12px -8px 0 rgba(255, 255, 255, 0.06); }
+    .fig .hood { left: 90px; top: 118px; width: 280px; height: 76px; border-radius: 38px; background: #2459d0; box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.22); z-index: 3; }
+    .fig .pocket { left: 150px; top: 290px; width: 160px; height: 70px; border-radius: 10px; background: #2459d0; z-index: 3; box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.2); }
+    .fig .string { width: 8px; height: 56px; background: #fff; border-radius: 4px; z-index: 3; top: 188px; }
+    .fig .torch { left: 372px; top: 360px; width: 40px; height: 110px; background: #444b5c; border-radius: 8px; z-index: 5; opacity: 0; box-shadow: inset -6px 0 0 rgba(0, 0, 0, 0.3); }
+    .fig .torch::before { content: ""; position: absolute; left: -8px; top: -14px; width: 56px; height: 28px; background: #ffe9a8; border-radius: 8px; }
+    .cone { position: absolute; left: 392px; top: 342px; width: 720px; height: 420px; opacity: 0; z-index: 6; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(255, 240, 190, 0.85), rgba(255, 240, 190, 0.28) 55%, rgba(255, 240, 190, 0)); clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%); }
+
+    /* ---------- koreys tili reklamasi ---------- */
+    .bl { position: absolute; }
+    .kr { font-family: "H13 KR", "H13 Display", sans-serif; }
+    .npc .head { background: var(--skin); }
+    .npc .hair2, .fig .hair2 { position: absolute; left: -6px; top: -14px; width: 172px; height: 46px; border-radius: 14px 14px 4px 4px; box-shadow: inset -10px -6px 0 rgba(255, 255, 255, 0.08); }
+    .mouth.o { opacity: 0; }
+    /* Max (qizil kepka, qizil kurtka) — portal dizayni */
+    .fig.max { --skin: #dba26a; --shirt: #e03131; --sleeve: #e03131; --hand: #dba26a; --pants: #2a2f45; --shoe: #1f2233; --sole: #0e101a; }
+    .max .capcrown { position: absolute; left: -6px; top: -32px; width: 172px; height: 70px; border-radius: 40px 40px 6px 6px; background: #e11d2e; box-shadow: inset -12px -8px 0 rgba(0, 0, 0, 0.2); }
+    .max .capbrim { position: absolute; left: -16px; top: 26px; width: 192px; height: 22px; border-radius: 10px; background: #a3121f; }
+    .max .capdot { position: absolute; left: 66px; top: -12px; width: 28px; height: 28px; border-radius: 6px; background: #fff; opacity: 0.9; }
+    .max .zip { left: 224px; top: 150px; width: 12px; height: 230px; background: #f4d4d4; z-index: 3; }
+    .max .collar { left: 150px; top: 140px; width: 160px; height: 34px; background: #8b1a1a; border-radius: 6px; z-index: 3; }
+    /* oynakli do'st (yashil kepka, sariq hoodie) */
+    .fig.pal { --skin: #e8b98a; --shirt: #f2c230; --sleeve: #f2c230; --hand: #e8b98a; --pants: #3a4a66; --shoe: #f1f1f5; --sole: #9aa3b8; }
+    .pal .capcrown { position: absolute; left: -6px; top: -32px; width: 172px; height: 70px; border-radius: 40px 40px 6px 6px; background: #1f9d6a; box-shadow: inset -12px -8px 0 rgba(0, 0, 0, 0.2); }
+    .pal .capbrim { position: absolute; left: -16px; top: 26px; width: 192px; height: 22px; border-radius: 10px; background: #167a52; }
+    .pal .gl { position: absolute; top: 34px; width: 54px; height: 54px; border: 6px solid #111; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+    .pal .gb { position: absolute; left: 70px; top: 56px; width: 20px; height: 6px; background: #111; }
+    .pal .hoodp { left: 110px; top: 140px; width: 240px; height: 40px; border-radius: 20px; background: #d9a419; z-index: 3; }
+    /* o'quv markaz belgisi */
+    .tg { background: linear-gradient(#d62a2a 50%, #1c4fa8 50%); border-radius: 50%; }
+    .pop { position: absolute; font-size: 120px; color: #ffd23f; -webkit-text-stroke: 10px #1a1230; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0, 0, 0, 0.35); opacity: 0; z-index: 40; white-space: nowrap; }
+    .bub { position: absolute; background: #fff; border-radius: 30px; color: #1b2b6b; font-size: 54px; text-align: center; box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18); opacity: 0; }
+    .bub::after { content: ""; position: absolute; left: 44px; bottom: -22px; border: 16px solid transparent; border-top: 26px solid #fff; border-bottom: 0; }
+    .desk { position: absolute; width: 360px; height: 270px; z-index: 10; background: linear-gradient(#e6b273 0 34px, #c98d4a 34px); border-radius: 14px 14px 0 0; box-shadow: inset 0 -16px 0 rgba(0, 0, 0, 0.18), 0 18px 30px rgba(0, 0, 0, 0.3); }
+    .prop { position: absolute; z-index: 12; }
+    .steam { position: absolute; width: 14px; height: 80px; border-radius: 10px; background: rgba(255, 255, 255, 0.55); opacity: 0; z-index: 12; }
+    /* ---------- CTA ---------- */
+    #subBtn { left: 90px; top: 900px; width: 900px; height: 210px; border-radius: 34px; background: #ff1f1f; color: #fff; font-size: 60px; white-space: nowrap; text-align: center; line-height: 210px; box-shadow: 0 0 80px rgba(255, 30, 30, 0.6), inset 0 -12px 0 rgba(0, 0, 0, 0.25); opacity: 0; }
+    #bell { left: 890px; top: 790px; width: 100px; height: 100px; opacity: 0; transform-origin: 50% 0; }
+    #bell i { position: absolute; left: 14px; top: 12px; width: 72px; height: 64px; background: #ffd23f; border-radius: 36px 36px 8px 8px; }
+    #bell b { position: absolute; left: 38px; top: 72px; width: 24px; height: 18px; background: #ffd23f; border-radius: 0 0 12px 12px; }
+    #cursor { left: 760px; top: 1300px; width: 70px; height: 90px; background: #fff; clip-path: polygon(0 0, 0 100%, 28% 76%, 48% 100%, 64% 92%, 46% 68%, 82% 68%); filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.5)); opacity: 0; z-index: 5; }
+    #next { left: 0; top: 1330px; width: 1080px; text-align: center; color: #fff; font-size: 52px; line-height: 1.25; opacity: 0; }
+    #next em { color: #ff4d4d; font-style: normal; }
+
+    /* ---------- ustki qatlamlar ---------- */
+    #vig { left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.7) 100%); z-index: 20; }
+    #dip { left: 0; top: 0; width: 1080px; height: 1920px; background: #000; opacity: 0; z-index: 30; }
+    #flashW { left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; z-index: 32; }
+    #flashR { left: 0; top: 0; width: 1080px; height: 1920px; background: #ff1e1e; opacity: 0; z-index: 31; mix-blend-mode: screen; }
+  </style>
+
+<div id="root" data-composition-id="scene" data-start="0" data-duration="25.6" data-width="1080" data-height="1920">
+    <div id="shake" data-layout-ignore>
+      <div id="stS" class="stage" data-layout-ignore><div id="camS" class="cam"></div></div>
+      <div id="stR" class="stage" data-layout-ignore><div id="camR" class="cam"></div></div>
+      <div id="stCTA" class="stage" data-layout-ignore style="background:#05060c">
+        <div id="next" class="abs">КЕЙИНГИ ҚИСМ <em>ТЕЗДА!</em></div>
+        <div id="subBtn" class="abs">ОБУНА БЎЛИНГ</div>
+        <div id="bell" class="abs"><i></i><b></b></div>
+        <div id="cursor" class="abs"></div>
+      </div>
+    </div>
+    <div id="badge" class="abs">КОРЕЙС ТИЛИ | ЎРГАНАМИЗ</div>
+    <div id="caps"></div>
+    <div id="popA" class="pop" style="left:300px;top:1060px">HUS!</div>
+    <div id="popB" class="pop" style="left:300px;top:1060px">HUS!</div>
+    <div id="popC" class="pop" style="left:300px;top:1060px">HUS!</div>
+    <div id="vig" class="abs"></div>
+    <div id="dip" class="abs"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const mk = (parent, cls, css, html) => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; if (html) d.innerHTML = html; parent.appendChild(d); return d; };
+      const CAPS = [[0.33, 2.0, "Бу шаҳарда ҳамма инглиз"], [2.0, 3.17, "тилини ўрганади."], [3.61, 5.15, "Мендан ташқари."], [5.59, 7.49, "Мен корейс тилини ўрганаман."], [7.93, 9.08, "«Нега айнан корейс"], [9.08, 10.29, "тили?» деб сўрашди."], [10.73, 11.81, "Дўстим Макс билан"], [11.81, 13.09, "Кореяга кетмоқчимиз!"], [13.53, 14.43, "«Максинг ҳам"], [14.43, 16.37, "ўрганяптими?» деб сўрашди."], [16.81, 17.54, "Йўқ."], [17.97, 20.81, "«Сен ўргансанг бўлди», деяпти."], [21.25, 22.66, "Кейинги қисмини кўрмоқчи"], [22.66, 24.42, "бўлсангиз, менга обуна бўлинг!"]];
+
+      // ---- yordamchilar ----
+      const part = (el, p) => el.querySelector('[data-p="' + p + '"]');
+      const parts = (el) => ({ head: part(el, "head"), al: part(el, "al"), ar: part(el, "ar"), ll: part(el, "ll"), lr: part(el, "lr"), el: part(el, "el"), er: part(el, "er"), m1: part(el, "m1"), mo: part(el, "mo") });
+      const gaze = (H, x, y, t, d) => tl.to([H.el, H.er], { x: x, y: y, duration: d || 0.2 }, t);
+      const squint = (H, t, v) => tl.to([H.el, H.er], { scaleY: v, duration: 0.12 }, t);
+      const talk = (H, t0, t1) => { let on = true; for (let t = t0; t < t1; t += 0.17) { tl.set(H.mo, { opacity: on ? 1 : 0 }, t); tl.set(H.m1, { opacity: on ? 0 : 1 }, t); on = !on; } tl.set(H.mo, { opacity: 0 }, t1); tl.set(H.m1, { opacity: 1 }, t1); };
+      const mouthO = (H, t, on) => { tl.set(H.mo, { opacity: on ? 1 : 0 }, t); tl.set(H.m1, { opacity: on ? 0 : 1 }, t); };
+      const cam = (id, t, cx, cy, s, d, ease) => tl.to(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s, duration: d, ease: ease || "power2.inOut" }, t);
+      const camSet = (id, t, cx, cy, s) => tl.set(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s }, t);
+      const cut = (t, toShow, toHide, back) => {
+        tl.set("#dip", { opacity: 1 }, t - 0.05);
+        tl.set(toHide, { opacity: 0 }, t);
+        tl.set(toShow, { opacity: 1 }, t);
+        tl.to("#dip", { opacity: 0, duration: back || 0.2 }, t + 0.02);
+      };
+      const hus = (id, t) => {
+        tl.fromTo(id, { opacity: 0, scale: 0.3, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.25, ease: "back.out(2.6)", immediateRender: false }, t);
+        tl.to(id, { opacity: 0, y: -40, duration: 0.25 }, t + 0.8);
+      };
+      const bob = (el, t0, amp, n, dur) => tl.fromTo(el, { y: 0 }, { y: -amp, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+
+      // ---- shaxslar (HTML) ----
+      const base = (head, torso) => '<div class="shadow"></div><div class="leg l" data-p="ll"><i></i></div><div class="leg r" data-p="lr"><i></i></div><div class="arm l" data-p="al"><i></i></div><div class="arm r" data-p="ar"><i></i></div><div class="torso"></div>' + torso + '<div class="head" data-p="head">' + head + '<div class="eye l" data-p="el"></div><div class="eye r" data-p="er"></div><div class="mouth" data-p="m1"></div><div class="mouth o" data-p="mo"></div></div>';
+      const OYBEK = base(
+        '<div class="hair"></div><div class="spike" style="left:-6px;top:-58px;width:40px;height:42px"></div><div class="spike" style="left:34px;top:-76px;width:44px;height:60px"></div><div class="spike" style="left:80px;top:-84px;width:44px;height:68px"></div><div class="spike" style="left:122px;top:-70px;width:42px;height:56px"></div><div class="spike" style="left:150px;top:-48px;width:30px;height:36px"></div>',
+        '<div class="hood"></div><div class="pocket"></div><div class="string" style="left:204px"></div><div class="string" style="left:246px"></div>');
+      const MAX = base('<div class="capcrown"></div><div class="capbrim"></div><div class="capdot"></div>', '<div class="zip"></div><div class="collar"></div>');
+      const PAL = base('<div class="hair2" style="background:#5a3a22"></div><div class="capcrown"></div><div class="capbrim"></div><div class="gl" style="left:22px"></div><div class="gl" style="left:84px"></div><div class="gb"></div>', '<div class="hoodp"></div>');
+      const kid = (hair) => '<div class="shadow"></div><div class="leg l"><i></i></div><div class="leg r"><i></i></div><div class="arm l" data-p="al"><i></i></div><div class="arm r" data-p="ar"><i></i></div><div class="torso"></div><div class="head"><div class="hair2" style="background:' + hair + '"></div><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div>';
+      const fig = (parent, id, cls, cx, feet, z, html, sc) => { const e = mk(parent, "fig " + cls, "left:" + (cx - 230) + "px;top:" + (feet - 620) + "px;z-index:" + z, html); e.id = id; tl.set(e, { scale: sc }, 0); return e; };
+
+      // ================= 1. KO'CHA (0 - 7.8) =================
+      const S = $("#camS");
+      mk(S, "bl", "left:-300px;top:-900px;width:1680px;height:2300px;background:linear-gradient(#59b6f0,#b9e4fb 55%,#dff2fb)");
+      mk(S, "bl", "left:850px;top:150px;width:150px;height:150px;border-radius:50%;background:#fff6b0;box-shadow:0 0 80px 30px rgba(255,246,176,.6)");
+      [[90, 300], [600, 380]].forEach((c) => { mk(S, "bl", "left:" + c[0] + "px;top:" + c[1] + "px;width:260px;height:60px;border-radius:30px;background:#fff"); mk(S, "bl", "left:" + (c[0] + 50) + "px;top:" + (c[1] - 36) + "px;width:140px;height:60px;border-radius:30px;background:#fff"); });
+      mk(S, "bl", "left:-60px;top:430px;width:1200px;height:60px;background:#8a4a24;border-radius:8px");
+      mk(S, "bl", "left:-40px;top:470px;width:1160px;height:720px;background:#d9843f;box-shadow:inset 0 -30px 0 rgba(0,0,0,.12)");
+      mk(S, "bl", "left:-40px;top:470px;width:1160px;height:720px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 4px,rgba(0,0,0,0) 4px 36px)");
+      for (let i = 0; i < 5; i++) { const w = mk(S, "bl", "left:" + (30 + i * 210) + "px;top:520px;width:150px;height:120px;background:#8fd0f5;box-shadow:0 0 0 8px #fff"); mk(w, "bl", "left:70px;top:0;width:10px;height:120px;background:#fff"); mk(w, "bl", "left:0;top:55px;width:150px;height:10px;background:#fff"); }
+      const sign = mk(S, "bl", "left:50px;top:690px;width:620px;height:140px;background:#fff;border-radius:22px;box-shadow:0 0 0 12px #1b2b6b");
+      mk(sign, "bl", "left:26px;top:26px;width:130px;height:88px;background:linear-gradient(#fff,#fff) center/100% 24% no-repeat,linear-gradient(#fff,#fff) center/24% 100% no-repeat,linear-gradient(#c8102e,#c8102e) center/100% 12% no-repeat,linear-gradient(#c8102e,#c8102e) center/12% 100% no-repeat,#012169");
+      mk(sign, "bl", "left:180px;top:22px;font-size:86px;color:#1b2b6b;letter-spacing:2px;line-height:100px", "ENGLISH");
+      mk(S, "bl", "left:770px;top:870px;width:230px;height:320px;background:#2a3a5c;box-shadow:0 0 0 12px #6b4423,inset 0 0 0 10px #4b6aa0");
+      mk(S, "bl", "left:-80px;top:1180px;width:1360px;height:1500px;background:#e4dfd0");
+      mk(S, "bl", "left:-80px;top:1180px;width:1360px;height:1500px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 4px,rgba(0,0,0,0) 4px 180px),repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 4px,rgba(0,0,0,0) 4px 150px)");
+      mk(S, "bl", "left:-80px;top:1180px;width:1360px;height:26px;background:#bdb8a8");
+      mk(S, "bl", "left:955px;top:1020px;width:44px;height:170px;background:#6b4423");
+      mk(S, "bl", "left:880px;top:830px;width:210px;height:210px;background:#3aa655;border-radius:20px;box-shadow:inset -18px -18px 0 rgba(0,0,0,.18)");
+      mk(S, "bl", "left:20px;top:1040px;width:44px;height:150px;background:#6b4423");
+      mk(S, "bl", "left:-60px;top:860px;width:210px;height:210px;background:#3aa655;border-radius:20px;box-shadow:inset -18px -18px 0 rgba(0,0,0,.18)");
+
+      const bookEN = '<div class="bl" style="left:70px;top:50px;width:120px;height:80px;background:linear-gradient(#fff,#fff) center/100% 24% no-repeat,linear-gradient(#fff,#fff) center/24% 100% no-repeat,linear-gradient(#c8102e,#c8102e) center/100% 12% no-repeat,linear-gradient(#c8102e,#c8102e) center/12% 100% no-repeat,#012169"></div><div class="bl" style="left:0;top:6px;width:100%;text-align:center;font-size:28px;color:#fff">ENGLISH</div>';
+      const k1 = fig(S, "kid1", "npc", 200, 1580, 5, kid("#0a0a0f"), 0.62);
+      k1.style.cssText += ";--shirt:#7a3fc9;--sleeve:#7a3fc9;--skin:#d9a066;--hand:#d9a066;--pants:#3a3a4a";
+      const k2 = fig(S, "kid2", "npc", 520, 1580, 5, kid("#2a1a10"), 0.62);
+      k2.style.cssText += ";--shirt:#e8442a;--sleeve:#e8442a;--skin:#e8b98a;--hand:#e8b98a;--pants:#15151d";
+      [k1, k2].forEach((k) => { mk(k, "prop", "left:110px;top:240px;width:240px;height:170px;background:#1d3b8f;border-radius:8px;box-shadow:inset -10px -8px 0 rgba(0,0,0,.25),0 6px 0 #0d1f5c;z-index:6", bookEN); tl.set(part(k, "al"), { rotation: -22 }, 0); tl.set(part(k, "ar"), { rotation: 22 }, 0); });
+      const hello = mk(S, "bub", "left:80px;top:1040px;width:250px;height:100px;line-height:100px", "Hello!");
+      const hi = mk(S, "bub", "left:420px;top:1040px;width:170px;height:100px;line-height:100px;color:#d62a2a", "Hi!");
+      const oy = fig(S, "heroS", "", 880, 1580, 6, OYBEK, 0.62);
+      const HS = parts(oy);
+      mk(oy, "prop", "left:120px;top:236px;width:220px;height:180px;background:#f6f3ea;border-radius:8px;box-shadow:inset -10px -8px 0 rgba(0,0,0,.12),0 6px 0 #c9c2ae;z-index:6", '<div class="bl kr" style="left:0;top:8px;width:100%;text-align:center;font-size:68px;color:#1d3b8f;line-height:80px">한국어</div><div class="bl tg" style="left:75px;top:100px;width:70px;height:70px"></div>');
+      tl.set(HS.al, { rotation: -22 }, 0); tl.set(HS.ar, { rotation: 22 }, 0);
+      tl.set("#stS", { opacity: 1 }, 0);
+      camSet("#camS", 0, 540, 1000, 1.0);
+      cam("#camS", 0.3, 540, 1010, 1.12, 3.1, "none");
+      tl.fromTo(hello, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 0.5);
+      tl.fromTo(hi, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, 1.15);
+      tl.to([hello, hi], { opacity: 0, duration: 0.2 }, 3.2);
+      bob(k1, 0.4, 10, 5, 0.35); bob(k2, 0.55, 10, 5, 0.35);
+      gaze(HS, -8, 0, 0.8, 0.3); gaze(HS, 0, 0, 3.0, 0.2);
+      cam("#camS", 3.45, 880, 1330, 2.3, 0.55, "power3.inOut");
+      squint(HS, 3.7, 0.55); squint(HS, 4.2, 1);
+      cam("#camS", 5.55, 880, 1320, 2.6, 2.0, "sine.inOut");
+      tl.to(HS.head, { rotation: -5, duration: 0.3 }, 5.6);
+      tl.fromTo(oy, { y: 0 }, { y: -14, duration: 0.25, yoyo: true, repeat: 3, ease: "power2.out", immediateRender: false }, 5.7);
+      tl.to(HS.head, { rotation: 0, duration: 0.3 }, 7.2);
+
+      // ================= 2. SINF (7.8 - 21.1) =================
+      const R = $("#camR");
+      mk(R, "bl", "left:-300px;top:-900px;width:1680px;height:2300px;background:#ecd9b3");
+      mk(R, "bl", "left:-300px;top:1160px;width:1680px;height:240px;background:#c9975a");
+      mk(R, "bl", "left:-300px;top:1380px;width:1680px;height:1200px;background:repeating-linear-gradient(90deg,#b9884f 0 118px,#a47440 118px 122px)");
+      const win = mk(R, "bl", "left:40px;top:680px;width:280px;height:380px;background:#fff;box-shadow:0 0 0 8px #d8c49a");
+      [[12, 12], [146, 12], [12, 196], [146, 196]].forEach((p) => mk(win, "bl", "left:" + p[0] + "px;top:" + p[1] + "px;width:122px;height:170px;background:#9bd5f5"));
+      const sg = mk(R, "bl", "left:40px;top:520px;width:310px;height:120px;background:#fff;border-radius:18px;box-shadow:0 0 0 8px #1b2b6b");
+      mk(sg, "bl tg", "left:20px;top:25px;width:70px;height:70px");
+      mk(sg, "bl", "left:106px;top:18px;font-size:32px;color:#1b2b6b;line-height:44px;white-space:nowrap", "КОРЕЙС ТИЛИ");
+      mk(sg, "bl", "left:106px;top:62px;font-size:30px;color:#d62a2a;line-height:40px", "КУРСИ");
+      const bd = mk(R, "bl", "left:380px;top:630px;width:660px;height:420px;background:#1f5a47;box-shadow:0 0 0 16px #8a5a2a,inset 0 0 40px rgba(0,0,0,.35)");
+      mk(bd, "bl kr", "left:0;top:44px;width:100%;text-align:center;font-size:120px;color:#f4f4ec;line-height:140px", "안녕하세요!");
+      mk(bd, "bl", "left:0;top:236px;width:100%;text-align:center;font-size:64px;color:#ffd23f;line-height:80px", "= Салом!");
+      mk(bd, "bl", "left:60px;top:340px;width:540px;height:8px;background:rgba(255,255,255,.35);border-radius:4px");
+      const fl = mk(R, "bl", "left:820px;top:480px;width:190px;height:126px;background:#fff;box-shadow:0 0 0 6px #d8c49a");
+      mk(fl, "bl tg", "left:67px;top:33px;width:56px;height:56px");
+      [[8, 8], [150, 8], [8, 84], [150, 84]].forEach((p) => mk(fl, "bl", "left:" + p[0] + "px;top:" + p[1] + "px;width:32px;height:34px;background:repeating-linear-gradient(0deg,#111 0 7px,rgba(0,0,0,0) 7px 13px)"));
+
+      const oyR = fig(R, "heroR", "", 220, 1640, 5, OYBEK, 0.62);
+      const mxR = fig(R, "maxR", "max", 560, 1640, 5, MAX, 0.62);
+      const plR = fig(R, "palR", "pal", 900, 1640, 5, PAL, 0.62);
+      const HR = parts(oyR), MX = parts(mxR), PL = parts(plR);
+      [220, 560, 900].forEach((cx) => mk(R, "desk", "left:" + (cx - 180) + "px;top:1450px"));
+      // stol ustidagi narsalar
+      const stack = (x) => { mk(R, "prop", "left:" + x + "px;top:1412px;width:130px;height:38px;background:#d62a2a;border-bottom:8px solid #fff;border-radius:4px"); mk(R, "prop", "left:" + (x + 10) + "px;top:1376px;width:112px;height:36px;background:#1d3b8f;border-bottom:8px solid #fff;border-radius:4px"); };
+      stack(720); stack(380);
+      const nb = mk(R, "prop kr", "left:100px;top:1458px;width:300px;height:110px;background:#fff;border-radius:6px;box-shadow:0 6px 0 rgba(0,0,0,.18);font-size:38px;line-height:50px;color:#1b2b6b;text-align:center;letter-spacing:10px;padding-top:2px", "가 나 다 라<br>마 바 사 아");
+      tl.to(nb, { opacity: 0, duration: 0.1 }, 10.7); tl.to(nb, { opacity: 1, duration: 0.1 }, 13.3);
+      const pencil = mk(R, "prop", "left:270px;top:1370px;width:20px;height:120px;background:#ffd23f;border-radius:4px 4px 2px 2px;border-bottom:18px solid #e8a487;transform-origin:50% 100%;opacity:0");
+      const ticket = mk(R, "prop", "left:55px;top:1520px;width:330px;height:140px;background:#fff;border-radius:14px;border-top:34px solid #1b2b6b;opacity:0;text-align:center", '<div class="bl" style="left:0;top:-30px;width:100%;font-size:22px;color:#fff;line-height:26px">BOARDING PASS</div><div class="bl" style="left:0;top:6px;width:100%;font-size:50px;color:#1b2b6b;line-height:60px">TAS › ICN</div><div class="bl" style="left:0;top:66px;width:100%;font-size:34px;color:#d62a2a;line-height:44px">SEOUL</div>');
+      const card = mk(R, "prop", "left:80px;top:1540px;width:280px;height:170px;background:#fff;border-radius:14px;box-shadow:0 0 0 8px #1b2b6b;opacity:0;text-align:center", '<div class="bl kr" style="left:0;top:2px;width:100%;font-size:92px;color:#1b2b6b;line-height:110px">한국</div><div class="bl" style="left:0;top:104px;width:100%;font-size:46px;color:#d62a2a;line-height:56px">Koreya</div>');
+      // ramen (Maks stoli)
+      const ramen = mk(R, "prop", "left:470px;top:1356px;width:180px;height:200px;opacity:0;z-index:12");
+      mk(ramen, "bl", "left:6px;top:26px;width:168px;height:150px;background:#d62a2a;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)");
+      mk(ramen, "bl", "left:20px;top:70px;width:140px;height:54px;background:#fff;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);text-align:center;font-size:26px;line-height:56px;color:#d62a2a", "RAMEN");
+      mk(ramen, "bl", "left:0;top:20px;width:180px;height:16px;background:#f4f4ec;border-radius:8px");
+      [[20, 4], [64, 0], [104, 6]].forEach((n) => mk(ramen, "bl", "left:" + n[0] + "px;top:" + n[1] + "px;width:56px;height:30px;background:#f5c95a;border-radius:14px"));
+      const noodle = mk(R, "prop", "left:540px;top:1400px;width:60px;height:180px;opacity:0;z-index:11");
+      mk(noodle, "bl", "left:25px;top:30px;width:12px;height:150px;background:#f5c95a;border-radius:6px");
+      mk(noodle, "bl", "left:10px;top:0;width:8px;height:150px;background:#e9d3a0;transform:rotate(12deg)");
+      mk(noodle, "bl", "left:44px;top:0;width:8px;height:150px;background:#e9d3a0;transform:rotate(-12deg)");
+      const st = [0, 1, 2].map((i) => mk(R, "steam", "left:" + (500 + i * 50) + "px;top:1270px"));
+
+      tl.set("#stR", { opacity: 0 }, 0);
+      camSet("#camR", 0, 540, 1300, 1.0);
+      cut(7.8, "#stR", "#stS", 0.25);
+      hus("#popA", 7.95);
+      tl.to(HR.head, { rotation: 8, duration: 0.3 }, 7.95);
+      tl.fromTo(pencil, { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, 7.9);
+      tl.fromTo(pencil, { x: 0, rotation: 28 }, { x: 28, rotation: 28, duration: 0.15, yoyo: true, repeat: 13, ease: "sine.inOut", immediateRender: false }, 8.0);
+      tl.to(pencil, { opacity: 0, duration: 0.1 }, 10.2);
+      tl.to(HR.head, { rotation: 0, duration: 0.3 }, 10.2);
+      cam("#camR", 8.0, 880, 1420, 1.9, 0.9);
+      cam("#camR", 8.95, 880, 1420, 2.1, 1.4, "sine.inOut");
+      talk(PL, 8.1, 10.25);
+      tl.to(PL.al, { rotation: 150, duration: 0.3 }, 8.1);
+      tl.to(PL.al, { rotation: 0, duration: 0.3 }, 10.3);
+      gaze(PL, -6, 0, 8.1, 0.2);
+      // Oybek: chipta
+      cam("#camR", 10.6, 260, 1420, 2.0, 0.6, "power3.inOut");
+      tl.fromTo(ticket, { opacity: 0, y: 160 }, { opacity: 1, y: -170, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, 10.85);
+      tl.fromTo(oyR, { y: 0 }, { y: -16, duration: 0.2, yoyo: true, repeat: 3, ease: "power2.out", immediateRender: false }, 10.9);
+      cam("#camR", 11.3, 390, 1420, 1.5, 0.6);
+      tl.to(MX.ar, { rotation: -150, duration: 0.25 }, 11.2);
+      tl.fromTo(MX.ar, { rotation: -150 }, { rotation: -125, duration: 0.2, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 11.5);
+      tl.to(MX.ar, { rotation: 0, duration: 0.3 }, 12.7);
+      cam("#camR", 12.1, 300, 1420, 1.7, 0.5);
+      tl.to(ticket, { opacity: 0, y: 40, duration: 0.15 }, 12.05);
+      hus("#popB", 12.2);
+      tl.fromTo(card, { opacity: 0, y: 170 }, { opacity: 1, y: -190, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 12.2);
+      tl.fromTo(oyR, { y: 0 }, { y: -20, duration: 0.2, yoyo: true, repeat: 3, ease: "power2.out", immediateRender: false }, 12.3);
+      tl.to(card, { opacity: 0, y: -90, duration: 0.25 }, 13.25);
+      // do'st savol beradi
+      cam("#camR", 13.35, 880, 1420, 1.9, 0.5);
+      cam("#camR", 13.9, 880, 1420, 2.0, 0.4, "sine.inOut");
+      talk(PL, 13.5, 14.5);
+      tl.to(PL.ar, { rotation: -140, duration: 0.3 }, 13.5);
+      tl.to(PL.ar, { rotation: 0, duration: 0.3 }, 14.5);
+      // Maks
+      cam("#camR", 14.4, 560, 1420, 1.9, 0.4);
+      cam("#camR", 14.85, 560, 1420, 2.1, 1.75, "sine.inOut");
+      talk(PL, 14.55, 16.3);
+      gaze(MX, -8, 0, 14.5, 0.2);
+      tl.to(MX.al, { rotation: 35, duration: 0.25 }, 14.7);
+      tl.to(MX.ar, { rotation: -35, duration: 0.25 }, 14.7);
+      tl.to(MX.al, { rotation: 0, duration: 0.25 }, 16.4);
+      tl.to(MX.ar, { rotation: 0, duration: 0.25 }, 16.4);
+      // "Yo'q."
+      cam("#camR", 16.7, 240, 1440, 2.3, 0.45, "power3.inOut");
+      squint(HR, 16.85, 0.5); squint(HR, 17.3, 1);
+      gaze(HR, 9, 0, 17.35, 0.2);
+      tl.to(HR.head, { rotation: 5, duration: 0.3 }, 17.4);
+      // Maks lapsha yeydi
+      cam("#camR", 17.9, 560, 1420, 1.9, 0.5);
+      cam("#camR", 18.45, 560, 1420, 2.2, 2.45, "sine.inOut");
+      hus("#popC", 17.95);
+      tl.fromTo(ramen, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, 17.95);
+      st.forEach((s, i) => tl.fromTo(s, { opacity: 0.6, y: 0 }, { opacity: 0, y: -70, duration: 0.9, repeat: 4, ease: "power1.out", immediateRender: false }, 18.2 + i * 0.3));
+      [18.6, 19.35, 20.1].forEach((t, i) => {
+        tl.fromTo(noodle, { opacity: 1, y: 0 }, { opacity: 1, y: -60, duration: 0.3, ease: "power2.out", immediateRender: false }, t);
+        mouthO(MX, t + 0.25, true);
+        tl.to(noodle, { opacity: 0, y: 0, duration: 0.1 }, t + 0.5);
+        mouthO(MX, t + 0.55, false);
+        squint(MX, t + 0.3, 0.3); squint(MX, t + 0.65, 1);
+      });
+      tl.to(MX.ar, { rotation: -150, duration: 0.3 }, 20.35);
+      tl.fromTo(mxR, { y: 0 }, { y: -12, duration: 0.2, yoyo: true, repeat: 3, ease: "power2.out", immediateRender: false }, 20.4);
+
+      // ---- subtitrlar ----
+      const capsEl = $("#caps");
+      CAPS.forEach((c) => {
+        const e = mk(capsEl, "cap", "", c[2]);
+        tl.set(e, { opacity: 0 }, 0);
+        tl.fromTo(e, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out", immediateRender: false }, c[0]);
+        tl.to(e, { opacity: 0, duration: 0.08 }, c[1] - 0.04);
+      });
+
+      // ================= CTA =================
+      const V = 21.22;
+      cut(V - 0.12, "#stCTA", "#stR", 0.3);
+      tl.fromTo("#next", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, V + 0.2);
+      tl.fromTo("#subBtn", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, V + 0.1);
+      tl.fromTo("#bell", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, V + 0.4);
+      tl.to("#subBtn", { scale: 1.05, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, V + 0.7);
+      tl.fromTo("#cursor", { opacity: 0, x: 120, y: 160 }, { opacity: 1, x: -240, y: -240, duration: 1.1, ease: "power2.inOut", immediateRender: false }, V + 0.5);
+      tl.to("#cursor", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, V + 1.7);
+      tl.to("#subBtn", { backgroundColor: "#3a3f4d", color: "#cfd6e6", duration: 0.2 }, V + 1.8);
+      tl.set("#subBtn", { textContent: "ОБУНА БЎЛДИНГИЗ ✓" }, V + 1.8);
+      tl.to("#bell", { rotation: 22, duration: 0.1, yoyo: true, repeat: 9, ease: "sine.inOut" }, V + 2.0);
+      tl.to("#cursor", { opacity: 0, duration: 0.3 }, V + 2.5);
+      tl.to("#next", { scale: 1.06, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, V + 2.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene"] = tl;
+    })();
+  </script>
+</template>

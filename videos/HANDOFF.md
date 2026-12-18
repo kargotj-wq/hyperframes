@@ -106,3 +106,12 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
 - Syujet: seyf nuri so'nadi, ichida katta yashil tugma va ekran -> ekranda XAKER paydo bo'lib kuladi, hammasi shaharni qutqarish uchun sinov bo'lganini aytadi (u qaytdi, dizayni o'zgarmagan) -> Ойбек yashil tugmani bosadi -> qizil osmon ko'k bo'ladi, odamlar va mashinalar qaytadi -> bankdan xursand chiqadi -> telefonga "2-СИНОВ БОШЛАНДИ" xabari -> kameraga qaraydi, orqada uzoqda 13-uy (2-mavsum ishorasi), layk/izoh chaqirig'i.
 - Hikoya yakunlandi; 2-mavsum uchun ochiq ilgak: telefondagi "2-СИНОВ БОШЛАНДИ" xabari va 13-uy.
 - Qayta yig'ish: `python3 -I scripts/make-timings.py && python3 -I scripts/make-audio.py && python3 -I scripts/build.py`. Sahnalar: stA seyf xonasi, stC seyf ichi/ekran, stP tugma, stD shahar, stB bank, stPh telefon, stF final, stCTA.
+
+
+## Korean tili reklama-skiti (videos/koreys-tili) — TAYYOR (serialdan tashqari, mustaqil video)
+- Foydalanuvchi yuborgan namuna videoning (3D blokli, "TOPIK GRAND" qizil beanie'li qahramon, ingliz/koreys tili hazili) ssenariysi bizning qahramonlar bilan qayta yasaldi. 25.6 s, 1080x1920, Fenrir (8 jumla + CTA), -13.8 LUFS.
+- Qahramonlar: Ойбек (o'zgarmagan dizayn, beanie YO'Q), Maks (qizil kepka/kurtka, portal dizayni), yangi qo'shimcha personaj — yashil kepkali oynakli do'st; ko'cha bolalari.
+- Brend: haqiqiy "TOPIK GRAND" logotipi ISHLATILMADI; o'rniga neytral "КОРЕЙС ТИЛИ КУРСИ" lavhasi (scene.tpl.html ichida `sg` bloki). Foydalanuvchi o'z brendini xohlasa, shu joyni almashtiradi.
+- Koreys yozuvlari (한국어, 안녕하세요, 한국, Hangul harflari) Noto Sans KR 900 subset bilan: assets/fonts/noto-sans-kr-*.woff2 (faqat shu glyphlar bor — yangi harf kerak bo'lsa subsetni qo'shing).
+- Tarkib: ko'cha (ENGLISH maktabi) -> Ойбек koreys kitobi bilan -> sinf (doska, bayroq) -> chipta TAS>ICN SEOUL -> "한국 Koreya" kartochkasi -> "Yo'q." -> Maks lapsha yeydi -> CTA.
+- Qayta yig'ish: `python3 -I scripts/make-timings.py && python3 -I scripts/make-audio.py && python3 -I scripts/build.py`.

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="56.0" data-width="1080" data-height="1920">
+      <div id="scene" data-composition-id="scene" data-composition-src="compositions/scene.html" data-start="0" data-duration="56.0" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- Hikoyachi: AnyToSpeech Gemini "Fenrir" (uz-UZ) — serial ovozi o'zgarmaydi -->
+      <audio id="vo01" class="clip" src="assets/voice/s01.mp3" data-start="0.3" data-duration="7.19" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo02" class="clip" src="assets/voice/s02.mp3" data-start="7.9" data-duration="3.88" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo03" class="clip" src="assets/voice/s03.mp3" data-start="12.18" data-duration="3.28" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo04" class="clip" src="assets/voice/s04.mp3" data-start="15.87" data-duration="5.96" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo05" class="clip" src="assets/voice/s05.mp3" data-start="22.24" data-duration="6.35" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo06" class="clip" src="assets/voice/s06.mp3" data-start="29.0" data-duration="3.95" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo07" class="clip" src="assets/voice/s07.mp3" data-start="33.36" data-duration="6.8" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo08" class="clip" src="assets/voice/s08.mp3" data-start="40.57" data-duration="1.81" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo09" class="clip" src="assets/voice/s09.mp3" data-start="42.8" data-duration="3.42" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo10" class="clip" src="assets/voice/s10.mp3" data-start="46.63" data-duration="1.93" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo11" class="clip" src="assets/voice/s11.mp3" data-start="48.97" data-duration="2.05" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo12" class="clip" src="assets/voice/s12.mp3" data-start="51.43" data-duration="3.4" data-track-index="2" data-volume="1"></audio>
+
+      <audio id="score" class="clip" src="assets/music/score.wav" data-start="0" data-duration="56.0" data-track-index="1" data-volume="0.42"></audio>
+      <audio id="hand-slam" class="clip" src="assets/sfx/slam.wav" data-start="0.85" data-duration="1.4" data-track-index="3" data-volume="1.0"></audio>
+      <audio id="hand-thud" class="clip" src="assets/sfx/thud.wav" data-start="0.87" data-duration="0.5" data-track-index="4" data-volume="0.9"></audio>
+      <audio id="turn-creak" class="clip" src="assets/sfx/creak.wav" data-start="6.2" data-duration="1.2" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="reveal-rumble" class="clip" src="assets/sfx/rumble.wav" data-start="7.7" data-duration="2.2" data-track-index="3" data-volume="0.55"></audio>
+      <audio id="reveal-thud" class="clip" src="assets/sfx/thud.wav" data-start="7.9" data-duration="0.5" data-track-index="4" data-volume="1.0"></audio>
+      <audio id="hero-back0" class="clip" src="assets/sfx/step.wav" data-start="12.4" data-duration="0.35" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="hero-back1" class="clip" src="assets/sfx/step.wav" data-start="12.9" data-duration="0.35" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="hero-back2" class="clip" src="assets/sfx/step.wav" data-start="13.4" data-duration="0.35" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="hero-back3" class="clip" src="assets/sfx/step.wav" data-start="13.9" data-duration="0.35" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="hero-back4" class="clip" src="assets/sfx/step.wav" data-start="14.4" data-duration="0.35" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="hack-step0" class="clip" src="assets/sfx/step.wav" data-start="13.2" data-duration="0.35" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="hack-step1" class="clip" src="assets/sfx/step.wav" data-start="13.66" data-duration="0.35" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="hack-step2" class="clip" src="assets/sfx/step.wav" data-start="14.12" data-duration="0.35" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="hack-step3" class="clip" src="assets/sfx/step.wav" data-start="14.58" data-duration="0.35" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="hack-step4" class="clip" src="assets/sfx/step.wav" data-start="15.04" data-duration="0.35" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="news-beep" class="clip" src="assets/sfx/beep.wav" data-start="16.05" data-duration="0.2" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="news-beep2" class="clip" src="assets/sfx/beep.wav" data-start="16.4" data-duration="0.2" data-track-index="4" data-volume="0.6"></audio>
+      <audio id="stamp" class="clip" src="assets/sfx/slam.wav" data-start="19.6" data-duration="1.4" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="key-jingle" class="clip" src="assets/sfx/key.wav" data-start="22.4" data-duration="1.2" data-track-index="3" data-volume="0.85"></audio>
+      <audio id="key-click" class="clip" src="assets/sfx/click.wav" data-start="23.9" data-duration="0.25" data-track-index="4" data-volume="0.6"></audio>
+      <audio id="hack-walk0" class="clip" src="assets/sfx/step.wav" data-start="29.1" data-duration="0.35" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="hack-walk1" class="clip" src="assets/sfx/step.wav" data-start="29.55" data-duration="0.35" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="hack-walk2" class="clip" src="assets/sfx/step.wav" data-start="30.0" data-duration="0.35" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="hack-walk3" class="clip" src="assets/sfx/step.wav" data-start="30.45" data-duration="0.35" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="hack-walk4" class="clip" src="assets/sfx/step.wav" data-start="30.9" data-duration="0.35" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="hero-walk0" class="clip" src="assets/sfx/step.wav" data-start="29.5" data-duration="0.35" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="hero-walk1" class="clip" src="assets/sfx/step.wav" data-start="29.95" data-duration="0.35" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="hero-walk2" class="clip" src="assets/sfx/step.wav" data-start="30.4" data-duration="0.35" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="hero-walk3" class="clip" src="assets/sfx/step.wav" data-start="30.85" data-duration="0.35" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="lock-click" class="clip" src="assets/sfx/click.wav" data-start="30.95" data-duration="0.25" data-track-index="3" data-volume="0.9"></audio>
+      <audio id="vent-creak" class="clip" src="assets/sfx/creak.wav" data-start="31.35" data-duration="2.0" data-track-index="4" data-volume="0.8"></audio>
+      <audio id="vent-clank" class="clip" src="assets/sfx/clank.wav" data-start="31.4" data-duration="1.0" data-track-index="5" data-volume="0.5"></audio>
+      <audio id="crawl0" class="clip" src="assets/sfx/crawl.wav" data-start="34.1" data-duration="0.8" data-track-index="6" data-volume="0.22"></audio>
+      <audio id="crawl1" class="clip" src="assets/sfx/crawl.wav" data-start="34.95" data-duration="0.8" data-track-index="7" data-volume="0.22"></audio>
+      <audio id="crawl2" class="clip" src="assets/sfx/crawl.wav" data-start="35.8" data-duration="0.8" data-track-index="6" data-volume="0.22"></audio>
+      <audio id="crawl3" class="clip" src="assets/sfx/crawl.wav" data-start="36.65" data-duration="0.8" data-track-index="7" data-volume="0.22"></audio>
+      <audio id="crawl4" class="clip" src="assets/sfx/crawl.wav" data-start="37.5" data-duration="0.8" data-track-index="6" data-volume="0.22"></audio>
+      <audio id="crawl5" class="clip" src="assets/sfx/crawl.wav" data-start="38.35" data-duration="0.8" data-track-index="7" data-volume="0.22"></audio>
+      <audio id="crawl6" class="clip" src="assets/sfx/crawl.wav" data-start="39.2" data-duration="0.8" data-track-index="6" data-volume="0.22"></audio>
+      <audio id="crawl7" class="clip" src="assets/sfx/crawl.wav" data-start="40.05" data-duration="0.8" data-track-index="7" data-volume="0.22"></audio>
+      <audio id="crawl8" class="clip" src="assets/sfx/crawl.wav" data-start="40.9" data-duration="0.8" data-track-index="6" data-volume="0.22"></audio>
+      <audio id="crawl9" class="clip" src="assets/sfx/crawl.wav" data-start="41.75" data-duration="0.8" data-track-index="7" data-volume="0.22"></audio>
+      <audio id="crawl10" class="clip" src="assets/sfx/crawl.wav" data-start="42.6" data-duration="0.8" data-track-index="6" data-volume="0.22"></audio>
+      <audio id="crawl11" class="clip" src="assets/sfx/crawl.wav" data-start="43.45" data-duration="0.8" data-track-index="7" data-volume="0.22"></audio>
+      <audio id="crawl12" class="clip" src="assets/sfx/crawl.wav" data-start="44.3" data-duration="0.8" data-track-index="6" data-volume="0.22"></audio>
+      <audio id="crawl13" class="clip" src="assets/sfx/crawl.wav" data-start="45.15" data-duration="0.8" data-track-index="7" data-volume="0.22"></audio>
+      <audio id="crawl14" class="clip" src="assets/sfx/crawl.wav" data-start="46.0" data-duration="0.8" data-track-index="6" data-volume="0.22"></audio>
+      <audio id="crawl15" class="clip" src="assets/sfx/crawl.wav" data-start="46.85" data-duration="0.8" data-track-index="7" data-volume="0.22"></audio>
+      <audio id="crawl16" class="clip" src="assets/sfx/crawl.wav" data-start="47.7" data-duration="0.8" data-track-index="6" data-volume="0.22"></audio>
+      <audio id="crawl17" class="clip" src="assets/sfx/crawl.wav" data-start="48.55" data-duration="0.8" data-track-index="7" data-volume="0.22"></audio>
+      <audio id="crawl18" class="clip" src="assets/sfx/crawl.wav" data-start="49.4" data-duration="0.8" data-track-index="6" data-volume="0.22"></audio>
+      <audio id="crawl19" class="clip" src="assets/sfx/crawl.wav" data-start="50.25" data-duration="0.8" data-track-index="7" data-volume="0.22"></audio>
+      <audio id="siren0" class="clip" src="assets/sfx/siren.wav" data-start="37.3" data-duration="3.2" data-track-index="3" data-volume="0.34"></audio>
+      <audio id="siren1" class="clip" src="assets/sfx/siren.wav" data-start="40.55" data-duration="3.2" data-track-index="3" data-volume="0.28"></audio>
+      <audio id="siren2" class="clip" src="assets/sfx/siren.wav" data-start="43.8" data-duration="3.2" data-track-index="3" data-volume="0.28"></audio>
+      <audio id="siren3" class="clip" src="assets/sfx/siren.wav" data-start="47.05" data-duration="3.2" data-track-index="3" data-volume="0.28"></audio>
+      <audio id="siren4" class="clip" src="assets/sfx/siren.wav" data-start="50.3" data-duration="0.8" data-track-index="3" data-volume="0.28"></audio>
+      <audio id="alarm-cut" class="clip" src="assets/sfx/alarm.wav" data-start="40.6" data-duration="1.4" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="gate-rumble" class="clip" src="assets/sfx/rumble.wav" data-start="42.8" data-duration="6.0" data-track-index="8" data-volume="0.4"></audio>
+      <audio id="gate-creak" class="clip" src="assets/sfx/creak.wav" data-start="43.4" data-duration="3.0" data-track-index="9" data-volume="0.4"></audio>
+      <audio id="gate-clank0" class="clip" src="assets/sfx/clank.wav" data-start="46.35" data-duration="1.0" data-track-index="10" data-volume="0.75"></audio>
+      <audio id="gate-clank1" class="clip" src="assets/sfx/clank.wav" data-start="47.85" data-duration="1.0" data-track-index="10" data-volume="0.75"></audio>
+      <audio id="gate-clank2" class="clip" src="assets/sfx/clank.wav" data-start="49.35" data-duration="1.0" data-track-index="10" data-volume="0.75"></audio>
+      <audio id="gate-clank3" class="clip" src="assets/sfx/clank.wav" data-start="50.55" data-duration="1.0" data-track-index="10" data-volume="0.75"></audio>
+      <audio id="sub-click" class="clip" src="assets/sfx/pop.wav" data-start="53.1" data-duration="0.25" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="sub-bell" class="clip" src="assets/sfx/bell.wav" data-start="53.35" data-duration="1.6" data-track-index="4" data-volume="0.8"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

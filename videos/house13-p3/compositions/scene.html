@@ -1,0 +1,487 @@
+<template>
+  <style>
+    @font-face { font-family: "H13 Display"; font-weight: 900; src: url("assets/fonts/montserrat-cyrillic-900-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "H13 Display"; font-weight: 900; src: url("assets/fonts/montserrat-cyrillic-ext-900-normal.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+    @font-face { font-family: "H13 Display"; font-weight: 900; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; font-family: "H13 Display", sans-serif; }
+    .abs { position: absolute; }
+    .stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+    #shake { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+    /* ---------- subtitr (har bir gap ekranda) ---------- */
+    #badge { left: 0; top: 292px; width: 1080px; text-align: center; font-size: 30px; letter-spacing: 3px; color: #ff4d4d; text-shadow: 0 0 16px rgba(255, 40, 40, 0.7); z-index: 61; }
+    .cap { position: absolute; left: 120px; top: 352px; width: 768px; text-align: center; font-size: 50px; line-height: 1.16; color: #fff; z-index: 60; opacity: 0; padding: 16px 22px; border-radius: 26px; background: rgba(0, 0, 0, 0.55); -webkit-text-stroke: 0; text-shadow: 0 3px 0 #000, 0 0 18px rgba(0, 0, 0, 0.9); }
+
+    /* ---------- qahramon (Alex dizayni; bu serialda ismi — Oybek) ---------- */
+    .fig { position: absolute; width: 460px; height: 620px; transform-origin: 50% 100%; --skin: #f2c48d; --shirt: #2f6df6; --sleeve: #2f6df6; --hand: #f2c48d; --pants: #15151d; --shoe: #ffffff; --sole: #c9d3e6; }
+    .fig > div { position: absolute; }
+    .fig .head { left: 150px; top: 0; width: 160px; height: 140px; background: var(--skin); border-radius: 24px; box-shadow: inset -14px -12px 0 rgba(0, 0, 0, 0.15); z-index: 4; transform-origin: 50% 100%; }
+    .fig .torso { left: 110px; top: 140px; width: 240px; height: 240px; background: var(--shirt); border-radius: 10px; box-shadow: inset -18px -14px 0 rgba(0, 0, 0, 0.2); z-index: 2; transform-origin: 50% 100%; }
+    .fig .arm { top: 140px; width: 108px; height: 250px; background: var(--sleeve); border-radius: 10px; transform-origin: 50% 10%; box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.18); z-index: 3; }
+    .fig .arm.l { left: 0; }
+    .fig .arm.r { left: 352px; }
+    .fig .arm i { position: absolute; left: 0; bottom: 0; width: 100%; height: 66px; background: var(--hand); border-radius: 8px; box-shadow: inset -8px -8px 0 rgba(0, 0, 0, 0.15); }
+    .fig .leg { top: 380px; width: 118px; height: 240px; background: var(--pants); border-radius: 8px; transform-origin: 50% 4%; box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.2); z-index: 1; }
+    .fig .leg.l { left: 112px; }
+    .fig .leg.r { left: 230px; }
+    .fig .leg i { position: absolute; left: -8px; bottom: -4px; width: 134px; height: 62px; background: var(--shoe); border-radius: 12px 12px 8px 8px; box-shadow: inset 0 -14px 0 var(--sole), inset -10px 0 0 rgba(0, 0, 0, 0.12); }
+    .fig .head::before, .fig .torso::before, .fig .arm::before, .fig .leg::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, 0.14)); pointer-events: none; }
+    .fig .shadow { left: 20px; top: 590px; width: 420px; height: 60px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 70%); z-index: 0; }
+    .eye { position: absolute; top: 46px; width: 20px; height: 30px; background: #111; border-radius: 10px; }
+    .eye.l { left: 40px; }
+    .eye.r { left: 100px; }
+    .mouth { position: absolute; left: 52px; top: 92px; width: 56px; height: 14px; border-bottom: 7px solid #111; border-radius: 0 0 30px 30px; }
+    .mouth.o { left: 62px; top: 88px; width: 36px; height: 40px; border: 7px solid #111; border-radius: 50%; background: #3a0d12; opacity: 0; }
+    .spike { position: absolute; background: #0a0a0f; clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+    .fig .hair { position: absolute; left: -8px; top: -24px; width: 176px; height: 58px; border-radius: 14px 14px 6px 6px; background: #0a0a0f; box-shadow: inset -12px -8px 0 rgba(255, 255, 255, 0.06); }
+    .fig .hood { left: 90px; top: 118px; width: 280px; height: 76px; border-radius: 38px; background: #2459d0; box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.22); z-index: 3; }
+    .fig .pocket { left: 150px; top: 290px; width: 160px; height: 70px; border-radius: 10px; background: #2459d0; z-index: 3; box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.2); }
+    .fig .string { width: 8px; height: 56px; background: #fff; border-radius: 4px; z-index: 3; top: 188px; }
+    .fig .torch { left: 372px; top: 360px; width: 40px; height: 110px; background: #444b5c; border-radius: 8px; z-index: 5; opacity: 0; box-shadow: inset -6px 0 0 rgba(0, 0, 0, 0.3); }
+    .fig .torch::before { content: ""; position: absolute; left: -8px; top: -14px; width: 56px; height: 28px; background: #ffe9a8; border-radius: 8px; }
+    .cone { position: absolute; left: 392px; top: 342px; width: 720px; height: 420px; opacity: 0; z-index: 6; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(255, 240, 190, 0.85), rgba(255, 240, 190, 0.28) 55%, rgba(255, 240, 190, 0)); clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%); }
+
+    /* ---------- W: laboratoriya ---------- */
+    #world { position: absolute; left: 0; top: 0; width: 3400px; height: 1920px; }
+    #wall { left: -1200px; top: -600px; width: 5800px; height: 2060px; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.4) 0 4px, rgba(0, 0, 0, 0) 4px 96px), repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.32) 0 4px, rgba(0, 0, 0, 0) 4px 150px), #16203a; }
+    #floor { left: -1200px; top: 1450px; width: 5800px; height: 1400px; background: radial-gradient(circle, rgba(255, 255, 255, 0.07) 0 10px, rgba(0, 0, 0, 0) 11px) 0 0 / 70px 70px, linear-gradient(#1c2438, #0a0e1a); }
+    .pipe { position: absolute; background: linear-gradient(#34405a, #1b2336 60%, #121828); }
+    .rack { position: absolute; top: 420px; width: 190px; height: 1030px; background: linear-gradient(90deg, #0d111d, #171e32 50%, #0d111d); box-shadow: inset 0 0 0 6px #0a0d17; }
+    .led { position: absolute; width: 10px; height: 10px; border-radius: 50%; }
+    .scr { position: absolute; width: 150px; height: 140px; background: linear-gradient(#0c2c44, #082030); box-shadow: 0 0 0 7px #0a0d17, 0 0 34px rgba(80, 190, 255, 0.6); overflow: hidden; }
+    .lamp { position: absolute; top: 0; width: 360px; height: 26px; background: #e9f4ff; box-shadow: 0 0 60px 20px rgba(200, 230, 255, 0.5); }
+    #bigMon { left: 2250px; top: 520px; width: 650px; height: 470px; background: #060a14; box-shadow: 0 0 0 14px #0a0d17, 0 0 90px rgba(80, 190, 255, 0.5); overflow: hidden; }
+    #bigMon .mapbg { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(90, 170, 255, 0.22) 0 3px, rgba(0, 0, 0, 0) 3px 60px), repeating-linear-gradient(90deg, rgba(90, 170, 255, 0.22) 0 3px, rgba(0, 0, 0, 0) 3px 72px), #07203a; }
+    #bigMon .blk { position: absolute; background: rgba(90, 170, 255, 0.18); border: 2px solid rgba(110, 190, 255, 0.5); }
+    #bigMon .lbl { position: absolute; left: 0; top: 14px; width: 100%; text-align: center; font-size: 30px; color: #9fd4ff; letter-spacing: 6px; }
+    #mark { position: absolute; left: 400px; top: 210px; width: 26px; height: 26px; border-radius: 50%; background: #ff2b2b; box-shadow: 0 0 20px 6px rgba(255, 40, 40, 0.9); }
+    #markRing { position: absolute; left: 380px; top: 190px; width: 66px; height: 66px; border-radius: 50%; border: 4px solid #ff2b2b; }
+    #card { position: absolute; left: 22px; top: 70px; width: 190px; height: 250px; background: rgba(5, 12, 24, 0.9); border: 3px solid #5ad2ff; border-radius: 12px; }
+    #card .face { position: absolute; left: 40px; top: 36px; width: 110px; height: 100px; background: #f2c48d; border-radius: 14px; }
+    #card .hr { position: absolute; left: 34px; top: 18px; width: 122px; height: 34px; background: #0a0a0f; border-radius: 8px 8px 2px 2px; }
+    #card .e1, #card .e2 { position: absolute; top: 70px; width: 12px; height: 20px; background: #111; border-radius: 6px; }
+    #card .nm { position: absolute; left: 0; top: 162px; width: 100%; text-align: center; font-size: 30px; color: #fff; }
+    #card .id { position: absolute; left: 0; top: 206px; width: 100%; text-align: center; font-size: 18px; color: #5ad2ff; letter-spacing: 2px; }
+    #warn { position: absolute; left: 0; bottom: 0; width: 100%; height: 90px; background: #c4001a; color: #fff; font-size: 29px; white-space: nowrap; text-align: center; line-height: 90px; box-shadow: 0 0 40px rgba(255, 0, 40, 0.8); }
+    #news { position: absolute; inset: 0; background: #05101d; opacity: 0; }
+    #news .nh { position: absolute; left: 0; top: 18px; width: 100%; text-align: center; font-size: 23px; letter-spacing: 3px; color: #9fd4ff; }
+    #news .nic { position: absolute; left: 48px; top: 118px; width: 150px; height: 170px; border-radius: 22px; background: #0b0b10; box-shadow: inset -14px -12px 0 rgba(255, 255, 255, 0.05), 0 0 30px rgba(56, 255, 122, 0.35); }
+    #news .nic i { position: absolute; left: 24px; top: 56px; width: 102px; height: 40px; border-radius: 10px; background: linear-gradient(#0c3320, #06180f); box-shadow: inset 0 0 0 3px #1f5a3a; }
+    #news .nic b { position: absolute; top: 64px; width: 22px; height: 22px; border-radius: 8px; background: #5dffa0; box-shadow: 0 0 14px #38ff7a; }
+    #news .nt { position: absolute; left: 232px; top: 128px; width: 400px; font-size: 42px; line-height: 1.15; color: #fff; }
+    #news .ns { position: absolute; left: 190px; top: 340px; width: 300px; text-align: center; font-size: 50px; color: #ff2b2b; border: 6px solid #ff2b2b; border-radius: 10px; padding: 4px 0; opacity: 0; transform: rotate(-9deg); }
+    #alertP { position: absolute; inset: 0; background: #7a0010; opacity: 0; text-align: center; line-height: 470px; font-size: 96px; color: #fff; }
+    #night { left: -1200px; top: -600px; width: 5800px; height: 3600px; background: #02040a; }
+    #vent { left: 2920px; top: 1130px; width: 230px; height: 320px; background: #3a4358; box-shadow: 0 0 0 6px #1f2535; }
+    #ventIn { position: absolute; inset: 12px; background: radial-gradient(ellipse, #0a0e18, #020306); }
+    #ventGrate { position: absolute; inset: 12px; background: repeating-linear-gradient(0deg, #6a7690 0 16px, #232a3c 16px 34px); transform-origin: 0 50%; box-shadow: inset 0 0 0 4px #2a3144; }
+    #ventLock { position: absolute; left: 128px; top: 70px; width: 28px; height: 28px; border-radius: 50%; background: #16192a; border: 4px solid #ffd23f; box-shadow: 0 0 14px rgba(255, 210, 63, 0.6); }
+    #keyL { position: absolute; left: 140px; top: 78px; width: 60px; height: 12px; background: #ffd23f; border-radius: 6px; box-shadow: 0 0 16px #ffd23f; opacity: 0; transform-origin: 0 50%; }
+    .bcn { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: #ff2638; box-shadow: 0 0 60px 24px rgba(255, 30, 50, 0.8); opacity: 0; }
+    .bbeam { position: absolute; width: 760px; height: 220px; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(255, 40, 50, 0.65), rgba(255, 40, 50, 0)); clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%); opacity: 0; }
+    #key { left: 0; top: 0; width: 80px; height: 44px; z-index: 9; opacity: 0; filter: drop-shadow(0 0 12px rgba(255, 210, 63, 0.9)); }
+    #key i { position: absolute; left: 0; top: 4px; width: 34px; height: 34px; border-radius: 50%; border: 8px solid #ffd23f; }
+    #key b { position: absolute; left: 30px; top: 16px; width: 48px; height: 10px; background: #ffd23f; border-radius: 4px; }
+    #key u { position: absolute; left: 56px; top: 22px; width: 8px; height: 16px; background: #ffd23f; }
+    #key s { position: absolute; left: 68px; top: 22px; width: 8px; height: 11px; background: #ffd23f; }
+    #hand2 { left: 1690px; top: 1030px; width: 460px; height: 140px; z-index: 8; transform-origin: 0 50%; }
+    #hand2 div { position: absolute; background: #0d0f16; box-shadow: 0 0 22px rgba(160, 90, 255, 0.55); border-radius: 6px; }
+
+    /* ---------- hacker (qora niqobli) ---------- */
+    .hk { --skin: #0b0b10; --shirt: #1b1e27; --sleeve: #1b1e27; --hand: #0b0b10; --pants: #0f1218; --shoe: #232835; --sole: #0b0d12; }
+    .hk .head { background: #0b0b10; box-shadow: inset -14px -12px 0 rgba(255, 255, 255, 0.05); }
+    .hk .slit { position: absolute; left: 20px; top: 34px; width: 120px; height: 46px; border-radius: 10px; background: linear-gradient(#0c3320, #06180f); box-shadow: inset 0 0 0 3px #1f5a3a; }
+    .hk .eye { top: 44px; width: 22px; height: 24px; border-radius: 8px; background: #5dffa0; box-shadow: 0 0 14px #38ff7a, 0 0 30px rgba(56, 255, 122, 0.7); z-index: 2; }
+    .hk .eye.l { left: 38px; }
+    .hk .eye.r { left: 100px; }
+    .hk .cap2 { position: absolute; left: -8px; top: -24px; width: 176px; height: 74px; border-radius: 34px 34px 8px 8px; background: #1b1e27; box-shadow: inset -12px -8px 0 rgba(255, 255, 255, 0.05); }
+    .hk .cap2::after { content: ""; position: absolute; left: 0; bottom: 10px; width: 100%; height: 9px; background: #38ff7a; opacity: 0.85; }
+    .hk .hood { background: #12151d; }
+    .hk .pocket { background: #12151d; }
+    .hk .arm::after { content: ""; position: absolute; left: 0; top: 96px; width: 100%; height: 10px; background: #38ff7a; opacity: 0.8; z-index: 1; }
+    .hk .chest { position: absolute; left: 160px; top: 196px; width: 140px; height: 44px; border: 5px solid #38ff7a; border-radius: 8px; color: #38ff7a; font-size: 26px; line-height: 34px; text-align: center; z-index: 3; box-shadow: 0 0 14px rgba(56, 255, 122, 0.5); }
+
+    /* ---------- V: ventilyatsiya yo'li ---------- */
+    #stV { background: #05080f; }
+    #vcam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 900px; }
+    .ring { position: absolute; border-style: solid; border-width: 5px; transform: translate(-50%, -50%); }
+    #farGlow { left: 340px; top: 780px; width: 400px; height: 200px; background: radial-gradient(ellipse, rgba(150, 210, 255, 0.55), rgba(150, 210, 255, 0) 70%); }
+    .crawl { left: 0; top: 0; -webkit-mask-image: linear-gradient(#000 0, #000 64%, transparent 84%); mask-image: linear-gradient(#000 0, #000 64%, transparent 84%); }
+    #exitGlow { left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(rgba(0, 0, 0, 0) 55%, rgba(190, 230, 255, 0.14)); z-index: 28; }
+    #gate { left: 0; top: 0; width: 1080px; height: 1440px; z-index: 30; }
+    #ghouse { left: 0; top: 0; width: 1080px; height: 120px; background: linear-gradient(#3a4358, #1b2130); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6); }
+    .gbar { position: absolute; top: 110px; width: 34px; height: 1220px; background: linear-gradient(90deg, #8a96ad, #47536b 55%, #262d3f); box-shadow: 6px 0 16px rgba(0, 0, 0, 0.5); }
+    .gcross { position: absolute; left: 0; width: 1080px; height: 30px; background: linear-gradient(#59647c, #2a3245); }
+    #gbeam { left: 0; top: 1320px; width: 1080px; height: 100px; background: repeating-linear-gradient(-45deg, #ffd23f 0 34px, #14161d 34px 68px); box-shadow: inset 0 8px 0 rgba(255, 255, 255, 0.25), 0 14px 30px rgba(0, 0, 0, 0.6); }
+    .sir { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(ellipse at 50% 45%, rgba(255, 20, 40, 0.12), rgba(255, 0, 30, 0.55)); opacity: 0; z-index: 25; }
+
+    /* ---------- CTA ---------- */
+    #subBtn { left: 90px; top: 900px; width: 900px; height: 210px; border-radius: 34px; background: #ff1f1f; color: #fff; font-size: 60px; white-space: nowrap; text-align: center; line-height: 210px; box-shadow: 0 0 80px rgba(255, 30, 30, 0.6), inset 0 -12px 0 rgba(0, 0, 0, 0.25); opacity: 0; }
+    #bell { left: 890px; top: 790px; width: 100px; height: 100px; opacity: 0; transform-origin: 50% 0; }
+    #bell i { position: absolute; left: 14px; top: 12px; width: 72px; height: 64px; background: #ffd23f; border-radius: 36px 36px 8px 8px; }
+    #bell b { position: absolute; left: 38px; top: 72px; width: 24px; height: 18px; background: #ffd23f; border-radius: 0 0 12px 12px; }
+    #cursor { left: 760px; top: 1300px; width: 70px; height: 90px; background: #fff; clip-path: polygon(0 0, 0 100%, 28% 76%, 48% 100%, 64% 92%, 46% 68%, 82% 68%); filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.5)); opacity: 0; z-index: 5; }
+    #next { left: 0; top: 1330px; width: 1080px; text-align: center; color: #fff; font-size: 52px; line-height: 1.25; opacity: 0; }
+    #next em { color: #ff4d4d; font-style: normal; }
+
+    /* ---------- ustki qatlamlar ---------- */
+    #vig { left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.7) 100%); z-index: 20; }
+    #dip { left: 0; top: 0; width: 1080px; height: 1920px; background: #000; opacity: 0; z-index: 30; }
+    #flashW { left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; z-index: 32; }
+    #flashR { left: 0; top: 0; width: 1080px; height: 1920px; background: #ff1e1e; opacity: 0; z-index: 31; mix-blend-mode: screen; }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-start="0" data-duration="56.0" data-width="1080" data-height="1920">
+    <div id="shake" data-layout-ignore>
+      <!-- W: laboratoriya -->
+      <div id="stW" class="stage" data-layout-ignore>
+        <div id="camW" class="cam">
+          <div id="world">
+            <div id="wall" class="abs"></div>
+            <div id="pipes" class="abs" style="left:0;top:0"></div>
+            <div id="lab" class="abs" style="left:0;top:0"></div>
+            <div id="floor" class="abs"></div>
+            <div id="vent" class="abs"><div id="ventIn"></div><div id="ventGrate"><div id="ventLock"></div><div id="keyL"></div></div></div>
+            <div id="night" class="abs"></div>
+            <div id="bcn1" class="bcn" style="left:2160px;top:395px"></div><div id="bm1" class="bbeam" style="left:2205px;top:330px"></div>
+            <div id="bcn2" class="bcn" style="left:2940px;top:395px"></div><div id="bm2" class="bbeam" style="left:2985px;top:330px"></div>
+            <div id="hackW" class="fig hk" style="left:1328px;top:830px"></div>
+            <div id="heroW" class="fig" style="left:70px;top:830px"></div>
+            <div id="hand2" class="abs">
+              <div style="left:0;top:36px;width:370px;height:56px"></div>
+              <div style="left:350px;top:10px;width:84px;height:110px"></div>
+              <div style="left:420px;top:44px;width:30px;height:20px"></div>
+              <div style="left:420px;top:70px;width:30px;height:20px"></div>
+            </div>
+            <div id="key" class="abs"><i></i><b></b><u></u><s></s></div>
+          </div>
+        </div>
+        <div id="sirW" class="sir"></div>
+      </div>
+
+      <!-- V: ventilyatsiya -->
+      <div id="stV" class="stage" data-layout-ignore>
+        <div id="vcam">
+          <div id="duct" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+          <div id="farGlow" class="abs"></div>
+          <div id="hackV" class="fig hk crawl"></div>
+          <div id="heroV" class="fig crawl"></div>
+          <div id="exitGlow" class="abs"></div>
+          <div id="gate" class="abs"><div id="ghouse" class="abs"></div><div id="gbars" class="abs" style="left:0;top:0;width:1080px;height:1440px"></div><div id="gbeam" class="abs"></div></div>
+        </div>
+        <div id="sirV" class="sir"></div>
+      </div>
+
+      <!-- CTA -->
+      <div id="stCTA" class="stage" data-layout-ignore style="background:#05060c">
+        <div id="next" class="abs">13-УЙ СИРИ · <em>4-ҚИСМ</em><br>ЭРТАГА!</div>
+        <div id="subBtn" class="abs">ОБУНА БЎЛИНГ</div>
+        <div id="bell" class="abs"><i></i><b></b></div>
+        <div id="cursor" class="abs"></div>
+      </div>
+    </div>
+
+    <div id="badge" class="abs">13-УЙ СИРИ | 3-КУН</div>
+    <div id="caps"></div>
+    <div id="vig" class="abs"></div>
+    <div id="flashR" class="abs"></div>
+    <div id="dip" class="abs"></div>
+    <div id="flashW" class="abs"></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      let seed = 20261219;
+      const rnd = () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const $ = (s) => document.querySelector(s);
+      const mk = (parent, cls, css, html) => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; if (html) d.innerHTML = html; parent.appendChild(d); return d; };
+      const CAPS = [[0.33, 3.1, "Кеча сирли лабораторияда"], [3.1, 5.76, "кимдир орқамдан елкамга"], [5.76, 7.49, "қўл қўйган эди."], [7.93, 9.85, "Ўгирилиб қарасам, қаршимда"], [9.85, 11.78, "қора ниқобли одам турибди!"], [12.21, 13.83, "Мен қочишга шайландим,"], [13.83, 15.46, "лекин у менга тегмади."], [15.9, 17.82, "Аксинча, у 3 йил олдин"], [17.82, 19.48, "Brookhaven'да изсиз"], [19.48, 21.83, "йўқолган машҳур хакер экан!"], [22.27, 24.68, "У менга шошилишим кераклигини"], [24.68, 27.17, "айтди ва қўлимга мана бу сирли"], [27.17, 28.59, "калитни тутқазди."], [29.03, 31.03, "Бу ердан чиқишнинг ягона"], [31.03, 32.95, "йўли — вентиляция экан."], [33.39, 34.87, "Биз эндигина туйнукка"], [34.87, 36.21, "кирганимизда, бутун"], [36.21, 38.19, "лабораторияда қизил чироқлар"], [38.19, 40.16, "ёниб, сирена чалина бошлади."], [40.6, 42.38, "Бизни сезиб қолишди!"], [42.83, 44.67, "...ва чиқиш йўлидаги темир"], [44.67, 46.22, "панжара ёпила бошлади!"], [46.66, 48.56, "Биз улгурамизми?"], [49.0, 51.02, "Эртага 4-қисмда кўрамиз!"], [51.46, 52.96, "Кейинги қисмини кўрмоқчи"], [52.96, 54.83, "бўлсангиз, менга обуна бўлинг!"]];
+
+      // ---- qahramon (Ойбек = Alex dizayni, o'zgarmaydi) ----
+      const heroHTML = `
+        <div class="shadow"></div>
+        <div class="leg l" data-p="ll"><i></i></div><div class="leg r" data-p="lr"><i></i></div>
+        <div class="arm l" data-p="al"><i></i></div><div class="arm r" data-p="ar"><i></i></div>
+        <div class="torso" data-p="to"></div>
+        <div class="hood"></div><div class="pocket"></div><div class="string" style="left:204px"></div><div class="string" style="left:246px"></div>
+        <div class="torch" data-p="tc"></div><div class="cone" data-p="cn"></div>
+        <div class="head" data-p="head">
+          <div class="hair"></div>
+          <div class="spike" style="left:-6px;top:-58px;width:40px;height:42px"></div><div class="spike" style="left:34px;top:-76px;width:44px;height:60px"></div>
+          <div class="spike" style="left:80px;top:-84px;width:44px;height:68px"></div><div class="spike" style="left:122px;top:-70px;width:42px;height:56px"></div>
+          <div class="spike" style="left:150px;top:-48px;width:30px;height:36px"></div>
+          <div class="eye l" data-p="el"></div><div class="eye r" data-p="er"></div>
+          <div class="mouth" data-p="m1"></div><div class="mouth o" data-p="mo"></div>
+        </div>`;
+      // ---- qora niqobli xaker (yangi personaj) ----
+      const hackerHTML = `
+        <div class="shadow"></div>
+        <div class="leg l" data-p="ll"><i></i></div><div class="leg r" data-p="lr"><i></i></div>
+        <div class="arm l" data-p="al"><i></i></div><div class="arm r" data-p="ar"><i></i></div>
+        <div class="torso" data-p="to"></div>
+        <div class="hood"></div><div class="pocket"></div><div class="chest">&lt;/&gt;</div>
+        <div class="head" data-p="head">
+          <div class="cap2"></div><div class="slit"></div>
+          <div class="eye l" data-p="el"></div><div class="eye r" data-p="er"></div>
+        </div>`;
+      const part = (id, p) => document.querySelector("#" + id + ' [data-p="' + p + '"]');
+      const parts = (id) => ({ head: part(id, "head"), al: part(id, "al"), ar: part(id, "ar"), ll: part(id, "ll"), lr: part(id, "lr"), el: part(id, "el"), er: part(id, "er"), m1: part(id, "m1"), mo: part(id, "mo"), tc: part(id, "tc"), cn: part(id, "cn"), to: part(id, "to") });
+      ["heroW", "heroV"].forEach((id) => { $("#" + id).innerHTML = heroHTML; });
+      ["hackW", "hackV"].forEach((id) => { $("#" + id).innerHTML = hackerHTML; });
+      const HW = parts("heroW"), HV = parts("heroV"), HK = parts("hackW"), HKV = parts("hackV");
+      const scared = (H, t) => { tl.to(H.mo, { opacity: 1, duration: 0.05 }, t); tl.to(H.m1, { opacity: 0, duration: 0.05 }, t); tl.to([H.el, H.er], { scaleY: 1.4, scaleX: 1.2, duration: 0.15 }, t); };
+      const calm = (H, t) => { tl.to(H.mo, { opacity: 0, duration: 0.1 }, t); tl.to(H.m1, { opacity: 1, duration: 0.1 }, t); tl.to([H.el, H.er], { scaleY: 1, scaleX: 1, duration: 0.2 }, t); };
+      const gaze = (H, x, y, t, d) => tl.to([H.el, H.er], { x: x, y: y, duration: d || 0.2 }, t);
+      // oyoqlar (juft sonli o'tish: n toq bo'lsin) — boshlang'ich holatga qaytadi
+      const legs = (H, t0, n, dur, amp) => {
+        tl.fromTo(H.ll, { rotation: 0 }, { rotation: amp, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+        tl.fromTo(H.lr, { rotation: 0 }, { rotation: -amp, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+      };
+      const shake = (t, amp, n) => { tl.fromTo("#shake", { x: 0, y: 0 }, { x: amp, y: -amp * 0.6, duration: 0.045, yoyo: true, repeat: n * 2 - 1, ease: "none", immediateRender: false }, t); tl.set("#shake", { x: 0, y: 0 }, t + n * 0.09); };
+      const cam = (t, cx, cy, s, d, ease) => tl.to("#camW", { x: 540 - cx * s, y: 960 - cy * s, scale: s, duration: d, ease: ease || "power2.inOut" }, t);
+      const cut = (t, toShow, toHide, back) => {
+        tl.set("#dip", { opacity: 1 }, t - 0.05);
+        tl.set(toHide, { opacity: 0 }, t);
+        tl.set(toShow, { opacity: 1 }, t);
+        tl.to("#dip", { opacity: 0, duration: back || 0.2 }, t + 0.02);
+      };
+
+      // ---- subtitrlar (har bir gap ekranda) ----
+      const capsEl = $("#caps");
+      CAPS.forEach((c) => {
+        const e = mk(capsEl, "cap", "", c[2]);
+        tl.set(e, { opacity: 0 }, 0);
+        tl.fromTo(e, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out", immediateRender: false }, c[0]);
+        tl.to(e, { opacity: 0, duration: 0.08 }, c[1] - 0.04);
+      });
+
+      // ---- laboratoriya yasash ----
+      const pipes = $("#pipes");
+      mk(pipes, "pipe", "left:0;top:300px;width:1180px;height:26px");
+      mk(pipes, "pipe", "left:980px;top:0;width:30px;height:1450px");
+      const lab = $("#lab");
+      mk(lab, "rack", "left:1220px");
+      mk(lab, "rack", "left:3200px");
+      [1220, 3200].forEach((rx) => { for (let r = 0; r < 18; r++) for (let c = 0; c < 3; c++) {
+        const col = ["#38ff7a", "#ffcf3f", "#ff4d4d", "#5ad2ff"][Math.floor(rnd() * 4)];
+        const l = mk(lab, "led", `left:${rx + 26 + c * 28}px;top:${470 + r * 54}px;background:${col};box-shadow:0 0 10px ${col};opacity:${rnd() < 0.5 ? 1 : 0.35}`);
+        tl.to(l, { opacity: 0.2, duration: 0.3 + rnd() * 0.6, yoyo: true, repeat: 60, ease: "none" }, rnd() * 3);
+      } });
+      const screens = [];
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+        const s = mk(lab, "scr", `left:${1470 + c * 172}px;top:${520 + r * 160}px`);
+        for (let k = 0; k < 7; k++) mk(s, "", `position:absolute;left:${12 + k * 18}px;bottom:12px;width:10px;height:${20 + Math.floor(rnd() * 90)}px;background:#5ad2ff;opacity:.85`);
+        mk(s, "", "position:absolute;left:0;top:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,rgba(0,0,0,0) 2px 6px)");
+        screens.push(s);
+      }
+      [1300, 2000, 2700].forEach((lx) => mk(lab, "lamp", `left:${lx}px`));
+      const big = mk(lab, "abs", "", "");
+      big.id = "bigMon";
+      big.innerHTML = `<div class="mapbg"></div><div class="lbl">BROOKHAVEN</div>
+        <div id="mark"></div><div id="markRing"></div>
+        <div id="card"><div class="hr"></div><div class="face"></div><div class="e1" style="left:68px"></div><div class="e2" style="left:112px"></div><div class="nm">ОЙБЕК</div><div class="id">ID: 13-0042</div></div>
+        <div id="warn">ДИҚҚАТ: ОЙБЕК ИЧКАРИДА</div>
+        <div id="news"><div class="nh">BROOKHAVEN NEWS · 3 ЙИЛ ОЛДИН</div><div class="nic"><i></i><b style="left:42px"></b><b style="left:92px"></b></div><div class="nt">МАШҲУР ХАКЕР<br>ИЗСИЗ<br>ЙЎҚОЛДИ</div><div class="ns">ЙЎҚОЛГАН</div></div>
+        <div id="alertP">ТРЕВОГА!</div>`;
+      const bigEl = $("#bigMon");
+      [[260, 70, 70, 56], [350, 120, 90, 70], [470, 60, 80, 90], [90, 330, 100, 70], [250, 280, 70, 80], [440, 320, 120, 60], [330, 210, 40, 40], [540, 190, 60, 80]].forEach((b) => mk(bigEl, "blk", `left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px`));
+
+      // ---- ventilyatsiya yo'li (old ko'rinish, perspektiva) ----
+      const duct = $("#duct");
+      for (let i = 9; i >= 0; i--) {
+        const s = 0.08 * Math.pow(1.45, i), L = 4 + i * 1.9;
+        mk(duct, "ring", `left:540px;top:880px;width:${(1900 * s).toFixed(1)}px;height:${(1100 * s).toFixed(1)}px;background:hsl(222,26%,${L}%);border-color:hsl(222,30%,${L + 9}%) hsl(222,30%,${L + 6}%) hsl(222,30%,${L + 13}%) hsl(222,30%,${L + 6}%)`);
+      }
+      const gb = $("#gbars");
+      for (let k = 0; k < 12; k++) mk(gb, "gbar", `left:${14 + k * 90}px`);
+      mk(gb, "gcross", "top:430px"); mk(gb, "gcross", "top:830px");
+
+      // =============== BOSHLANG'ICH HOLAT ===============
+      tl.set(".fig", { scale: 0.75 }, 0);
+      tl.set("#stW", { opacity: 1 }, 0);
+      tl.set("#night", { opacity: 0.12 }, 0);
+      tl.set([HW.mo, HV.mo], { opacity: 0 }, 0);
+      tl.set(HW.tc, { opacity: 1 }, 0);
+      tl.set(HV.tc, { opacity: 0 }, 0);
+      tl.set("#heroW", { x: 1920 }, 0);
+      tl.set(HK.ar, { opacity: 0 }, 0);
+      tl.set(screens, { opacity: 1 }, 0);
+      tl.to(screens, { opacity: 0.75, duration: 0.5, yoyo: true, repeat: 81, ease: "sine.inOut", stagger: 0.05 }, 0.01);
+      tl.set("#camW", { x: 540 - 2480 * 1.2, y: 960 - 920 * 1.2, scale: 1.2 }, 0);
+      tl.fromTo("#mark", { opacity: 0.4 }, { opacity: 1, duration: 0.35, yoyo: true, repeat: 140, ease: "none", immediateRender: false }, 0);
+      tl.fromTo("#markRing", { scale: 0.4, opacity: 1 }, { scale: 2.2, opacity: 0, duration: 1.0, repeat: 50, ease: "power1.out", immediateRender: false }, 0);
+      tl.set("#hand2", { x: -380 }, 0);
+      tl.set("#gate", { y: -1420 }, 0);
+      gaze(HK, 12, 0, 0.05, 0.05);
+      gaze(HW, 10, -6, 0.05, 0.05);
+
+      // =============== 0–7.9: kechagi kadr — qo'l yelkaga, qahramon o'girilib qaraydi ===============
+      cam(0.9, 2500, 930, 1.28, 5.4, "power1.inOut");
+      tl.set("#hand2", { x: -380 }, 0.84);
+      tl.to("#hand2", { x: 0, duration: 0.14, ease: "power4.out" }, 0.85);
+      tl.to("#hand2", { x: -6, duration: 0.25, ease: "sine.out" }, 1.0);
+      shake(0.85, 22, 6);
+      tl.fromTo("#flashW", { opacity: 0 }, { opacity: 0.5, duration: 0.04, immediateRender: false }, 0.85);
+      tl.to("#flashW", { opacity: 0, duration: 0.3 }, 0.9);
+      scared(HW, 0.85);
+      tl.to("#heroW", { y: -18, duration: 0.12, yoyo: true, repeat: 1 }, 0.85);
+      tl.to(HW.head, { rotation: -5, duration: 0.25, yoyo: true, repeat: 18, ease: "sine.inOut" }, 1.5);
+      gaze(HW, -14, 0, 5.0, 0.8);
+      // 6.3 — keskin o'girilish (yuz chap tomonga)
+      tl.to("#heroW", { scaleX: 0.06, duration: 0.3, ease: "power2.in" }, 6.3);
+      tl.to("#heroW", { scaleX: -0.75, duration: 0.3, ease: "power2.out" }, 6.6);
+      tl.to(HW.head, { rotation: 0, duration: 0.3 }, 6.3);
+      gaze(HW, 14, 0, 6.5, 0.1);
+      // kamera chapga suriladi — niqobli odam ko'rinadi
+      cam(6.4, 1900, 960, 1.12, 1.5, "power2.inOut");
+
+      // =============== 7.9–12.2: niqobli odam ===============
+      tl.to([HK.el, HK.er], { scaleY: 1.5, scaleX: 1.3, duration: 0.1, yoyo: true, repeat: 1 }, 7.9);
+      tl.fromTo("#flashR", { opacity: 0 }, { opacity: 0.45, duration: 0.06, immediateRender: false }, 7.9);
+      tl.to("#flashR", { opacity: 0, duration: 0.45 }, 7.96);
+      shake(7.9, 16, 5);
+      cam(7.9, 1558, 1090, 2.0, 0.7, "power3.out");
+      tl.to(HK.head, { rotation: -6, duration: 0.9, yoyo: true, repeat: 3, ease: "sine.inOut" }, 8.6);
+      // qahramon sakrab orqaga
+      tl.to("#heroW", { x: 1860, duration: 0.2, ease: "power3.out" }, 8.0);
+      tl.to("#heroW", { y: -22, duration: 0.14, ease: "power3.out" }, 8.0);
+      tl.to("#heroW", { y: 0, duration: 0.25, ease: "bounce.out" }, 8.14);
+      tl.to(HW.al, { rotation: 40, duration: 0.12 }, 8.0);
+      tl.to(HW.ar, { rotation: -40, duration: 0.12 }, 8.0);
+      // qo'l tortiladi, xaker qo'lini tushiradi
+      tl.to("#hand2", { scaleX: 0.001, duration: 0.3, ease: "power2.in" }, 8.9);
+      tl.set(HK.ar, { opacity: 1 }, 9.2);
+      cam(10.2, 1900, 980, 1.1, 1.4, "power2.inOut");
+
+      // =============== 12.2–15.9: qahramon orqaga tisarilib, xaker qo'lini ko'taradi ===============
+      tl.to("#heroW", { x: 2490, duration: 2.6, ease: "power1.inOut" }, 12.3);
+      legs(HW, 12.3, 9, 0.26, 20);
+      tl.to(HW.al, { rotation: 0, duration: 0.5 }, 15.0);
+      tl.to(HW.ar, { rotation: 0, duration: 0.5 }, 15.0);
+      tl.to(HK.ar, { rotation: -85, duration: 0.3 }, 12.8);
+      tl.to("#hackW", { x: 622, duration: 2.2, ease: "power1.inOut" }, 13.0);
+      legs(HK, 13.0, 7, 0.275, 18);
+      tl.to(HK.ar, { rotation: 0, duration: 0.4 }, 15.6);
+      cam(12.2, 2420, 960, 1.05, 2.4, "power1.inOut");
+      cam(14.7, 2480, 900, 1.15, 1.4, "power2.inOut");
+
+      // =============== 15.9–22.2: yangiliklar — 3 yil oldin izsiz yo'qolgan xaker ===============
+      tl.to(["#card", "#warn"], { opacity: 0, duration: 0.15 }, 15.9);
+      tl.to("#news", { opacity: 1, duration: 0.2 }, 16.05);
+      gaze(HW, -12, -8, 16.2, 0.3);
+      tl.fromTo(".ns", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power4.in", immediateRender: false }, 19.55);
+      tl.fromTo("#flashW", { opacity: 0 }, { opacity: 0.25, duration: 0.04, immediateRender: false }, 19.6);
+      tl.to("#flashW", { opacity: 0, duration: 0.25 }, 19.66);
+      shake(19.6, 9, 3);
+      tl.to(HK.head, { rotation: 5, duration: 1.0, yoyo: true, repeat: 3, ease: "sine.inOut" }, 17.0);
+
+      // =============== 22.2–28.7: oltin kalit, ventilyatsiya ===============
+      calm(HW, 22.0);
+      gaze(HW, 14, 0, 22.2, 0.3);
+      cam(22.1, 2480, 950, 1.3, 1.9, "power2.inOut");
+      tl.to(HK.ar, { rotation: -90, duration: 0.4 }, 22.3);
+      tl.set("#key", { x: 2475, y: 1086, rotation: 0 }, 22.3);
+      tl.to("#key", { opacity: 1, duration: 0.2 }, 22.4);
+      tl.to("#key", { scale: 1.25, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 22.7);
+      tl.to(HW.ar, { rotation: -90, duration: 0.4 }, 23.0);
+      tl.to("#key", { x: 2462, y: 1100, duration: 0.3 }, 23.4);
+      tl.to("#key", { x: 2640, y: 1265, duration: 0.6, ease: "power2.inOut" }, 24.2);
+      tl.to(HW.ar, { rotation: 0, duration: 0.5 }, 24.2);
+      tl.to("#key", { opacity: 0, duration: 0.15 }, 24.9);
+      gaze(HW, 0, 12, 24.4, 0.3);
+      tl.to(HK.ar, { rotation: -60, duration: 0.4 }, 25.9);
+      gaze(HW, -14, 6, 26.2, 0.4);
+      tl.to(HK.ar, { rotation: 0, duration: 0.4 }, 28.5);
+
+      // =============== 29–34: vent ochiladi, ikkalasi tuynukka kiradi ===============
+      cam(28.6, 2700, 1000, 1.25, 1.8, "power2.inOut");
+      tl.to("#hackW", { x: 1082, duration: 1.6, ease: "power1.inOut" }, 29.0);
+      legs(HK, 29.0, 5, 0.27, 18);
+      tl.to(HW.al, { rotation: 60, duration: 0.3 }, 30.2);
+      cam(30.5, 2950, 1180, 1.6, 1.6, "power2.inOut");
+      tl.fromTo("#keyL", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.18, immediateRender: false }, 30.9);
+      tl.to("#keyL", { rotation: 90, duration: 0.3 }, 31.15);
+      tl.to("#ventGrate", { scaleX: 0.12, duration: 0.6, ease: "power2.in" }, 31.4);
+      tl.to("#ventIn", { opacity: 1, duration: 0.01 }, 31.4);
+      shake(31.4, 8, 3);
+      tl.to(HW.al, { rotation: 0, duration: 0.4 }, 31.6);
+      // qahramon kiradi
+      tl.to("#heroW", { x: 2735, duration: 1.4, ease: "power1.inOut" }, 31.6);
+      legs(HW, 31.6, 3, 0.35, 18);
+      tl.to("#heroW", { scaleX: -0.28, scaleY: 0.28, duration: 1.0, ease: "power1.in" }, 32.2);
+      tl.to("#heroW", { opacity: 0, duration: 0.25 }, 33.0);
+      // xaker kiradi
+      tl.to("#hackW", { x: 1477, duration: 1.2, ease: "power1.inOut" }, 32.7);
+      legs(HK, 32.7, 3, 0.3, 18);
+      tl.to("#hackW", { scaleX: 0.28, scaleY: 0.28, duration: 1.0, ease: "power1.in" }, 32.9);
+      tl.to("#hackW", { opacity: 0, duration: 0.25 }, 33.7);
+
+      // =============== 34–51: quvur ichida emaklash (qizil sirena) ===============
+      cut(34.0, "#stV", "#stW", 0.25);
+      const AX = (lane, s) => 540 + lane * 1900 * s, AY = (s) => 880 + 550 * s;
+      const crawl = (id, P, lane, s0, s1, ph) => {
+        tl.fromTo(id, { x: AX(lane, s0) - 230, y: AY(s0) - 620, scale: s0 }, { x: AX(lane, s1) - 230, y: AY(s1) - 620, scale: s1, duration: 17.0, ease: "none", immediateRender: false }, 34.0);
+        tl.fromTo(P.al, { rotation: 12 }, { rotation: -38, duration: 0.4, yoyo: true, repeat: 37, ease: "sine.inOut", immediateRender: false }, 34.0 + ph);
+        tl.fromTo(P.ar, { rotation: -12 }, { rotation: 38, duration: 0.4, yoyo: true, repeat: 37, ease: "sine.inOut", immediateRender: false }, 34.0 + ph);
+        tl.fromTo(P.to, { rotation: -3 }, { rotation: 3, duration: 0.4, yoyo: true, repeat: 37, ease: "sine.inOut", immediateRender: false }, 34.0 + ph);
+      };
+      crawl("#heroV", HV, 0.13, 0.32, 0.55, 0.0);
+      crawl("#hackV", HKV, -0.13, 0.35, 0.6, 0.2);
+      tl.fromTo("#vcam", { scale: 1 }, { scale: 1.1, duration: 17.0, ease: "none", immediateRender: false }, 34.0);
+      gaze(HV, 10, 0, 34.1, 0.1);
+      gaze(HKV, 10, 0, 34.1, 0.1);
+      // 37.3 sirena
+      tl.fromTo("#sirV", { opacity: 0 }, { opacity: 0.7, duration: 0.35, yoyo: true, repeat: 39, ease: "sine.inOut", immediateRender: false }, 37.3);
+      scared(HV, 37.3);
+      tl.to([HKV.el, HKV.er], { scaleY: 1.5, scaleX: 1.2, duration: 0.15 }, 37.3);
+      tl.fromTo("#flashR", { opacity: 0 }, { opacity: 0.4, duration: 0.05, immediateRender: false }, 37.3);
+      tl.to("#flashR", { opacity: 0, duration: 0.4 }, 37.35);
+      shake(37.3, 12, 4);
+
+      // =============== 40.57–42.45: laboratoriyada tevoga (qisqa kesim) ===============
+      tl.set("#camW", { x: 540 - 2480 * 1.0, y: 960 - 860 * 1.0, scale: 1.0 }, 40.5);
+      tl.set("#alertP", { opacity: 1 }, 40.5);
+      tl.set(["#hackW", "#heroW"], { opacity: 0 }, 40.5);
+      tl.to(["#bcn1", "#bcn2", "#bm1", "#bm2"], { opacity: 1, duration: 0.1 }, 40.57);
+      tl.fromTo(["#bm1", "#bm2"], { rotation: 0 }, { rotation: 360, duration: 1.2, repeat: 1, ease: "none", immediateRender: false }, 40.57);
+      tl.fromTo("#sirW", { opacity: 0 }, { opacity: 0.75, duration: 0.31, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 40.57);
+      tl.fromTo("#alertP", { opacity: 1 }, { opacity: 0.4, duration: 0.2, yoyo: true, repeat: 7, ease: "none", immediateRender: false }, 40.6);
+      shake(40.6, 6, 4);
+      cut(40.57, "#stW", "#stV", 0.15);
+      cut(42.45, "#stV", "#stW", 0.2);
+
+      // =============== 42.8–51: temir panjara tushadi ===============
+      tl.to("#gate", { y: -560, duration: 3.5, ease: "power1.in" }, 42.8);
+      tl.to("#gate", { y: -470, duration: 0.45, ease: "power4.out" }, 46.35);
+      tl.to("#gate", { y: -360, duration: 0.45, ease: "power4.out" }, 47.85);
+      tl.to("#gate", { y: -250, duration: 0.45, ease: "power4.out" }, 49.35);
+      tl.to("#gate", { y: -140, duration: 0.45, ease: "power4.out" }, 50.55);
+      [46.35, 47.85, 49.35, 50.55].forEach((tc) => shake(tc, 16, 4));
+      tl.to([HV.al], { rotation: 150, duration: 0.4 }, 49.6);
+      tl.to([HV.ar], { rotation: -150, duration: 0.4 }, 49.6);
+      tl.to([HKV.al], { rotation: 150, duration: 0.4 }, 49.6);
+      tl.to([HKV.ar], { rotation: -150, duration: 0.4 }, 49.6);
+      gaze(HV, 0, -8, 49.4, 0.3);
+      gaze(HKV, 0, -8, 49.4, 0.3);
+
+      // =============== CTA ===============
+      cut(51.15, "#stCTA", "#stV", 0.3);
+      tl.fromTo("#next", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 51.4);
+      tl.fromTo("#subBtn", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 51.5);
+      tl.fromTo("#bell", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 51.8);
+      tl.to("#subBtn", { scale: 1.05, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, 52.1);
+      tl.fromTo("#cursor", { opacity: 0, x: 120, y: 160 }, { opacity: 1, x: -240, y: -240, duration: 1.1, ease: "power2.inOut", immediateRender: false }, 51.9);
+      tl.to("#cursor", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 53.1);
+      tl.to("#subBtn", { backgroundColor: "#3a3f4d", color: "#cfd6e6", duration: 0.2 }, 53.2);
+      tl.set("#subBtn", { textContent: "ОБУНА БЎЛДИНГИЗ ✓" }, 53.2);
+      tl.to("#bell", { rotation: 22, duration: 0.1, yoyo: true, repeat: 9, ease: "sine.inOut" }, 53.4);
+      tl.to("#cursor", { opacity: 0, duration: 0.3 }, 53.9);
+      tl.to("#next", { scale: 1.06, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, 53.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene"] = tl;
+    })();
+  </script>
+</template>

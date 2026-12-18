@@ -83,3 +83,11 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
 - CLIFFHANGER (3-qism shundan boshlanadi): Ойбек yelkasidagi qo'lni sezib orqasiga o'giriladi, noma'lum shaxs kim ekani ochilmagan.
 - Qayta yig'ish: `python3 -I scripts/build.py` (shablon: scripts/scene.tpl.html, vaqtlar: scripts/timings.json), audio: `python3 -I scripts/make-audio.py`.
 - Render: videos/house13-p2/renders/13-uy-siri-2.mp4 (gitga qo'shilmaydi).
+
+
+## «13-уй сири» 3-қисм / 3-КУН «Кутилмаган ёрдамчи» (videos/house13-p3) — TAYYOR
+- 56 s, 1080x1920, Fenrir (12 jumla), ekran tepasida "13-УЙ СИРИ | 3-КУН", har bir gap subtitr, oxirida yozma + ovozli obuna CTA ("4-ҚИСМ ЭРТАГА!").
+- YANGI PERSONAJ: qora niqobli XAKER — qora niqob (yashil nurli ko'z yo'li), to'q kulrang hoodie, yashil chiziqlar va "</>" belgisi. U Shadow EMAS (Shadow: qora kapyushon, binafsha ko'z). Dizayn manbasi: house13-p3/scripts/scene.tpl.html (`.hk`, `hackerHTML`). 3 yil oldin Brookhaven'da izsiz yo'qolgan mashhur xaker; Ойбекка yordam beradi.
+- Syujet: qo'l yelkaga -> xaker ko'rinadi (zarar yetkazmaydi) -> yangiliklar (izsiz yo'qolgan xaker) -> oltin kalit -> yashirin ventilyatsiya -> ikkalasi quvurda emaklaydi -> qizil sirena -> temir panjara tusha boshlaydi.
+- CLIFFHANGER (4-qism shundan boshlanadi): temir panjara yopilmoqda, Ойбек va xaker quvur ichida panjara tomon emaklayapti; ulguradilarmi — noma'lum. Oltin kalit Ойбекда.
+- Qayta yig'ish: `python3 -I scripts/make-timings.py && python3 -I scripts/make-audio.py && python3 -I scripts/build.py`.

@@ -1,0 +1,161 @@
+{
+ "starts": [
+  0.3,
+  5.96,
+  12.03,
+  16.27,
+  21.04,
+  24.45,
+  29.76,
+  34.58,
+  38.8,
+  45.92,
+  50.32
+ ],
+ "durs": [
+  5.355,
+  5.773,
+  3.944,
+  4.467,
+  3.109,
+  5.016,
+  4.519,
+  3.918,
+  6.818,
+  4.101,
+  3.553
+ ],
+ "total": 57.2,
+ "chunks": [
+  [
+   0.33,
+   1.43,
+   "Blog yuritganda"
+  ],
+  [
+   1.43,
+   3.18,
+   "tanishlarning munosabati"
+  ],
+  [
+   3.18,
+   5.6,
+   "qanday o'zgaradi? Hozir ko'rasiz."
+  ],
+  [
+   5.99,
+   7.78,
+   "Ikki yuzta obunachi bor."
+  ],
+  [
+   7.78,
+   9.58,
+   "Do'stim Maksim: bekorchi"
+  ],
+  [
+   9.58,
+   11.67,
+   "bo'lmasang, ishga bor, dedi."
+  ],
+  [
+   12.06,
+   14.19,
+   "Besh yuzta bo'ldi. Maksim:"
+  ],
+  [
+   14.19,
+   15.91,
+   "mayli, qilaver, dedi."
+  ],
+  [
+   16.3,
+   18.33,
+   "Besh mingta bo'ldi. Maksim"
+  ],
+  [
+   18.33,
+   20.68,
+   "kuladi va salom bera boshladi."
+  ],
+  [
+   21.07,
+   22.87,
+   "O'n mingta. Endi har kuni"
+  ],
+  [
+   22.87,
+   24.09,
+   "choyga chaqiradi."
+  ],
+  [
+   24.48,
+   26.15,
+   "Qirq mingta. Maksim:"
+  ],
+  [
+   26.15,
+   27.65,
+   "meni ham videongga"
+  ],
+  [
+   27.65,
+   29.41,
+   "tushir, deb yalinadi."
+  ],
+  [
+   29.79,
+   31.79,
+   "To'qson mingta. U: aka,"
+  ],
+  [
+   31.79,
+   34.22,
+   "reklama qilib bering, deydi."
+  ],
+  [
+   34.61,
+   36.64,
+   "Ikki yuz ming. Maksim: qarz"
+  ],
+  [
+   36.64,
+   38.44,
+   "so'ramoqchi edim, deydi."
+  ],
+  [
+   38.83,
+   41.14,
+   "Va nihoyat, bir million!"
+  ],
+  [
+   41.14,
+   43.83,
+   "Maksim: sen mening eng yaqin"
+  ],
+  [
+   43.83,
+   45.56,
+   "do'stimsan, deydi."
+  ],
+  [
+   45.95,
+   48.22,
+   "Sizning ham shunaqa do'stingiz"
+  ],
+  [
+   48.22,
+   49.96,
+   "bormi? Komentga yozing."
+  ],
+  [
+   50.35,
+   51.9,
+   "Keyingi qismini ko'rmoqchi"
+  ],
+  [
+   51.9,
+   53.81,
+   "bo'lsangiz, menga obuna bo'ling!"
+  ]
+ ]
+}

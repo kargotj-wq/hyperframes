@@ -135,3 +135,8 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
 - **Ovoz qoidasi:** har bir videoda BITTA doimiy bepul ovoz (MMS-TTS o'zbek). Yagona vosita: `videos/tools/gen_voice.py <lines.txt> <voice dir>` (+ `tools/mms_tts.py`, model yo'li `MMS_DIR`). Boshqa ovoz aralashtirilmasin.
 - Qurish: `scripts/make-timings.py` → `make-audio.py` → `cat parts/*.txt > scene.tpl.html` → `build.py`.
 - CTA: «Keyingi qismini ko'rmoqchi bo'lsangiz, menga obuna bo'ling» + komentga «video» deb yozing (CTA qo'shimchasi).
+
+## Blog reaksiya — «Blog yuritganda tanishlar reaksiyasi» (videos/blog-reaksiya)
+- 57.2 s, 1080×1920. Namuna (real odam, obunachi soni oshgani sari do'stlar munosabati o'zgaradi) formatidan ilhomlangan, lekin o'z ssenariy va Roblox qahramonlarimiz (Oybek/Maksim). Yuqorida ko'tariluvchi hisoblagich 200 → 1 000 000.
+- Ovoz: yagona bepul MMS-TTS (`tools/gen_voice.py`), subtitrlar lotinda, oxirida obuna CTA. Komment-bait: «Sizning ham shunaqa do'stingiz bormi? Komentga yozing».
+- Qurish: make-timings → make-audio → cat parts → build.py.

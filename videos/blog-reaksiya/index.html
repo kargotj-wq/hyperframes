@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57.2" data-width="1080" data-height="1920">
+      <div id="scene" data-composition-id="scene" data-composition-src="compositions/scene.html" data-start="0" data-duration="57.2" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- Hikoyachi ovozi: MMS-TTS (o'zbek, mahalliy) — AnyToSpeech kreditlari tugagani uchun; assets/voice_fenrir ichida s01-s08 Fenrir saqlangan -->
+      <audio id="vo01" class="clip" src="assets/voice/s01.mp3" data-start="0.3" data-duration="5.3" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo02" class="clip" src="assets/voice/s02.mp3" data-start="5.96" data-duration="5.71" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo03" class="clip" src="assets/voice/s03.mp3" data-start="12.03" data-duration="3.88" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo04" class="clip" src="assets/voice/s04.mp3" data-start="16.27" data-duration="4.41" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo05" class="clip" src="assets/voice/s05.mp3" data-start="21.04" data-duration="3.05" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo06" class="clip" src="assets/voice/s06.mp3" data-start="24.45" data-duration="4.96" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo07" class="clip" src="assets/voice/s07.mp3" data-start="29.76" data-duration="4.46" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo08" class="clip" src="assets/voice/s08.mp3" data-start="34.58" data-duration="3.86" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo09" class="clip" src="assets/voice/s09.mp3" data-start="38.8" data-duration="6.76" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo10" class="clip" src="assets/voice/s10.mp3" data-start="45.92" data-duration="4.04" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo11" class="clip" src="assets/voice/s11.mp3" data-start="50.32" data-duration="3.49" data-track-index="2" data-volume="1"></audio>
+
+      <audio id="score" class="clip" src="assets/music/score.wav" data-start="0" data-duration="57.2" data-track-index="1" data-volume="0.42"></audio>
+      <audio id="crowd" class="clip" src="assets/sfx/crowd.wav" data-start="0.3" data-duration="3.4" data-track-index="3" data-volume="0.2"></audio>
+      <audio id="whoosh0" class="clip" src="assets/sfx/whoosh.wav" data-start="3.6" data-duration="0.5" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="hud0" class="clip" src="assets/sfx/pop.wav" data-start="5.95" data-duration="0.25" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="wah1" class="clip" src="assets/sfx/wah.wav" data-start="10.9" data-duration="0.9" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="hud1" class="clip" src="assets/sfx/pop.wav" data-start="12.0" data-duration="0.25" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="hud2" class="clip" src="assets/sfx/pop.wav" data-start="16.3" data-duration="0.25" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="ping4" class="clip" src="assets/sfx/ping.wav" data-start="17.6" data-duration="0.8" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="hud3" class="clip" src="assets/sfx/pop.wav" data-start="21.05" data-duration="0.25" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="slurp" class="clip" src="assets/sfx/slurp.wav" data-start="22.6" data-duration="0.9" data-track-index="3" data-volume="0.4"></audio>
+      <audio id="hud4" class="clip" src="assets/sfx/pop.wav" data-start="24.5" data-duration="0.25" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="beg" class="clip" src="assets/sfx/pop.wav" data-start="25.7" data-duration="0.25" data-track-index="3" data-volume="0.4"></audio>
+      <audio id="hud5" class="clip" src="assets/sfx/pop.wav" data-start="29.8" data-duration="0.25" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="sign" class="clip" src="assets/sfx/thumb.wav" data-start="31.0" data-duration="0.7" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="hud6" class="clip" src="assets/sfx/pop.wav" data-start="34.6" data-duration="0.25" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="bill" class="clip" src="assets/sfx/thumb.wav" data-start="36.0" data-duration="0.7" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="hud7" class="clip" src="assets/sfx/ding.wav" data-start="38.85" data-duration="0.8" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="party" class="clip" src="assets/sfx/party.wav" data-start="39.0" data-duration="4.0" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="hstep0" class="clip" src="assets/sfx/step.wav" data-start="41.0" data-duration="0.18" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="hstep1" class="clip" src="assets/sfx/step.wav" data-start="41.25" data-duration="0.18" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="hstep2" class="clip" src="assets/sfx/step.wav" data-start="41.5" data-duration="0.18" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="hstep3" class="clip" src="assets/sfx/step.wav" data-start="41.75" data-duration="0.18" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="hrt0" class="clip" src="assets/sfx/pop.wav" data-start="42.3" data-duration="0.25" data-track-index="3" data-volume="0.4"></audio>
+      <audio id="hrt1" class="clip" src="assets/sfx/pop.wav" data-start="43.0" data-duration="0.25" data-track-index="3" data-volume="0.4"></audio>
+      <audio id="hrt2" class="clip" src="assets/sfx/pop.wav" data-start="43.7" data-duration="0.25" data-track-index="3" data-volume="0.4"></audio>
+      <audio id="cmw" class="clip" src="assets/sfx/whoosh.wav" data-start="46.9" data-duration="0.5" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="cm0" class="clip" src="assets/sfx/pop.wav" data-start="47.0" data-duration="0.25" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="cm1" class="clip" src="assets/sfx/pop.wav" data-start="47.8" data-duration="0.25" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="cm2" class="clip" src="assets/sfx/pop.wav" data-start="48.6" data-duration="0.25" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="ctaw" class="clip" src="assets/sfx/whoosh.wav" data-start="50.12" data-duration="0.5" data-track-index="3" data-volume="0.4"></audio>
+      <audio id="sub-click" class="clip" src="assets/sfx/pop.wav" data-start="51.99" data-duration="0.25" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="sub-bell" class="clip" src="assets/sfx/bell.wav" data-start="52.24" data-duration="1.6" data-track-index="4" data-volume="0.8"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

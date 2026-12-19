@@ -1,0 +1,223 @@
+
+      // ================= A: KO'CHA (hamma video ko'radi) =================
+      const A = $("#camA");
+      mk(A, "bl", "left:-400px;top:-900px;width:4800px;height:2300px;background:linear-gradient(#59b6f0,#b9e4fb 55%,#dff2fb)");
+      mk(A, "bl", "left:850px;top:150px;width:150px;height:150px;border-radius:50%;background:#fff6b0;box-shadow:0 0 80px 30px rgba(255,246,176,.6)");
+      for (let i = 0; i < 7; i++) { mk(A, "bl", "left:" + (60 + i * 640) + "px;top:" + (300 + (i * 47) % 120) + "px;width:260px;height:60px;border-radius:30px;background:#fff"); mk(A, "bl", "left:" + (110 + i * 640) + "px;top:" + (264 + (i * 47) % 120) + "px;width:140px;height:60px;border-radius:30px;background:#fff"); }
+      const bcol = ["#d9843f", "#6c8fd8", "#e0b54a", "#c2576b", "#4aa58a", "#7a6bd0"];
+      for (let i = 0; i < 13; i++) {
+        const x = -60 + i * 340, w = 310 + (i * 37) % 50, h = 420 + (i * 83) % 200;
+        const bd = mk(A, "bl", "left:" + x + "px;top:" + (1150 - h) + "px;width:" + w + "px;height:" + h + "px;background:" + bcol[i % 6] + ";box-shadow:inset -22px 0 0 rgba(0,0,0,.14),inset 0 -26px 0 rgba(0,0,0,.1)");
+        for (let r = 0; r < Math.floor(h / 150); r++) for (let c = 0; c < Math.floor(w / 110); c++) mk(bd, "bl", "left:" + (30 + c * 100) + "px;top:" + (50 + r * 140) + "px;width:64px;height:86px;background:#8fd0f5;box-shadow:0 0 0 6px #fff");
+      }
+      mk(A, "bl", "left:-400px;top:1150px;width:4800px;height:1500px;background:#e4dfd0");
+      mk(A, "bl", "left:-400px;top:1150px;width:4800px;height:1500px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 4px,rgba(0,0,0,0) 4px 180px),repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 4px,rgba(0,0,0,0) 4px 150px)");
+      mk(A, "bl", "left:-400px;top:1150px;width:4800px;height:26px;background:#bdb8a8");
+      // avtobus
+      const bus = mk(A, "bl", "left:60px;top:880px;width:680px;height:290px;background:#f2c230;border-radius:26px;box-shadow:inset -20px -16px 0 rgba(0,0,0,.18)");
+      for (let i = 0; i < 5; i++) mk(bus, "bl", "left:" + (30 + i * 126) + "px;top:40px;width:100px;height:90px;background:#8fd0f5;border-radius:10px");
+      mk(bus, "bl", "left:0;top:170px;width:680px;height:20px;background:#d62a2a");
+      mk(bus, "bl", "left:90px;top:240px;width:90px;height:90px;border-radius:50%;background:#222;box-shadow:inset 0 0 0 18px #555"); mk(bus, "bl", "left:490px;top:240px;width:90px;height:90px;border-radius:50%;background:#222;box-shadow:inset 0 0 0 18px #555");
+      mk(A, "bl", "left:790px;top:760px;width:16px;height:400px;background:#555");
+      mk(A, "bl", "left:710px;top:690px;width:200px;height:84px;background:#fff;border-radius:12px;box-shadow:0 0 0 8px #1b2b6b;text-align:center;font-size:38px;line-height:84px;color:#1b2b6b", "AVTOBUS");
+      // maktab
+      const sch = mk(A, "bl", "left:1500px;top:560px;width:900px;height:590px;background:#c2576b;box-shadow:inset -26px 0 0 rgba(0,0,0,.14),inset 0 -26px 0 rgba(0,0,0,.1)");
+      for (let c = 0; c < 6; c++) mk(sch, "bl", "left:" + (50 + c * 140) + "px;top:200px;width:96px;height:130px;background:#8fd0f5;box-shadow:0 0 0 7px #fff");
+      mk(sch, "bl", "left:360px;top:420px;width:180px;height:170px;background:#6b4423;box-shadow:inset 0 0 0 10px #4a2e16");
+      mk(A, "bl", "left:1700px;top:610px;width:500px;height:100px;background:#fff;border-radius:14px;box-shadow:0 0 0 10px #1b2b6b;text-align:center;font-size:72px;line-height:100px;color:#1b2b6b", "MAKTAB");
+      // navbat
+      mk(A, "bl", "left:2900px;top:760px;width:900px;height:390px;background:#e8e0cf;box-shadow:inset 0 -26px 0 rgba(0,0,0,.12)");
+      mk(A, "bl", "left:3340px;top:650px;width:380px;height:100px;background:#1a1d2b;border-radius:14px;box-shadow:0 0 0 8px #ffd23f;text-align:center;font-size:62px;line-height:100px;color:#ffd23f", "NAVBAT");
+      mk(A, "bl", "left:3380px;top:880px;width:300px;height:270px;background:#8a5a2a;border-radius:10px;box-shadow:inset 0 16px 0 #a8743a");
+      const cc = [["#7a3fc9", "#0a0a0f"], ["#e8442a", "#2a1a10"], ["#2ea64b", "#8a5a2a"], ["#e8579a", "#3a1f10"], ["#2f6df6", "#2a1a10"], ["#f2c230", "#5a3a22"], ["#8a4cf0", "#0a0a0f"]];
+      const crowdA = [220, 440, 640, 900, 1650, 1900, 2150, 2400, 3000, 3250, 3500, 3760].map((x, i) => npc(A, "a" + i, x, 1580, 5, 0.62, { shirt: cc[i % 7][0], hair: cc[i % 7][1], phone: true, skin: ["#f2c48d", "#d9a066", "#e8b98a"][i % 3] }));
+      tl.set("#stA", { opacity: 1 }, 0);
+      // ---- L1-L2 (0.3-7.45) ----
+      camSet("#camA", 0, 540, 1100, 0.9);
+      cam("#camA", 0.3, 560, 1100, 1.0, 2.7, "none");
+      crowdA.forEach((c, i) => { bob(c, 0.4 + (i % 4) * 0.08, 8, 15, 0.4); tl.to(part(c, "ar"), { rotation: 70, duration: 0.3, yoyo: true, repeat: 9, ease: "sine.inOut" }, 0.5 + i * 0.1); });
+      cam("#camA", 3.1, 440, 1100, 1.25, 0.5, "power2.inOut");
+      cam("#camA", 4.5, 1950, 1100, 1.2, 0.45, "power3.inOut");
+      cam("#camA", 5.9, 3380, 1100, 1.2, 0.45, "power3.inOut");
+
+      // ================= B: XONA (kompyuter) =================
+      const B = $("#camB");
+      mk(B, "bl", "left:-400px;top:-300px;width:2400px;height:1700px;background:#3b3560");
+      mk(B, "bl", "left:-200px;top:300px;width:900px;height:800px;background:radial-gradient(ellipse,rgba(255,170,80,.28),rgba(255,170,80,0) 70%)");
+      mk(B, "bl", "left:0;top:640px;width:1100px;height:20px;background:#6b4a28");
+      for (let i = 0; i < 16; i++) mk(B, "bl", "left:" + (30 + i * 62) + "px;top:" + (560 + (i * 17) % 30) + "px;width:48px;height:" + (80 - (i * 17) % 30) + "px;background:" + ["#d62a2a", "#2f6df6", "#f2c230", "#2ea64b", "#8a4cf0"][i % 5] + ";border-radius:4px");
+      mk(B, "bl", "left:-400px;top:1270px;width:2400px;height:900px;background:#8a5a2a");
+      mk(B, "bl", "left:-400px;top:1270px;width:2400px;height:900px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 4px,rgba(0,0,0,0) 4px 170px)");
+      mk(B, "bl", "left:-400px;top:1262px;width:2400px;height:20px;background:#5a3a1a");
+      mk(B, "bl", "left:360px;top:1240px;width:760px;height:46px;background:#e08a3a;border-radius:8px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.2)");
+      mk(B, "bl", "left:390px;top:1286px;width:40px;height:300px;background:#b86a24"); mk(B, "bl", "left:1040px;top:1286px;width:40px;height:300px;background:#b86a24");
+      mk(B, "bl", "left:560px;top:1206px;width:280px;height:34px;background:#222633;border-radius:6px;box-shadow:inset 0 -6px 0 #111");
+      mk(B, "bl", "left:760px;top:1090px;width:44px;height:150px;background:#2a2a3a"); mk(B, "bl", "left:700px;top:1226px;width:170px;height:16px;background:#2a2a3a;border-radius:6px");
+      mk(B, "bl", "left:540px;top:740px;width:480px;height:350px;background:#1c1d2e;border-radius:18px;box-shadow:inset -12px -10px 0 rgba(255,255,255,.05),0 12px 0 rgba(0,0,0,.25)");
+      const scrB = mk(B, "bl", "left:566px;top:766px;width:428px;height:298px;background:#14152a;overflow:hidden;border-radius:8px");
+      const chatS = mk(scrB, "bl", "left:0;top:0;width:428px;height:298px");
+      mk(chatS, "bl", "left:0;top:0;width:428px;height:38px;background:#2b2750;color:#fff;font-size:20px;line-height:38px;padding-left:16px", "AI yordamchi");
+      const uB = mk(chatS, "chat", "right:18px;top:60px;max-width:300px;white-space:normal;background:#6a4cf0;color:#fff", "");
+      const aB = mk(chatS, "chat", "left:18px;top:170px;background:#2b2f4a;color:#fff;opacity:0", "Tayyor, boshladim!");
+      const dots = mk(chatS, "chat", "left:18px;top:170px;background:#2b2f4a;color:#9aa;opacity:0", "...");
+      const taskS = mk(scrB, "bl", "left:0;top:0;width:428px;height:298px;opacity:0");
+      mk(taskS, "bl", "left:0;top:0;width:428px;height:38px;background:#2b2750;color:#fff;font-size:20px;line-height:38px;padding-left:16px", "Video tayyorlanmoqda");
+      const rowsB = ["Ssenariy", "Ovoz", "Sahnalar"].map((r, i) => { const e = mk(taskS, "bl", "left:24px;top:" + (58 + i * 62) + "px;width:380px;height:50px;background:rgba(255,255,255,.1);border-radius:10px;color:#fff;font-size:26px;line-height:50px;padding-left:16px;opacity:0", r); const ck = mk(e, "bl", "right:16px;top:0;color:#7dff6a;font-size:30px;opacity:0", "✓"); e.ck = ck; return e; });
+      mk(taskS, "bl", "left:24px;top:258px;width:380px;height:16px;background:rgba(255,255,255,.15);border-radius:8px");
+      const pbar = mk(taskS, "bl", "left:24px;top:258px;width:380px;height:16px;background:#7dff6a;border-radius:8px;transform-origin:0 50%;transform:scaleX(0)");
+      const doneS = mk(scrB, "bl", "left:0;top:0;width:428px;height:298px;background:linear-gradient(#2a1a60,#7a3fc9);opacity:0");
+      mk(doneS, "bl", "left:0;top:30px;width:428px;text-align:center;color:#fff;font-size:42px;line-height:50px", "TAYYOR!");
+      mk(doneS, "play", "left:168px;top:110px");
+      const bulb = mk(B, "bl", "left:360px;top:1010px;width:90px;height:120px;opacity:0;z-index:12");
+      mk(bulb, "bl", "left:0;top:0;width:90px;height:90px;border-radius:50%;background:#ffe45a;box-shadow:0 0 70px 30px rgba(255,228,90,.7)"); mk(bulb, "bl", "left:26px;top:88px;width:38px;height:28px;background:#888;border-radius:4px");
+      const qB = [mk(B, "qm", "left:470px;top:1050px", "?"), mk(B, "qm", "left:290px;top:1010px;font-size:100px", "?")];
+      const heroB = fig(B, "heroB", "", 400, 1560, 6, OYBEK, 0.62);
+      const HB = parts(heroB);
+      // ---- L3 (7.74-13.46) ----
+      camSet("#camB", 7.5, 460, 1300, 1.4);
+      cam("#camB", 7.55, 480, 1300, 1.5, 5.9, "sine.inOut");
+      talk(HB, 7.8, 13.4);
+      popIn(qB[0], 9.2, 10.4); popIn(qB[1], 10.2, 11.2);
+      gaze(HB, 0, -6, 9.0, 0.3);
+      popIn(bulb, 11.4, 13.4);
+      tl.to(HB.ar, { rotation: -150, duration: 0.3 }, 11.4); tl.to(HB.ar, { rotation: 0, duration: 0.3 }, 12.9);
+      tl.fromTo(heroB, { y: 0 }, { y: -18, duration: 0.15, yoyo: true, repeat: 3, ease: "power2.out", immediateRender: false }, 11.45);
+      // ---- L4 (13.77-21.06): sun'iy intellektga yozdim ----
+      cam("#camB", 13.7, 620, 1100, 1.35, 1.0, "power2.inOut");
+      for (let k = 0; k < 14; k++) { const s = k % 2 ? 1 : 0; tl.to(HB.al, { rotation: -30 - s * 28, duration: 0.2, ease: "sine.inOut" }, 14.6 + k * 0.2); tl.to(HB.ar, { rotation: -58 + s * 28, duration: 0.2, ease: "sine.inOut" }, 14.6 + k * 0.2); }
+      tl.to([HB.al, HB.ar], { rotation: 0, duration: 0.25 }, 17.5);
+      cam("#camB", 14.7, 640, 1060, 1.45, 1.2, "power2.inOut");
+      const typed = "Menga shunaqa video yasab ber";
+      for (let k = 1; k <= typed.length; k++) tl.set(uB, { textContent: typed.slice(0, k) }, 15.0 + k * 0.08);
+      popIn(dots, 17.7, 18.5);
+      popIn(aB, 18.6, 0);
+      // ---- L5 (21.35-24.33): ssenariy ----
+      tl.to(chatS, { opacity: 0, duration: 0.15 }, 21.3); tl.to(taskS, { opacity: 1, duration: 0.15 }, 21.3);
+      cam("#camB", 21.2, 600, 1230, 1.3, 0.8, "power2.inOut");
+      tl.fromTo(rowsB[0], { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 21.5);
+      tl.fromTo(rowsB[0].ck, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)", immediateRender: false }, 22.6);
+      tl.to(HB.ar, { rotation: -150, duration: 0.3 }, 22.5); tl.to(HB.ar, { rotation: 0, duration: 0.3 }, 23.7);
+      squint(HB, 22.6, 0.5); squint(HB, 23.0, 1);
+      // ---- L6 (24.63-28.97): ovoz va sahnalar ----
+      tl.fromTo(rowsB[1], { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 24.9);
+      tl.fromTo(rowsB[1].ck, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)", immediateRender: false }, 26.0);
+      tl.fromTo(rowsB[2], { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 26.6);
+      tl.fromTo(pbar, { scaleX: 0 }, { scaleX: 1, duration: 1.8, ease: "power1.inOut", immediateRender: false }, 26.9);
+      tl.fromTo(rowsB[2].ck, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)", immediateRender: false }, 28.7);
+      gaze(HB, 8, 0, 25.0, 0.3);
+      // ---- L8 (34.4-39.42): ikkinchi urinish ----
+      camSet("#camB", 34.35, 600, 1230, 1.3);
+      tl.to(taskS, { opacity: 0, duration: 0.1 }, 36.3); tl.to(doneS, { opacity: 1, duration: 0.1 }, 36.3);
+      tl.fromTo(doneS, { scale: 0.9 }, { scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 36.3);
+      talk(HB, 34.5, 36.8);
+      tl.to(HB.head, { rotation: -10, duration: 0.2 }, 34.5);
+      tl.fromTo(heroB, { y: 0 }, { y: -16, duration: 0.18, yoyo: true, repeat: 9, ease: "power2.out", immediateRender: false }, 34.6);
+      tl.to(HB.head, { rotation: 0, duration: 0.3 }, 36.5);
+      tl.to(HB.ar, { rotation: -150, duration: 0.3 }, 36.9);
+      cam("#camB", 36.8, 640, 1060, 1.4, 2.4, "sine.inOut");
+      squint(HB, 37.4, 0.4); squint(HB, 37.8, 1);
+
+      // ================= C: DEVORDAN O'TIB KETISH =================
+      const C = $("#camC");
+      mk(C, "bl", "left:-400px;top:-900px;width:3000px;height:2400px;background:#ecd9b3");
+      mk(C, "bl", "left:-400px;top:-900px;width:960px;height:2400px;background:repeating-linear-gradient(90deg,rgba(150,100,60,.14) 0 40px,rgba(0,0,0,0) 40px 120px),#e8d7b4");
+      mk(C, "bl", "left:780px;top:-900px;width:1900px;height:2400px;background:linear-gradient(#59b6f0,#b9e4fb 60%,#dff2fb)");
+      mk(C, "bl", "left:-400px;top:1270px;width:960px;height:900px;background:#a47440");
+      mk(C, "bl", "left:-400px;top:1270px;width:960px;height:900px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 4px,rgba(0,0,0,0) 4px 150px)");
+      mk(C, "bl", "left:780px;top:1250px;width:1900px;height:900px;background:#4aa64a;box-shadow:inset 0 14px 0 #62c262");
+      mk(C, "bl", "left:780px;top:1500px;width:1900px;height:200px;background:#d8d2bc");
+      mk(C, "bl", "left:60px;top:560px;width:160px;height:200px;background:#fff;box-shadow:0 0 0 10px #8a5a2a"); mk(C, "bl", "left:90px;top:600px;width:100px;height:120px;background:#9bd5f5");
+      mk(C, "bl", "left:300px;top:640px;width:120px;height:120px;background:#fff;box-shadow:0 0 0 10px #8a5a2a"); mk(C, "bl", "left:330px;top:670px;width:60px;height:60px;background:#f2c230");
+      tree(C, 1150, 1330, 260, 760, "#3aa655"); tree(C, 1600, 1330, 220, 620, "#2f8f48");
+      const maxC = fig(C, "maxC", "max", 300, 1560, 5, MAX, 0.62);
+      const MCm = parts(maxC);
+      const wallC = mk(C, "bl", "left:560px;top:700px;width:220px;height:1500px;background:linear-gradient(#a8553b,#8f4730);box-shadow:inset -20px 0 0 rgba(0,0,0,.18);z-index:8");
+      mk(wallC, "bl", "left:30px;top:500px;width:150px;height:480px;background:#1f8f8f;box-shadow:inset 0 0 0 10px #166a6a,inset -14px 0 0 rgba(0,0,0,.2)");
+      mk(wallC, "bl", "left:132px;top:720px;width:16px;height:16px;border-radius:50%;background:#ffd23f");
+      const gl = [0, 1, 2, 3, 4, 5].map((i) => mk(C, "glit", "left:" + (500 + (i % 3) * 120) + "px;top:" + (1220 + i * 56) + "px;width:" + (130 + (i * 37) % 120) + "px;background:" + (i % 2 ? "#3ee0d0" : "#ff5aa8")));
+      const qC = mk(C, "qm", "left:880px;top:1090px", "?");
+      // ---- L7 (29.27-34.1) ----
+      camSet("#camC", 29.1, 700, 1330, 1.0);
+      cam("#camC", 29.2, 800, 1330, 1.0, 4.9, "none");
+      tl.fromTo(maxC, { x: 0 }, { x: 680, duration: 3.0, ease: "none", immediateRender: false }, 29.9);
+      walk(MCm, 29.9, 32.9, 0.3, 22);
+      gl.forEach((g, i) => { tl.fromTo(g, { opacity: 0, x: 0 }, { opacity: 0.9, x: (i % 2 ? 40 : -40), duration: 0.06, yoyo: true, repeat: 9, ease: "none", immediateRender: false }, 31.05 + i * 0.05); tl.set(g, { opacity: 0 }, 32.0); });
+      tl.fromTo(wallC, { x: 0 }, { x: 6, duration: 0.04, yoyo: true, repeat: 11, ease: "none", immediateRender: false }, 31.05);
+      popIn(qC, 33.1, 34.2);
+      tl.to(MCm.head, { rotation: -8, duration: 0.3 }, 33.0);
+      mouthO(MCm, 33.1, true);
+
+      // ================= D: TELEFON (hozir ko'rayotgan video) =================
+      const Dc = $("#camD");
+      const phG = mk(Dc, "bl", "left:240px;top:560px;width:600px;height:1050px;transform-origin:50% 50%");
+      mk(phG, "bl", "left:0;top:0;width:600px;height:1050px;background:#0c0c12;border-radius:74px;box-shadow:0 0 0 6px #2a2a38,0 30px 60px rgba(0,0,0,.5)");
+      const pS = mk(phG, "bl", "left:20px;top:24px;width:560px;height:1002px;background:#3b3560;border-radius:56px;overflow:hidden");
+      mk(pS, "bl", "left:0;top:640px;width:560px;height:400px;background:#8a5a2a");
+      mk(pS, "bl", "left:0;top:632px;width:560px;height:14px;background:#5a3a1a");
+      for (let i = 0; i < 9; i++) mk(pS, "bl", "left:" + (20 + i * 62) + "px;top:" + (270 + (i * 17) % 20) + "px;width:48px;height:" + (80 - (i * 17) % 20) + "px;background:" + ["#d62a2a", "#2f6df6", "#f2c230", "#2ea64b", "#8a4cf0"][i % 5] + ";border-radius:4px");
+      mk(pS, "bl", "left:0;top:350px;width:560px;height:12px;background:#6b4a28");
+      mk(pS, "bl", "left:230px;top:430px;width:300px;height:210px;background:#1c1d2e;border-radius:12px");
+      mk(pS, "bl", "left:244px;top:444px;width:272px;height:178px;background:linear-gradient(#2a1a60,#7a3fc9)");
+      mk(pS, "play", "left:360px;top:500px;border-left-width:40px;border-top-width:24px;border-bottom-width:24px");
+      mk(pS, "bl", "left:180px;top:640px;width:380px;height:30px;background:#e08a3a;border-radius:6px");
+      const oyP = fig(pS, "oyP", "", 120, 780, 4, OYBEK, 0.46);
+      const HPh = parts(oyP);
+      [[470, 420], [470, 520], [470, 620]].forEach((p) => mk(pS, "ico", "left:" + (p[0] + 20) + "px;top:" + (p[1] + 330) + "px"));
+      mk(pS, "bl", "left:20px;top:980px;width:520px;height:6px;background:rgba(255,255,255,.3);border-radius:3px");
+      const pg = mk(pS, "bl", "left:20px;top:980px;width:520px;height:6px;background:#ff3030;border-radius:3px;transform-origin:0 50%;transform:scaleX(0)");
+      const sheet = mk(pS, "bl", "left:0;top:560px;width:560px;height:442px;background:#fff;border-radius:30px 30px 0 0;opacity:0;z-index:20");
+      mk(sheet, "bl", "left:0;top:16px;width:560px;text-align:center;font-size:30px;color:#222;line-height:40px", "Izohlar");
+      const inp = mk(sheet, "bl", "left:24px;top:372px;width:512px;height:48px;background:#eceef4;border-radius:24px;color:#222;font-size:26px;line-height:48px;padding-left:20px", "");
+      const cm = [["@lola", "#ff7ab8"], ["@sobir", "#3ea5d8"], ["@jasur", "#2ea64b"]].map((c, i) => { const r = mk(sheet, "bl", "left:24px;top:" + (84 + i * 92) + "px;width:512px;height:76px;opacity:0"); mk(r, "bl", "left:0;top:6px;width:60px;height:60px;border-radius:50%;background:" + c[1]); mk(r, "bl", "left:76px;top:2px;font-size:22px;color:#667;line-height:30px", c[0]); mk(r, "bl", "left:76px;top:32px;font-size:30px;color:#111;line-height:38px", "video"); return r; });
+      const hand = mk(Dc, "bl", "left:610px;top:1440px;width:190px;height:420px;transform:rotate(-12deg);z-index:6");
+      mk(hand, "bl", "left:0;top:130px;width:190px;height:300px;background:#2459d0;border-radius:14px;box-shadow:inset -14px -10px 0 rgba(0,0,0,.2)");
+      mk(hand, "bl", "left:0;top:0;width:190px;height:160px;background:#f2c48d;border-radius:20px;box-shadow:inset -12px -10px 0 rgba(0,0,0,.15)");
+      mk(Dc, "bl", "left:150px;top:1480px;width:120px;height:260px;background:#f2c48d;border-radius:20px;transform:rotate(14deg);z-index:6;box-shadow:inset -10px -8px 0 rgba(0,0,0,.15)");
+      tl.set("#stD", { opacity: 0 }, 0);
+      camSet("#camD", 0, 540, 960, 1.0);
+      // ---- L9 (39.72-44.79): reveal ----
+      tl.fromTo(phG, { scale: 1.9 }, { scale: 1, duration: 1.3, ease: "power3.inOut", immediateRender: false }, 39.85);
+      tl.fromTo(hand, { y: 500 }, { y: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, 40.9);
+      tl.fromTo(pg, { scaleX: 0 }, { scaleX: 1, duration: 9.2, ease: "none", immediateRender: false }, 39.9);
+      tl.to(HPh.ar, { rotation: -150, duration: 0.3 }, 40.6);
+      tl.to(HPh.ar, { rotation: -120, duration: 0.25, yoyo: true, repeat: 7, ease: "sine.inOut" }, 40.9);
+      tl.fromTo(oyP, { y: 0 }, { y: -10, duration: 0.2, yoyo: true, repeat: 17, ease: "power2.out", immediateRender: false }, 40.9);
+      // ---- L10 (45.08-48.84): komentga "video" ----
+      tl.fromTo(sheet, { opacity: 0, y: 440 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, 45.1);
+      const vtxt = "video";
+      for (let k = 1; k <= vtxt.length; k++) tl.set(inp, { textContent: vtxt.slice(0, k) }, 45.5 + k * 0.12);
+      cm.forEach((r, i) => tl.fromTo(r, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 46.3 + i * 0.7));
+
+      // ---- subtitrlar (Lotin) ----
+      const capsEl = $("#caps");
+      CAPS.forEach((c) => {
+        const e = mk(capsEl, "cap", "", c[2]);
+        tl.set(e, { opacity: 0 }, 0);
+        tl.fromTo(e, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out", immediateRender: false }, c[0]);
+        tl.to(e, { opacity: 0, duration: 0.08 }, c[1] - 0.04);
+      });
+      // ---- sahna almashishlari ----
+      cut(7.6, "#stB", "#stA", 0.2);
+      cut(29.15, "#stC", "#stB", 0.2);
+      cut(34.35, "#stB", "#stC", 0.2);
+      cut(39.7, "#stD", "#stB", 0.2);
+      // ================= CTA =================
+      const V = __CTAV__;
+      cut(V - 0.12, "#stCTA", "#stD", 0.3);
+      tl.fromTo("#next", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, V + 0.2);
+      tl.fromTo("#subBtn", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, V + 0.1);
+      tl.fromTo("#bell", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, V + 0.4);
+      tl.to("#subBtn", { scale: 1.05, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, V + 0.7);
+      tl.fromTo("#cursor", { opacity: 0, x: 120, y: 160 }, { opacity: 1, x: -240, y: -240, duration: 1.1, ease: "power2.inOut", immediateRender: false }, V + 0.5);
+      tl.to("#cursor", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, V + 1.7);
+      tl.to("#subBtn", { backgroundColor: "#3a3f4d", color: "#cfd6e6", duration: 0.2 }, V + 1.8);
+      tl.set("#subBtn", { textContent: "OBUNA BO'LDINGIZ ✓" }, V + 1.8);
+      tl.to("#bell", { rotation: 22, duration: 0.1, yoyo: true, repeat: 9, ease: "sine.inOut" }, V + 2.0);
+      tl.to("#cursor", { opacity: 0, duration: 0.3 }, V + 2.5);
+      tl.to("#next", { scale: 1.06, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, V + 2.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene"] = tl;
+    })();
+  </script>
+</template>

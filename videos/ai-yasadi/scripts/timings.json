@@ -1,0 +1,166 @@
+{
+ "starts": [
+  0.3,
+  3.19,
+  7.74,
+  13.77,
+  21.35,
+  24.63,
+  29.27,
+  34.4,
+  39.72,
+  45.08,
+  49.15
+ ],
+ "durs": [
+  2.586,
+  4.258,
+  5.721,
+  7.288,
+  2.978,
+  4.336,
+  4.833,
+  5.016,
+  5.068,
+  3.762,
+  3.239
+ ],
+ "total": 55.7,
+ "chunks": [
+  [
+   0.33,
+   1.7,
+   "Bu shaharda hamma qisqa"
+  ],
+  [
+   1.7,
+   2.83,
+   "videolarni ko'radi."
+  ],
+  [
+   3.22,
+   5.38,
+   "Avtobusda ham, tanaffusda ham,"
+  ],
+  [
+   5.38,
+   7.39,
+   "hatto navbatda turganda ham."
+  ],
+  [
+   7.77,
+   9.74,
+   "Men ham shulardan biri edim."
+  ],
+  [
+   9.74,
+   11.85,
+   "Bir kuni o'zimga savol berdim:"
+  ],
+  [
+   11.85,
+   13.4,
+   "nega o'zim yasamayman?"
+  ],
+  [
+   13.8,
+   16.2,
+   "Kompyuter oldiga o'tirdim va"
+  ],
+  [
+   16.2,
+   18.94,
+   "sun'iy intellektga yozdim: menga"
+  ],
+  [
+   18.94,
+   21.0,
+   "shunaqa video yasab ber."
+  ],
+  [
+   21.38,
+   22.95,
+   "U ssenariyni yozdi,"
+  ],
+  [
+   22.95,
+   24.27,
+   "men tasdiqladim."
+  ],
+  [
+   24.66,
+   27.14,
+   "Keyin ovozni ham, sahnalarni"
+  ],
+  [
+   27.14,
+   28.91,
+   "ham o'zi tayyorladi."
+  ],
+  [
+   29.3,
+   30.82,
+   "Lekin birinchi urinishda"
+  ],
+  [
+   30.82,
+   32.21,
+   "do'stim Maksim eshikni"
+  ],
+  [
+   32.21,
+   34.04,
+   "ochmay, devordan o'tib ketdi."
+  ],
+  [
+   34.43,
+   36.85,
+   "Men kulib yubordim, ikkinchi"
+  ],
+  [
+   36.85,
+   39.36,
+   "urinish esa juda zo'r chiqdi."
+  ],
+  [
+   39.75,
+   40.99,
+   "Aytgancha, hozir"
+  ],
+  [
+   40.99,
+   42.94,
+   "ko'rayotgan videongiz ham"
+  ],
+  [
+   42.94,
+   44.73,
+   "xuddi shunday yasalgan."
+  ],
+  [
+   45.11,
+   46.51,
+   "Siz ham sinab ko'rmoqchi"
+  ],
+  [
+   46.51,
+   47.67,
+   "bo'lsangiz, komentga"
+  ],
+  [
+   47.67,
+   48.78,
+   "«video» deb yozing."
+  ],
+  [
+   49.18,
+   50.59,
+   "Keyingi qismini ko'rmoqchi"
+  ],
+  [
+   50.59,
+   52.33,
+   "bo'lsangiz, menga obuna bo'ling!"
+  ]
+ ]
+}

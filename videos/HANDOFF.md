@@ -129,3 +129,9 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
 - OVOZ: AnyToSpeech (Fenrir) kreditlari 8 qatordan keyin tugadi → foydalanuvchi ruxsati bilan butun video MMS-TTS (o'zbek, mahalliy ONNX, Hugging Face `davron112/mms-tts-uzb-cyrl-onnx`) bilan, pitch pastlatilgan. Fenrir s01–s08 `assets/voice_fenrir/` da. Kredit tiklangach `assets/voice/sNN.mp3` ni almashtirib `make-timings.py` → `make-audio.py` → `build.py` qayta yuriting.
 - Skriptlar: scripts/make-timings.py, make-audio.py, build.py, scene.tpl.html (parts/ — bo'laklari). Sahnalar: T shahar, N tun/o'rmon, H uy, W devor, D chiqindixona, V xona/TV, P cho'chqalar, C g'or, CTA.
 - Maxluq: binafsha, katta kvadrat bosh, sariq ko'zlar, uzun oyoqlar (o'z varianti).
+
+## AI yasadi — «Bu video qanday yasaldi?» (videos/ai-yasadi)
+- 55.7 s, 1080×1920. Namuna videodagi janr (meta-video), lekin o'z ssenariy/qahramonlar (Oybek, Maksim). Ssenariy: `scripts/lines.txt`.
+- **Ovoz qoidasi:** har bir videoda BITTA doimiy bepul ovoz (MMS-TTS o'zbek). Yagona vosita: `videos/tools/gen_voice.py <lines.txt> <voice dir>` (+ `tools/mms_tts.py`, model yo'li `MMS_DIR`). Boshqa ovoz aralashtirilmasin.
+- Qurish: `scripts/make-timings.py` → `make-audio.py` → `cat parts/*.txt > scene.tpl.html` → `build.py`.
+- CTA: «Keyingi qismini ko'rmoqchi bo'lsangiz, menga obuna bo'ling» + komentga «video» deb yozing (CTA qo'shimchasi).

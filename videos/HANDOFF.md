@@ -123,3 +123,9 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
 - Amalda: `scripts/make-timings.py` dagi `CAPS` ro‘yxatiga TTS matnining o‘zi (Lotin) yoziladi; CTA tugmasi/yozuvlari ham Lotinda («OBUNA BO‘LING», «OBUNA BO‘LDINGIZ ✓»). Tepa yozuv (`#badge`) foydalanuvchi qanday bersa shunday.
 - Shrift: `H13 Display` (Montserrat 900) latin subseti `ʻ` (U+02BB) va `'` ni qamrab oladi; Kirill face'larini olib tashlash shart emas.
 - Eski videolar (2–5-qism, koreys reklama) Kirill subtitrli, foydalanuvchi so‘ramaguncha qayta yasalmaydi.
+
+## «Obunachi va maxluq» (videos/obunachi-maxluq) — 19-dekabr 2026
+- 142.4 s, 9:16, −13.4 LUFS, peak −1.0. Qahramon Oybek, do'sti Maksim (Max dizayni), obunachisi 10 ta, qog'ozda 1000. Subtitrlar LOTIN. Oxirida «Davomini bilish uchun obuna bo'ling!» + OBUNA BO'LING tugmasi.
+- OVOZ: AnyToSpeech (Fenrir) kreditlari 8 qatordan keyin tugadi → foydalanuvchi ruxsati bilan butun video MMS-TTS (o'zbek, mahalliy ONNX, Hugging Face `davron112/mms-tts-uzb-cyrl-onnx`) bilan, pitch pastlatilgan. Fenrir s01–s08 `assets/voice_fenrir/` da. Kredit tiklangach `assets/voice/sNN.mp3` ni almashtirib `make-timings.py` → `make-audio.py` → `build.py` qayta yuriting.
+- Skriptlar: scripts/make-timings.py, make-audio.py, build.py, scene.tpl.html (parts/ — bo'laklari). Sahnalar: T shahar, N tun/o'rmon, H uy, W devor, D chiqindixona, V xona/TV, P cho'chqalar, C g'or, CTA.
+- Maxluq: binafsha, katta kvadrat bosh, sariq ko'zlar, uzun oyoqlar (o'z varianti).

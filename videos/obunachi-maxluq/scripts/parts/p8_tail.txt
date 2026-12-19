@@ -1,0 +1,45 @@
+
+      // ---- subtitrlar (Lotin) ----
+      const capsEl = $("#caps");
+      CAPS.forEach((c) => {
+        const e = mk(capsEl, "cap", "", c[2]);
+        tl.set(e, { opacity: 0 }, 0);
+        tl.fromTo(e, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out", immediateRender: false }, c[0]);
+        tl.to(e, { opacity: 0, duration: 0.08 }, c[1] - 0.04);
+      });
+
+      // ---- sahna almashishlari ----
+      cut(4.1, "#stN", "#stT", 0.2);
+      cut(12.5, "#stT", "#stN", 0.2);
+      cut(17.5, "#stH", "#stT", 0.2);
+      cut(25.95, "#stW", "#stH", 0.2);
+      cut(33.0, "#stT", "#stW", 0.2);
+      cut(36.7, "#stD", "#stT", 0.2);
+      cut(46.2, "#stT", "#stD", 0.2);
+      cut(54.7, "#stV", "#stT", 0.2);
+      cut(66.8, "#stT", "#stV", 0.2);
+      cut(73.4, "#stP", "#stT", 0.2);
+      cut(76.7, "#stT", "#stP", 0.2);
+      cut(82.5, "#stN", "#stT", 0.3);
+      cut(104.7, "#stC", "#stN", 0.5);
+
+      // ================= CTA =================
+      const V = __CTAV__;
+      cut(V - 0.12, "#stCTA", "#stC", 0.3);
+      tl.fromTo("#next", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, V + 0.2);
+      tl.fromTo("#subBtn", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, V + 0.1);
+      tl.fromTo("#bell", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, V + 0.4);
+      tl.to("#subBtn", { scale: 1.05, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, V + 0.7);
+      tl.fromTo("#cursor", { opacity: 0, x: 120, y: 160 }, { opacity: 1, x: -240, y: -240, duration: 1.1, ease: "power2.inOut", immediateRender: false }, V + 0.5);
+      tl.to("#cursor", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, V + 1.7);
+      tl.to("#subBtn", { backgroundColor: "#3a3f4d", color: "#cfd6e6", duration: 0.2 }, V + 1.8);
+      tl.set("#subBtn", { textContent: "OBUNA BO'LDINGIZ ✓" }, V + 1.8);
+      tl.to("#bell", { rotation: 22, duration: 0.1, yoyo: true, repeat: 9, ease: "sine.inOut" }, V + 2.0);
+      tl.to("#cursor", { opacity: 0, duration: 0.3 }, V + 2.5);
+      tl.to("#next", { scale: 1.06, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, V + 2.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,130 @@
+
+      // ================= H: MAKSIMNING UYI =================
+      const Hh = $("#camH");
+      mk(Hh, "bl", "left:-400px;top:-900px;width:2000px;height:2300px;background:linear-gradient(#59b6f0,#b9e4fb 55%,#dff2fb)");
+      mk(Hh, "bl", "left:850px;top:180px;width:140px;height:140px;border-radius:50%;background:#fff6b0;box-shadow:0 0 80px 30px rgba(255,246,176,.6)");
+      mk(Hh, "bl", "left:150px;top:420px;width:780px;height:90px;background:#4a2a20;border-radius:10px");
+      const hs = mk(Hh, "bl", "left:190px;top:500px;width:700px;height:690px;background:linear-gradient(#c2674a,#a8553b);box-shadow:inset -26px 0 0 rgba(0,0,0,.14),inset 0 -26px 0 rgba(0,0,0,.12)");
+      mk(hs, "bl", "left:0;top:0;width:700px;height:690px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 4px,rgba(0,0,0,0) 4px 46px)");
+      [[60, 120], [470, 120]].forEach((w, i) => mk(hs, "bl win" + (i ? "" : " lit"), "left:" + w[0] + "px;top:" + w[1] + "px;width:170px;height:190px;background:" + (i ? "#9bd5f5" : "#ffd978") + ";box-shadow:0 0 0 10px #fff"));
+      mk(hs, "bl", "left:260px;top:380px;width:180px;height:310px;background:#6b4423;box-shadow:inset -12px 0 0 rgba(0,0,0,.25),inset 0 0 0 12px #4a2e16");
+      mk(hs, "bl", "left:394px;top:520px;width:18px;height:18px;border-radius:50%;background:#ffd23f");
+      mk(hs, "bl", "left:290px;top:20px;width:120px;height:60px;background:#fff;border-radius:10px;box-shadow:0 0 0 6px #4a2a20;text-align:center;font-size:40px;line-height:60px;color:#1b2b6b", "№ 13");
+      mk(Hh, "bl", "left:-400px;top:1190px;width:2000px;height:140px;background:#4aa64a;box-shadow:inset 0 14px 0 #62c262");
+      mk(Hh, "bl", "left:-400px;top:1330px;width:2000px;height:1500px;background:#d8d2bc");
+      mk(Hh, "bl", "left:-400px;top:1330px;width:2000px;height:1500px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 4px,rgba(0,0,0,0) 4px 170px)");
+      for (let i = 0; i < 9; i++) mk(Hh, "bl", "left:" + (-100 + i * 150) + "px;top:1120px;width:60px;height:130px;background:#fff;clip-path:polygon(0 18%,50% 0,100% 18%,100% 100%,0 100%)");
+      mk(Hh, "bl", "left:300px;top:1160px;width:360px;height:30px;background:#7a5a3a;border-radius:6px");
+      mk(Hh, "bl", "left:-400px;top:-900px;width:2000px;height:2300px;background:#070b28;opacity:0.72;z-index:15", "");
+      const nightH = Hh.lastChild;
+      const glowH = mk(Hh, "bl", "left:250px;top:620px;width:190px;height:210px;background:#ffd978;box-shadow:0 0 70px 24px rgba(255,217,120,.6);z-index:16");
+      const maxH = fig(Hh, "maxH", "max", 480, 1400, 5, MAX, 0.55);
+      const MH = parts(maxH);
+      const monH = mon(Hh, "monH", 1280, 1480, 17, 0.6);
+      const MHn = parts(monH);
+      const shoes = [sneaker(Hh, 360, 1160, 3), sneaker(Hh, 560, 1170, 3)];
+      shoes.forEach((e) => tl.set(e, { opacity: 0 }, 0));
+      const heroH = fig(Hh, "heroH", "", 800, 1560, 6, OYBEK, 0.62); tl.set(heroH, { opacity: 0 }, 0);
+      const HH = parts(heroH);
+      const qH = mk(Hh, "qm", "left:480px;top:1000px", "?");
+      const qH2 = mk(Hh, "qm", "left:640px;top:1040px;font-size:100px", "?");
+      // ---- L4 (17.66-21.66): Maksim tunda olib ketildi ----
+      camSet("#camH", 17.5, 520, 1330, 0.95);
+      cam("#camH", 17.55, 560, 1300, 1.15, 4.1, "sine.inOut");
+      talk(MH, 17.9, 18.4);
+      tl.to(MH.al, { rotation: 150, duration: 0.3 }, 17.9); tl.to(MH.ar, { rotation: -150, duration: 0.3 }, 17.9);
+      tl.to(MH.al, { rotation: 0, duration: 0.3 }, 18.9); tl.to(MH.ar, { rotation: 0, duration: 0.3 }, 18.9);
+      tl.fromTo(monH, { x: 0 }, { x: -520, duration: 1.4, ease: "none", immediateRender: false }, 18.4);
+      walk(MHn, 18.4, 19.8, 0.3, 14);
+      mouthO(MH, 19.9, true); squint(MH, 19.9, 1.2);
+      tl.to(MHn.al, { rotation: 40, duration: 0.25 }, 20.0);
+      tl.to(maxH, { x: 90, y: -200, rotation: 80, duration: 0.4, ease: "power2.out" }, 20.2);
+      tl.to(monH, { x: 700, duration: 1.2, ease: "power1.in" }, 20.6);
+      tl.to(maxH, { x: 1050, duration: 1.2, ease: "power1.in" }, 20.6);
+      walk(MHn, 20.6, 21.7, 0.25, 14, true);
+      // ---- L5 (21.95-25.79): ertalab faqat oyoq kiyimlari ----
+      tl.set(nightH, { opacity: 0 }, 21.8); tl.set(glowH, { opacity: 0 }, 21.8); tl.set([monH, maxH], { opacity: 0 }, 21.8);
+      tl.set([heroH, ...shoes], { opacity: 1 }, 21.8);
+      camSet("#camH", 21.85, 560, 1330, 1.15);
+      cam("#camH", 22.4, 470, 1240, 2.3, 1.6, "power2.inOut");
+      tl.fromTo(shoes, { y: -60 }, { y: 0, duration: 0.3, ease: "bounce.out", immediateRender: false, stagger: 0.1 }, 22.1);
+      popIn(qH, 23.2, 25.0);
+      cam("#camH", 24.2, 700, 1330, 1.5, 1.0, "power2.inOut");
+      popIn(qH2, 24.5, 25.7);
+      tl.to(HH.al, { rotation: 160, duration: 0.3 }, 24.4); tl.to(HH.ar, { rotation: -160, duration: 0.3 }, 24.4);
+      squint(HH, 24.5, 0.45);
+      tl.to(HH.head, { rotation: 8, duration: 0.4 }, 24.5);
+
+      // ================= W: YO'QOLGANLAR DEVORI =================
+      const Wd = $("#camW");
+      mk(Wd, "bl", "left:-400px;top:-300px;width:1900px;height:1900px;background:#7e8494");
+      mk(Wd, "bl", "left:-400px;top:-300px;width:1900px;height:1900px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 5px,rgba(0,0,0,0) 5px 50px),repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 5px,rgba(0,0,0,0) 5px 120px)");
+      mk(Wd, "bl", "left:-400px;top:1300px;width:1900px;height:1500px;background:#c9c4b2");
+      mk(Wd, "bl", "left:-400px;top:1300px;width:1900px;height:20px;background:#a29d8c");
+      mk(Wd, "bl", "left:150px;top:540px;width:780px;height:110px;background:#1a1d2b;border-radius:14px;box-shadow:0 0 0 8px #ffd23f;text-align:center;font-size:62px;line-height:110px;color:#ffd23f;letter-spacing:3px", "YO'Q BO'LGANLAR");
+      const faces = [["#0a0a0f", "#f2c48d"], ["#5a3a22", "#d9a066"], ["#f0c040", "#e8b98a"], ["#2a1a10", "#dba26a"], ["#c46a3a", "#f2c48d"], ["#222", "#e8c9a2"]];
+      const polar = (parent, x, y, tilt, fi, label, cap) => {
+        const p = mk(parent, "polar", "left:" + x + "px;top:" + y + "px;transform:rotate(" + tilt + "deg)");
+        const b = mk(p, "", "", "<b></b>").firstChild;
+        b.style.background = "#cfd8e8";
+        mk(b, "bl", "left:22px;top:26px;width:76px;height:76px;background:" + faces[fi][1]);
+        if (cap) { mk(b, "bl", "left:16px;top:8px;width:88px;height:38px;background:#e11d2e;border-radius:20px 20px 4px 4px"); mk(b, "bl", "left:54px;top:12px;width:14px;height:14px;background:#fff"); } else mk(b, "bl", "left:20px;top:16px;width:80px;height:24px;background:" + faces[fi][0]);
+        mk(b, "bl", "left:38px;top:54px;width:10px;height:14px;background:#111"); mk(b, "bl", "left:72px;top:54px;width:10px;height:14px;background:#111"); mk(b, "bl", "left:46px;top:82px;width:28px;height:6px;background:#111");
+        if (label) mk(p, "bl", "left:0;bottom:6px;width:100%;text-align:center;font-size:22px;color:#222", label);
+        return p;
+      };
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) polar(Wd, 70 + c * 160, 700 + r * 200, ((c * 5 + r * 3) % 7) - 3, (c + r * 2) % 6);
+      const newP = [polar(Wd, 70, 1100, -3, 1), polar(Wd, 390, 1100, 2, 4), polar(Wd, 710, 1100, -2, 2)];
+      const mkP = polar(Wd, 230, 1100, -2, 3, "MAKSIM", true);
+      const wallCrowd = [["w1", 130, "#7a3fc9", "#0a0a0f"], ["w2", 310, "#e8442a", "#2a1a10"], ["w3", 520, "#2ea64b", "#8a5a2a"], ["w4", 730, "#e8579a", "#3a1f10"], ["w5", 920, "#2f6df6", "#2a1a10"]].map((c) => npc(Wd, c[0], c[1], 1620, 6, 0.5, { shirt: c[2], hair: c[3] }));
+      const heroW = fig(Wd, "heroW", "", 1130, 1620, 6, OYBEK, 0.5);
+      const HW = parts(heroW);
+      // ---- L6 (26.09-32.83) ----
+      camSet("#camW", 25.9, 540, 1250, 0.95);
+      cam("#camW", 26.0, 540, 1050, 1.0, 2.0, "sine.inOut");
+      wallCrowd.forEach((c, i) => { tl.to(part(c, "al"), { rotation: 160, duration: 0.3 }, 26.6 + i * 0.3); tl.to(part(c, "al"), { rotation: 0, duration: 0.3 }, 27.8 + i * 0.3); gaze(parts(c), 0, -6, 26.3, 0.3); });
+      [newP[0], newP[1], newP[2]].forEach((p, i) => { tl.fromTo(p, { opacity: 0, y: 400, scale: 0.3 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)", immediateRender: false }, 27.4 + i * 1.0); });
+      cam("#camW", 28.0, 600, 1100, 1.2, 2.0, "sine.inOut");
+      tl.set([newP[0], newP[1], newP[2]], { opacity: 0 }, 0);
+      tl.set(mkP, { opacity: 0 }, 0);
+      cam("#camW", 30.3, 330, 1120, 2.0, 1.3, "power2.inOut");
+      tl.fromTo(mkP, { opacity: 0, y: 400, scale: 0.3 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 30.8);
+      tl.fromTo(mkP, { boxShadow: "0 0 0 0 rgba(255,60,60,0)" }, { boxShadow: "0 0 0 14px rgba(255,60,60,0.9)", duration: 0.3, yoyo: true, repeat: 3, immediateRender: false }, 31.4);
+      cam("#camW", 32.0, 540, 1200, 1.0, 0.8, "sine.inOut");
+      tl.to(HW.head, { rotation: 8, duration: 0.4 }, 31.4);
+      squint(HW, 31.5, 0.5);
+
+      // ================= D: CHIQINDIXONADAGI ZIYOFAT =================
+      const Dd = $("#camD");
+      mk(Dd, "bl", "left:-400px;top:-900px;width:2000px;height:2300px;background:linear-gradient(#1c1238,#5a2d6e 50%,#c4607a 85%,#f0a060)");
+      star(Dd, 40, 777, 1500, 600);
+      mk(Dd, "bl", "left:-400px;top:1180px;width:2000px;height:1500px;background:#5a4f3c");
+      mk(Dd, "bl", "left:-400px;top:1180px;width:2000px;height:1500px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 6px,rgba(0,0,0,0) 6px 120px)");
+      [[-120, 820, 560, 380, "#3b3a30"], [380, 940, 440, 260, "#4a4636"], [720, 880, 520, 320, "#33382c"], [-300, 980, 400, 220, "#2c2b26"]].forEach((m) => mk(Dd, "trash", "left:" + m[0] + "px;top:" + m[1] + "px;width:" + m[2] + "px;height:" + m[3] + "px;background:" + m[4] + ";box-shadow:inset -26px -18px 0 rgba(0,0,0,.25)"));
+      for (let i = 0; i < 26; i++) { const cc = ["#e8442a", "#3ea5d8", "#e8c53a", "#2ea64b", "#d8d8d8", "#9a5ad8"][i % 6]; mk(Dd, "trash", "left:" + (-100 + ((i * 97) % 1100)) + "px;top:" + (930 + ((i * 53) % 260)) + "px;width:" + (30 + (i * 13) % 40) + "px;height:" + (24 + (i * 7) % 30) + "px;background:" + cc + ";opacity:.85"); }
+      [[40, 1090], [900, 1110]].forEach((b) => { mk(Dd, "bl", "left:" + b[0] + "px;top:" + b[1] + "px;width:110px;height:150px;background:#2a8a4a;border-radius:10px;box-shadow:inset -14px 0 0 rgba(0,0,0,.25)"); mk(Dd, "bl", "left:" + b[0] + "px;top:" + (b[1] + 40) + "px;width:110px;height:16px;background:#1a5a30"); });
+      mk(Dd, "bl", "left:530px;top:420px;width:14px;height:300px;background:#444");
+      const ball = mk(Dd, "bl", "left:480px;top:690px;width:116px;height:116px;border-radius:50%;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 10px,rgba(255,255,255,.1) 10px 20px),radial-gradient(circle at 35% 30%,#fff,#9ab 60%,#567)");
+      const beams = [["rgba(255,60,160,.38)", 120, 0], ["rgba(60,220,255,.34)", 940, 1], ["rgba(255,230,60,.3)", 540, 2]].map((b) => mk(Dd, "bl", "left:" + (b[1] - 300) + "px;top:720px;width:600px;height:620px;background:linear-gradient(" + b[0] + ",rgba(0,0,0,0));clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform-origin:50% 0;z-index:2"));
+      const girls = [["g1", 190, "#ff7ab8", "#3a1f10"], ["g2", 450, "#f2c230", "#5a3a22"], ["g3", 700, "#9a6bff", "#0a0a0f"], ["g4", 940, "#2ec4b6", "#c46a3a"]].map((c, i) => {
+        const e = npc(Dd, c[0], c[1], 1580, 5, 0.62, { shirt: c[2], pants: c[2], hair: c[3], skin: ["#f2c48d", "#e8b98a", "#d9a066", "#f2c48d"][i], face: '<div class="hairL" style="background:' + c[3] + '"></div>', extra: '<div class="bl" style="left:96px;top:350px;width:268px;height:130px;background:' + c[2] + ';border-radius:0 0 22px 22px;z-index:3;box-shadow:inset -16px -12px 0 rgba(0,0,0,.2)"></div>', phone: i === 1, cnt: i === 1 ? "0" : null, big: true });
+        return e;
+      });
+      const recDot = mk(girls[1], "rec", "left:182px;top:240px;z-index:9");
+      const confetti = []; for (let i = 0; i < 22; i++) confetti.push(mk(Dd, "bl", "left:" + (100 + ((i * 83) % 880)) + "px;top:800px;width:20px;height:20px;background:" + ["#ff3b9a", "#3ee0ff", "#ffe23a", "#7dff6a", "#fff"][i % 5] + ";opacity:0;z-index:20"));
+      // ---- L8 (36.83-41.79): qizlar video oladi ----
+      tl.set(girls[1].cnt.parentNode, { opacity: 0 }, 0);
+      camSet("#camD", 36.7, 540, 1330, 0.9);
+      cam("#camD", 36.75, 540, 1330, 1.1, 5.0, "none");
+      beams.forEach((b, i) => tl.fromTo(b, { rotation: -22 }, { rotation: 22, duration: 1.3, yoyo: true, repeat: 8, ease: "sine.inOut", immediateRender: false }, 36.8 + i * 0.2));
+      tl.fromTo(ball, { rotation: 0 }, { rotation: 360, duration: 9.2, ease: "none", immediateRender: false }, 36.8);
+      girls.forEach((g, i) => { if (i === 1) return; const H = parts(g); for (let k = 0; k < 14; k++) { const s = k % 2 ? -1 : 1; tl.to(H.al, { rotation: s * 140, duration: 0.3, ease: "sine.inOut" }, 36.9 + k * 0.3 + i * 0.05); tl.to(H.ar, { rotation: -s * 140, duration: 0.3, ease: "sine.inOut" }, 36.9 + k * 0.3 + i * 0.05); } bob(g, 36.9 + i * 0.07, 18, 17, 0.17); });
+      bob(girls[1], 36.9, 8, 20, 0.2);
+      tl.fromTo(recDot, { opacity: 1 }, { opacity: 0.1, duration: 0.4, yoyo: true, repeat: 30, ease: "none", immediateRender: false }, 36.9);
+      // ---- L9 (42.09-46.01): yuz ming obunachi ----
+      cam("#camD", 42.0, 450, 1260, 1.7, 0.7, "power2.inOut");
+      popIn(girls[1].cnt.parentNode, 42.1, 0);
+      count(girls[1].cnt, 42.2, 45.6, 0, 100000, 22);
+      confetti.forEach((c, i) => tl.fromTo(c, { opacity: 1, y: 0, x: 0, rotation: 0 }, { opacity: 0, y: 900, x: ((i % 5) - 2) * 90, rotation: 360, duration: 1.8, ease: "power1.in", immediateRender: false }, 42.3 + (i % 8) * 0.1));
+      girls.forEach((g, i) => tl.fromTo(g, { y: 0 }, { y: -50, duration: 0.2, yoyo: true, repeat: 9, ease: "power2.out", immediateRender: false }, 42.4 + i * 0.05));
+      cam("#camD", 43.4, 540, 1300, 1.0, 2.4, "sine.inOut");

@@ -1,0 +1,423 @@
+{
+ "starts": [
+  0.3,
+  4.26,
+  12.58,
+  17.66,
+  21.95,
+  26.09,
+  33.13,
+  36.83,
+  42.09,
+  46.31,
+  48.99,
+  54.9,
+  58.99,
+  63.11,
+  66.91,
+  70.18,
+  80.12,
+  82.72,
+  91.28,
+  93.77,
+  100.08,
+  104.9,
+  112.54,
+  119.89,
+  126.33,
+  131.7,
+  135.89
+ ],
+ "durs": [
+  3.657,
+  8.02,
+  4.78,
+  3.997,
+  3.84,
+  6.74,
+  3.396,
+  4.963,
+  3.918,
+  2.377,
+  5.616,
+  3.788,
+  3.814,
+  3.5,
+  2.978,
+  9.639,
+  2.299,
+  8.255,
+  2.194,
+  6.008,
+  4.519,
+  7.34,
+  7.053,
+  6.139,
+  5.068,
+  3.892,
+  2.168
+ ],
+ "total": 142.4,
+ "chunks": [
+  [
+   0.33,
+   1.34,
+   "Bu shaharda hamma"
+  ],
+  [
+   1.34,
+   2.05,
+   "obunachisini"
+  ],
+  [
+   2.05,
+   3.9,
+   "ko'paytirishga harakat qilardi."
+  ],
+  [
+   4.29,
+   6.02,
+   "Chunki obunachisi kam"
+  ],
+  [
+   6.02,
+   8.25,
+   "bo'lgan odamlarni har kecha"
+  ],
+  [
+   8.25,
+   10.4,
+   "bir maxluq kelib, qorong'i"
+  ],
+  [
+   10.4,
+   12.22,
+   "o'rmonga olib ketardi."
+  ],
+  [
+   12.61,
+   14.68,
+   "Mening ismim Oybek. Men bu"
+  ],
+  [
+   14.68,
+   17.3,
+   "shaharda anchadan beri yashayman."
+  ],
+  [
+   17.69,
+   19.04,
+   "Kecha tunda eng yaqin"
+  ],
+  [
+   19.04,
+   20.32,
+   "do'stim Maksimni ham"
+  ],
+  [
+   20.32,
+   21.6,
+   "maxluq olib ketibdi."
+  ],
+  [
+   21.98,
+   23.97,
+   "Ertalab uning uyidan faqat"
+  ],
+  [
+   23.97,
+   25.73,
+   "oyoq kiyimlari topildi."
+  ],
+  [
+   26.12,
+   27.82,
+   "Har hafta shahar aholisi"
+  ],
+  [
+   27.82,
+   29.16,
+   "yig'ilib, yo'qolgan"
+  ],
+  [
+   29.16,
+   30.79,
+   "odamlarning suratlarini"
+  ],
+  [
+   30.79,
+   32.77,
+   "katta devorga ilib qo'yardi."
+  ],
+  [
+   33.16,
+   34.61,
+   "Hamma o'z obunachisini"
+  ],
+  [
+   34.61,
+   36.47,
+   "ko'paytirish bilan band edi."
+  ],
+  [
+   36.86,
+   38.23,
+   "Kecha maktabdagi qizlar"
+  ],
+  [
+   38.23,
+   40.01,
+   "chiqindixonadagi bir ziyofatga"
+  ],
+  [
+   40.01,
+   41.73,
+   "borgani haqida video olishdi."
+  ],
+  [
+   42.12,
+   44.32,
+   "Va bu video ularga yuz ming"
+  ],
+  [
+   44.32,
+   45.95,
+   "obunachi olib keldi!"
+  ],
+  [
+   46.34,
+   47.6,
+   "Menda esa atigi o'nta"
+  ],
+  [
+   47.6,
+   48.63,
+   "obunachi bor edi."
+  ],
+  [
+   49.02,
+   51.17,
+   "Shahardagi ayrim qariyalarning"
+  ],
+  [
+   51.17,
+   53.18,
+   "ham olti yuz yoki ming tadan"
+  ],
+  [
+   53.18,
+   54.55,
+   "obunachisi bor edi."
+  ],
+  [
+   54.93,
+   56.81,
+   "Bir kuni shahar televizorida"
+  ],
+  [
+   56.81,
+   58.63,
+   "mening ismim e'lon qilindi."
+  ],
+  [
+   59.02,
+   61.14,
+   "Men shahardagi eng kam obunachisi"
+  ],
+  [
+   61.14,
+   62.74,
+   "bor odamlardan biri edim."
+  ],
+  [
+   63.14,
+   65.11,
+   "Maxluq kelishiga atigi uch"
+  ],
+  [
+   65.11,
+   66.55,
+   "soat vaqt qolgandi."
+  ],
+  [
+   66.94,
+   68.33,
+   "Men obunachi yig'ish uchun"
+  ],
+  [
+   68.33,
+   69.83,
+   "hamma narsani qilib ko'rdim."
+  ],
+  [
+   70.21,
+   72.29,
+   "Ko'chada raqsga tushdim,"
+  ],
+  [
+   72.29,
+   74.29,
+   "cho'chqalar bilan birga"
+  ],
+  [
+   74.29,
+   76.46,
+   "cho'mildim, hatto odamlar"
+  ],
+  [
+   76.46,
+   79.76,
+   "ustimdan kuladigan videolar ham oldim."
+  ],
+  [
+   80.15,
+   81.19,
+   "Lekin bitta ham"
+  ],
+  [
+   81.19,
+   82.36,
+   "obunachi ortmadi."
+  ],
+  [
+   82.75,
+   84.73,
+   "Vaqt tugadi, kech tushdi."
+  ],
+  [
+   84.73,
+   86.71,
+   "Hamma uyiga qochib kirib,"
+  ],
+  [
+   86.71,
+   89.01,
+   "eshiklarini qulfladi. Men esa"
+  ],
+  [
+   89.01,
+   90.91,
+   "ko'chada yolg'iz qoldim."
+  ],
+  [
+   91.31,
+   93.41,
+   "Birdan yer titray boshladi."
+  ],
+  [
+   93.8,
+   95.72,
+   "Qarshimda oyoqlari uzun,"
+  ],
+  [
+   95.72,
+   97.64,
+   "boshi juda katta bo'lgan"
+  ],
+  [
+   97.64,
+   99.72,
+   "ulkan maxluq paydo bo'ldi."
+  ],
+  [
+   100.11,
+   102.24,
+   "U meni ko'tarib, qorong'i"
+  ],
+  [
+   102.24,
+   104.54,
+   "o'rmon tomon yugurib ketdi."
+  ],
+  [
+   104.93,
+   107.74,
+   "Ko'zimni ochganimda, katta g'or"
+  ],
+  [
+   107.74,
+   110.1,
+   "ichida edim. Qarshimda esa"
+  ],
+  [
+   110.1,
+   112.18,
+   "do'stim Maksim turardi."
+  ],
+  [
+   112.57,
+   114.63,
+   "Maxluq g'orga kirib keldi."
+  ],
+  [
+   114.63,
+   116.21,
+   "U Maksimni karavotga"
+  ],
+  [
+   116.21,
+   117.87,
+   "yotqizdi va menga bir"
+  ],
+  [
+   117.87,
+   119.53,
+   "parcha qog'oz uzatdi."
+  ],
+  [
+   119.92,
+   121.64,
+   "Qog'ozda shunday yozilgan"
+  ],
+  [
+   121.64,
+   123.29,
+   "edi: «Bu yerdan qutulish"
+  ],
+  [
+   123.29,
+   124.73,
+   "uchun mingta obunachi"
+  ],
+  [
+   124.73,
+   125.97,
+   "yig'ishing kerak!»"
+  ],
+  [
+   126.36,
+   128.1,
+   "Men dahshatga tushdim,"
+  ],
+  [
+   128.1,
+   129.99,
+   "chunki menda atigi o'nta"
+  ],
+  [
+   129.99,
+   131.34,
+   "obunachi bor edi."
+  ],
+  [
+   131.73,
+   133.39,
+   "Endi nima qilaman? Bu"
+  ],
+  [
+   133.39,
+   135.53,
+   "o'rmondan qanday qutulaman?"
+  ],
+  [
+   135.92,
+   137.17,
+   "Davomini bilish uchun"
+  ],
+  [
+   137.17,
+   138.0,
+   "obuna bo'ling!"
+  ]
+ ]
+}

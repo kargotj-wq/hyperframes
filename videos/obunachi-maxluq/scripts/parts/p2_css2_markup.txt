@@ -1,0 +1,87 @@
+    /* ---------- obunachi va maxluq: yangi elementlar ---------- */
+    .cntw { position: absolute; left: -20px; top: -150px; width: 500px; text-align: center; z-index: 9; }
+    .cnt { display: inline-block; padding: 4px 34px 8px; border-radius: 34px; background: rgba(10, 12, 26, 0.88); color: #ffd23f; font-size: 96px; line-height: 1.05; box-shadow: 0 0 0 7px #ffd23f, 0 10px 0 7px rgba(0, 0, 0, 0.35); white-space: nowrap; }
+    .cnt.red { color: #ff4d4d; box-shadow: 0 0 0 7px #ff4d4d, 0 10px 0 7px rgba(0, 0, 0, 0.35); }
+    .cnt.blue { color: #fff; background: #2459d0; box-shadow: 0 0 0 7px #fff, 0 10px 0 7px rgba(0, 0, 0, 0.35); }
+    .phone { position: absolute; left: 168px; top: 232px; width: 74px; height: 128px; background: #14161f; border-radius: 12px; box-shadow: 0 0 0 5px #3a3f52; z-index: 6; }
+    .phone::after { content: ""; position: absolute; left: 7px; top: 9px; width: 60px; height: 100px; border-radius: 6px; background: linear-gradient(160deg, #6ee7ff, #7a5cff); }
+    .rec { position: absolute; left: 16px; top: 16px; width: 22px; height: 22px; border-radius: 50%; background: #ff2b2b; z-index: 7; }
+    .hairL { position: absolute; left: -22px; top: -10px; width: 204px; height: 170px; border-radius: 28px 28px 14px 14px; z-index: -1; }
+    .beard { position: absolute; left: 20px; top: 84px; width: 120px; height: 62px; background: #f1f1f5; border-radius: 6px 6px 40px 40px; box-shadow: inset -10px -8px 0 rgba(0, 0, 0, 0.12); }
+    .cane { position: absolute; left: 380px; top: 330px; width: 22px; height: 290px; background: #7a4a22; border-radius: 6px; z-index: 5; }
+    .cane::before { content: ""; position: absolute; left: -2px; top: -12px; width: 56px; height: 26px; background: #7a4a22; border-radius: 14px 14px 0 0; }
+    .mon { position: absolute; width: 640px; height: 1250px; transform-origin: 50% 100%; }
+    .mon > div { position: absolute; }
+    .mon .ml { top: 690px; width: 66px; height: 560px; background: #5a2bb5; border-radius: 10px; transform-origin: 50% 3%; box-shadow: inset -12px -10px 0 rgba(0, 0, 0, 0.25); }
+    .mon .ml i { position: absolute; left: -34px; bottom: 0; width: 140px; height: 40px; background: #3d1c80; border-radius: 12px; }
+    .mon .ma { top: 440px; width: 58px; height: 480px; background: #6a36d0; border-radius: 10px; transform-origin: 50% 4%; box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.25); z-index: 3; }
+    .mon .ma i { position: absolute; left: -18px; bottom: -10px; width: 94px; height: 76px; background: #4a22a0; border-radius: 12px; }
+    .mon .mb { left: 120px; top: 410px; width: 400px; height: 330px; background: #7b3fe4; border-radius: 16px; box-shadow: inset -22px -18px 0 rgba(0, 0, 0, 0.25); z-index: 2; }
+    .mon .mb::after { content: ""; position: absolute; left: 90px; top: 70px; width: 220px; height: 200px; background: #a47bf2; border-radius: 12px; opacity: 0.55; }
+    .mon .mh { left: 60px; top: 20px; width: 520px; height: 420px; background: #8a4cf0; border-radius: 22px; box-shadow: inset -26px -20px 0 rgba(0, 0, 0, 0.25); z-index: 4; transform-origin: 50% 100%; }
+    .mon .mh::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, 0.12)); }
+    .mon .horn { position: absolute; top: -52px; width: 70px; height: 70px; background: #3d1c80; clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+    .mon .me { position: absolute; top: 110px; width: 130px; height: 150px; background: #ffe45a; border-radius: 16px; box-shadow: 0 0 40px 12px rgba(255, 228, 90, 0.7); }
+    .mon .me i { position: absolute; left: 44px; top: 50px; width: 44px; height: 70px; background: #1a0b33; border-radius: 12px; }
+    .mon .mm { position: absolute; left: 110px; top: 300px; width: 300px; height: 100px; background: #14081f; border-radius: 10px; overflow: hidden; }
+    .mon .mm::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #f4f4ec 0 30px, rgba(0, 0, 0, 0) 30px 50px); clip-path: polygon(0 0, 100% 0, 100% 42%, 0 42%); }
+    .mon .brow { position: absolute; top: 76px; width: 150px; height: 26px; background: #2a0f55; }
+    .tree { position: absolute; }
+    .tree .tk { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+    .home { position: absolute; background: linear-gradient(#d7683f, #b8502e); box-shadow: inset 0 -30px 0 rgba(0, 0, 0, 0.14); }
+    .win { position: absolute; background: #9bd5f5; box-shadow: 0 0 0 8px #fff; }
+    .win.lit { background: #ffd978; box-shadow: 0 0 0 8px #fff, 0 0 50px 14px rgba(255, 217, 120, 0.55); }
+    .polar { position: absolute; width: 140px; height: 170px; background: #fff; padding: 10px; box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25); z-index: 5; transform-origin: 50% 0; }
+    .polar b { display: block; width: 120px; height: 120px; position: relative; }
+    .polar s { position: absolute; left: 0; bottom: 4px; width: 100%; text-align: center; font-size: 22px; text-decoration: none; color: #333; }
+    .led { font-family: "H13 Display", sans-serif; color: #ff3030; background: #1a0508; letter-spacing: 6px; text-align: center; box-shadow: 0 0 0 10px #2b2b34, 0 0 60px rgba(255, 40, 40, 0.5); text-shadow: 0 0 24px rgba(255, 50, 50, 0.9); white-space: nowrap; }
+    .row { position: absolute; left: 20px; width: 460px; height: 62px; border-radius: 12px; background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 34px; line-height: 62px; padding: 0 18px; white-space: nowrap; opacity: 0; }
+    .row em { float: right; font-style: normal; color: #ffd23f; }
+    .row.me2 { background: #c21d1d; }
+    .row.me2 em { color: #fff; }
+    .trash { position: absolute; border-radius: 16px 16px 6px 6px; }
+    .pig { position: absolute; width: 300px; height: 200px; transform-origin: 50% 100%; }
+    .pig > div { position: absolute; }
+    .pig .pb { left: 20px; top: 40px; width: 220px; height: 120px; background: #f4a3b8; border-radius: 22px; box-shadow: inset -14px -10px 0 rgba(0, 0, 0, 0.14); }
+    .pig .ph { left: 200px; top: 30px; width: 100px; height: 100px; background: #f7b5c7; border-radius: 18px; box-shadow: inset -10px -8px 0 rgba(0, 0, 0, 0.12); }
+    .pig .ps { left: 270px; top: 70px; width: 48px; height: 44px; background: #e57b97; border-radius: 8px; }
+    .pig .pl { top: 150px; width: 36px; height: 50px; background: #e88aa4; border-radius: 6px; }
+    .pig .pe { left: 210px; top: 14px; width: 34px; height: 30px; background: #e88aa4; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+    .pig .pa { left: 236px; top: 56px; width: 14px; height: 14px; background: #1a1a22; border-radius: 4px; }
+    .paper { position: absolute; background: #f6f0dc; box-shadow: 0 10px 0 rgba(0, 0, 0, 0.22), inset 0 0 40px rgba(150, 110, 40, 0.28); text-align: center; color: #3a2410; opacity: 0; z-index: 30; }
+    .tvtxt { position: absolute; left: 0; width: 100%; text-align: center; }
+    #eyeL, #eyeU { left: 0; width: 1080px; background: #000; z-index: 28; opacity: 0; }
+    #bgdark { left: 0; top: 0; width: 1080px; height: 1920px; background: #000; opacity: 0; z-index: 27; }
+    .qm { position: absolute; font-size: 130px; color: #fff; -webkit-text-stroke: 8px #1a1230; paint-order: stroke fill; opacity: 0; z-index: 40; }
+    .dust { position: absolute; width: 26px; height: 26px; border-radius: 6px; background: #8a8478; opacity: 0; }
+  </style>
+
+<div id="root" data-composition-id="scene" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="shake" data-layout-ignore>
+      <div id="stT" class="stage" data-layout-ignore><div id="camT" class="cam"></div></div>
+      <div id="stN" class="stage" data-layout-ignore><div id="camN" class="cam"></div></div>
+      <div id="stH" class="stage" data-layout-ignore><div id="camH" class="cam"></div></div>
+      <div id="stW" class="stage" data-layout-ignore><div id="camW" class="cam"></div></div>
+      <div id="stD" class="stage" data-layout-ignore><div id="camD" class="cam"></div></div>
+      <div id="stV" class="stage" data-layout-ignore><div id="camV" class="cam"></div></div>
+      <div id="stP" class="stage" data-layout-ignore><div id="camP" class="cam"></div></div>
+      <div id="stC" class="stage" data-layout-ignore><div id="camC" class="cam"></div></div>
+      <div id="stCTA" class="stage" data-layout-ignore style="background:#05060c">
+        <div id="next" class="abs">DAVOMI <em>TEZDA!</em></div>
+        <div id="subBtn" class="abs">OBUNA BO'LING</div>
+        <div id="bell" class="abs"><i></i><b></b></div>
+        <div id="cursor" class="abs"></div>
+      </div>
+    </div>
+    <div id="badge" class="abs">OBUNACHI VA MAXLUQ</div>
+    <div id="caps"></div>
+    <div id="popA" class="pop" style="left:290px;top:1060px">HA-HA!</div>
+    <div id="popB" class="pop" style="left:330px;top:1060px">OINK!</div>
+    <div id="vig" class="abs"></div>
+    <div id="bgdark" class="abs"></div>
+    <div id="eyeU" class="abs" style="top:0;height:960px"></div>
+    <div id="eyeL" class="abs" style="top:960px;height:960px"></div>
+    <div id="flashW" class="abs"></div>
+    <div id="flashR" class="abs"></div>
+    <div id="dip" class="abs"></div>
+  </div>

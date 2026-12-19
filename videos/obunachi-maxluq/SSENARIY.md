@@ -3,7 +3,7 @@
 Asl video: 106 s, 3D blokli uslub. Bizda: Roblox-professional uslub, qahramon **Oybek** (Aziz o‘rniga), do‘sti **Maksim** (Anvar o‘rniga; dizayni Max bilan bir xil), obunachisi **10 ta** (4000 o‘rniga), qog‘ozda **1000** obunachi (10 000 o‘rniga). Subtitrlar Lotin yozuvida.
 Ovoz: Fenrir (uz-UZ). Subtitr = ovoz matni.
 
-Holat: s01–s08 TTS tayyor (assets/voice). AnyToSpeech bepul belgilar tugadi (28 qoldi), s09 dan keyingilar kutilmoqda.
+Holat: video tayyor (renders/obunachi-maxluq.mp4). Ovoz — MMS-TTS (Fenrir s01–s08 voice_fenrir/ da).
 
 | # | Matn |
 |---|---|

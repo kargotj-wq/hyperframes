@@ -1,0 +1,159 @@
+
+      // ================= V: XONA (TV + SOAT) =================
+      const Vv = $("#camV");
+      mk(Vv, "bl", "left:-400px;top:-300px;width:2000px;height:1700px;background:#e9d7b4");
+      mk(Vv, "bl", "left:-400px;top:-300px;width:2000px;height:1700px;background:repeating-linear-gradient(90deg,rgba(150,100,60,.14) 0 40px,rgba(0,0,0,0) 40px 120px)");
+      mk(Vv, "bl", "left:-400px;top:1270px;width:2000px;height:1000px;background:#a47440");
+      mk(Vv, "bl", "left:-400px;top:1270px;width:2000px;height:1000px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 4px,rgba(0,0,0,0) 4px 170px)");
+      mk(Vv, "bl", "left:-400px;top:1262px;width:2000px;height:24px;background:#6b4a28");
+      mk(Vv, "bl", "left:470px;top:1130px;width:600px;height:150px;background:#6b4423;box-shadow:inset 0 14px 0 #8a5a2a");
+      const tvB = mk(Vv, "bl", "left:480px;top:660px;width:580px;height:420px;background:#1c1d26;border-radius:24px;box-shadow:inset -14px -12px 0 rgba(255,255,255,.06),0 14px 0 rgba(0,0,0,.25)");
+      const scr = mk(Vv, "bl", "left:510px;top:690px;width:520px;height:360px;background:#0b0c12;overflow:hidden;border-radius:10px");
+      const s1 = mk(scr, "bl", "left:0;top:0;width:520px;height:360px;background:linear-gradient(#1b3a8a,#0d1e55)");
+      mk(s1, "bl", "left:20px;top:20px;width:150px;height:46px;background:#d62a2a;color:#fff;font-size:30px;line-height:46px;text-align:center;border-radius:6px", "XABAR");
+      const tvName = mk(s1, "tvtxt", "top:120px;font-size:110px;color:#fff;line-height:120px;text-shadow:0 6px 0 rgba(0,0,0,.4);opacity:0", "OYBEK");
+      mk(s1, "bl", "left:0;top:290px;width:520px;height:70px;background:#fff;color:#1b2b6b;font-size:30px;line-height:70px;text-align:center", "SHAHAR XABARLARI");
+      const s2 = mk(scr, "bl", "left:0;top:0;width:520px;height:360px;background:linear-gradient(#14142a,#0a0a18);opacity:0");
+      mk(s2, "tvtxt", "top:10px;font-size:34px;color:#ffd23f;line-height:44px", "REYTING");
+      const rows = [["1. LOLA", "100 000", ""], ["2. SOBIR", "1 000", ""], ["3. OYBEK", "10", " me2"], ["4. MAKSIM", "yo'q", ""]].map((r, i) => mk(s2, "row" + r[2], "top:" + (64 + i * 72) + "px;left:18px;width:484px", r[0] + "<em>" + r[1] + "</em>"));
+      mk(Vv, "bl", "left:60px;top:1140px;width:380px;height:140px;background:#2459d0;border-radius:20px 20px 0 0;box-shadow:inset -14px -10px 0 rgba(0,0,0,.2)");
+      mk(Vv, "bl", "left:30px;top:1170px;width:60px;height:110px;background:#1a3d96;border-radius:14px");
+      mk(Vv, "bl", "left:410px;top:1170px;width:60px;height:110px;background:#1a3d96;border-radius:14px");
+      mk(Vv, "bl", "left:70px;top:560px;width:420px;height:50px;color:#c21d1d;font-size:30px;line-height:50px;text-align:center;letter-spacing:2px", "MAXLUQ KELISHIGACHA");
+      const board = mk(Vv, "led", "left:40px;top:620px;width:460px;height:150px;font-size:112px;line-height:150px;border-radius:14px", "03:00:00");
+      const heroV = fig(Vv, "heroV", "", 330, 1540, 6, OYBEK, 0.62);
+      const HV = parts(heroV);
+      // ---- L12 (54.9-58.69): TV'da Oybek ismi ----
+      camSet("#camV", 54.7, 640, 1010, 1.0);
+      cam("#camV", 54.75, 700, 1000, 1.3, 3.9, "sine.inOut");
+      popIn(tvName, 55.7, 0, 1);
+      tl.fromTo("#flashR", { opacity: 0 }, { opacity: 0.35, duration: 0.2, yoyo: true, repeat: 7, ease: "none", immediateRender: false }, 55.7);
+      mouthO(HV, 55.9, true); squint(HV, 55.9, 1.3);
+      tl.to(HV.head, { rotation: -6, duration: 0.3 }, 55.9);
+      // ---- L13 (58.99-62.8): reyting ----
+      tl.to(s1, { opacity: 0, duration: 0.1 }, 58.9); tl.to(s2, { opacity: 1, duration: 0.1 }, 58.9);
+      cam("#camV", 58.9, 770, 880, 1.7, 0.7, "power2.inOut");
+      rows.forEach((r, i) => tl.fromTo(r, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 59.4 + i * 0.75));
+      tl.fromTo("#flashR", { opacity: 0 }, { opacity: 0.3, duration: 0.15, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 60.9);
+      // ---- L14 (63.11-66.61): 3 soat qoldi ----
+      cam("#camV", 63.0, 280, 600, 1.55, 0.7, "power2.inOut");
+      const clk = ["03:00:00", "02:59:59", "02:59:58", "02:59:57", "02:59:56", "02:59:55", "02:59:54"];
+      clk.forEach((c, i) => tl.set(board, { textContent: c }, 63.4 + i * 0.5));
+      tl.fromTo(board, { scale: 1 }, { scale: 1.06, duration: 0.25, yoyo: true, repeat: 11, ease: "sine.inOut", immediateRender: false }, 63.3);
+
+      // ================= P: CHO'CHQALAR =================
+      const Pp = $("#camP");
+      mk(Pp, "bl", "left:-400px;top:-900px;width:2000px;height:2300px;background:linear-gradient(#59b6f0,#b9e4fb 55%,#dff2fb)");
+      mk(Pp, "bl", "left:80px;top:560px;width:620px;height:520px;background:#b8352e;box-shadow:inset -20px 0 0 rgba(0,0,0,.18)");
+      mk(Pp, "bl", "left:40px;top:500px;width:700px;height:80px;background:#6b2a24;border-radius:8px");
+      mk(Pp, "bl", "left:260px;top:760px;width:220px;height:320px;background:#8a2a24;box-shadow:inset 0 0 0 10px #fff");
+      mk(Pp, "bl", "left:-400px;top:1080px;width:2000px;height:1500px;background:#6aa84a");
+      mk(Pp, "bl", "left:-400px;top:1080px;width:2000px;height:20px;background:#82c25e");
+      for (let i = 0; i < 9; i++) mk(Pp, "bl", "left:" + (-100 + i * 150) + "px;top:1040px;width:30px;height:150px;background:#c8a064");
+      mk(Pp, "bl", "left:-400px;top:1080px;width:2000px;height:26px;background:#b08850");
+      mk(Pp, "bl", "left:-60px;top:1330px;width:1200px;height:420px;border-radius:50%;background:#6b4a2a;box-shadow:inset 0 -26px 0 rgba(0,0,0,.25)");
+      mk(Pp, "bl", "left:60px;top:1350px;width:960px;height:340px;border-radius:50%;background:#7c5a36");
+      const pigs = [[110, 1470, 1], [740, 1500, 0.9], [420, 1650, 0.85]].map((p) => { const e = mk(Pp, "pig", "left:" + p[0] + "px;top:" + p[1] + "px;z-index:6;transform:scale(" + p[2] + ")", '<div class="pb"></div><div class="pe"></div><div class="ph"></div><div class="ps"></div><div class="pa"></div><div class="pl" style="left:40px"></div><div class="pl" style="left:170px"></div><div class="pl" style="left:100px;opacity:.7"></div>'); return e; });
+      const heroP = fig(Pp, "heroP", "", 520, 1640, 7, OYBEK, 0.62);
+      const HP = parts(heroP);
+      [[40, 330, 70, 50], [140, 220, 90, 60], [260, 400, 60, 80], [60, 120, 50, 40]].forEach((m) => mk(heroP, "bl", "left:" + (m[1] - 150) + "px;top:" + (m[0] + 160) + "px;width:" + m[2] + "px;height:" + m[3] + "px;background:#5a3a1a;z-index:8;border-radius:10px"));
+      const splash = []; for (let i = 0; i < 12; i++) splash.push(mk(Pp, "bl", "left:" + (330 + i * 40) + "px;top:1560px;width:30px;height:30px;background:#5a3a1a;opacity:0;z-index:9;border-radius:6px"));
+      // ---- L16b (73.5-76.8): cho'chqalar bilan cho'mildim ----
+      camSet("#camP", 73.4, 520, 1450, 1.0);
+      cam("#camP", 73.45, 520, 1430, 1.25, 3.3, "sine.inOut");
+      hus("#popB", 74.0);
+      pigs.forEach((p, i) => tl.fromTo(p, { y: 0 }, { y: -26, duration: 0.2, yoyo: true, repeat: 13, ease: "power2.out", immediateRender: false }, 73.6 + i * 0.1));
+      for (let k = 0; k < 8; k++) { const s = k % 2 ? -1 : 1; tl.to(HP.al, { rotation: s * 130, duration: 0.4, ease: "sine.inOut" }, 73.6 + k * 0.4); tl.to(HP.ar, { rotation: -s * 130, duration: 0.4, ease: "sine.inOut" }, 73.6 + k * 0.4); }
+      tl.fromTo(heroP, { y: 0 }, { y: -30, duration: 0.2, yoyo: true, repeat: 13, ease: "power2.out", immediateRender: false }, 73.7);
+      splash.forEach((s, i) => tl.fromTo(s, { opacity: 1, y: 0, x: 0 }, { opacity: 0, y: -260 - (i % 4) * 50, x: ((i % 5) - 2) * 50, duration: 0.9, ease: "power1.out", immediateRender: false }, 74.0 + (i % 6) * 0.35));
+      talk(HP, 73.8, 76.6);
+
+      // ================= C: G'OR =================
+      const Cc = $("#camC");
+      mk(Cc, "bl", "left:-400px;top:-300px;width:2400px;height:2400px;background:linear-gradient(#0e0b09,#231d17 70%,#2e261e)");
+      [[-200, 900, 500, 700], [380, 700, 360, 900], [820, 840, 340, 760], [-100, 560, 300, 600], [560, 480, 280, 500]].forEach((b, i) => mk(Cc, "bl", "left:" + b[0] + "px;top:" + b[1] + "px;width:" + b[2] + "px;height:" + b[3] + "px;background:" + (i % 2 ? "#2b241d" : "#211b15") + ";border-radius:14px;box-shadow:inset -20px -16px 0 rgba(0,0,0,.25)"));
+      mk(Cc, "bl", "left:1160px;top:640px;width:620px;height:950px;background:linear-gradient(#0a1030,#1b2c60 80%);border-radius:320px 320px 0 0;box-shadow:0 0 0 70px #1a1510,0 0 0 90px #2b241d");
+      mk(Cc, "bl", "left:1450px;top:760px;width:100px;height:100px;border-radius:50%;background:#f3f1d0;box-shadow:0 0 50px 16px rgba(243,241,208,.3)");
+      for (let i = 0; i < 5; i++) tree(Cc, 1180 + i * 130, 1560, 140, 420 + (i * 61) % 160, "#060f0b");
+      mk(Cc, "bl", "left:-400px;top:1540px;width:2400px;height:900px;background:#3a322a");
+      mk(Cc, "bl", "left:-400px;top:1540px;width:2400px;height:14px;background:#4e4538");
+      const flames = [];
+      [200, 1000].forEach((x) => { mk(Cc, "bl", "left:" + (x - 200) + "px;top:1000px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,150,40,.4),rgba(255,150,40,0) 70%)"); mk(Cc, "bl", "left:" + x + "px;top:1180px;width:26px;height:150px;background:#5a3a1a"); mk(Cc, "bl", "left:" + (x - 10) + "px;top:1150px;width:46px;height:40px;background:#444b5c"); const f = mk(Cc, "bl", "left:" + (x - 12) + "px;top:1070px;width:50px;height:90px;background:linear-gradient(#ffe45a,#ff8a1f);clip-path:polygon(50% 0,100% 55%,80% 100%,20% 100%,0 55%);transform-origin:50% 100%"); flames.push(f); });
+      flames.forEach((f, i) => tl.fromTo(f, { scaleY: 0.8 }, { scaleY: 1.2, duration: 0.18, yoyo: true, repeat: 280, ease: "sine.inOut", immediateRender: false }, 104.8 + i * 0.07));
+      mk(Cc, "bl", "left:70px;top:1620px;width:30px;height:90px;background:#5a3a1a;z-index:4"); mk(Cc, "bl", "left:520px;top:1620px;width:30px;height:90px;background:#5a3a1a;z-index:4");
+      mk(Cc, "bl", "left:50px;top:1550px;width:560px;height:90px;background:#6b4423;border-radius:8px;z-index:4;box-shadow:inset 0 -14px 0 rgba(0,0,0,.25)");
+      mk(Cc, "bl", "left:50px;top:1545px;width:560px;height:46px;background:#f2f2f6;border-radius:10px;z-index:4;box-shadow:inset 0 -8px 0 #cfd3e0");
+      mk(Cc, "bl", "left:290px;top:1555px;width:320px;height:36px;background:#2f6df6;border-radius:8px;z-index:6;opacity:0");
+      const maxC = fig(Cc, "maxC", "max", 880, 1600, 6, MAX, 0.62);
+      const MC = parts(maxC);
+      const heroC = fig(Cc, "heroC", "", 560, 1700, 8, OYBEK, 0.66);
+      const HC = parts(heroC);
+      const monC = mon(Cc, "monC", 1560, 1580, 7, 0.62);
+      const MMC = parts(monC);
+      const cPill = cntTag(heroC, "10", "red"); tl.set(cPill.parentNode, { opacity: 0 }, 0);
+      const cPill2 = cntTag(heroC, "1000", "blue"); cPill2.parentNode.style.top = "-320px"; tl.set(cPill2.parentNode, { opacity: 0 }, 0);
+      const paper = mk(Cc, "paper", "left:260px;top:1190px;width:300px;height:420px;border-radius:6px");
+      mk(paper, "bl", "left:0;top:26px;width:300px;font-size:34px;line-height:40px;opacity:0", "BU YERDAN");
+      mk(paper, "bl", "left:0;top:70px;width:300px;font-size:27px;line-height:34px;opacity:0", "QUTULISH UCHUN");
+      mk(paper, "bl", "left:0;top:112px;width:300px;font-size:116px;line-height:130px;color:#c21d1d;opacity:0;text-shadow:0 5px 0 rgba(0,0,0,.2)", "1000");
+      mk(paper, "bl", "left:0;top:258px;width:300px;font-size:40px;line-height:48px;opacity:0", "OBUNACHI");
+      mk(paper, "bl", "left:0;top:312px;width:300px;font-size:27px;line-height:34px;opacity:0", "YIG'ISHING KERAK!");
+      const pl = paper.children;
+      const q = [mk(Cc, "qm", "left:300px;top:1130px", "?"), mk(Cc, "qm", "left:640px;top:1100px;font-size:100px", "?"), mk(Cc, "qm", "left:760px;top:1260px;font-size:110px", "?")];
+      tl.set(maxC, { opacity: 1 }, 0);
+      // ---- L22 (104.9-112.24): g'orda uyg'onish ----
+      camSet("#camC", 104.7, 560, 1560, 1.5);
+      tl.set(heroC, { rotation: 90, y: -125 }, 0);
+      tl.set("#eyeU, #eyeL", { opacity: 1 }, 104.7);
+      tl.to("#eyeU", { y: -300, duration: 0.5 }, 104.8); tl.to("#eyeL", { y: 300, duration: 0.5 }, 104.8);
+      tl.to("#eyeU", { y: 0, duration: 0.3 }, 105.5); tl.to("#eyeL", { y: 0, duration: 0.3 }, 105.5);
+      tl.to("#eyeU", { y: -960, duration: 0.6 }, 106.0); tl.to("#eyeL", { y: 960, duration: 0.6 }, 106.0);
+      tl.set("#eyeU, #eyeL", { opacity: 0 }, 106.7);
+      cam("#camC", 105.0, 560, 1500, 1.2, 2.0, "sine.inOut");
+      tl.to(heroC, { rotation: 0, y: 0, duration: 0.7, ease: "power2.out" }, 106.8);
+      squint(HC, 106.2, 0.4); squint(HC, 107.0, 1);
+      cam("#camC", 108.0, 720, 1420, 1.4, 1.2, "sine.inOut");
+      gaze(HC, 10, 0, 108.4, 0.3);
+      cam("#camC", 109.6, 880, 1400, 1.7, 1.3, "sine.inOut");
+      tl.to(MC.ar, { rotation: -150, duration: 0.3 }, 110.0);
+      tl.to(MC.ar, { rotation: -120, duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut" }, 110.3);
+      tl.to(MC.ar, { rotation: 0, duration: 0.3 }, 111.9);
+      mouthO(HC, 110.8, true); squint(HC, 110.8, 1.25);
+      // ---- L23 (112.54-119.59): maxluq Maksimni yotqizadi ----
+      cam("#camC", 112.4, 1000, 1330, 0.85, 1.3, "power2.inOut");
+      tl.fromTo(monC, { x: 0 }, { x: -560, duration: 1.7, ease: "none", immediateRender: false }, 112.6);
+      walk(MMC, 112.6, 114.3, 0.3, 14);
+      tl.to(MMC.al, { rotation: 40, duration: 0.3 }, 114.5);
+      tl.to(maxC, { x: 20, y: -200, rotation: 80, duration: 0.4, ease: "power2.out" }, 114.6);
+      cam("#camC", 114.9, 640, 1350, 0.9, 1.2, "sine.inOut");
+      tl.to(monC, { x: -800, duration: 1.0, ease: "none" }, 114.9);
+      tl.to(maxC, { x: -220, duration: 1.0, ease: "none" }, 114.9);
+      walk(MMC, 114.9, 115.9, 0.3, 14, true);
+      tl.to(maxC, { x: -760, y: -183, rotation: 90, duration: 0.7, ease: "power2.inOut" }, 116.0);
+      tl.to(MMC.al, { rotation: 0, duration: 0.3 }, 116.8);
+      tl.to(MMC.ar, { rotation: -45, duration: 0.3 }, 117.0);
+      cam("#camC", 117.0, 600, 1380, 1.0, 1.0, "sine.inOut");
+      tl.fromTo(paper, { opacity: 0, x: 280, y: -80, scale: 0.2 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.7, ease: "power2.out", immediateRender: false }, 117.5);
+      tl.to(HC.al, { rotation: 140, duration: 0.3 }, 118.0); tl.to(HC.ar, { rotation: -140, duration: 0.3 }, 118.0);
+      tl.to(MMC.ar, { rotation: 0, duration: 0.3 }, 118.4);
+      // ---- L24 (119.89-126.03): qog'oz ----
+      cam("#camC", 119.8, 410, 1400, 2.0, 0.8, "power2.inOut");
+      tl.to(pl[0], { opacity: 1, duration: 0.15 }, 121.0);
+      tl.to(pl[1], { opacity: 1, duration: 0.15 }, 121.8);
+      tl.fromTo(pl[2], { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, 123.2);
+      tl.to(pl[3], { opacity: 1, duration: 0.15 }, 124.2);
+      tl.to(pl[4], { opacity: 1, duration: 0.15 }, 124.8);
+      // ---- L25 (126.33-131.4): dahshat ----
+      tl.to(paper, { y: 260, opacity: 0, duration: 0.4 }, 126.2);
+      cam("#camC", 126.2, 560, 1380, 1.45, 0.6, "power2.inOut");
+      mouthO(HC, 126.6, true); squint(HC, 126.6, 1.3);
+      tl.fromTo(heroC, { x: 0 }, { x: 8, duration: 0.05, yoyo: true, repeat: 40, ease: "none", immediateRender: false }, 126.8);
+      popIn(cPill.parentNode, 127.3, 0);
+      popIn(cPill2.parentNode, 128.9, 0);
+      // ---- L26 (131.7-135.59): endi nima qilaman ----
+      cam("#camC", 131.5, 640, 1350, 0.85, 1.2, "sine.inOut");
+      tl.to(cPill.parentNode, { opacity: 0, duration: 0.2 }, 131.6); tl.to(cPill2.parentNode, { opacity: 0, duration: 0.2 }, 131.6);
+      gaze(HC, -8, 0, 132.0, 0.2); gaze(HC, 9, 0, 133.0, 0.2); gaze(HC, 0, -6, 134.0, 0.2);
+      popIn(q[0], 132.1, 133.8); popIn(q[1], 132.9, 134.6); popIn(q[2], 133.6, 135.3);
+      tl.to(HC.head, { rotation: -6, duration: 0.4 }, 132.0); tl.to(HC.head, { rotation: 6, duration: 0.5 }, 133.2);
+      mouthO(HC, 135.0, false);

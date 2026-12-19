@@ -115,3 +115,11 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
 - Koreys yozuvlari (한국어, 안녕하세요, 한국, Hangul harflari) Noto Sans KR 900 subset bilan: assets/fonts/noto-sans-kr-*.woff2 (faqat shu glyphlar bor — yangi harf kerak bo'lsa subsetni qo'shing).
 - Tarkib: ko'cha (ENGLISH maktabi) -> Ойбек koreys kitobi bilan -> sinf (doska, bayroq) -> chipta TAS>ICN SEOUL -> "한국 Koreya" kartochkasi -> "Yo'q." -> Maks lapsha yeydi -> CTA.
 - Qayta yig'ish: `python3 -I scripts/make-timings.py && python3 -I scripts/make-audio.py && python3 -I scripts/build.py`.
+
+
+
+## YANGI DOIMIY QOIDA (19-dekabr 2026): subtitrlar Lotin yozuvida
+- Foydalanuvchi talabi: bundan keyingi barcha videolarda ekrandagi subtitrlar (har bir gapirilgan gap) **o‘zbek Lotin** yozuvida bo‘lsin; Kirill yozish shart emas.
+- Amalda: `scripts/make-timings.py` dagi `CAPS` ro‘yxatiga TTS matnining o‘zi (Lotin) yoziladi; CTA tugmasi/yozuvlari ham Lotinda («OBUNA BO‘LING», «OBUNA BO‘LDINGIZ ✓»). Tepa yozuv (`#badge`) foydalanuvchi qanday bersa shunday.
+- Shrift: `H13 Display` (Montserrat 900) latin subseti `ʻ` (U+02BB) va `'` ni qamrab oladi; Kirill face'larini olib tashlash shart emas.
+- Eski videolar (2–5-qism, koreys reklama) Kirill subtitrli, foydalanuvchi so‘ramaguncha qayta yasalmaydi.

@@ -9,6 +9,7 @@ Foydalanuvchi o‘zbek tilida yozadi (Kirill, Lotin, ba’zan inglizcha aralash)
 
 ## 2. DOIMIY QOIDALAR (har videoda)
 1. Aytilgan har bir gap ekranda subtitr bo‘lib ham chiqadi.
+   **YANGI (19-dekabrdan): subtitrlar LOTIN yozuvida bo‘lsin (o‘zbek Lotin), Kirill emas.** Subtitr matni TTS matni bilan bir xil Lotin matn. Apostrof uchun `'` yoki `ʻ` ishlating (Montserrat latin subsetida bor). CTA yozuvlari ham Lotinda: «OBUNA BO‘LING» / «OBUNA BO‘LDINGIZ ✓». Foydalanuvchi o‘zi bergan tepa yozuv (`#badge`) qanday kelsa, shunday qoladi.
 2. Har video oxirida yozma + ovozli reklama: «Keyingi qismini ko‘rmoqchi bo‘lsangiz, menga obuna bo‘ling!». CTA sahnasida «ОБУНА БЎЛИНГ» tugmasi, kursor bosadi, «ОБУНА БЎЛДИНГИЗ ✓» ga aylanadi, qo‘ng‘iroqcha va yakuniy yozuv bor.
 3. Personajlar o‘zgarmaydi: Ойбек/Alex (ko‘k hoodie, qora tikanli soch), Max (qizil kepka va kurtka), Shadow (qora kapyushon, binafsha ko‘z), Bot (oltin-oq robot), niqobli xaker (qora niqob, yashil nurli ko‘z yo‘li, to‘q kulrang hoodie, yashil chiziqlar, «</>» belgisi; Shadow emas).
 4. Ovoz o‘zgarmaydi: AnyToSpeech Gemini **«Fenrir»**, `uz-UZ`.

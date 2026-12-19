@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Profil rasmi — xaker</title>
+<style>
+@font-face { font-family: "H13 Display"; font-weight: 900; src: url("../assets/fonts/montserrat-cyrillic-900-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "H13 Display"; font-weight: 900; src: url("../assets/fonts/montserrat-cyrillic-ext-900-normal.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "H13 Display"; font-weight: 900; src: url("../assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:#000; font-family:"H13 Display",sans-serif; font-weight:900; }
+
+#p { position:relative; width:1080px; height:1080px; overflow:hidden; background:radial-gradient(circle at 50% 42%,#3b1f8a 0%,#1c0f4d 45%,#0a0620 100%); }
+.a { position:absolute; }
+.fig { position: absolute; width: 460px; height: 620px; transform-origin: 50% 100%; --skin: #f2c48d; --shirt: #2f6df6; --sleeve: #2f6df6; --hand: #f2c48d; --pants: #15151d; --shoe: #ffffff; --sole: #c9d3e6; }
+    .fig > div { position: absolute; }
+    .fig .head { left: 150px; top: 0; width: 160px; height: 140px; background: var(--skin); border-radius: 24px; box-shadow: inset -14px -12px 0 rgba(0, 0, 0, 0.15); z-index: 4; transform-origin: 50% 100%; }
+    .fig .torso { left: 110px; top: 140px; width: 240px; height: 240px; background: var(--shirt); border-radius: 10px; box-shadow: inset -18px -14px 0 rgba(0, 0, 0, 0.2); z-index: 2; transform-origin: 50% 100%; }
+    .fig .arm { top: 140px; width: 108px; height: 250px; background: var(--sleeve); border-radius: 10px; transform-origin: 50% 10%; box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.18); z-index: 3; }
+    .fig .arm.l { left: 0; }
+    .fig .arm.r { left: 352px; }
+    .fig .arm i { position: absolute; left: 0; bottom: 0; width: 100%; height: 66px; background: var(--hand); border-radius: 8px; box-shadow: inset -8px -8px 0 rgba(0, 0, 0, 0.15); }
+    .fig .leg { top: 380px; width: 118px; height: 240px; background: var(--pants); border-radius: 8px; transform-origin: 50% 4%; box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.2); z-index: 1; }
+    .fig .leg.l { left: 112px; }
+    .fig .leg.r { left: 230px; }
+    .fig .leg i { position: absolute; left: -8px; bottom: -4px; width: 134px; height: 62px; background: var(--shoe); border-radius: 12px 12px 8px 8px; box-shadow: inset 0 -14px 0 var(--sole), inset -10px 0 0 rgba(0, 0, 0, 0.12); }
+    .fig .head::before, .fig .torso::before, .fig .arm::before, .fig .leg::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, 0.14)); pointer-events: none; }
+    .fig .shadow { left: 20px; top: 590px; width: 420px; height: 60px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 70%); z-index: 0; }
+    .eye { position: absolute; top: 46px; width: 20px; height: 30px; background: #111; border-radius: 10px; }
+    .eye.l { left: 40px; }
+    .eye.r { left: 100px; }
+    .mouth { position: absolute; left: 52px; top: 92px; width: 56px; height: 14px; border-bottom: 7px solid #111; border-radius: 0 0 30px 30px; }
+    .mouth.o { left: 62px; top: 88px; width: 36px; height: 40px; border: 7px solid #111; border-radius: 50%; background: #3a0d12; opacity: 0; }
+    .spike { position: absolute; background: #0a0a0f; clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+    .fig .hair { position: absolute; left: -8px; top: -24px; width: 176px; height: 58px; border-radius: 14px 14px 6px 6px; background: #0a0a0f; box-shadow: inset -12px -8px 0 rgba(255, 255, 255, 0.06); }
+    .fig .hood { left: 90px; top: 118px; width: 280px; height: 76px; border-radius: 38px; background: #2459d0; box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.22); z-index: 3; }
+    .fig .pocket { left: 150px; top: 290px; width: 160px; height: 70px; border-radius: 10px; background: #2459d0; z-index: 3; box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.2); }
+    .fig .string { width: 8px; height: 56px; background: #fff; border-radius: 4px; z-index: 3; top: 188px; }
+    .fig .torch { left: 372px; top: 360px; width: 40px; height: 110px; background: #444b5c; border-radius: 8px; z-index: 5; opacity: 0; box-shadow: inset -6px 0 0 rgba(0, 0, 0, 0.3); }
+    .fig .torch::before { content: ""; position: absolute; left: -8px; top: -14px; width: 56px; height: 28px; background: #ffe9a8; border-radius: 8px; }
+
+.spike { position:absolute; background:#0a0a0f; clip-path:polygon(50% 0,0 100%,100% 100%); }
+.fig .hair { position:absolute; left:-8px; top:-24px; width:176px; height:58px; border-radius:14px 14px 6px 6px; background:#0a0a0f; }
+.fig .hood { left:90px; top:118px; width:280px; height:76px; border-radius:38px; background:#2459d0; box-shadow:inset 0 -10px 0 rgba(0,0,0,.22); z-index:3; }
+.fig .pocket { left:150px; top:290px; width:160px; height:70px; border-radius:10px; background:#2459d0; z-index:3; box-shadow:inset 0 -8px 0 rgba(0,0,0,.2); }
+.fig .string { width:8px; height:56px; background:#fff; border-radius:4px; z-index:3; top:188px; }
+    .hk { --skin: #0b0b10; --shirt: #1b1e27; --sleeve: #1b1e27; --hand: #0b0b10; --pants: #0f1218; --shoe: #232835; --sole: #0b0d12; }
+    .hk .head { background: #0b0b10; box-shadow: inset -14px -12px 0 rgba(255, 255, 255, 0.05); }
+    .hk .slit { position: absolute; left: 20px; top: 34px; width: 120px; height: 46px; border-radius: 10px; background: linear-gradient(#0c3320, #06180f); box-shadow: inset 0 0 0 3px #1f5a3a; }
+    .hk .eye { top: 44px; width: 22px; height: 24px; border-radius: 8px; background: #5dffa0; box-shadow: 0 0 14px #38ff7a, 0 0 30px rgba(56, 255, 122, 0.7); z-index: 2; }
+    .hk .eye.l { left: 38px; }
+    .hk .eye.r { left: 100px; }
+    .hk .cap2 { position: absolute; left: -8px; top: -24px; width: 176px; height: 74px; border-radius: 34px 34px 8px 8px; background: #1b1e27; box-shadow: inset -12px -8px 0 rgba(255, 255, 255, 0.05); }
+    .hk .cap2::after { content: ""; position: absolute; left: 0; bottom: 10px; width: 100%; height: 9px; background: #38ff7a; opacity: 0.85; }
+    .hk .hood { background: #12151d; }
+    .hk .pocket { background: #12151d; }
+    .hk .arm::after { content: ""; position: absolute; left: 0; top: 96px; width: 100%; height: 10px; background: #38ff7a; opacity: 0.8; z-index: 1; }
+    .hk .chest { position: absolute; left: 160px; top: 196px; width: 140px; height: 44px; border: 5px solid #38ff7a; border-radius: 8px; color: #38ff7a; font-size: 26px; line-height: 34px; text-align: center; z-index: 3; box-shadow: 0 0 14px rgba(56, 255, 122, 0.5); }
+
+.spike { position:absolute; background:#0a0a0f; clip-path:polygon(50% 0,0 100%,100% 100%); }
+</style></head><body style="width:1080px;height:1080px"><div id="p">
+<div class="a" style="left:0;top:0;width:1080px;height:1080px;background:radial-gradient(circle at 50% 46%,rgba(56,255,122,.38),rgba(56,255,122,0) 52%)"></div>
+<div id="bars"></div>
+<div id="hk" class="fig hk" style="left:310px;top:330px;transform-origin:50% 0;transform:scale(2.4)"></div>
+<div class="a" style="left:0;top:0;width:1080px;height:1080px;background:radial-gradient(circle,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)"></div>
+</div>
+<script>
+document.getElementById("hk").innerHTML = `<div class="leg l"><i></i></div><div class="leg r"><i></i></div><div class="arm l"><i></i></div><div class="arm r"><i></i></div><div class="torso"></div><div class="hood"></div><div class="pocket"></div><div class="chest">&lt;/&gt;</div><div class="head"><div class="cap2"></div><div class="slit"></div><div class="eye l"></div><div class="eye r"></div></div>`;
+let s = 11; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+const bars = document.getElementById("bars");
+for (let i = 0; i < 26; i++) { const d = document.createElement("div"); d.className = "a"; const w = 20 + r() * 200, h = 6 + r() * 14; const side = r() < .5; d.style.cssText = `top:${r()*1080}px;left:${side ? r()*220 : 860 - r()*220}px;width:${w}px;height:${h}px;background:#38ff7a;opacity:${.12+r()*.35};box-shadow:0 0 14px #38ff7a`; bars.appendChild(d); }
+</script></body></html>

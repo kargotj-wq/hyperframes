@@ -150,3 +150,12 @@ Foydalanuvchi so'rov shabloni: `[skill] skill bilan. Video qil: [mavzu]. Matn: "
 5. **Shablon saqlanadi:** yaxshi chiqqan uslub/rang loyihada saqlanadi, keyingi videoda faqat matn almashadi.
 6. Natija: tayyor mp4 (`SendUserFile`) + Instagram hashtaglari.
 Eslatma: avvalgi doimiy qoidalar kuchda — lotin subtitrlar, bitta bepul ovoz, oxirida obuna CTA, qahramonlar o'zgarmaydi. Qo'llanmadagi skill nomlari (cinematic-html-video, pro-video-montage, ghost-editor) bu muhitda yo'q; ularning o'rniga HyperFrames ishlatiladi.
+
+## Qoida: «Claude Code'ga skill o'rnatish (GitHub orqali)» qo'llanmasi (foydalanuvchi PDF'i)
+Foydalanuvchi GitHub'dagi skill'ni o'rnatishni so'rasa, shu tartibda ishlayman:
+1. Repozitoriydan kerakli skill papkasini topish; ichida **SKILL.md** borligini tekshirish.
+2. `git clone https://github.com/OWNER/REPO.git` — vaqtincha alohida bo'sh papkaga (loyiha ichiga emas).
+3. Skill papkasini `~/.claude/skills/<skill-nomi>/` ga nusxalash (Windows: `%USERPROFILE%\.claude\skills\`), natija `.claude/skills/<nom>/SKILL.md` bo'lishi kerak; papkalar ichma-ich takrorlanmasin.
+4. Tekshirish: `/skills` ro'yxatida ko'rinishi (ko'rinmasa — Claude Code'ni qayta ochish; SKILL.md nomi aynan shunday va to'g'ri joyda ekanini ko'rish).
+5. **Xavfsizlik (majburiy):** o'rnatishdan oldin SKILL.md va barcha qo'shimcha skriptlarni o'qib chiqaman; tushunarsiz buyruqlarni ishga tushirmayman; maxfiy API kalitlarni begona fayllarga kiritmayman.
+Eslatma: bulutli sessiyadagi konteyner vaqtinchalik — o'rnatilgan skill sessiya tugagach saqlanmaydi; foydalanuvchining shaxsiy kompyuteriga o'rnatish uchun yuqoridagi Windows buyruqlari (PowerShell) beriladi. Loyiha ichida esa `CLAUDE.md` dagi `npx hyperframes skills update` tartibiga amal qilinadi.

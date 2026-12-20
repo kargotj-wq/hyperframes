@@ -94,7 +94,7 @@ Yakun **1.5–2.5 soniya nafas** bilan tugasin. Darhol qorayish — hissiyotni o
 
 Har biriga «ha» bo'lsin:
 
-1. Loglineni bitta jumlada aytа olamanmi?
+1. Loglineni bitta jumlada ayta olamanmi?
 2. Burilish aniq bitta joydami? Soniyasini ko'rsata olamanmi?
 3. Bosimda uchta zarba bormi, uchinchisi eng kuchlimi?
 4. Hech bir personaj o'z hissini aytmayaptimi?

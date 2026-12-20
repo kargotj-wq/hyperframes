@@ -187,3 +187,20 @@ Eslatma: bulutli sessiyadagi konteyner vaqtinchalik — o'rnatilgan skill sessiy
 - Bundan keyingi videolarda CTA sahnasi (obuna tugmasi, kursor, qo'ng'iroqcha, «KEYINGI QISM TEZDA!») va ovozli «obuna bo'ling» gapi qo'shilmaydi. Video kuchli yakuniy gap/tasvir bilan tugaydi.
 - Eski qoida (har videoda CTA) bekor qilingan. Faqat foydalanuvchi alohida so'rasa qaytariladi. Tayyor loyihalardagi CTA qismi (`__CTAV__`, `#stCTA`) shablondan olib tashlanadi.
 - `videos/CLAUDE-CHATGA-TASHLASH-UCHUN.md` ham yangilandi.
+
+---
+
+## tarakan-trend — «Bu shaharda» (2026-12-20)
+
+- **Davomiyligi:** 77.0 s · 9:16 (1080×1920) · −14.4 LUFS, peak −1.0
+- **Mavzu:** foydalanuvchi bergan mem-ssenariy (tarakan trendidan charchash → o'z trendini yaratish → kechasi yashirincha tarakan videosi).
+- **Tuzilma:** HOOK (telefon ekranida tarakan memi) → MUAMMO (hamma joyda tarakan, Patrik telefondan chiqmaydi) → BURILISH («Bas!») → O'SISH (10 → 1000 → butun shahar) → G'ALABA (ura, robot xori) → YAKUN (kechasi yashirincha, buvi eshikda, «salom tarakanchikim»). **CTA yo'q** — yangi qoidaga muvofiq.
+- **Yangi texnika (bu loyihada birinchi marta):**
+  - `scripts/gen_voices.py` — **7 ta personaj ovozi** bitta bepul MMS modelidan: N narrator, G buvi (tremolo), P Patrik (past), W uzoqdagi ayol (aecho+lowpass), C tarakan (yuqori), S qichqiriq (vibrato+kompressor), R robot xori (ikki qatlam amix). `scripts/speakers.txt` har bir qatorga harf beradi.
+  - `assets/voice/s19.mp3` — «Pa-pi!» robot xori TTS emas, **numpy bilan sintez qilingan** (arra to'lqin 168/268 Hz, bitcrush, 34 Hz LFO). Sabab: MMS modeli /p/ tovushini noto'g'ri o'qiydi.
+  - **Aktyorlik qatlami** `p4_scenes.txt` da: `face()` (qovoq + qosh), `blink`, `eyesTo`, `brow`, `breathe`, `say()` (urug'li LCG bilan lab harakati), `smile/frown/tear/cryF`, `roach()` + `antWave`/`scuttle`.
+  - **Guruh ko'rinishi:** `grp()`/`only(t, [...])` — har kadrda faqat kerakli personaj ko'rinadi, qolganlari yashiriladi. Bu personajlar bir-birini to'sib qolishining oldini oladi.
+  - 3 ta sahna: stA xona, stB ko'cha, stC telefon ekrani; har birida o'z kamerasi.
+  - `make-audio.py` — 112 BPM, bo'limli partitura (quirk / drive / triumph / robot / **night** (deyarli jim) / end).
+- **Diqqat:** GSAP da `scale`/`scaleY` **absolyut** — `fig()` allaqachon `scale:0.8` bergani uchun 0.96 ga tvin qilish figurani kattalashtiradi. To'g'risi: `0.8 * koeffitsient`.
+- **Tekshiruv:** lint 0/2 (z-index:-1 va fayl uzunligi — qabul qilingan), runtime 0/0, layout 0/2 (faqat TikTok o'ng chekka), motion 0/0, contrast 0/0, craft 0/0, audio 0/0.

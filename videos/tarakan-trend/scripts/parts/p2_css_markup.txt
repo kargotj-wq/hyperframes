@@ -1,0 +1,68 @@
+    /* ---------- tarakan-trend: yangi elementlar ---------- */
+    .cap { left: 80px; top: 1096px; width: 920px; font-size: 64px; line-height: 1.08; padding: 8px 20px 14px; background: none; border-radius: 30px; -webkit-text-stroke: 12px #000; filter: drop-shadow(0 5px 10px rgba(0,0,0,.92)) drop-shadow(0 0 22px rgba(0,0,0,.6)); paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.5); }
+    .brow2 { position: absolute; top: 26px; width: 36px; height: 10px; background: #1a1a1a; border-radius: 5px; z-index: 6; }
+    .lid { position: absolute; top: 44px; width: 22px; height: 34px; background: var(--skin); border-radius: 8px; transform-origin: 50% 0; z-index: 5; }
+    .lid.l { left: 39px; } .lid.r { left: 99px; }
+    .tear { position: absolute; width: 16px; height: 24px; background: #7fd6ff; border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%; opacity: 0; z-index: 7; box-shadow: inset -3px -3px 0 rgba(0, 60, 140, 0.35); }
+    .hairP { position: absolute; left: -10px; top: -26px; width: 180px; height: 58px; border-radius: 16px 16px 6px 6px; background: #241a12; box-shadow: inset -12px -8px 0 rgba(255, 255, 255, 0.06); }
+    .hairP.t1 { left: 14px; top: -52px; width: 54px; height: 44px; border-radius: 20px 10px 0 0; transform: rotate(-16deg); }
+    .hairP.t2 { left: 96px; top: -58px; width: 48px; height: 50px; border-radius: 14px 18px 0 0; transform: rotate(13deg); }
+    /* tarakan */
+    .roach { position: absolute; transform-origin: 50% 90%; }
+    .roach > div { position: absolute; }
+    .roach .rb { left: 10px; top: 70px; width: 200px; height: 152px; background: radial-gradient(circle at 36% 28%, #8a5528, #3c2210 74%); border-radius: 50% 50% 46% 46%; box-shadow: inset -18px -14px 0 rgba(0, 0, 0, 0.3); z-index: 1; }
+    .roach .rb::after { content: ""; position: absolute; left: 96px; top: 16px; width: 9px; height: 120px; background: rgba(0, 0, 0, 0.32); border-radius: 5px; }
+    .roach .lg { width: 62px; height: 10px; background: #2a1708; border-radius: 5px; transform-origin: 100% 50%; z-index: 0; }
+    .roach .lg.r { transform-origin: 0 50%; }
+    .roach .rh { left: 54px; top: 22px; width: 112px; height: 88px; background: #6a3f1c; border-radius: 48% 48% 36% 36%; box-shadow: inset -10px -8px 0 rgba(0, 0, 0, 0.28); z-index: 3; transform-origin: 50% 100%; }
+    .roach .rh > div { position: absolute; }
+    .roach .re { top: 24px; width: 28px; height: 34px; background: #fdfdff; border-radius: 50%; z-index: 3; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.12); }
+    .roach .re.l { left: 18px; } .roach .re.r { left: 64px; }
+    .roach .re i { position: absolute; left: 7px; top: 9px; width: 15px; height: 19px; background: #14100c; border-radius: 50%; }
+    .roach .ant { top: -78px; width: 8px; height: 86px; background: #2a1708; border-radius: 4px; transform-origin: 50% 100%; z-index: 1; }
+    .roach .ant.l { left: 16px; } .roach .ant.r { left: 88px; }
+    .roach .rm { left: 36px; top: 64px; width: 40px; height: 16px; border-bottom: 7px solid #19100a; border-radius: 0 0 26px 26px; z-index: 3; transform-origin: 50% 0; }
+    /* ekran UI */
+    .meme { position: absolute; left: 0; width: 100%; text-align: center; color: #ffe14d; -webkit-text-stroke: 9px #1a1020; paint-order: stroke fill; font-size: 92px; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.4); }
+    .vco { position: absolute; left: 0; width: 100%; text-align: center; color: #fff; font-size: 132px; white-space: nowrap; text-shadow: 0 8px 0 rgba(0, 0, 0, 0.45); }
+    .vlbl { position: absolute; left: 0; width: 100%; text-align: center; color: #cdd6ff; font-size: 38px; letter-spacing: 6px; }
+    .heart { position: absolute; width: 52px; height: 48px; z-index: 45; opacity: 0; }
+    .heart::before, .heart::after { content: ""; position: absolute; top: 0; width: 26px; height: 42px; background: #ff3d6e; border-radius: 26px 26px 0 0; }
+    .heart::before { left: 26px; transform: rotate(-45deg); transform-origin: 0 100%; }
+    .heart::after { left: 0; transform: rotate(45deg); transform-origin: 100% 100%; }
+    /* buvi */
+    .scarf { position: absolute; left: -18px; top: -36px; width: 196px; height: 126px; border-radius: 44px 44px 28px 28px; background: #c0417a; box-shadow: inset -14px -10px 0 rgba(0, 0, 0, 0.18); z-index: -1; }
+    .scarf::after { content: ""; position: absolute; left: 22px; top: 22px; right: 22px; bottom: 34px; border-radius: 30px; background: radial-gradient(circle at 26% 30%, rgba(255, 255, 255, 0.45) 0 9px, rgba(0, 0, 0, 0) 10px), radial-gradient(circle at 72% 62%, rgba(255, 255, 255, 0.45) 0 9px, rgba(0, 0, 0, 0) 10px), radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.35) 0 7px, rgba(0, 0, 0, 0) 8px); }
+    .apron { position: absolute; left: 148px; top: 152px; width: 164px; height: 232px; background: #f1e3c6; border-radius: 10px; z-index: 3; box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.1); }
+    /* telefon */
+    .pphone { position: absolute; background: #10131c; border-radius: 16px; box-shadow: 0 0 0 6px #343a4e; z-index: 8; }
+    .pphone::after { content: ""; position: absolute; left: 9px; top: 11px; right: 9px; bottom: 11px; border-radius: 9px; background: linear-gradient(165deg, #7fd6ff, #6a5cff); }
+    .zzz { position: absolute; color: #cdd6ff; font-size: 56px; opacity: 0; }
+    .pop { position: absolute; font-size: 124px; color: #ffe14d; -webkit-text-stroke: 11px #1a1020; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0, 0, 0, 0.35); opacity: 0; white-space: nowrap; text-align: center; }
+    /* ko'cha */
+    .bus { position: absolute; border-radius: 30px 30px 10px 10px; background: #f4b63a; box-shadow: inset -22px -18px 0 rgba(0, 0, 0, 0.18); }
+    .bus > div { position: absolute; }
+    .bus .w { top: 54px; width: 120px; height: 110px; background: #a9e2ff; border-radius: 12px; box-shadow: inset 0 0 0 7px #d98a1f; }
+    .bus .wh { bottom: -30px; width: 86px; height: 86px; border-radius: 50%; background: #1a1a22; box-shadow: inset 0 0 0 22px #42424e; }
+    .stall { position: absolute; }
+    .stall > div { position: absolute; }
+    .stall .top { left: 0; top: 0; width: 100%; height: 66px; background: repeating-linear-gradient(90deg, #e0483a 0 56px, #f4f1e6 56px 112px); border-radius: 8px; }
+    .stall .leg2 { top: 66px; width: 16px; height: 190px; background: #6a4a2a; }
+    .building { position: absolute; box-shadow: inset 0 -26px 0 rgba(0, 0, 0, 0.14); }
+    .building .bw { position: absolute; width: 56px; height: 64px; background: #cfe6ff; box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.12); }
+    .label { position: absolute; padding: 8px 30px 14px; border-radius: 22px; background: #111; color: #ffe14d; font-size: 54px; white-space: nowrap; box-shadow: 0 9px 0 rgba(0, 0, 0, 0.3); opacity: 0; }
+    #badge { color: #ffd23f; }
+  </style>
+
+<div id="root" data-composition-id="scene" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="shake" data-layout-ignore>
+      <div id="stA" class="stage" data-layout-ignore><div id="camA" class="cam"></div></div>
+      <div id="stB" class="stage" data-layout-ignore><div id="camB" class="cam"></div></div>
+      <div id="stC" class="stage" data-layout-ignore><div id="camC" class="cam"></div></div>
+    </div>
+    <div id="badge" class="abs">TARAKAN TREND</div>
+    <div id="caps"></div>
+    <div id="vig" class="abs"></div>
+    <div id="flashW" class="abs"></div>
+    <div id="dip" class="abs"></div>
+  </div>

@@ -1,0 +1,542 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "audio_src_not_found",
+        "severity": "error",
+        "message": "<audio> element references file(s) not found in the project: assets/music/score.wav. The rendered video will be silent.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/hyperframes/videos/tarakan-trend/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add the file \"assets/music/score.wav\" to the project directory, or update the src attribute to point to an existing file."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 750 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/hyperframes/videos/tarakan-trend/compositions/scene.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "negative_z_index",
+        "severity": "warning",
+        "message": "`z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.",
+        "selector": ".scarf",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/hyperframes/videos/tarakan-trend/compositions/scene.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Give the element's parent a stacking context - `isolation: isolate` is the cheapest, and `transform`, `filter`, `opacity` below 1, `contain: paint` and `will-change` all work too. The negative-z child then paints above that parent's background and renders normally. Or express paint order through DOM order - an earlier sibling paints behind a later one - and raise the elements that should sit in front rather than lowering this one."
+      }
+    ],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/music/score.wav",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "77.0",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:46827/assets/music/score.wav"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/music/score.wav",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "77.0",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:46827/assets/music/score.wav"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/music/score.wav",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "77.0",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:46827/assets/music/score.wav"
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "1 media element(s) failed to load (score), so their slot vs. source fit was not checked. A longer --timeout will not help: check that the source exists and plays in Chrome.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "77.0",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#caps > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene.html",
+        "bbox": {
+          "x": 177.89,
+          "y": 1433,
+          "width": 724.2,
+          "height": 83
+        },
+        "time": 4.278,
+        "rect": {
+          "left": 177.89,
+          "top": 1433,
+          "right": 902.09,
+          "bottom": 1516,
+          "width": 724.2,
+          "height": 83
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Avtobusda tarakan,",
+        "message": "<div> \"Avtobusda tarakan,\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.278,
+        "lastSeen": 4.278,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.278
+        ]
+      },
+      {
+        "selector": "#caps > div:nth-of-type(10)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene.html",
+        "bbox": {
+          "x": 197.98,
+          "y": 1433,
+          "width": 684.02,
+          "height": 83
+        },
+        "time": 12.833,
+        "rect": {
+          "left": 197.98,
+          "top": 1433,
+          "right": 882,
+          "bottom": 1516,
+          "width": 684.02,
+          "height": 83
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Do'stim Patrik uch",
+        "message": "<div> \"Do'stim Patrik uch\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.833,
+        "lastSeen": 12.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.833
+        ]
+      },
+      {
+        "selector": "#caps > div:nth-of-type(15)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene.html",
+        "bbox": {
+          "x": 160.92,
+          "y": 1433,
+          "width": 758.14,
+          "height": 83
+        },
+        "time": 21.389,
+        "rect": {
+          "left": 160.92,
+          "top": 1433,
+          "right": 919.06,
+          "bottom": 1516,
+          "width": 758.14,
+          "height": 83
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "O'zimning trendimni",
+        "message": "<div> \"O'zimning trendimni\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 21.389,
+        "lastSeen": 21.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.389
+        ]
+      },
+      {
+        "selector": "#caps > div:nth-of-type(21)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene.html",
+        "bbox": {
+          "x": 136.08,
+          "y": 1433,
+          "width": 807.84,
+          "height": 83
+        },
+        "time": 29.944,
+        "rect": {
+          "left": 136.08,
+          "top": 1433,
+          "right": 943.92,
+          "bottom": 1516,
+          "width": 807.84,
+          "height": 83
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "mingta, uchinchi kuni",
+        "message": "<div> \"mingta, uchinchi kuni\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 29.944,
+        "lastSeen": 29.944,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.944
+        ]
+      },
+      {
+        "selector": "#caps > div:nth-of-type(28)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene.html",
+        "bbox": {
+          "x": 336.3,
+          "y": 1433,
+          "width": 407.39,
+          "height": 83
+        },
+        "time": 38.5,
+        "rect": {
+          "left": 336.3,
+          "top": 1433,
+          "right": 743.69,
+          "bottom": 1516,
+          "width": 407.39,
+          "height": 83
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Patrik ham",
+        "message": "<div> \"Patrik ham\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 38.5,
+        "lastSeen": 38.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          38.5
+        ]
+      },
+      {
+        "selector": "#caps > div:nth-of-type(34)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene.html",
+        "bbox": {
+          "x": 126.48,
+          "y": 1433,
+          "width": 827.04,
+          "height": 83
+        },
+        "time": 47.056,
+        "rect": {
+          "left": 126.48,
+          "top": 1433,
+          "right": 953.52,
+          "bottom": 1516,
+          "width": 827.04,
+          "height": 83
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Men! Men tarakanlarni",
+        "message": "<div> \"Men! Men tarakanlarni\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 47.056,
+        "lastSeen": 47.056,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.056
+        ]
+      },
+      {
+        "selector": "#caps > div:nth-of-type(38)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene.html",
+        "bbox": {
+          "x": 110.44,
+          "y": 1433,
+          "width": 859.12,
+          "height": 83
+        },
+        "time": 55.611,
+        "rect": {
+          "left": 110.44,
+          "top": 1433,
+          "right": 969.56,
+          "bottom": 1516,
+          "width": 859.12,
+          "height": 83
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "uxlaganda, yashirincha",
+        "message": "<div> \"uxlaganda, yashirincha\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 55.611,
+        "lastSeen": 55.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          55.611
+        ]
+      }
+    ],
+    "duration": 77,
+    "samples": [
+      4.278,
+      12.833,
+      21.389,
+      29.944,
+      38.5,
+      47.056,
+      55.611,
+      64.167,
+      72.722,
+      76.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 7,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      4.278,
+      21.389,
+      38.5,
+      55.611,
+      72.722
+    ],
+    "checked": 9,
+    "passed": 9
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"hus, hus.\" (2 words) is on screen 0.67 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "hus, hus.",
+        "selector": "#caps > div:nth-of-type(49)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene.html",
+        "bbox": {
+          "x": 375.5,
+          "y": 1433,
+          "width": 328.98,
+          "height": 83
+        },
+        "time": 74.574,
+        "words": 2,
+        "seconds": 0.666,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 74.301,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 74.429,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 74.558,
+            "opacity": 0.35,
+            "heightPx": 83
+          },
+          {
+            "time": 74.686,
+            "opacity": 1,
+            "heightPx": 83
+          },
+          {
+            "time": 74.815,
+            "opacity": 1,
+            "heightPx": 83
+          },
+          {
+            "time": 74.943,
+            "opacity": 1,
+            "heightPx": 83
+          },
+          {
+            "time": 75.072,
+            "opacity": 1,
+            "heightPx": 83
+          },
+          {
+            "time": 75.2,
+            "opacity": 0.77,
+            "heightPx": 83
+          },
+          {
+            "time": 75.329,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 75.457,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 75.586,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.12899999999999778,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

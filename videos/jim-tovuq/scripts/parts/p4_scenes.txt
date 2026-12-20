@@ -1,0 +1,437 @@
+      // ================================================================
+      //  JIM TOVUQ — so'zsiz film. Faqat harakat, mimika va tovush.
+      // ================================================================
+
+      // =============== STAGE A — MEHMONXONA (1700 x 2500) ===============
+      const A = $("#camA");
+      mk(A, "wall bl", "left:0;top:0;width:1700px;height:1330px");
+      mk(A, "floor bl", "left:0;top:1330px;width:1700px;height:1170px");
+      mk(A, "floorsh bl", "left:0;top:1330px;width:1700px;height:150px");
+      mk(A, "rug bl", "left:40px;top:1560px;width:1620px;height:640px");
+      // televizor tumbasi + televizor
+      mk(A, "bl", "left:1130px;top:470px;width:330px;height:260px;background:linear-gradient(#6f5a3c,#55432b);border-radius:8px;box-shadow:0 14px 26px rgba(0,0,0,.22);z-index:4");
+      mk(A, "bl", "left:1154px;top:494px;width:282px;height:212px;background:linear-gradient(160deg,#9ec6d8,#cfe0d2 58%,#e3d7ad);border-radius:3px;z-index:4");
+      mk(A, "bl", "left:1178px;top:618px;width:234px;height:88px;background:#7b9b62;border-radius:3px 3px 0 0;z-index:4");
+      mk(A, "bl", "left:210px;top:560px;width:420px;height:22px;background:linear-gradient(#7c6342,#5c4830);border-radius:4px;z-index:4");
+      mk(A, "bl", "left:260px;top:462px;width:70px;height:98px;background:#8a5f4a;border-radius:4px;z-index:4");
+      mk(A, "bl", "left:340px;top:486px;width:54px;height:74px;background:#4f6f86;border-radius:4px;z-index:4");
+      mk(A, "bl", "left:470px;top:452px;width:118px;height:108px;background:#5f7a4e;border-radius:50% 50% 12px 12px;z-index:4");
+      mk(A, "tvunit bl", "left:80px;top:1190px;width:580px;height:170px;z-index:5");
+      const tvs = mk(A, "tvset bl", "left:110px;top:800px;width:520px;height:400px;z-index:6");
+      const tvscr = mk(tvs, "tvscr", "left:24px;top:24px;width:472px;height:352px");
+      mk(tvscr, "bl", "left:0;top:0;width:472px;height:140px;background:linear-gradient(#8ab9e2,#d2e4f2)");
+      [[6, 72, 58, 62], [70, 48, 44, 86], [120, 66, 68, 68], [196, 40, 52, 94], [256, 70, 58, 64], [320, 52, 50, 82], [378, 68, 88, 66]]
+        .forEach((b) => mk(tvscr, "bl", "left:" + b[0] + "px;top:" + b[1] + "px;width:" + b[2] + "px;height:" + b[3] + "px;background:#7f8fa1;border-radius:3px;box-shadow:inset -6px 0 0 rgba(0,0,0,.12)"));
+      mk(tvscr, "bl", "left:0;top:128px;width:472px;height:14px;background:#616d78");
+      mk(tvscr, "bl", "left:0;top:142px;width:472px;height:210px;background:linear-gradient(#3f434a,#272a30)");
+      const rdL = mk(tvscr, "bl", "left:40px;top:142px;width:392px;height:210px;overflow:hidden;background:linear-gradient(#5a5f68,#383c43);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)");
+      const RST = [];
+      for (let i = 0; i < 6; i++) RST.push(mk(rdL, "bl", "left:180px;top:0;width:32px;height:34px;background:#f4f0dc;border-radius:3px;transform-origin:50% 50%"));
+      const carA = mk(tvscr, "bl", "left:202px;top:188px;width:74px;height:52px;background:#32405c;border-radius:9px;box-shadow:inset -7px -8px 0 rgba(0,0,0,.32)");
+      const carB = mk(tvscr, "bl", "left:146px;top:250px;width:126px;height:86px;background:#9c3a33;border-radius:13px;box-shadow:inset -10px -10px 0 rgba(0,0,0,.32)");
+      mk(tvscr, "bl", "left:18px;top:300px;width:112px;height:16px;background:rgba(255,255,255,.72);border-radius:8px;z-index:8");
+      mk(tvscr, "bl", "left:18px;top:300px;width:72px;height:16px;background:#7fd45f;border-radius:8px;z-index:9");
+      mk(tvscr, "bl", "left:366px;top:272px;width:86px;height:62px;background:rgba(14,18,24,.6);border-radius:6px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.3);z-index:8");
+      mk(tvscr, "bl", "left:400px;top:296px;width:16px;height:16px;background:#ffd84a;border-radius:50%;z-index:9");
+      mk(tvscr, "bl", "left:0;top:0;width:472px;height:352px;background:linear-gradient(118deg,rgba(255,255,255,.16),rgba(255,255,255,0) 44%);z-index:10");
+      const tvGlow = mk(A, "tvglow bl", "left:-230px;top:540px;width:1180px;height:1060px;z-index:7");
+      // divan
+      mk(A, "couch bl", "left:470px;top:1010px;width:1230px;height:520px;z-index:8");
+      mk(A, "cush bl", "left:560px;top:1086px;width:510px;height:372px;z-index:9");
+      mk(A, "cush bl", "left:1090px;top:1086px;width:510px;height:372px;z-index:9");
+      mk(A, "arm2 bl", "left:420px;top:1230px;width:150px;height:560px;z-index:15");
+      mk(A, "arm2 bl", "left:1600px;top:1230px;width:150px;height:560px;z-index:15");
+      mk(A, "bl", "left:470px;top:1500px;width:1230px;height:14px;background:rgba(0,0,0,.18);z-index:9");
+      // qahramon
+      const kid = noob(A, 950, 1980, 10, 0.9);
+      const pad = mk(kid, "pad", "left:84px;top:452px;width:186px;height:104px;z-index:8",
+        '<i style="left:22px"></i><i style="right:22px"></i><b></b>');
+      const hCk = ck(kid, 160, 455, 150, 128, 9, "gold", -14); tl.set(hCk, { opacity: 0 }, 0);
+      // o'tirg'ich yostig'i (oyoqlarni berkitadi) + stol
+      mk(A, "cush bl", "left:500px;top:1676px;width:1180px;height:300px;z-index:14");
+      mk(A, "bl", "left:520px;top:1700px;width:1140px;height:8px;background:rgba(255,255,255,.10);border-radius:4px;z-index:15");
+      mk(A, "tvunit bl", "left:300px;top:2120px;width:1360px;height:320px;z-index:20");
+      mk(A, "bl", "left:300px;top:2120px;width:1360px;height:20px;background:linear-gradient(#6a717a,#4c525a);border-radius:6px;z-index:21");
+      mk(A, "bl", "left:560px;top:2090px;width:800px;height:110px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.42),rgba(0,0,0,0) 70%);z-index:21");
+      // shisha tovoq (old planda)
+      const gbA = gbowl(A, 600, 1740, 700, 460, 22);
+      const EMP = ck(gbA, 300, 300, 96, 68, 3, "gold", 22);     // oxirgi ushoq
+      tl.set(EMP, { opacity: 0 }, 0);
+      const STR = [];                                           // boshida tovoqda 3 bo'lak
+      [[112, 180, 212, 150, -15], [292, 148, 228, 160, 9], [420, 196, 204, 144, 20]]
+        .forEach((g) => STR.push(ck(gbA, g[0], g[1], g[2], g[3], 3, "gold", g[4])));
+      const FULL = mk(gbA, "bl", "left:0;top:0;width:700px;height:460px;z-index:3");
+      const FG = [[70, 150, 210, 150, -16], [240, 112, 228, 160, 8], [408, 158, 200, 142, -6], [150, 226, 202, 144, 22], [336, 236, 214, 152, -20]];
+      FG.forEach((g) => ck(FULL, g[0], g[1], g[2], g[3], 3, "gold", g[4]));
+      tl.set(FULL, { opacity: 0 }, 0);
+
+      // =============== STAGE B — OSHXONA (1400 x 2100) ===============
+      const B = $("#camB");
+      mk(B, "kwall bl", "left:0;top:0;width:1700px;height:600px");
+      mk(B, "kback bl", "left:270px;top:0;width:1170px;height:620px;z-index:3;border-radius:0 0 26px 26px");
+      const kArmL = mk(B, "pc yl bl", "left:-40px;top:-130px;width:300px;height:740px;z-index:4;border-radius:34px");
+      const kArmR = mk(B, "pc yl bl", "left:1420px;top:-130px;width:300px;height:740px;z-index:4;border-radius:34px");
+      mk(B, "kedge bl", "left:0;top:600px;width:1700px;height:40px;z-index:5");
+      mk(B, "ktop bl", "left:0;top:640px;width:1700px;height:1460px;z-index:5");
+      // chap tovoq (ho'l aralashma) va o'ng tovoq (un)
+      const bwL = sbowl(B, 110, 740, 700, 500, 10);
+      const bwR = sbowl(B, 900, 740, 700, 500, 10);
+      const flL = bwL.querySelector(".sfl"), flR = bwR.querySelector(".sfl");
+      tl.set([flL, flR], { opacity: 0, scaleY: 0.25, y: 26, transformOrigin: "50% 50%" }, 0);
+      tl.set(flL, { backgroundColor: "#f0a9a2" }, 0);
+      tl.set(flR, { backgroundColor: "#e6d4ab" }, 0);
+      // chap tovoqdagi xom tovuq
+      const RAW = [];
+      [[228, 762, 172, 120, -12], [366, 790, 180, 126, 14], [516, 760, 168, 118, -7]].forEach((g) => RAW.push(ck(B, g[0], g[1], g[2], g[3], 12, "raww", g[4])));
+      // ziravor qutisi
+      const jar = mk(B, "bl", "left:1110px;top:50px;width:300px;height:430px;z-index:20;transform-origin:50% 100%",
+        '<div class="jar" style="position:absolute;left:0;top:40px;width:300px;height:390px"></div>' +
+        '<div style="position:absolute;left:252px;top:40px;width:48px;height:390px;background:linear-gradient(#cdc6b2,#a9a28e);border-radius:0 8px 8px 0"></div>' +
+        '<div class="jarlid" style="position:absolute;left:10px;top:0;width:280px;height:62px"></div>' +
+        '<div class="jarband" style="position:absolute;left:0;top:180px;width:300px;height:92px"></div>' +
+        '<div style="position:absolute;left:38px;top:210px;width:224px;height:30px;background:rgba(255,255,255,.55);border-radius:15px"></div>');
+      tl.set(jar, { opacity: 0, y: -460, rotation: 0 }, 0);
+      const strF = mk(B, "pourf bl", "left:1212px;top:452px;width:78px;height:0;z-index:19");
+      // sut ko'zasi
+      const jug = mk(B, "bl", "left:320px;top:50px;width:320px;height:420px;z-index:20;transform-origin:50% 100%",
+        '<div class="jug" style="position:absolute;left:0;top:48px;width:280px;height:372px"></div>' +
+        '<div class="jugsp" style="position:absolute;left:200px;top:12px;width:118px;height:78px;transform:rotate(-8deg)"></div>' +
+        '<div style="position:absolute;left:14px;top:84px;width:170px;height:150px;background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,0));border-radius:16px"></div>');
+      tl.set(jug, { opacity: 0, y: -470, rotation: 0 }, 0);
+      const strM = mk(B, "pour bl", "left:420px;top:448px;width:82px;height:0;z-index:19");
+      // ko'pik (un changi)
+      const PUF = []; for (let i = 0; i < 14; i++) PUF.push(mk(B, "stm bl", "left:0;top:0;width:" + (120 + (i % 4) * 60) + "px;height:" + (120 + (i % 4) * 60) + "px;z-index:24;opacity:0"));
+      // ko'piklagich
+      const wk = mk(B, "whisk bl", "left:364px;top:356px;width:200px;height:470px;z-index:21;transform-origin:50% 6%");
+      wk.innerHTML = '<i style="left:80px;top:0;width:40px;height:214px;border-radius:20px"></i>' +
+        [-30, -15, 0, 15, 30].map((d) => '<i style="left:' + (94 + d * 3.1) + 'px;top:200px;width:14px;height:240px;transform:rotate(' + d + 'deg);transform-origin:50% 0"></i>').join("") +
+        '<i style="left:34px;top:412px;width:132px;height:14px;border-radius:7px"></i>';
+      tl.set(wk, { opacity: 0, y: -300 }, 0);
+      // qo'l (sariq) — bo'lakni ko'taradi
+      const hand = mk(B, "pc yl bl", "left:560px;top:-360px;width:230px;height:520px;z-index:26;border-radius:30px");
+      tl.set(hand, { opacity: 0 }, 0);
+      const pcW = ck(hand, 20, 400, 190, 150, 3, "batt", 6); tl.set(pcW, { opacity: 0 }, 0);
+      const pcD = ck(hand, 20, 400, 190, 150, 3, "drdg", 6); tl.set(pcD, { opacity: 0 }, 0);
+
+      // =============== STAGE C — O'CHOQ, TEPADAN (1400 x 2100) ===============
+      const C = $("#camC");
+      mk(C, "bl", "left:0;top:0;width:1400px;height:2100px;background:linear-gradient(#efede6,#dedcd4)");
+      mk(C, "hob bl", "left:40px;top:430px;width:1320px;height:1300px;z-index:4");
+      mk(C, "hobline bl", "left:90px;top:1660px;width:1220px;height:8px;z-index:5");
+      for (let i = 0; i < 4; i++) mk(C, "knob bl", "left:" + (180 + i * 290) + "px;top:1760px;width:132px;height:132px;z-index:6", "<i></i>");
+      mk(C, "grate bl", "left:250px;top:600px;width:900px;height:900px;z-index:5");
+      const glow = mk(C, "glow bl", "left:160px;top:510px;width:1080px;height:1080px;z-index:5;opacity:0");
+      const ring = mk(C, "ring bl", "left:250px;top:600px;width:900px;height:900px;z-index:6;opacity:0");
+      const pot = mk(C, "pot bl", "left:300px;top:650px;width:800px;height:800px;z-index:10", '<div class="prm"></div><div class="pin"></div>');
+      const oil = mk(C, "oil bl", "left:356px;top:706px;width:688px;height:688px;z-index:11");
+      const oilSh = mk(C, "bl", "left:356px;top:706px;width:688px;height:688px;z-index:12;border-radius:50%;background:radial-gradient(ellipse at 36% 28%,rgba(255,236,180,.42),rgba(255,236,180,0) 58%)");
+      const CK3 = [], CKh = [], CKg = [];
+      const CPOS = [[470, 820, 250, 180, -14], [640, 1010, 272, 196, 11], [430, 1070, 236, 172, 24]];
+      CPOS.forEach((g) => { CK3.push(ck(C, g[0], g[1], g[2], g[3], 14, "batt", g[4])); CKh.push(ck(C, g[0], g[1], g[2], g[3], 15, "half", g[4])); CKg.push(ck(C, g[0], g[1], g[2], g[3], 16, "gold", g[4])); });
+      tl.set(CK3.concat(CKh, CKg), { opacity: 0 }, 0);
+      const BUB = []; for (let i = 0; i < 22; i++) BUB.push(mk(C, "bub bl", "left:" + (400 + (i * 137) % 580) + "px;top:" + (760 + (i * 211) % 560) + "px;width:" + (20 + (i % 4) * 14) + "px;height:" + (20 + (i % 4) * 14) + "px;z-index:18;opacity:0"));
+      const STM = []; for (let i = 0; i < 12; i++) STM.push(mk(C, "stm bl", "left:" + (430 + (i * 163) % 520) + "px;top:1000px;width:" + (140 + (i % 3) * 70) + "px;height:" + (140 + (i % 3) * 70) + "px;z-index:22;opacity:0"));
+      const SPK = []; for (let i = 0; i < 16; i++) SPK.push(mk(C, "spk bl", "left:700px;top:1000px;z-index:30;opacity:0"));
+      const RAY = []; for (let i = 0; i < 9; i++) RAY.push(mk(C, "ray bl", "left:" + (694 + (i - 4) * 10) + "px;top:300px;width:30px;height:760px;transform:rotate(" + ((i - 4) * 8) + "deg);z-index:24;opacity:0"));
+      const skim = mk(C, "skim bl", "left:390px;top:650px;width:620px;height:620px;z-index:13",
+        '<div class="mesh"></div><div class="hdl" style="left:574px;top:272px;width:600px;height:72px"></div>');
+      tl.set(skim, { opacity: 0, y: -900 }, 0);
+
+      // ================================================================
+      //  VAQT CHIZIG'I
+      // ================================================================
+      // ---- televizor doimiy jonli ----
+      for (let i = 0; i < 6; i++) tl.fromTo(RST[i], { y: -34, scale: 0.35 }, { y: 232, scale: 2.1, duration: 1.08, repeat: 34, ease: "power1.in", immediateRender: false }, 0.02 + i * 0.18);
+      tl.fromTo(carA, { y: -40, x: 0 }, { y: 34, x: 16, duration: 2.1, yoyo: true, repeat: 18, ease: "sine.inOut", immediateRender: false }, 0);
+      tl.fromTo(carB, { y: 26, x: 0 }, { y: -18, x: -22, duration: 2.7, yoyo: true, repeat: 14, ease: "sine.inOut", immediateRender: false }, 0);
+      tl.fromTo(tvGlow, { opacity: 0.55 }, { opacity: 0.9, duration: 0.42, yoyo: true, repeat: 92, ease: "sine.inOut", immediateRender: false }, 0);
+
+      // =====================================================================
+      // 1-KADR  0.00–4.10 — o'tirib o'ynayapti, tovoqda tovuq bor
+      // =====================================================================
+      tl.set("#stA", { opacity: 1 }, 0);
+      camSet("#camA", 0, 900, 1500, 1.25);
+      cam("#camA", 0.05, 916, 1484, 1.30, 4.0, "sine.inOut");
+      exp(kid, 0, "cool");
+      tl.set(kid.P.al, { rotation: -44 }, 0);
+      tl.set(kid.P.ar, { rotation: 44 }, 0);
+      tl.set(kid.P.hd, { rotation: 0 }, 0);
+      breathe(kid, 0, 4.0, 1.5, 8);
+      blink(kid, 0.7); blink(kid, 2.45);
+      // barmoqlar — pultda mayda harakat
+      tl.fromTo(kid.P.al, { rotation: -44 }, { rotation: -39, duration: 0.42, yoyo: true, repeat: 8, ease: "sine.inOut", immediateRender: false }, 0.1);
+      tl.fromTo(kid.P.ar, { rotation: 44 }, { rotation: 38, duration: 0.30, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 0.1);
+      // 1.1 — tovoqqa qaraydi
+      tl.to(kid.P.hd, { rotation: 9, duration: 0.3, ease: "power2.out" }, 1.05);
+      exp(kid, 1.2, "happy");
+      tl.to(kid.P.hd, { rotation: 0, duration: 0.35, ease: "power2.inOut" }, 1.85);
+      // 2.0 — o'ng qo'l tovoqqa tushadi, bo'lak oladi
+      tl.to(kid.P.ar, { rotation: 7, duration: 0.42, ease: "power2.inOut" }, 2.0);
+      tl.set(hCk, { opacity: 1, x: 167, y: 64, scale: 1, rotation: -14 }, 2.42);
+      tl.set(STR[2], { opacity: 0 }, 2.42);
+      tl.to(kid.P.ar, { rotation: 104, duration: 0.46, ease: "power2.inOut" }, 2.5);
+      tl.to(hCk, { x: -91, y: -310, rotation: 16, duration: 0.46, ease: "power2.inOut" }, 2.5);
+      exp(kid, 2.96, "chew"); chew(kid, 2.96, 4, 0.24);
+      tl.to(hCk, { scale: 0.62, duration: 0.5, ease: "power1.in" }, 3.0);
+      exp(kid, 3.92, "happy");
+      tl.set(hCk, { opacity: 0 }, 3.95);
+      tl.to(kid.P.ar, { rotation: 44, duration: 0.4, ease: "power2.inOut" }, 3.7);
+
+      // =====================================================================
+      // 2-KADR  4.15–5.85 — TELEVIZOR (insert)
+      // =====================================================================
+      camSet("#camA", 4.15, 372, 1000, 1.90);
+      cam("#camA", 4.2, 380, 994, 2.00, 1.6, "sine.inOut");
+      tl.set("#dip", { opacity: 1 }, 4.10); tl.to("#dip", { opacity: 0, duration: 0.16 }, 4.16);
+
+      // =====================================================================
+      // 3-KADR  5.90–12.40 — yana o'ynaydi, ikkinchi bo'lak, keyin tovoq bo'sh
+      // =====================================================================
+      camSet("#camA", 5.90, 916, 1484, 1.30);
+      cam("#camA", 5.95, 926, 1476, 1.34, 5.4, "sine.inOut");
+      tl.set("#dip", { opacity: 1 }, 5.85); tl.to("#dip", { opacity: 0, duration: 0.16 }, 5.91);
+      exp(kid, 5.95, "focus");
+      breathe(kid, 5.95, 12.2, 1.6, 7);
+      tl.fromTo(kid.P.al, { rotation: -44 }, { rotation: -38, duration: 0.33, yoyo: true, repeat: 20, ease: "sine.inOut", immediateRender: false }, 5.95);
+      tl.fromTo(kid.P.ar, { rotation: 44 }, { rotation: 38, duration: 0.34, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 5.98);
+      blink(kid, 6.6);
+      exp(kid, 7.25, "angry");
+      shake(7.3, 9, 5);
+      tl.to(kid.P.hd, { rotation: -5, duration: 0.18, yoyo: true, repeat: 3, ease: "sine.inOut" }, 7.35);
+      // ikkinchi bo'lak
+      tl.to(kid.P.ar, { rotation: 7, duration: 0.4, ease: "power2.inOut" }, 8.1);
+      tl.set(hCk, { opacity: 1, x: 167, y: 64, scale: 1, rotation: -14 }, 8.5);
+      tl.set(STR[1], { opacity: 0 }, 8.5);
+      tl.to(kid.P.ar, { rotation: 104, duration: 0.44, ease: "power2.inOut" }, 8.56);
+      tl.to(hCk, { x: -91, y: -310, rotation: 18, duration: 0.44, ease: "power2.inOut" }, 8.56);
+      exp(kid, 9.0, "munch"); chew(kid, 9.0, 5, 0.23);
+      tl.to(hCk, { scale: 0.55, duration: 0.6, ease: "power1.in" }, 9.04);
+      exp(kid, 10.2, "focus");
+      tl.set(hCk, { opacity: 0 }, 10.2);
+      tl.to(kid.P.ar, { rotation: 44, duration: 0.38, ease: "power2.inOut" }, 10.0);
+      blink(kid, 10.6);
+      // 11.0 — qo'l tovoqni paypaslaydi
+      tl.to(kid.P.ar, { rotation: 7, duration: 0.42, ease: "power2.inOut" }, 11.0);
+      tl.fromTo(kid.P.ar, { rotation: 7 }, { rotation: 22, duration: 0.26, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 11.44);
+      tl.set(STR[0], { opacity: 0 }, 11.46);
+      tl.set(EMP, { opacity: 1 }, 11.46);
+      tl.to(gbA, { rotation: 2, duration: 0.2, yoyo: true, repeat: 5, ease: "sine.inOut", transformOrigin: "50% 100%" }, 11.5);
+      exp(kid, 12.1, "shock");
+      tl.to(kid.P.hd, { y: -16, duration: 0.14, ease: "back.out(3)" }, 12.1);
+      tl.to(kid.P.hd, { y: 0, duration: 0.3, ease: "power2.out" }, 12.3);
+      tl.to(kid.P.ar, { rotation: 40, duration: 0.4, ease: "power2.out" }, 12.2);
+
+      // =====================================================================
+      // 4-KADR  12.45–15.35 — bo'sh tovoq, qaror
+      // =====================================================================
+      cam("#camA", 12.45, 942, 1742, 1.46, 0.8, "power2.inOut");
+      exp(kid, 12.95, "sad");
+      tl.to(kid.P.hd, { rotation: -7, duration: 0.5, ease: "power2.out" }, 12.95);
+      tl.to(EMP, { rotation: 54, x: -18, duration: 0.5, ease: "power2.out" }, 13.0);
+      cam("#camA", 13.55, 912, 1560, 1.44, 0.9, "power2.inOut");
+      exp(kid, 13.9, "angry");
+      shake(13.95, 12, 6);
+      tl.to(kid.P.hd, { rotation: 0, duration: 0.3, ease: "power2.out" }, 13.9);
+      exp(kid, 14.5, "idea");
+      tl.to(kid.P.hd, { y: -26, duration: 0.2, ease: "back.out(3)" }, 14.5);
+      tl.to(kid.P.hd, { y: 0, duration: 0.34, ease: "power2.out" }, 14.74);
+      tl.to(kid.P.al, { rotation: -26, duration: 0.3, ease: "back.out(2)" }, 14.55);
+      tl.to(kid.P.ar, { rotation: -122, duration: 0.36, ease: "back.out(2.2)" }, 14.55);
+      flash(14.52, 0.4, 0.3);
+      cam("#camA", 14.6, 950, 1490, 1.30, 0.7, "power2.out");
+      tl.to(kid, { y: -70, duration: 0.42, ease: "power2.in" }, 14.9);
+      tl.to(gbA, { y: 80, rotation: -6, duration: 0.4, ease: "power2.in" }, 14.95);
+
+      // =====================================================================
+      // 5-KADR  15.40–17.60 — OSHXONA: unni to'kadi (o'ng tovoq)
+      // =====================================================================
+      cut(15.40, "#stB", "#stA", 0.2);
+      camSet("#camB", 15.40, 1250, 960, 1.36);
+      cam("#camB", 15.46, 1240, 952, 1.42, 2.1, "sine.inOut");
+      tl.fromTo(jar, { opacity: 0, y: -420, rotation: 0 }, { opacity: 1, y: 0, rotation: 0, duration: 0.42, ease: "power2.out", immediateRender: false }, 15.55);
+      tl.to(jar, { rotation: -104, x: 54, duration: 0.5, ease: "power2.inOut" }, 16.02);
+      tl.fromTo(strF, { height: 0, opacity: 0 }, { height: 390, opacity: 1, duration: 0.26, ease: "power1.out", immediateRender: false }, 16.46);
+      tl.fromTo(flR, { opacity: 0, scaleY: 0.25, y: 26 }, { opacity: 1, scaleY: 1, y: 0, duration: 0.9, ease: "power1.inOut", immediateRender: false }, 16.5);
+      tl.to(strF, { height: 0, opacity: 0, duration: 0.22, ease: "power1.in" }, 17.08);
+      tl.to(jar, { rotation: 0, x: 0, duration: 0.34, ease: "power2.inOut" }, 17.12);
+      tl.to(jar, { y: -470, opacity: 0, duration: 0.34, ease: "power2.in" }, 17.42);
+      for (let i = 0; i < 5; i++) {
+        tl.fromTo(PUF[i], { opacity: 0, x: 1160 + i * 54, y: 790, scale: 0.3 }, { opacity: 0.5, x: 1140 + i * 62, y: 660 - i * 26, scale: 1, duration: 0.5, ease: "power1.out", immediateRender: false }, 16.6 + i * 0.09);
+        tl.to(PUF[i], { opacity: 0, y: 540 - i * 30, duration: 0.6, ease: "power1.out" }, 17.0 + i * 0.09);
+      }
+
+      // =====================================================================
+      // 6-KADR  17.65–20.30 — sut quyadi (chap tovoq, xom tovuq ustiga)
+      // =====================================================================
+      cam("#camB", 17.65, 460, 956, 1.38, 0.85, "power2.inOut");
+      tl.fromTo(jug, { opacity: 0, y: -430, rotation: 0 }, { opacity: 1, y: 0, rotation: 0, duration: 0.44, ease: "power2.out", immediateRender: false }, 18.0);
+      tl.to(jug, { rotation: 100, x: -28, duration: 0.5, ease: "power2.inOut" }, 18.46);
+      tl.fromTo(strM, { height: 0, opacity: 0 }, { height: 398, opacity: 1, duration: 0.26, ease: "power1.out", immediateRender: false }, 18.9);
+      tl.fromTo(flL, { opacity: 0, scaleY: 0.25, y: 26 }, { opacity: 1, scaleY: 1, y: 0, duration: 1.0, ease: "power1.inOut", immediateRender: false }, 18.94);
+      tl.to(flL, { backgroundColor: "#efe0c0", duration: 0.9, ease: "none" }, 19.1);
+      RAW.forEach((r, i) => tl.to(r, { y: 16 + i * 4, rotation: (i - 1) * 9, duration: 0.8, ease: "sine.inOut" }, 18.96 + i * 0.1));
+      tl.to(strM, { height: 0, opacity: 0, duration: 0.22, ease: "power1.in" }, 19.72);
+      tl.to(jug, { rotation: 0, x: 0, duration: 0.34, ease: "power2.inOut" }, 19.76);
+      tl.to(jug, { y: -480, opacity: 0, duration: 0.34, ease: "power2.in" }, 20.04);
+
+      // =====================================================================
+      // 7-KADR  20.35–22.30 — ko'piklagich bilan aralashtiradi
+      // =====================================================================
+      tl.fromTo(wk, { opacity: 0, y: -300, rotation: 0 }, { opacity: 1, y: 0, rotation: 0, duration: 0.34, ease: "power2.out", immediateRender: false }, 20.35);
+      tl.fromTo(wk, { x: -56, rotation: -11 }, { x: 56, rotation: 11, duration: 0.33, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, 20.72);
+      RAW.forEach((r, i) => tl.fromTo(r, { x: 0 }, { x: (i % 2 ? 22 : -22), duration: 0.33, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, 20.74 + i * 0.05));
+      tl.to(flL, { backgroundColor: "#e8d2a4", duration: 1.1, ease: "none" }, 20.8);
+      tl.to(wk, { y: -320, opacity: 0, duration: 0.34, ease: "power2.in" }, 22.0);
+
+      // =====================================================================
+      // 8-KADR  22.35–24.20 — bo'lakni xamirdan oladi
+      // =====================================================================
+      cam("#camB", 22.35, 500, 920, 1.30, 0.9, "power2.inOut");
+      tl.to([kArmL, kArmR], { opacity: 0, duration: 0.25, ease: "power1.out" }, 22.2);
+      tl.set(hand, { opacity: 1, x: -215, y: 260 }, 22.4);
+      tl.to(hand, { y: 660, duration: 0.42, ease: "power2.in" }, 22.44);
+      tl.set(RAW[1], { opacity: 0 }, 22.86);
+      tl.set(pcW, { opacity: 1 }, 22.86);
+      tl.to(hand, { y: 380, duration: 0.56, ease: "power2.out" }, 22.92);
+      tl.to(flL, { scaleY: 0.92, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 22.9);
+      // o'ng tovoqqa olib boradi va tashlaydi
+      cam("#camB", 23.5, 860, 900, 1.18, 0.9, "power2.inOut");
+      tl.to(hand, { x: 575, duration: 0.74, ease: "power2.inOut" }, 23.52);
+      tl.to(hand, { y: 600, duration: 0.26, ease: "power2.in" }, 24.0);
+      tl.set(pcW, { opacity: 0 }, 24.24);
+      tl.to(hand, { y: -260, x: 610, duration: 0.44, ease: "power2.out" }, 24.26);
+
+      // =====================================================================
+      // 9-KADR  24.30–26.40 — unga belanadi, oq bo'lib chiqadi
+      // =====================================================================
+      cam("#camB", 24.4, 1250, 950, 1.36, 0.8, "power2.inOut");
+      const dg = ck(B, 1126, 744, 252, 186, 17, "batt", -8);
+      tl.set(dg, { opacity: 0 }, 0);
+      tl.set(dg, { opacity: 1, y: -60 }, 24.3);
+      tl.to(dg, { y: 14, duration: 0.24, ease: "power2.in" }, 24.3);
+      tl.to(flR, { scaleY: 0.9, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" }, 24.5);
+      for (let i = 5; i < 12; i++) {
+        tl.fromTo(PUF[i], { opacity: 0, x: 1130 + (i - 5) * 66, y: 760, scale: 0.3 }, { opacity: 0.62, x: 1110 + (i - 5) * 76, y: 580 - (i % 3) * 40, scale: 1.1, duration: 0.5, ease: "power1.out", immediateRender: false }, 24.56 + i * 0.05);
+        tl.to(PUF[i], { opacity: 0, y: 460 - (i % 3) * 40, duration: 0.7, ease: "power1.out" }, 25.0 + i * 0.05);
+      }
+      tl.fromTo(dg, { x: -34, rotation: -12 }, { x: 34, rotation: 12, duration: 0.26, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 24.7);
+      const dg2 = ck(B, 1126, 744, 252, 186, 18, "drdg", -8);
+      tl.set(dg2, { opacity: 0 }, 0);
+      tl.fromTo(dg2, { opacity: 0, x: -34, rotation: -12 }, { opacity: 1, x: 34, rotation: 12, duration: 0.26, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 24.7);
+      // ko'taradi
+      tl.set(hand, { x: 575, y: -260 }, 25.6);
+      tl.to(hand, { y: 560, duration: 0.32, ease: "power2.in" }, 25.62);
+      tl.set([dg, dg2], { opacity: 0 }, 25.94);
+      tl.set(pcD, { opacity: 1 }, 25.94);
+      cam("#camB", 25.9, 1248, 760, 1.50, 0.6, "power2.out");
+      tl.to(hand, { y: 300, duration: 0.5, ease: "power2.out" }, 25.96);
+
+      // =====================================================================
+      // 10-KADR  26.45–29.00 — O'CHOQ: yog'ga tashlanadi
+      // =====================================================================
+      cut(26.45, "#stC", "#stB", 0.2);
+      camSet("#camC", 26.45, 700, 1050, 1.26);
+      cam("#camC", 26.5, 700, 1046, 1.30, 2.4, "sine.inOut");
+      tl.fromTo(ring, { opacity: 0 }, { opacity: 0.92, duration: 0.5, ease: "power1.out", immediateRender: false }, 26.5);
+      tl.fromTo(glow, { opacity: 0 }, { opacity: 0.85, duration: 0.6, ease: "power1.out", immediateRender: false }, 26.5);
+      tl.fromTo(ring, { scale: 1 }, { scale: 1.04, duration: 0.34, yoyo: true, repeat: 20, ease: "sine.inOut", immediateRender: false }, 27.0);
+      tl.fromTo(oilSh, { opacity: 0.5, x: -12 }, { opacity: 0.95, x: 12, duration: 1.3, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 26.5);
+      // sokin qaynash
+      for (let i = 0; i < 6; i++) {
+        tl.fromTo(BUB[i], { opacity: 0, scale: 0.6 }, { opacity: 0.8, scale: 2.1, duration: 0.5, yoyo: true, repeat: 13, ease: "sine.inOut", immediateRender: false }, 26.6 + i * 0.17);
+      }
+      const dropT = [27.30, 27.92, 28.52];
+      CK3.forEach((c, i) => {
+        tl.set(c, { opacity: 1 }, dropT[i]);
+        tl.fromTo(c, { y: -820, scale: 1.18 }, { y: 0, scale: 1, duration: 0.3, ease: "power2.in", immediateRender: false }, dropT[i]);
+        flash(dropT[i] + 0.3, 0.26, 0.22);
+        shake(dropT[i] + 0.3, 10, 4);
+        tl.to(oilSh, { scale: 1.05, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.out" }, dropT[i] + 0.3);
+        for (let k = 0; k < 5; k++) {
+          const b = BUB[6 + i * 5 + k];
+          tl.fromTo(b, { opacity: 0, scale: 0.2, x: 0, y: 0 }, { opacity: 0.9, scale: 1.5, x: (k - 2) * 54, y: -30 - k * 16, duration: 0.4, ease: "power2.out", immediateRender: false }, dropT[i] + 0.3);
+          tl.to(b, { opacity: 0, scale: 0.3, duration: 0.4, ease: "power1.in" }, dropT[i] + 0.68);
+        }
+      });
+
+      // =====================================================================
+      // 11-KADR  29.00–32.80 — qovuriladi, rangi oltin bo'ladi
+      // =====================================================================
+      cam("#camC", 29.0, 712, 1038, 1.44, 3.3, "sine.inOut");
+      for (let i = 0; i < 12; i++) {
+        tl.fromTo(STM[i], { opacity: 0, y: 60, scale: 0.4 }, { opacity: 0.4, y: -300 - (i % 4) * 90, scale: 1.5, duration: 2.1, ease: "power1.out", immediateRender: false }, 28.9 + i * 0.3);
+        tl.to(STM[i], { opacity: 0, duration: 0.9, ease: "power1.in" }, 30.2 + i * 0.3);
+      }
+      for (let i = 0; i < 22; i++) {
+        tl.fromTo(BUB[i], { opacity: 0, scale: 0.25 }, { opacity: 0.85, scale: 1.25, duration: 0.33 + (i % 3) * 0.12, yoyo: true, repeat: 9, ease: "sine.inOut", immediateRender: false }, 29.1 + (i % 7) * 0.14);
+      }
+      CKh.forEach((c, i) => tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 1.1, ease: "none", immediateRender: false }, 29.5 + i * 0.12));
+      CKg.forEach((c, i) => tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "none", immediateRender: false }, 31.1 + i * 0.12));
+      CK3.concat(CKh, CKg).forEach((c, i) => tl.fromTo(c, { y: 0 }, { y: -8 - (i % 3) * 4, duration: 0.5 + (i % 4) * 0.1, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, 29.2 + (i % 5) * 0.11));
+
+      // =====================================================================
+      // 12-KADR  32.85–34.55 — chиqariladi: nur, uchqun
+      // =====================================================================
+      cam("#camC", 32.85, 700, 980, 1.30, 1.5, "power2.inOut");
+      tl.fromTo(skim, { opacity: 0, y: -900 }, { opacity: 1, y: 40, duration: 0.42, ease: "power2.in", immediateRender: false }, 32.9);
+      tl.to(skim, { y: -520, duration: 0.95, ease: "power2.out" }, 33.5);
+      CKg.concat(CKh, CK3).forEach((c, i) => tl.to(c, { y: -520, duration: 0.95, ease: "power2.out" }, 33.5));
+      flash(33.62, 0.5, 0.42);
+      RAY.forEach((r, i) => {
+        tl.fromTo(r, { opacity: 0, scaleY: 0.3 }, { opacity: 0.7, scaleY: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 33.56 + i * 0.03);
+        tl.to(r, { opacity: 0, duration: 0.7, ease: "power1.in" }, 34.0 + i * 0.02);
+      });
+      SPK.forEach((s, i) => {
+        const a = (i / 16) * Math.PI * 2, R = 330 + (i % 4) * 70;
+        tl.fromTo(s, { opacity: 0, x: 0, y: 0, scale: 0.4 }, { opacity: 1, x: Math.cos(a) * R, y: Math.sin(a) * R - 120, scale: 1.3, duration: 0.5, ease: "power2.out", immediateRender: false }, 33.6 + (i % 5) * 0.04);
+        tl.to(s, { opacity: 0, scale: 0.3, duration: 0.5, ease: "power1.in" }, 34.0 + (i % 5) * 0.04);
+      });
+      tl.to([oil, oilSh], { opacity: 0.6, duration: 0.5, ease: "power1.out" }, 33.9);
+
+      // =====================================================================
+      // 13-KADR  34.60–40.50 — xonaga qaytadi, tovoq to'la
+      // =====================================================================
+      cut(34.60, "#stA", "#stC", 0.22);
+      tl.set(EMP, { opacity: 0 }, 34.60);
+      tl.set(STR, { opacity: 0 }, 34.60);
+      tl.set(FULL, { opacity: 1 }, 34.60);
+      tl.set(kid, { y: 0 }, 34.60);
+      tl.set(gbA, { y: 0, rotation: 0 }, 34.60);
+      
+      tl.set(kid.P.al, { rotation: -44 }, 34.60);
+      tl.set(kid.P.ar, { rotation: 44 }, 34.60);
+      tl.set(kid.P.hd, { rotation: 0, y: 0, scaleY: 1 }, 34.60);
+      camSet("#camA", 34.60, 912, 1500, 1.22);
+      cam("#camA", 34.66, 920, 1492, 1.28, 3.2, "sine.inOut");
+      exp(kid, 34.62, "happy");
+      breathe(kid, 34.66, 40.3, 1.6, 8);
+      blink(kid, 35.2);
+      // bo'lak oladi
+      tl.to(kid.P.ar, { rotation: 7, duration: 0.42, ease: "power2.inOut" }, 35.3);
+      tl.set(hCk, { opacity: 1, x: 167, y: 64, scale: 1, rotation: -14 }, 35.74);
+      tl.to(kid.P.ar, { rotation: 104, duration: 0.46, ease: "power2.inOut" }, 35.8);
+      tl.to(hCk, { x: -91, y: -310, rotation: 16, duration: 0.46, ease: "power2.inOut" }, 35.8);
+      exp(kid, 36.26, "munch"); chew(kid, 36.26, 5, 0.23);
+      tl.to(hCk, { scale: 0.58, duration: 0.62, ease: "power1.in" }, 36.3);
+      // lazzat
+      exp(kid, 37.46, "bliss");
+      tl.set(hCk, { opacity: 0 }, 37.46);
+      tl.to(kid.P.hd, { rotation: -9, duration: 0.5, ease: "sine.inOut" }, 37.46);
+      tl.to(kid.P.hd, { rotation: 7, duration: 0.8, ease: "sine.inOut" }, 37.96);
+      tl.to(kid.P.hd, { rotation: 0, duration: 0.5, ease: "sine.inOut" }, 38.76);
+      tl.to(kid.P.ar, { rotation: 44, duration: 0.5, ease: "power2.inOut" }, 37.5);
+      // yana o'ynashda davom etadi
+      exp(kid, 38.9, "happy");
+      tl.fromTo(kid.P.al, { rotation: -44 }, { rotation: -38, duration: 0.36, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 38.92);
+      tl.fromTo(kid.P.ar, { rotation: 44 }, { rotation: 38, duration: 0.33, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 38.96);
+      blink(kid, 39.3);
+      cam("#camA", 38.2, 910, 1510, 1.17, 2.1, "sine.inOut");
+      exp(kid, 39.8, "cool");
+      tl.set("#dip", { opacity: 0 }, 40.0);
+      tl.to("#dip", { opacity: 1, duration: 0.42, ease: "power2.in" }, 40.08);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene"] = tl;
+    })();
+  </script>
+</template>

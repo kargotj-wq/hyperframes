@@ -1,0 +1,115 @@
+    /* ===================== XONA (stage A) ===================== */
+    .wall { background:
+        repeating-linear-gradient(94deg, rgba(0,0,0,.022) 0 3px, rgba(255,255,255,.02) 3px 7px),
+        radial-gradient(ellipse at 36% 24%, #dedcd6, #c4c2bc 58%, #aeaca6 100%); }
+    .floor { background: repeating-linear-gradient(90deg, #9a6a3e 0 96px, #8d6038 96px 100px, #a0703f 100px 196px, #8a5e36 196px 200px); }
+    .floorsh { background: linear-gradient(#00000038, #00000000 140px); }
+    .rug { border-radius: 16px; background:
+        repeating-linear-gradient(72deg, #6f9b2e 0 9px, #83b23a 9px 17px, #5f8a28 17px 25px),
+        #6f9b2e; box-shadow: inset 0 0 70px rgba(0,0,0,.26); }
+    .tvunit { background: linear-gradient(#4a4f55, #35393e); border-radius: 10px; box-shadow: inset 0 -16px 0 rgba(0,0,0,.26); }
+    .tvset { background: #15171c; border-radius: 12px; box-shadow: 0 16px 34px rgba(0,0,0,.35), inset 0 0 0 7px #23262c; }
+    .tvscr { position: absolute; overflow: hidden; border-radius: 4px; background: #2b3540; }
+    .tvglow { background: radial-gradient(ellipse at 50% 50%, rgba(150,200,255,.30), rgba(150,200,255,0) 66%); pointer-events: none; }
+    .couch { background: linear-gradient(#8ca068, #6f8150); border-radius: 36px 36px 14px 14px; box-shadow: inset -26px -22px 40px rgba(0,0,0,.22), inset 20px 18px 36px rgba(255,255,255,.14); }
+    .cush  { background: linear-gradient(#a9bc80, #8a9d64); border-radius: 26px; box-shadow: inset 0 -20px 30px rgba(0,0,0,.18), inset 0 16px 24px rgba(255,255,255,.20); }
+    .arm2  { background: linear-gradient(#7d9059, #637445); border-radius: 30px 30px 10px 10px; box-shadow: inset -18px -16px 28px rgba(0,0,0,.24); }
+    .tableg { background: linear-gradient(#6d4a28, #54391f); border-radius: 6px; }
+
+    /* ---------- shisha tovoq ---------- */
+    .gb { position: absolute; }
+    .gb > div { position: absolute; }
+    .gb .gbody { left: 0; top: 8%; width: 100%; height: 92%; border-radius: 0 0 50% 50%; z-index: 1;
+      background: linear-gradient(168deg, rgba(236,245,252,.18), rgba(186,208,226,.20) 58%, rgba(150,176,198,.30));
+      box-shadow: inset -20px -22px 36px rgba(255,255,255,.28), inset 18px 6px 22px rgba(255,255,255,.24), inset 0 0 0 6px rgba(140,174,202,.42), 0 26px 36px rgba(0,0,0,.32); }
+    .gb .gglass { left: 1%; top: 10%; width: 98%; height: 90%; border-radius: 0 0 50% 50%; z-index: 7; pointer-events: none;
+      background: linear-gradient(150deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.04) 24%, rgba(255,255,255,0) 50%, rgba(255,255,255,.10) 86%);
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.20); }
+    .gb .gfs { left: 11%; top: 24%; width: 15%; height: 44%; border-radius: 50%; z-index: 8;
+      background: linear-gradient(rgba(255,255,255,.60), rgba(255,255,255,0)); transform: rotate(-10deg); }
+    .gb .grim { left: 0; top: 0; width: 100%; height: 17%; border-radius: 50%; z-index: 9;
+      background: rgba(224,238,250,.18); box-shadow: inset 0 0 0 12px rgba(252,254,255,.80), inset 0 0 0 16px rgba(130,166,196,.45), 0 7px 16px rgba(0,0,0,.26); }
+
+    /* ---------- qovurilgan tovuq ---------- */
+    .ck { position: absolute; }
+    .ck em { position: absolute; display: block; border-radius: 50%; }
+    .ck .cb { left: 0; top: 0; width: 100%; height: 100%; border-radius: 48% 54% 46% 52% / 52% 46% 56% 44%;
+      background: radial-gradient(ellipse at 34% 28%, var(--c2), var(--c1) 62%, var(--c3));
+      box-shadow: inset -10px -12px 18px rgba(0,0,0,.26), inset 8px 8px 14px rgba(255,255,255,.26); }
+    .raww { --c1: #f0a9a2; --c2: #ffd0c9; --c3: #d4867f; }
+    .batt { --c1: #e8d2a4; --c2: #f7ecd2; --c3: #c9ae7c; }
+    .drdg { --c1: #ddc794; --c2: #f3e6c6; --c3: #b9a06d; }
+    .half { --c1: #e0a252; --c2: #f4c983; --c3: #b87a32; }
+    .gold { --c1: #ef7f20; --c2: #ffb259; --c3: #bd5810; }
+
+    /* ---------- pult ---------- */
+    .pad { background: linear-gradient(#fbfbfd, #d9dde4); border-radius: 26px 26px 34px 34px; box-shadow: inset -8px -10px 14px rgba(0,0,0,.14), 0 8px 16px rgba(0,0,0,.22); }
+    .pad i { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #9aa1ac; top: 30px; }
+    .pad b { position: absolute; left: 50%; top: 14px; margin-left: -18px; width: 36px; height: 12px; border-radius: 6px; background: #c2c8d2; }
+
+    /* ===================== OSHXONA (stage B) ===================== */
+    .ktop { background: repeating-linear-gradient(96deg, rgba(0,0,0,.055) 0 3px, rgba(255,255,255,0) 3px 118px),
+        repeating-linear-gradient(96deg, rgba(255,255,255,.05) 0 40px, rgba(0,0,0,.03) 40px 84px), linear-gradient(#b7813e, #9a6a33); }
+    .kedge { background: linear-gradient(#c89459, #8d5e2d); }
+    .kback { background: linear-gradient(#2b85dc, #1462ac); }
+    .kwall { background: linear-gradient(#e9e7e0, #d3d1c9); }
+
+    /* po'lat tovoq */
+    .sb { position: absolute; }
+    .sb > div { position: absolute; }
+    .sb .sbd { left: 3%; top: 13%; width: 94%; height: 84%; border-radius: 0 0 50% 50%;
+      background: linear-gradient(94deg, #868c95 0%, #c3c9d1 11%, #eef1f5 24%, #b9bfc8 40%, #9aa0a9 52%, #e2e6eb 68%, #b0b6bf 82%, #7c828b 100%);
+      box-shadow: inset 0 -30px 46px rgba(0,0,0,.32), inset 0 16px 26px rgba(255,255,255,.26), 0 22px 32px rgba(0,0,0,.28); }
+    .sb .srm { left: 0; top: 0; width: 100%; height: 27%; border-radius: 50%;
+      background: linear-gradient(94deg, #7e848c, #e9edf1 22%, #b9bfc7 46%, #f4f6f9 70%, #868c94);
+      box-shadow: 0 5px 12px rgba(0,0,0,.24); }
+    .sb .sin { left: 5%; top: 3.4%; width: 90%; height: 20%; border-radius: 50%;
+      background: radial-gradient(ellipse at 44% 26%, #6f757e, #41464e 72%, #2c3036); }
+    .sb .sfl { left: 7%; top: 5.6%; width: 86%; height: 16%; border-radius: 50%; opacity: 0; }
+
+    .whisk i { position: absolute; background: linear-gradient(90deg, #8e949c, #eef1f5, #a7adb5); border-radius: 6px; }
+    .jar { background: linear-gradient(#f3efe4, #ded8c6); border-radius: 8px; box-shadow: inset -12px -10px 18px rgba(0,0,0,.16); }
+    .jarlid { background: linear-gradient(#c0392b, #8e2a20); border-radius: 6px; }
+    .jarband { background: linear-gradient(#d8c184, #b9a05f); }
+    .jug { background: linear-gradient(160deg, #fdfeff, #dbe7f4 54%, #b9cde3); border-radius: 22px 22px 34px 34px; box-shadow: inset -18px -18px 28px rgba(0,0,0,.12), inset 16px 14px 24px rgba(255,255,255,.75), 0 16px 26px rgba(0,0,0,.22); }
+    .jugsp { background: linear-gradient(160deg, #f4f8fd, #c9d9ea); border-radius: 10px 26px 6px 6px; }
+    .jugh { border: 20px solid #e2ebf5; border-left-color: transparent; border-radius: 50%; }
+    .pour { background: linear-gradient(rgba(234,243,255,.95), rgba(206,224,246,.95)); border-radius: 0 0 24px 24px; }
+    .pourf { background: linear-gradient(rgba(240,228,196,.98), rgba(216,196,152,.98)); border-radius: 0 0 20px 20px; }
+
+    /* ===================== O'CHOQ (stage C) ===================== */
+    .hob { background: linear-gradient(#1b1d22, #0e1013); border-radius: 18px; box-shadow: inset 0 0 0 4px #2a2d34, 0 20px 40px rgba(0,0,0,.4); }
+    .hobline { background: #2f333b; border-radius: 3px; }
+    .knob { background: radial-gradient(circle at 36% 30%, #5c6069, #272a31); border-radius: 50%; box-shadow: inset -4px -5px 8px rgba(0,0,0,.5); }
+    .knob i { position: absolute; left: 50%; top: 8px; margin-left: -3px; width: 6px; height: 20px; background: #d6dae0; border-radius: 3px; }
+    .grate { border-radius: 50%; border: 9px solid #262a31; box-shadow: inset 0 0 0 5px #171a1f; }
+    .ring { border-radius: 50%; background: radial-gradient(circle, rgba(90,170,255,0) 80%, rgba(104,186,255,.80) 87%, rgba(255,166,64,.42) 93%, rgba(0,0,0,0) 100%); }
+    .glow { border-radius: 50%; background: radial-gradient(circle, rgba(255,164,60,.30), rgba(255,120,30,.10) 62%, rgba(0,0,0,0) 80%); }
+    .pot { position: absolute; }
+    .pot > div { position: absolute; }
+    .pot .prm { left: 0; top: 0; width: 100%; height: 100%; border-radius: 50%;
+      background: linear-gradient(96deg, #7d838b, #e7ebef 20%, #b5bbc3 44%, #f2f5f8 68%, #878d95);
+      box-shadow: 0 24px 40px rgba(0,0,0,.45); }
+    .pot .pin { left: 5.5%; top: 5.5%; width: 89%; height: 89%; border-radius: 50%;
+      background: radial-gradient(ellipse at 42% 32%, #5e646d, #3a3f46 70%, #262a30); }
+    .oil { border-radius: 50%; background: radial-gradient(ellipse at 42% 34%, #e9b85f, #cf8f2c 58%, #a66a17); box-shadow: inset 0 0 40px rgba(0,0,0,.35); }
+    .bub { border-radius: 50%; background: radial-gradient(circle at 36% 32%, rgba(255,245,215,.95), rgba(240,196,110,.45) 62%, rgba(240,196,110,0)); }
+    .stm { border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.52), rgba(255,255,255,0) 68%); }
+    .spk { width: 12px; height: 12px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 16px 6px rgba(255,228,140,.8); }
+    .ray { background: linear-gradient(rgba(255,240,190,0), rgba(255,240,190,.55)); transform-origin: 50% 100%; }
+    .skim { position: absolute; }
+    .skim .mesh { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 50%;
+      background: repeating-linear-gradient(0deg, rgba(206,214,224,.45) 0 4px, rgba(255,255,255,0) 4px 26px),
+                  repeating-linear-gradient(90deg, rgba(206,214,224,.45) 0 4px, rgba(255,255,255,0) 4px 26px);
+      box-shadow: inset 0 0 0 14px #cdd3db, inset 0 0 0 20px rgba(120,128,138,.5), 0 18px 30px rgba(0,0,0,.4); }
+    .skim .hdl { position: absolute; background: linear-gradient(90deg, #2a2d33, #16181c); border-radius: 8px; }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="shake" data-layout-ignore>
+      <div id="stA" class="stage" data-layout-ignore><div id="camA" class="cam"></div></div>
+      <div id="stB" class="stage" data-layout-ignore><div id="camB" class="cam"></div></div>
+      <div id="stC" class="stage" data-layout-ignore><div id="camC" class="cam"></div></div>
+    </div>
+    <div id="vig" class="abs"></div><div id="flashW" class="abs"></div><div id="dip" class="abs"></div>
+  </div>

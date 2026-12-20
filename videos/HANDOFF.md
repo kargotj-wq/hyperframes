@@ -204,3 +204,64 @@ Eslatma: bulutli sessiyadagi konteyner vaqtinchalik — o'rnatilgan skill sessiy
   - `make-audio.py` — 112 BPM, bo'limli partitura (quirk / drive / triumph / robot / **night** (deyarli jim) / end).
 - **Diqqat:** GSAP da `scale`/`scaleY` **absolyut** — `fig()` allaqachon `scale:0.8` bergani uchun 0.96 ga tvin qilish figurani kattalashtiradi. To'g'risi: `0.8 * koeffitsient`.
 - **Tekshiruv:** lint 0/2 (z-index:-1 va fayl uzunligi — qabul qilingan), runtime 0/0, layout 0/2 (faqat TikTok o'ng chekka), motion 0/0, contrast 0/0, craft 0/0, audio 0/0.
+
+---
+
+## `jim-tovuq` — so'zsiz Roblox-noob film (40.5 s, 9:16)
+
+**Nima bu.** Foydalanuvchi yuborgan 31 s lik Roblox «noob KFC yasaydi» videosini tahlil qilib,
+o'sha uslubda HyperFrames'da noldan qurilgan film. **Inson ovozi yo'q, subtitr yo'q, CTA yo'q** —
+har qanday tildagi odam tushunadi. Syujet: divanda o'yin o'ynab tovuq yeb o'tiradi → tovuq tugaydi →
+oshxonaga tushadi → **butun pishirish jarayoni ko'rsatiladi** (un, sut, ko'piklagich, belash, qovurish,
+chiqarish) → tovoqni to'ldirib qaytadi va kinoni davom ettiradi.
+
+**Qahramon.** Klassik Roblox «noob»: sariq kub bosh, kо'k torso, sariq ajralgan qo'llar, yashil oyoqlar.
+Hammasi CSS: `.pc` + `.yl/.bu/.gr` plastik soyalash (ichki yorug'lik + o'ng-pastki soya).
+`noob(parent, x, baseY, z, scale)` — `e.P` (ll, lr, al, ar, to, hd) va `e.F` (yuz qismlari).
+
+**Yuz tizimi — eng muhim qism.** Qora bosma yuz, `exp(kid, t, "nom")` bilan almashadi:
+`cool · happy · chew · munch · flat · focus · angry · shock · sad · idea · bliss`.
+Har biri qaysi elementlar ko'rinishini va qosh burchagini (`k`, `by`) belgilaydi. Komediya shu yerda.
+
+**MUHIM GSAP saboqlari (keyingi loyihalarda vaqt tejaydi):**
+1. **Qo'l burchagi ishorasi.** `transform-origin: 50% 7%` da **musbat rotation chap qo'lni TASHQARIGA**
+   olib chiqadi. Ichkariga (pultni ushlash) uchun: chap `-44`, o'ng `+44`. Og'izga olib borish: o'ng `+104`.
+   Tovoqqa tushish: o'ng `+7`.
+2. **Uzun `yoyo+repeat` tvinlar boshqa tvinlar bilan urishadi.** `ar` ning 7 soniyalik titrash tvini
+   2.5 s dagi «og'izga olib bor» tvinini bosib ketdi. Yechim: titrashni faqat bo'sh oynalarda
+   (repeat sonini qisqartirib) qo'yish.
+3. **`position: absolute` ni unutmang.** `.gb .gbody { left:0; top:8% }` da `position` yo'q edi —
+   divlar oqimda tizilib, shisha tovoqning gardishi umuman ko'rinmadi. `.gb > div { position:absolute }` hal qildi.
+4. **Rang o'zgarishi = qatlamlarni crossfade qilish**, CSS o'zgaruvchisini animatsiya qilish emas.
+   Bir xil joyda `batt` → `half` → `gold` uchta nusxa, opacity bilan almashadi.
+5. **Kamera cheklovi.** `cam(id,t,cx,cy,s,d)` da ko'rinadigan maydon `cy ± 960/s`. Dunyo shundan
+   kattaroq bo'lmasa, kadr tagida qora chiziq chiqadi (A sahnasi 1700×2500 qilindi).
+
+**Sahnalar (uchta dunyo, `cut()` bilan almashadi):**
+- `#stA` mehmonxona 1700×2500 — devor, yog'och pol, yashil gilam, divan, TV (harakatlanuvchi
+  yo'l o'yini), shisha tovoq (old planda, kadrdan chiqadi).
+- `#stB` oshxona 1700×2100 — 45° stol, ikkita po'lat tovoq, ziravor qutisi, sut ko'zasi,
+  ko'piklagich, sariq qo'l.
+- `#stC` o'choq 1400×2100 — qora gaz plitasi, gaz halqasi, yog'li qozon, pufakchalar, bug', simto'r.
+
+**Hikoya detali.** Tovoqda boshida 3 bo'lak: har tishlashda bittadan kamayadi (2.42, 8.5),
+11.46 da oxirgisi ketadi va faqat ushoq qoladi. 34.60 da tovoq to'la (`FULL` guruhi).
+
+**Tovush.** 108 BPM numpy partitura, 6 bo'lim: cozy · curious · cook · tense · win · warm.
+72 ta SFX (crunch, pour, stir, shake, plop, sizzle, sweep, chime...) — **hech qanday inson ovozi yo'q**.
+Render −20.7 LUFS chiqdi, shuning uchun `ffmpeg loudnorm` (ikki o'tishli) bilan **−13.6 LUFS / peak −1.0**
+ga keltirildi. Keyingi safar: musiqa/SFX volume'larini boshidanoq ~1.8× ko'tarish kerak.
+
+**Tekshiruv:** lint 0/1 (faqat fayl uzunligi), runtime/layout/motion/contrast/audio 0/0,
+craft 0/5 — craft ogohlantirishlari **yolg'on** (kadrlar bilan tasdiqlandi: 0-kadrda qahramon bor,
+harakat uzluksiz; tekshiruvchi faqat ildiz klip transformini sanaydi).
+
+**Qayta qurish:**
+```bash
+cd videos/jim-tovuq
+cat scripts/parts/p1_css.txt scripts/parts/p2_css_markup.txt \
+    scripts/parts/p3_helpers.txt scripts/parts/p4_scenes.txt > scripts/scene.tpl.html
+python3 -I scripts/build.py      # -> compositions/scene.html + index.html
+python3 -I scripts/make-audio.py # -> assets/music/score.wav (40.5 s)
+python3 -I scripts/make-sfx.py   # -> assets/sfx/*.wav (oshxona tovushlari)
+```

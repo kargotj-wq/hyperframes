@@ -182,3 +182,8 @@ Eslatma: bulutli sessiyadagi konteyner vaqtinchalik — o'rnatilgan skill sessiy
   Buyruq: `MMS_DIR=<mms papka>/ VOICE_PITCH=1.14 VOICE_TEMPO=0.93 python3 -I ../tools/gen_voice.py scripts/lines.txt assets/voice`
 - Subtitrlar: Lotin, qisqa bo'laklar (≤24 belgi), qalin oq + qora kontur. Musiqa: yumshoq pad + qo'ng'iroqcha (Am→C major 27 s dan).
 - Tekshiruv: lint 0/1, runtime 0/0, layout 0/5 (safe-zone), motion 0/0, contrast 0/0, craft 0/0, audio 0/0; −13.1 LUFS, peak −1.1.
+
+## YANGI QOIDA (foydalanuvchidan, 20-dekabr): videolar oxirida «obuna bo'ling / layk bosing» chaqirig'i KERAK EMAS
+- Bundan keyingi videolarda CTA sahnasi (obuna tugmasi, kursor, qo'ng'iroqcha, «KEYINGI QISM TEZDA!») va ovozli «obuna bo'ling» gapi qo'shilmaydi. Video kuchli yakuniy gap/tasvir bilan tugaydi.
+- Eski qoida (har videoda CTA) bekor qilingan. Faqat foydalanuvchi alohida so'rasa qaytariladi. Tayyor loyihalardagi CTA qismi (`__CTAV__`, `#stCTA`) shablondan olib tashlanadi.
+- `videos/CLAUDE-CHATGA-TASHLASH-UCHUN.md` ham yangilandi.

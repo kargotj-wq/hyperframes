@@ -159,3 +159,8 @@ Foydalanuvchi GitHub'dagi skill'ni o'rnatishni so'rasa, shu tartibda ishlayman:
 4. Tekshirish: `/skills` ro'yxatida ko'rinishi (ko'rinmasa — Claude Code'ni qayta ochish; SKILL.md nomi aynan shunday va to'g'ri joyda ekanini ko'rish).
 5. **Xavfsizlik (majburiy):** o'rnatishdan oldin SKILL.md va barcha qo'shimcha skriptlarni o'qib chiqaman; tushunarsiz buyruqlarni ishga tushirmayman; maxfiy API kalitlarni begona fayllarga kiritmayman.
 Eslatma: bulutli sessiyadagi konteyner vaqtinchalik — o'rnatilgan skill sessiya tugagach saqlanmaydi; foydalanuvchining shaxsiy kompyuteriga o'rnatish uchun yuqoridagi Windows buyruqlari (PowerShell) beriladi. Loyiha ichida esa `CLAUDE.md` dagi `npx hyperframes skills update` tartibiga amal qilinadi.
+
+## Skill: SODDA MOTION (foydalanuvchi yuborgan sodda-motion.md paketi)
+- Paket tekshirildi (SKILL.md, 6 ta reference, `scripts/sodda.mjs` — ffmpeg/ffprobe va `npx hyperframes` ni chaqiradi; tarmoqqa chiqish, kalit/parol o'qish yo'q) va `~/.claude/skills/sodda-motion/` ga o'rnatildi (sessiya konteyneri vaqtinchalik; yangi sessiyada fayl qayta yuborilsa, shu tartibda o'rnatiladi).
+- Ishlatish: `node ~/.claude/skills/sodda-motion/scripts/sodda.mjs passport|speech|doctor ...` — video tahlili (format, pauzalar, loudness, kadrlar varaqlari), nutq→matn (uz/ru/en), montaj/subtitr/tekshiruv tartibi. Foydalanuvchi videosini montaj/tahlil/subtitr so'rasa shu skill bo'yicha ishlanadi.
+- `setup` (HyperFrames skill nusxalari, ~0.5 GB nutq modeli) bajarilmadi: bu repoda HyperFrames skill'lari allaqachon bor; nutqni tanish kerak bo'lsa o'zi o'rnatiladi.

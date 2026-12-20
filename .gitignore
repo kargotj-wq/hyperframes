@@ -138,6 +138,7 @@ packages/studio/data/
 !.claude/skills/viralhooks
 !.claude/skills/storytelling
 !.claude/skills/dumify
+!.claude/skills/kontent-reja
 
 .agents/*
 !.agents/plugins
@@ -155,6 +156,7 @@ packages/studio/data/
 !.agents/skills/viralhooks
 !.agents/skills/storytelling
 !.agents/skills/dumify
+!.agents/skills/kontent-reja
 skills-lock.json
 
 # Skills from other PRs (not managed here)

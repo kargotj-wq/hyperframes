@@ -1,44 +1,135 @@
-# Profil va tavsiflar — "Jim Tovuq" / so'zsiz animatsiya yo'nalishi
+# Kanal brendi — profil rasmlari, nom va tavsiflar
 
-Fayllar:
-- `avatar-ig.png` — Instagram profil rasmi (1080×1080, to'q sariq)
-- `avatar-yt.png` — YouTube profil rasmi (1080×1080, ko'k, doira kesimga moslangan)
-- `avatar.html` + `shot.mjs` — manbasi; rangni yoki yuz ifodasini o'zgartirib qayta chizish mumkin
+## Fayllar
+| Fayl | Nima |
+|---|---|
+| `avatar-ig.png` | Instagram profil rasmi — 1080×1080, to'q sariq, chekkasiz |
+| `avatar-yt.png` | YouTube profil rasmi — 1080×1080, ko'k, doira kesimga moslangan |
+| `avatar-ig-chicken.png` | Eski variant — qo'lida tovuq oyog'i bor |
+| `avatar-yt-chicken.png` | Eski variant — qo'lida tovuq oyog'i bor |
+| `avatar.html`, `shot.mjs` | Manbasi. `node shot.mjs` qayta chizadi |
 
-Ikkalasi ham 48 px da sinovdan o'tkazildi: sariq kalla + tovuq oyog'i kichkina
-ko'rinishda ham ajralib turadi. YouTube versiyasida kalla kichikroq, chunki
-YouTube rasmni doira qilib qirqadi.
+Oq halqa (chekka), nurlar va tovuq oyog'i olib tashlandi — faqat qahramonning
+o'zi. 48 px da sinovdan o'tkazildi.
 
 ---
 
-## 1. INSTAGRAM — bio (3 variant)
+## KANAL NOMI — variantlar
 
-### A) So'zsiz yo'nalish uchun (tavsiya)
+> Nomda **"Roblox" so'zini ishlatmang** — bu boshqa kompaniyaning savdo belgisi,
+> kanalga da'vo kelishi mumkin. "Blocky", "noob" kabi umumiy so'zlar bemalol.
+
+### Tavsiya qilaman
+
+**1. Blocky Tales** — `@blockytales`
+"Tales" hikoya va'da qiladi (sizning kontentingiz aynan hikoya),
+"blocky" esa uslubni aytadi. Har qanday tilda oson talaffuz qilinadi.
+
+**2. No Words** — `@nowordsanimation`
+Kanalning asosiy kuchini bir zumda aytadi. Juda qisqa, esda qoladi.
+
+**3. Quiet Blocks** — `@quietblocks`
+Ikkalasini birlashtiradi, band bo'lish ehtimoli past.
+
+### Boshqa variantlar
+- **Yellow Head** — `@yellowheadtoons`
+- **Say Nothing** — `@saynothingtoons`
+- **Blocky & Quiet** — `@blockyandquiet`
+
+Tanlashdan oldin YouTube'da ham, Instagram'da ham `@handle` bo'shligini
+tekshiring — ikkalasida bir xil bo'lgani ancha qulay.
+
+---
+
+## YOUTUBE (ingliz tilida)
+
+### Kanal tavsifi — About
+
+```
+Stories without a single word.
+
+Nobody talks here, so it doesn't matter what language you speak.
+Just movement, sound and music.
+
+Every episode is a small story: something goes wrong, our blocky
+hero works it out, and gets what he was after.
+
+Everything is made from scratch, by hand — every frame,
+every shadow, every sound.
+
+New episodes every week.
+```
+
+### Shu video uchun sarlavha (3 variant)
+
+```
+1. He ran out of chicken — so he made his own 🍗
+2. No words needed. He cooks it himself 🍗
+3. When the chicken runs out... he makes more 🍗
+```
+
+### Tavsif
+
+```
+He was watching TV with a bucket of fried chicken.
+Then the bucket was empty.
+
+No shop, no delivery — so he heads to the kitchen and makes it
+himself. Flour, milk, seasoning, hot oil: the whole process.
+
+There is not a single word in this video. Only movement, sound
+and music, so it works in any language.
+
+0:00 TV and the last piece
+0:12 The bucket is empty
+0:15 Kitchen: flour and milk
+0:22 Mixing
+0:26 Hot oil
+0:33 Golden and done
+0:35 Back to the couch
+```
+
+> Diqqat: video 40 soniya, ya'ni **Shorts**. Shorts'da vaqt belgilari
+> ko'rinmaydi. Agar oddiy video sifatida qo'ysangiz — ko'rinadi.
+> Shorts uchun oxirgi 7 qatorni olib tashlang.
+
+### Teglar
+
+```
+animation, silent animation, no dialogue, blocky animation, animated short,
+fried chicken animation, cooking animation, funny animation, 3d animation,
+cartoon, shorts, no words, satisfying animation, character animation, animated story
+```
+
+---
+
+## INSTAGRAM (o'zbek tilida)
+
+### Bio — 3 variant
+
+**A) Tavsiya**
 ```
 🍗 Gapirmaymiz — ko'rsatamiz
 So'zsiz animatsiya · har qanday tilda tushunarli
 Yangi qism — har hafta
 ```
 
-### B) Umumiy animatsiya kanali uchun
+**B)**
 ```
 🎬 3D animatsiya hikoyalar
 Kichik qahramonlar, katta sarguzashtlar
 O'zbekistonda yasaladi
 ```
 
-### C) Qisqa va kuchli
+**C)**
 ```
 So'z yo'q. Faqat harakat. 🎮🍗
 Animatsiya hikoyalar · har hafta yangi
 ```
 
-**Ism qatori (Name field — qidiruvga ta'sir qiladi):**
-`Animatsiya hikoyalar | So'zsiz`
+**Name maydoni:** `Animatsiya hikoyalar | So'zsiz`
 
----
-
-## 2. INSTAGRAM — shu video uchun yangi tavsif
+### Shu video uchun tavsif
 
 ```
 Televizor ko'rib o'tirgandi... tovuq tugadi.
@@ -50,78 +141,11 @@ Bitta ham so'z yo'q, lekin hammasi tushunarli.
 Qaysi qismi eng yoqdi? 👇
 ```
 
-**Xeshteglar (20 ta, Lotin):**
+### Xeshteglar (20 ta)
+
 ```
-#animatsiya #3danimation #robloxanimation #uzbekanimation #tovuq
-#friedchicken #silentfilm #nodialogue #shortfilm #cartoon
-#motiongraphics #blenderstyle #animatedshort #cookinganimation #funnyanimation
+#animatsiya #3danimation #blockyanimation #uzbekanimation #tovuq
+#friedchicken #silentanimation #nodialogue #shortfilm #cartoon
+#motiongraphics #animatedshort #cookinganimation #funnyanimation #satisfying
 #reels #reelsinstagram #uzbekistan #oshxona #hyperframes
 ```
-
----
-
-## 3. YOUTUBE — kanal tavsifi (About)
-
-```
-Bu yerda so'zsiz animatsiya hikoyalar chiqadi.
-
-Hech kim gapirmaydi — shuning uchun qaysi tilda
-gaplashishingizdan qat'i nazar, hamma narsa tushunarli.
-Faqat harakat, ovoz effektlari va musiqa.
-
-Har bir qism — kichik hikoya: muammo bor, yechim bor,
-oxirida esa qahramon o'z maqsadiga yetadi.
-
-Hammasi noldan, qo'lda yasaladi: har bir kadr,
-har bir soya, har bir tovush.
-
-Yangi qismlar har hafta.
-```
-
-**Kanal nomi varianti:** `Jim Hikoyalar` yoki `So'zsiz Animatsiya`
-
----
-
-## 4. YOUTUBE — shu video uchun
-
-**Sarlavha (Shorts, 3 variant):**
-```
-1. Tovuqi tugadi — o'zi yasashga majbur bo'ldi 🍗
-2. Bitta ham so'z yo'q, lekin hammasi tushunarli 🍗
-3. Tovuq tugaganda nima qilasiz? U shunday qildi 🍗
-```
-
-**Tavsif:**
-```
-Televizor ko'rib tovuq yeb o'tirgan qahramonimizning
-tovug'i to'satdan tugab qoladi. Do'kon yo'q, yetkazib berish yo'q —
-o'zi oshxonaga tushadi va boshidan oxirigacha o'zi tayyorlaydi.
-
-Un, sut, ziravor, qaynoq yog' — butun jarayon ko'rsatilgan.
-
-Videoda bitta ham so'z yo'q. Faqat harakat, ovoz va musiqa —
-shuning uchun dunyoning istalgan burchagida tushunarli.
-
-0:00 Televizor va oxirgi bo'lak
-0:12 Tovuq tugadi
-0:15 Oshxona: un va sut
-0:22 Qorishma
-0:26 Qaynoq yog'
-0:33 Tayyor
-0:35 Davom etadi
-```
-
-**Teglar (YouTube, vergul bilan):**
-```
-animatsiya, so'zsiz animatsiya, 3d animatsiya, roblox animation, silent animation,
-no dialogue animation, fried chicken animation, cooking animation, animated short,
-funny animation, uzbek animation, cartoon, shorts, animatsiya multfilm, tovuq
-```
-
----
-
-## Eslatma
-Bu profil rasmlari **so'zsiz animatsiya** yo'nalishiga mos.
-Agar asosiy kanal «13-uy siri» bo'lib qolsa, Oybek (ko'k kapyushon,
-qora soch) asosidagi boshqa avatar kerak bo'ladi — uni ham shu usulda
-yasab beraman.

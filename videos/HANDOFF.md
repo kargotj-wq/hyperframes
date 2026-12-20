@@ -140,3 +140,13 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
 - 57.2 s, 1080×1920. Namuna (real odam, obunachi soni oshgani sari do'stlar munosabati o'zgaradi) formatidan ilhomlangan, lekin o'z ssenariy va Roblox qahramonlarimiz (Oybek/Maksim). Yuqorida ko'tariluvchi hisoblagich 200 → 1 000 000.
 - Ovoz: yagona bepul MMS-TTS (`tools/gen_voice.py`), subtitrlar lotinda, oxirida obuna CTA. Komment-bait: «Sizning ham shunaqa do'stingiz bormi? Komentga yozing».
 - Qurish: make-timings → make-audio → cat parts → build.py.
+
+## Qoida: «Claude'da video qilish» qo'llanmasi (foydalanuvchi PDF'i) — har bir yangi videoda amal qilinadi
+Foydalanuvchi so'rov shabloni: `[skill] skill bilan. Video qil: [mavzu]. Matn: "[gap]". Uzunligi: [soniya]. Format: 9:16 (Reels) yoki 16:9. Uslub: [kino/neon/minimal]. Rang: [rang].`
+1. **Savol-javob yo'q.** So'rov (mavzu/matn/uzunlik) birinchi xabarda kelsa, savol bermasdan darrov ishni boshlash; yetishmagan maydonga o'zim oqilona standart tanlayman va oxirida aytaman.
+2. **Qisqa video:** foydalanuvchi uzunlik aytmasa 10–15 soniya (qo'llanma tavsiyasi). Aniq uzunlik aytilsa — shuni bajarish.
+3. **Format:** standart 9:16 (Reels/TikTok/Shorts); 16:9 faqat so'ralsa (YouTube).
+4. **Tahrir oson:** «matnni kattaroq qil / tezroq qil / rangni o'zgartir» kabi so'rovlarda faqat o'sha joyni o'zgartirib qayta render qilish.
+5. **Shablon saqlanadi:** yaxshi chiqqan uslub/rang loyihada saqlanadi, keyingi videoda faqat matn almashadi.
+6. Natija: tayyor mp4 (`SendUserFile`) + Instagram hashtaglari.
+Eslatma: avvalgi doimiy qoidalar kuchda — lotin subtitrlar, bitta bepul ovoz, oxirida obuna CTA, qahramonlar o'zgarmaydi. Qo'llanmadagi skill nomlari (cinematic-html-video, pro-video-montage, ghost-editor) bu muhitda yo'q; ularning o'rniga HyperFrames ishlatiladi.

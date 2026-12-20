@@ -1,0 +1,356 @@
+<template>
+  <style>
+    @font-face { font-family: "H13 Display"; font-weight: 900; src: url("assets/fonts/montserrat-cyrillic-900-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "H13 Display"; font-weight: 900; src: url("assets/fonts/montserrat-cyrillic-ext-900-normal.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+    @font-face { font-family: "H13 Display"; font-weight: 900; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; font-family: "H13 Display", sans-serif; }
+    .abs { position: absolute; }
+    .stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+    #shake { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+    /* ---------- subtitr (har bir gap ekranda) ---------- */
+    #badge { left: 250px; top: 284px; width: 580px; padding: 4px 0; border-radius: 16px; background: rgba(0, 0, 0, 0.75); text-align: center; font-size: 30px; letter-spacing: 3px; color: #ffd23f; z-index: 61; }
+    .cap { position: absolute; left: 120px; top: 352px; width: 768px; text-align: center; font-size: 50px; line-height: 1.16; color: #fff; z-index: 60; opacity: 0; padding: 16px 22px; border-radius: 26px; background: rgba(0, 0, 0, 0.55); -webkit-text-stroke: 0; text-shadow: 0 3px 0 #000, 0 0 18px rgba(0, 0, 0, 0.9); }
+
+    /* ---------- qahramon (Alex dizayni; bu serialda ismi — Oybek) ---------- */
+    .fig { position: absolute; width: 460px; height: 620px; transform-origin: 50% 100%; --skin: #f2c48d; --shirt: #2f6df6; --sleeve: #2f6df6; --hand: #f2c48d; --pants: #15151d; --shoe: #ffffff; --sole: #c9d3e6; }
+    .fig > div { position: absolute; }
+    .fig .head { left: 150px; top: 0; width: 160px; height: 140px; background: var(--skin); border-radius: 24px; box-shadow: inset -14px -12px 0 rgba(0, 0, 0, 0.15); z-index: 4; transform-origin: 50% 100%; }
+    .fig .torso { left: 110px; top: 140px; width: 240px; height: 240px; background: var(--shirt); border-radius: 10px; box-shadow: inset -18px -14px 0 rgba(0, 0, 0, 0.2); z-index: 2; transform-origin: 50% 100%; }
+    .fig .arm { top: 140px; width: 108px; height: 250px; background: var(--sleeve); border-radius: 10px; transform-origin: 50% 10%; box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.18); z-index: 3; }
+    .fig .arm.l { left: 0; }
+    .fig .arm.r { left: 352px; }
+    .fig .arm i { position: absolute; left: 0; bottom: 0; width: 100%; height: 66px; background: var(--hand); border-radius: 8px; box-shadow: inset -8px -8px 0 rgba(0, 0, 0, 0.15); }
+    .fig .leg { top: 380px; width: 118px; height: 240px; background: var(--pants); border-radius: 8px; transform-origin: 50% 4%; box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.2); z-index: 1; }
+    .fig .leg.l { left: 112px; }
+    .fig .leg.r { left: 230px; }
+    .fig .leg i { position: absolute; left: -8px; bottom: -4px; width: 134px; height: 62px; background: var(--shoe); border-radius: 12px 12px 8px 8px; box-shadow: inset 0 -14px 0 var(--sole), inset -10px 0 0 rgba(0, 0, 0, 0.12); }
+    .fig .head::before, .fig .torso::before, .fig .arm::before, .fig .leg::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, 0.14)); pointer-events: none; }
+    .fig .shadow { left: 20px; top: 590px; width: 420px; height: 60px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 70%); z-index: 0; }
+    .eye { position: absolute; top: 46px; width: 20px; height: 30px; background: #111; border-radius: 10px; }
+    .eye.l { left: 40px; }
+    .eye.r { left: 100px; }
+    .mouth { position: absolute; left: 52px; top: 92px; width: 56px; height: 14px; border-bottom: 7px solid #111; border-radius: 0 0 30px 30px; }
+    .mouth.o { left: 62px; top: 88px; width: 36px; height: 40px; border: 7px solid #111; border-radius: 50%; background: #3a0d12; opacity: 0; }
+    .spike { position: absolute; background: #0a0a0f; clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+    .fig .hair { position: absolute; left: -8px; top: -24px; width: 176px; height: 58px; border-radius: 14px 14px 6px 6px; background: #0a0a0f; box-shadow: inset -12px -8px 0 rgba(255, 255, 255, 0.06); }
+    .fig .hood { left: 90px; top: 118px; width: 280px; height: 76px; border-radius: 38px; background: #2459d0; box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.22); z-index: 3; }
+    .fig .pocket { left: 150px; top: 290px; width: 160px; height: 70px; border-radius: 10px; background: #2459d0; z-index: 3; box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.2); }
+    .fig .string { width: 8px; height: 56px; background: #fff; border-radius: 4px; z-index: 3; top: 188px; }
+    .fig .torch { left: 372px; top: 360px; width: 40px; height: 110px; background: #444b5c; border-radius: 8px; z-index: 5; opacity: 0; box-shadow: inset -6px 0 0 rgba(0, 0, 0, 0.3); }
+    .fig .torch::before { content: ""; position: absolute; left: -8px; top: -14px; width: 56px; height: 28px; background: #ffe9a8; border-radius: 8px; }
+    .cone { position: absolute; left: 392px; top: 342px; width: 720px; height: 420px; opacity: 0; z-index: 6; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(255, 240, 190, 0.85), rgba(255, 240, 190, 0.28) 55%, rgba(255, 240, 190, 0)); clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%); }
+    .bl { position: absolute; }
+    .npc .head { background: var(--skin); }
+    .npc .hair2, .fig .hair2 { position: absolute; left: -6px; top: -14px; width: 172px; height: 46px; border-radius: 14px 14px 4px 4px; box-shadow: inset -10px -6px 0 rgba(255, 255, 255, 0.08); }
+    .mouth.o { opacity: 0; }
+    /* Max (qizil kepka, qizil kurtka) — portal dizayni */
+    .fig.max { --skin: #dba26a; --shirt: #e03131; --sleeve: #e03131; --hand: #dba26a; --pants: #2a2f45; --shoe: #1f2233; --sole: #0e101a; }
+    .max .capcrown { position: absolute; left: -6px; top: -32px; width: 172px; height: 70px; border-radius: 40px 40px 6px 6px; background: #e11d2e; box-shadow: inset -12px -8px 0 rgba(0, 0, 0, 0.2); }
+    .max .capbrim { position: absolute; left: -16px; top: 26px; width: 192px; height: 22px; border-radius: 10px; background: #a3121f; }
+    .max .capdot { position: absolute; left: 66px; top: -12px; width: 28px; height: 28px; border-radius: 6px; background: #fff; opacity: 0.9; }
+    .max .zip { left: 224px; top: 150px; width: 12px; height: 230px; background: #f4d4d4; z-index: 3; }
+    .max .collar { left: 150px; top: 140px; width: 160px; height: 34px; background: #8b1a1a; border-radius: 6px; z-index: 3; }
+    .pop { position: absolute; font-size: 120px; color: #ffd23f; -webkit-text-stroke: 10px #1a1230; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0, 0, 0, 0.35); opacity: 0; z-index: 40; white-space: nowrap; }
+    .bub { position: absolute; background: #fff; border-radius: 30px; color: #1b2b6b; font-size: 54px; text-align: center; box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18); opacity: 0; }
+    .bub::after { content: ""; position: absolute; left: 44px; bottom: -22px; border: 16px solid transparent; border-top: 26px solid #fff; border-bottom: 0; }
+    .prop { position: absolute; z-index: 12; }
+    .steam { position: absolute; width: 14px; height: 80px; border-radius: 10px; background: rgba(255, 255, 255, 0.55); opacity: 0; z-index: 12; }
+    /* ---------- CTA ---------- */
+    #subBtn { left: 90px; top: 900px; width: 900px; height: 210px; border-radius: 34px; background: #ff1f1f; color: #fff; font-size: 60px; white-space: nowrap; text-align: center; line-height: 210px; box-shadow: 0 0 80px rgba(255, 30, 30, 0.6), inset 0 -12px 0 rgba(0, 0, 0, 0.25); opacity: 0; }
+    #bell { left: 890px; top: 790px; width: 100px; height: 100px; opacity: 0; transform-origin: 50% 0; }
+    #bell i { position: absolute; left: 14px; top: 12px; width: 72px; height: 64px; background: #ffd23f; border-radius: 36px 36px 8px 8px; }
+    #bell b { position: absolute; left: 38px; top: 72px; width: 24px; height: 18px; background: #ffd23f; border-radius: 0 0 12px 12px; }
+    #cursor { left: 760px; top: 1300px; width: 70px; height: 90px; background: #fff; clip-path: polygon(0 0, 0 100%, 28% 76%, 48% 100%, 64% 92%, 46% 68%, 82% 68%); filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.5)); opacity: 0; z-index: 5; }
+    #next { left: 0; top: 1330px; width: 1080px; text-align: center; color: #fff; font-size: 52px; line-height: 1.25; opacity: 0; }
+    #next em { color: #ff4d4d; font-style: normal; }
+
+    /* ---------- ustki qatlamlar ---------- */
+    #vig { left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.7) 100%); z-index: 20; }
+    #dip { left: 0; top: 0; width: 1080px; height: 1920px; background: #000; opacity: 0; z-index: 30; }
+    #flashW { left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; z-index: 32; }
+    #flashR { left: 0; top: 0; width: 1080px; height: 1920px; background: #ff1e1e; opacity: 0; z-index: 31; mix-blend-mode: screen; }
+    /* ---------- obunachi va maxluq: yangi elementlar ---------- */
+    .cntw { position: absolute; left: -20px; top: -150px; width: 500px; text-align: center; z-index: 9; }
+    .cnt { display: inline-block; padding: 4px 34px 8px; border-radius: 34px; background: rgba(10, 12, 26, 0.88); color: #ffd23f; font-size: 96px; line-height: 1.05; box-shadow: 0 0 0 7px #ffd23f, 0 10px 0 7px rgba(0, 0, 0, 0.35); white-space: nowrap; }
+    .cnt.red { color: #ff4d4d; box-shadow: 0 0 0 7px #ff4d4d, 0 10px 0 7px rgba(0, 0, 0, 0.35); }
+    .cnt.blue { color: #fff; background: #2459d0; box-shadow: 0 0 0 7px #fff, 0 10px 0 7px rgba(0, 0, 0, 0.35); }
+    .phone { position: absolute; left: 168px; top: 232px; width: 74px; height: 128px; background: #14161f; border-radius: 12px; box-shadow: 0 0 0 5px #3a3f52; z-index: 6; }
+    .phone::after { content: ""; position: absolute; left: 7px; top: 9px; width: 60px; height: 100px; border-radius: 6px; background: linear-gradient(160deg, #6ee7ff, #7a5cff); }
+    .rec { position: absolute; left: 16px; top: 16px; width: 22px; height: 22px; border-radius: 50%; background: #ff2b2b; z-index: 7; }
+    .hairL { position: absolute; left: -22px; top: -10px; width: 204px; height: 170px; border-radius: 28px 28px 14px 14px; z-index: -1; }
+    .beard { position: absolute; left: 20px; top: 84px; width: 120px; height: 62px; background: #f1f1f5; border-radius: 6px 6px 40px 40px; box-shadow: inset -10px -8px 0 rgba(0, 0, 0, 0.12); }
+    .cane { position: absolute; left: 380px; top: 330px; width: 22px; height: 290px; background: #7a4a22; border-radius: 6px; z-index: 5; }
+    .cane::before { content: ""; position: absolute; left: -2px; top: -12px; width: 56px; height: 26px; background: #7a4a22; border-radius: 14px 14px 0 0; }
+    .mon { position: absolute; width: 640px; height: 1250px; transform-origin: 50% 100%; }
+    .mon > div { position: absolute; }
+    .mon .ml { top: 690px; width: 66px; height: 560px; background: #5a2bb5; border-radius: 10px; transform-origin: 50% 3%; box-shadow: inset -12px -10px 0 rgba(0, 0, 0, 0.25); }
+    .mon .ml i { position: absolute; left: -34px; bottom: 0; width: 140px; height: 40px; background: #3d1c80; border-radius: 12px; }
+    .mon .ma { top: 440px; width: 58px; height: 480px; background: #6a36d0; border-radius: 10px; transform-origin: 50% 4%; box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.25); z-index: 3; }
+    .mon .ma i { position: absolute; left: -18px; bottom: -10px; width: 94px; height: 76px; background: #4a22a0; border-radius: 12px; }
+    .mon .mb { left: 120px; top: 410px; width: 400px; height: 330px; background: #7b3fe4; border-radius: 16px; box-shadow: inset -22px -18px 0 rgba(0, 0, 0, 0.25); z-index: 2; }
+    .mon .mb::after { content: ""; position: absolute; left: 90px; top: 70px; width: 220px; height: 200px; background: #a47bf2; border-radius: 12px; opacity: 0.55; }
+    .mon .mh { left: 60px; top: 20px; width: 520px; height: 420px; background: #8a4cf0; border-radius: 22px; box-shadow: inset -26px -20px 0 rgba(0, 0, 0, 0.25); z-index: 4; transform-origin: 50% 100%; }
+    .mon .mh::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, 0.12)); }
+    .mon .horn { position: absolute; top: -52px; width: 70px; height: 70px; background: #3d1c80; clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+    .mon .me { position: absolute; top: 110px; width: 130px; height: 150px; background: #ffe45a; border-radius: 16px; box-shadow: 0 0 40px 12px rgba(255, 228, 90, 0.7); }
+    .mon .me i { position: absolute; left: 44px; top: 50px; width: 44px; height: 70px; background: #1a0b33; border-radius: 12px; }
+    .mon .mm { position: absolute; left: 110px; top: 300px; width: 300px; height: 100px; background: #14081f; border-radius: 10px; overflow: hidden; }
+    .mon .mm::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #f4f4ec 0 30px, rgba(0, 0, 0, 0) 30px 50px); clip-path: polygon(0 0, 100% 0, 100% 42%, 0 42%); }
+    .mon .brow { position: absolute; top: 76px; width: 150px; height: 26px; background: #2a0f55; }
+    .tree { position: absolute; }
+    .tree .tk { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+    .home { position: absolute; background: linear-gradient(#d7683f, #b8502e); box-shadow: inset 0 -30px 0 rgba(0, 0, 0, 0.14); }
+    .win { position: absolute; background: #9bd5f5; box-shadow: 0 0 0 8px #fff; }
+    .win.lit { background: #ffd978; box-shadow: 0 0 0 8px #fff, 0 0 50px 14px rgba(255, 217, 120, 0.55); }
+    .polar { position: absolute; width: 140px; height: 170px; background: #fff; padding: 10px; box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25); z-index: 5; transform-origin: 50% 0; }
+    .polar b { display: block; width: 120px; height: 120px; position: relative; }
+    .polar s { position: absolute; left: 0; bottom: 4px; width: 100%; text-align: center; font-size: 22px; text-decoration: none; color: #333; }
+    .led { font-family: "H13 Display", sans-serif; color: #ff3030; background: #1a0508; letter-spacing: 6px; text-align: center; box-shadow: 0 0 0 10px #2b2b34, 0 0 60px rgba(255, 40, 40, 0.5); text-shadow: 0 0 24px rgba(255, 50, 50, 0.9); white-space: nowrap; }
+    .row { position: absolute; left: 20px; width: 460px; height: 62px; border-radius: 12px; background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 34px; line-height: 62px; padding: 0 18px; white-space: nowrap; opacity: 0; }
+    .row em { float: right; font-style: normal; color: #ffd23f; }
+    .row.me2 { background: #c21d1d; }
+    .row.me2 em { color: #fff; }
+    .trash { position: absolute; border-radius: 16px 16px 6px 6px; }
+    .pig { position: absolute; width: 300px; height: 200px; transform-origin: 50% 100%; }
+    .pig > div { position: absolute; }
+    .pig .pb { left: 20px; top: 40px; width: 220px; height: 120px; background: #f4a3b8; border-radius: 22px; box-shadow: inset -14px -10px 0 rgba(0, 0, 0, 0.14); }
+    .pig .ph { left: 200px; top: 30px; width: 100px; height: 100px; background: #f7b5c7; border-radius: 18px; box-shadow: inset -10px -8px 0 rgba(0, 0, 0, 0.12); }
+    .pig .ps { left: 270px; top: 70px; width: 48px; height: 44px; background: #e57b97; border-radius: 8px; }
+    .pig .pl { top: 150px; width: 36px; height: 50px; background: #e88aa4; border-radius: 6px; }
+    .pig .pe { left: 210px; top: 14px; width: 34px; height: 30px; background: #e88aa4; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+    .pig .pa { left: 236px; top: 56px; width: 14px; height: 14px; background: #1a1a22; border-radius: 4px; }
+    .paper { position: absolute; background: #f6f0dc; box-shadow: 0 10px 0 rgba(0, 0, 0, 0.22), inset 0 0 40px rgba(150, 110, 40, 0.28); text-align: center; color: #3a2410; opacity: 0; z-index: 30; }
+    .tvtxt { position: absolute; left: 0; width: 100%; text-align: center; }
+    #eyeL, #eyeU { left: 0; width: 1080px; background: #000; z-index: 28; opacity: 0; }
+    #bgdark { left: 0; top: 0; width: 1080px; height: 1920px; background: #000; opacity: 0; z-index: 27; }
+    .qm { position: absolute; font-size: 130px; color: #fff; -webkit-text-stroke: 8px #1a1230; paint-order: stroke fill; opacity: 0; z-index: 40; }
+    .dust { position: absolute; width: 26px; height: 26px; border-radius: 6px; background: #8a8478; opacity: 0; }
+    .chat { position: absolute; border-radius: 16px; font-size: 24px; line-height: 30px; padding: 10px 16px; white-space: nowrap; }
+    .play { position: absolute; width: 0; height: 0; border-left: 70px solid #fff; border-top: 42px solid transparent; border-bottom: 42px solid transparent; }
+    .ico { position: absolute; width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.28); }
+    .glit { position: absolute; height: 14px; opacity: 0; z-index: 12; }
+    #badge { left: 100px; width: 880px; font-size: 28px; letter-spacing: 2px; }
+    #hud { left: 0; top: 560px; width: 1080px; text-align: center; z-index: 62; opacity: 0; }
+    #hudl { display: block; font-size: 28px; letter-spacing: 6px; color: #ffd23f; margin-bottom: 6px; text-shadow: 0 3px 0 rgba(0,0,0,.6); }
+    #hudn { display: inline-block; min-width: 260px; padding: 2px 42px 8px; border-radius: 34px; background: #000; color: #fff; font-size: 124px; line-height: 1.1; box-shadow: 0 0 0 6px #fff, 0 10px 0 6px rgba(0,0,0,.4); white-space: nowrap; }
+    #cmts { left: 90px; top: 1130px; width: 900px; z-index: 62; }
+    .cm { position: absolute; left: 0; width: 900px; height: 96px; border-radius: 22px; background: #fff; color: #111; font-size: 34px; line-height: 96px; padding-left: 128px; opacity: 0; box-shadow: 0 8px 0 rgba(0,0,0,.25); white-space: nowrap; }
+    .cm i { position: absolute; left: 22px; top: 16px; width: 64px; height: 64px; border-radius: 50%; }
+    .cm u { text-decoration: none; position: absolute; left: 100px; top: -26px; font-size: 22px; color: #667; line-height: 40px; }
+    .heart { position: absolute; width: 52px; height: 48px; z-index: 45; opacity: 0; }
+    .heart::before, .heart::after { content: ""; position: absolute; top: 0; width: 26px; height: 42px; background: #ff3d6e; border-radius: 26px 26px 0 0; }
+    .heart::before { left: 26px; transform: rotate(-45deg); transform-origin: 0 100%; }
+    .heart::after { left: 0; transform: rotate(45deg); transform-origin: 100% 100%; }
+    .bill { position: absolute; width: 190px; height: 96px; background: #5fc46a; border-radius: 10px; box-shadow: inset 0 0 0 7px #3b9a46; color: #14501c; font-size: 30px; text-align: center; line-height: 96px; opacity: 0; z-index: 46; transform-origin: 50% 50%; }
+    .cup { position: absolute; width: 70px; height: 70px; background: #fff; border-radius: 6px 6px 26px 26px; box-shadow: inset -8px -6px 0 rgba(0,0,0,.14); opacity: 0; z-index: 46; }
+    .cup::after { content: ""; position: absolute; right: -22px; top: 12px; width: 30px; height: 34px; border: 8px solid #fff; border-left: none; border-radius: 0 18px 18px 0; }
+    .steam { position: absolute; width: 14px; height: 40px; background: rgba(255,255,255,.7); border-radius: 8px; opacity: 0; z-index: 46; }
+    .sign { position: absolute; width: 340px; height: 120px; background: #ffd23f; border-radius: 16px; box-shadow: 0 0 0 8px #14161f, 0 12px 0 8px rgba(0,0,0,.3); color: #14161f; font-size: 54px; text-align: center; line-height: 120px; opacity: 0; z-index: 46; transform-origin: 50% 100%; }
+  </style>
+
+<div id="root" data-composition-id="scene" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="shake" data-layout-ignore>
+      <div id="stA" class="stage" data-layout-ignore><div id="camA" class="cam"></div></div>
+      <div id="stCTA" class="stage" data-layout-ignore style="background:#05060c">
+        <div id="next" class="abs">KEYINGI QISM <em>TEZDA!</em></div>
+        <div id="subBtn" class="abs">OBUNA BO'LING</div>
+        <div id="bell" class="abs"><i></i><b></b></div>
+        <div id="cursor" class="abs"></div>
+      </div>
+    </div>
+    <div id="badge" class="abs">SOXTA OBUNACHI SIRI</div>
+    <div id="hud" class="abs"><span id="hudl">OBUNACHILAR</span><b id="hudn">200</b></div>
+    <div id="cmts" class="abs"></div>
+    <div id="caps"></div>
+    <div id="vig" class="abs"></div>
+    <div id="flashW" class="abs"></div>
+    <div id="dip" class="abs"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const mk = (parent, cls, css, html) => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; if (html) d.innerHTML = html; parent.appendChild(d); return d; };
+      const CAPS = __CAPS__;
+
+      // ---- yordamchilar ----
+      const part = (el, p) => el.querySelector('[data-p="' + p + '"]');
+      const parts = (el) => ({ head: part(el, "head"), al: part(el, "al"), ar: part(el, "ar"), ll: part(el, "ll"), lr: part(el, "lr"), el: part(el, "el"), er: part(el, "er"), m1: part(el, "m1"), mo: part(el, "mo") });
+      const gaze = (H, x, y, t, d) => tl.to([H.el, H.er], { x: x, y: y, duration: d || 0.2 }, t);
+      const squint = (H, t, v) => tl.to([H.el, H.er], { scaleY: v, duration: 0.12 }, t);
+      const talk = (H, t0, t1) => { let on = true; for (let t = t0; t < t1; t += 0.17) { tl.set(H.mo, { opacity: on ? 1 : 0 }, t); tl.set(H.m1, { opacity: on ? 0 : 1 }, t); on = !on; } tl.set(H.mo, { opacity: 0 }, t1); tl.set(H.m1, { opacity: 1 }, t1); };
+      const mouthO = (H, t, on) => { tl.set(H.mo, { opacity: on ? 1 : 0 }, t); tl.set(H.m1, { opacity: on ? 0 : 1 }, t); };
+      const adj = (cy, s) => (s <= 1.3 ? cy - 120 : cy);
+      const cam = (id, t, cx, cy, s, d, ease) => tl.to(id, { x: 540 - cx * s, y: 960 - adj(cy, s) * s, scale: s, duration: d, ease: ease || "power2.inOut" }, t);
+      const camSet = (id, t, cx, cy, s) => tl.set(id, { x: 540 - cx * s, y: 960 - adj(cy, s) * s, scale: s }, t);
+      const cut = (t, toShow, toHide, back) => {
+        tl.set("#dip", { opacity: 1 }, t - 0.05);
+        tl.set(toHide, { opacity: 0 }, t);
+        tl.set(toShow, { opacity: 1 }, t);
+        tl.to("#dip", { opacity: 0, duration: back || 0.2 }, t + 0.02);
+      };
+      const hus = (id, t) => {
+        tl.fromTo(id, { opacity: 0, scale: 0.3, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.25, ease: "back.out(2.6)", immediateRender: false }, t);
+        tl.to(id, { opacity: 0, y: -40, duration: 0.25 }, t + 0.8);
+      };
+      const bob = (el, t0, amp, n, dur) => tl.fromTo(el, { y: 0 }, { y: -amp, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+
+      // ---- shaxslar (HTML) ----
+      const base = (head, torso) => '<div class="shadow"></div><div class="leg l" data-p="ll"><i></i></div><div class="leg r" data-p="lr"><i></i></div><div class="arm l" data-p="al"><i></i></div><div class="arm r" data-p="ar"><i></i></div><div class="torso"></div>' + torso + '<div class="head" data-p="head">' + head + '<div class="eye l" data-p="el"></div><div class="eye r" data-p="er"></div><div class="mouth" data-p="m1"></div><div class="mouth o" data-p="mo"></div></div>';
+      const OYBEK = base(
+        '<div class="hair"></div><div class="spike" style="left:-6px;top:-58px;width:40px;height:42px"></div><div class="spike" style="left:34px;top:-76px;width:44px;height:60px"></div><div class="spike" style="left:80px;top:-84px;width:44px;height:68px"></div><div class="spike" style="left:122px;top:-70px;width:42px;height:56px"></div><div class="spike" style="left:150px;top:-48px;width:30px;height:36px"></div>',
+        '<div class="hood"></div><div class="pocket"></div><div class="string" style="left:204px"></div><div class="string" style="left:246px"></div>');
+      const MAX = base('<div class="capcrown"></div><div class="capbrim"></div><div class="capdot"></div>', '<div class="zip"></div><div class="collar"></div>');
+      const fig = (parent, id, cls, cx, feet, z, html, sc) => { const e = mk(parent, "fig " + cls, "left:" + (cx - 230) + "px;top:" + (feet - 620) + "px;z-index:" + z, html); e.id = id; tl.set(e, { scale: sc }, 0); return e; };
+      const shake = (t, amp, n) => { for (let k = 0; k < n; k++) tl.to("#shake", { x: (k % 2 ? -1 : 1) * amp * (1 - k / (n + 2)), y: (k % 3 ? 1 : -1) * amp * 0.6 * (1 - k / (n + 2)), duration: 0.05, ease: "none" }, t + k * 0.05); tl.to("#shake", { x: 0, y: 0, duration: 0.05 }, t + n * 0.05); };
+      const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      const count = (el, t0, t1, a, b, steps) => { for (let k = 0; k <= steps; k++) { const v = Math.round(a + (b - a) * Math.pow(k / steps, 1.6)); tl.set(el, { textContent: fmt(v) }, t0 + (t1 - t0) * k / steps); } };
+      const popIn = (el, t, t2, sc) => { tl.fromTo(el, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: sc || 1, duration: 0.25, ease: "back.out(2.4)", immediateRender: false }, t); if (t2) tl.to(el, { opacity: 0, duration: 0.2 }, t2); };
+      const cntTag = (e, txt, cls) => { const w = mk(e, "cntw", "", '<span class="cnt ' + (cls || "") + '">' + txt + "</span>"); return w.firstChild; };
+      const npcH = (o) => '<div class="shadow"></div><div class="leg l" data-p="ll"><i></i></div><div class="leg r" data-p="lr"><i></i></div><div class="arm l" data-p="al"><i></i></div><div class="arm r" data-p="ar"><i></i></div><div class="torso"></div>' + (o.torso || "") + '<div class="head" data-p="head">' + (o.hairHTML || '<div class="hair2" style="background:' + (o.hair || "#222") + '"></div>') + '<div class="eye l" data-p="el"></div><div class="eye r" data-p="er"></div><div class="mouth" data-p="m1"></div><div class="mouth o" data-p="mo"></div>' + (o.face || "") + "</div>" + (o.extra || "");
+      const npc = (parent, id, cx, feet, z, sc, o) => { const e = fig(parent, id, "npc", cx, feet, z, npcH(o), sc); e.style.cssText += ";--skin:" + (o.skin || "#f2c48d") + ";--shirt:" + o.shirt + ";--sleeve:" + o.shirt + ";--hand:" + (o.skin || "#f2c48d") + ";--pants:" + (o.pants || "#2a2f45") + ";--shoe:" + (o.shoe || "#fff"); if (o.cnt != null) { e.cnt = cntTag(e, o.cnt, o.cc); if (!o.big) e.cnt.style.fontSize = "66px"; } if (o.phone) { mk(e, "phone", "", ""); tl.set(part(e, "al"), { rotation: -55 }, 0); tl.set(part(e, "ar"), { rotation: 55 }, 0); } return e; };
+      const MON = '<div class="ml" data-p="ll" style="left:170px"><i></i></div><div class="ml" data-p="lr" style="left:404px"><i></i></div><div class="ma" data-p="al" style="left:56px"><i></i></div><div class="ma" data-p="ar" style="left:526px"><i></i></div><div class="mb"></div><div class="mh" data-p="head"><div class="horn" style="left:80px"></div><div class="horn" style="left:370px"></div><div class="brow" style="left:60px;transform:rotate(14deg)"></div><div class="brow" style="left:310px;transform:rotate(-14deg)"></div><div class="me" style="left:70px" data-p="el"><i></i></div><div class="me" style="left:320px" data-p="er"><i></i></div><div class="mm"></div></div>';
+      const mon = (parent, id, cx, feet, z, sc) => { const e = mk(parent, "mon", "left:" + (cx - 320) + "px;top:" + (feet - 1250) + "px;z-index:" + z, MON); e.id = id; tl.set(e, { scale: sc }, 0); return e; };
+      const walk = (H, t0, t1, per, amp, legsOnly) => { let s = 1; for (let t = t0; t < t1; t += per) { tl.to(H.ll, { rotation: s * amp, duration: per, ease: "sine.inOut" }, t); tl.to(H.lr, { rotation: -s * amp, duration: per, ease: "sine.inOut" }, t); if (!legsOnly) { tl.to(H.al, { rotation: -s * amp * 0.8, duration: per, ease: "sine.inOut" }, t); tl.to(H.ar, { rotation: s * amp * 0.8, duration: per, ease: "sine.inOut" }, t); } s = -s; } tl.to(legsOnly ? [H.ll, H.lr] : [H.ll, H.lr, H.al, H.ar], { rotation: 0, duration: 0.15 }, t1); };
+      const tree = (parent, x, ground, w, h, col) => { const t = mk(parent, "tree", "left:" + x + "px;top:" + (ground - h) + "px;width:" + w + "px;height:" + h + "px"); mk(t, "bl", "left:" + w * 0.4 + "px;top:" + h * 0.55 + "px;width:" + w * 0.2 + "px;height:" + h * 0.45 + "px;background:#3a2412"); mk(t, "bl", "left:0;top:" + h * 0.28 + "px;width:" + w + "px;height:" + h * 0.34 + "px;background:" + col + ";border-radius:10px;box-shadow:inset -14px -10px 0 rgba(0,0,0,.25)"); mk(t, "bl", "left:" + w * 0.14 + "px;top:0;width:" + w * 0.72 + "px;height:" + h * 0.36 + "px;background:" + col + ";border-radius:10px;box-shadow:inset -14px -10px 0 rgba(0,0,0,.25)"); return t; };
+      const house = (parent, x, top, w, h, col, lit) => { mk(parent, "bl", "left:" + (x - 10) + "px;top:" + (top - 40) + "px;width:" + (w + 20) + "px;height:50px;background:#4a2a20;border-radius:6px"); const b = mk(parent, "bl", "left:" + x + "px;top:" + top + "px;width:" + w + "px;height:" + h + "px;background:" + col + ";box-shadow:inset 0 -26px 0 rgba(0,0,0,.14)"); mk(b, "bl win" + (lit ? " lit" : ""), "left:" + w * 0.12 + "px;top:" + h * 0.2 + "px;width:" + w * 0.26 + "px;height:" + h * 0.28 + "px;background:" + (lit ? "#ffd978" : "#9bd5f5") + ";box-shadow:0 0 0 6px #fff" + (lit ? ",0 0 40px 10px rgba(255,217,120,.5)" : "")); return b; };
+      const star = (parent, n, seed, w, h) => { let s = seed; for (let i = 0; i < n; i++) { s = (s * 16807) % 2147483647; const x = s % w; s = (s * 16807) % 2147483647; const y = s % h; mk(parent, "bl", "left:" + x + "px;top:" + y + "px;width:8px;height:8px;background:#fff;opacity:.8"); } };
+      const sneaker = (parent, x, y, z) => { const g = mk(parent, "prop", "left:" + x + "px;top:" + y + "px;width:200px;height:110px;z-index:" + z); mk(g, "bl", "left:0;top:20px;width:200px;height:90px;background:#e11d2e;border-radius:18px 40px 10px 10px;box-shadow:inset 0 -20px 0 #fff,inset -12px 0 0 rgba(0,0,0,.2)"); mk(g, "bl", "left:20px;top:0;width:90px;height:44px;background:#e11d2e;border-radius:12px 12px 0 0"); mk(g, "bl", "left:64px;top:30px;width:60px;height:10px;background:#fff"); return g; };
+
+      // ================= XONA (bitta joy, o'zgarib boruvchi munosabat) =================
+      const A = $("#camA");
+      mk(A, "bl", "left:-400px;top:-800px;width:2400px;height:2050px;background:linear-gradient(#8d8074,#6c6056)");
+      mk(A, "bl", "left:-400px;top:1150px;width:2400px;height:100px;background:#4e443c");
+      mk(A, "bl", "left:-400px;top:1250px;width:2400px;height:900px;background:#a47440");
+      mk(A, "bl", "left:-400px;top:1250px;width:2400px;height:900px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 4px,rgba(0,0,0,0) 4px 170px)");
+      mk(A, "bl", "left:-400px;top:1244px;width:2400px;height:14px;background:#5a3a1a");
+      // halqa chiroq
+      mk(A, "bl", "left:70px;top:1000px;width:14px;height:260px;background:#222");
+      mk(A, "bl", "left:20px;top:1240px;width:114px;height:14px;background:#222;border-radius:6px");
+      mk(A, "bl", "left:-30px;top:800px;width:210px;height:210px;border-radius:50%;box-shadow:0 0 0 20px #fff,0 0 60px 24px rgba(255,240,200,.7);background:rgba(255,240,200,.18)");
+      // rasmlar, eshik, o'simlik
+      mk(A, "bl", "left:470px;top:760px;width:130px;height:160px;background:#e8d9a8;box-shadow:0 0 0 10px #2b2220"); mk(A, "bl", "left:495px;top:800px;width:80px;height:80px;background:#d95a3a;border-radius:50%");
+      mk(A, "bl", "left:640px;top:800px;width:170px;height:120px;background:#9bd5f5;box-shadow:0 0 0 10px #2b2220"); mk(A, "bl", "left:640px;top:870px;width:170px;height:50px;background:#4aa64a");
+      const door = mk(A, "bl", "left:880px;top:690px;width:150px;height:560px;background:#5a3a22;box-shadow:inset 0 0 0 12px #3e2614,inset -16px 0 0 rgba(0,0,0,.18)");
+      mk(door, "bl", "left:20px;top:290px;width:18px;height:18px;border-radius:50%;background:#ffd23f");
+      mk(A, "bl", "left:380px;top:1130px;width:64px;height:120px;background:#8a4a2a;border-radius:6px"); mk(A, "bl", "left:360px;top:1010px;width:104px;height:140px;background:#3aa655;border-radius:50% 50% 30% 30%");
+      // qahramonlar
+      const OX = 350, MXs = 720, FEET = 1500, SC = 0.8;
+      const oy = fig(A, "oy", "", OX, FEET, 5, OYBEK, SC); const HO = parts(oy);
+      const ph = mk(oy, "phone", ""); mk(ph, "rec", "left:44px;top:8px;width:16px;height:16px");
+      tl.fromTo(".rec", { opacity: 1 }, { opacity: 0.2, duration: 0.5, yoyo: true, repeat: 60, ease: "none", immediateRender: false }, 0);
+      const mx = fig(A, "mx", "max", MXs, FEET, 5, MAX, SC); const HM = parts(mx);
+      tl.set("#stA", { opacity: 1 }, 0);
+      const hud = $("#hud"), hudn = $("#hudn");
+
+      // ---------- L1 (0.3-3.72): hook, 12 -> 1 000 000 ----------
+      camSet("#camA", 0, 540, 1130, 1.2);
+      cam("#camA", 0.3, 540, 1130, 1.3, 3.2, "power1.inOut");
+      popIn(hud, 0.3, 0);
+      tl.set($("#hudl"), { textContent: "OBUNACHILAR" }, 0.3);
+      tl.set(hudn, { textContent: "12" }, 0.3);
+      count(hudn, 1.0, 2.4, 12, 1000000, 14);
+      tl.fromTo(hud, { scale: 1.2 }, { scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 2.45);
+      tl.fromTo(hudn, { backgroundColor: "#000" }, { backgroundColor: "#c21d1d", duration: 0.3, immediateRender: false }, 2.45);
+      talk(HO, 0.4, 3.6);
+      tl.to(HM.ar, { rotation: -150, duration: 0.3 }, 1.0); tl.to(HM.al, { rotation: 150, duration: 0.3 }, 1.0);
+      tl.fromTo(mx, { y: 0 }, { y: -16, duration: 0.2, yoyo: true, repeat: 9, ease: "power2.out", immediateRender: false }, 1.4);
+      const cf = ["#ff3d6e", "#ffd23f", "#2f6df6", "#3ee0d0", "#8a4cf0", "#5fc46a"];
+      for (let i = 0; i < 28; i++) {
+        const c = mk(A, "bl", "left:" + (80 + (i * 97) % 900) + "px;top:600px;width:22px;height:30px;background:" + cf[i % 6] + ";opacity:0;z-index:50");
+        tl.set(c, { opacity: 1 }, 2.4 + (i % 9) * 0.06); tl.fromTo(c, { y: 0, rotation: 0 }, { y: 800 + (i % 5) * 80, rotation: 360 + i * 40, x: ((i % 7) - 3) * 30, duration: 1.8 + (i % 4) * 0.3, ease: "power1.in", immediateRender: false }, 2.4 + (i % 9) * 0.06);
+        tl.to(c, { opacity: 0, duration: 0.1 }, 4.0 + (i % 4) * 0.1);
+      }
+      tl.to(HM.ar, { rotation: 0, duration: 0.3 }, 3.5); tl.to(HM.al, { rotation: 0, duration: 0.3 }, 3.5);
+
+      // ---------- L2 (4.02-6.81): Oybek ishonmaydi ----------
+      cam("#camA", 4.0, 450, 1130, 1.25, 1.0, "power2.inOut");
+      talk(HO, 4.05, 6.7);
+      squint(HO, 4.6, 0.45);
+      tl.to(HO.head, { rotation: -8, duration: 0.3 }, 4.6);
+      tl.to(HO.ar, { rotation: -100, duration: 0.3 }, 5.2); tl.to(HO.ar, { rotation: 0, duration: 0.3 }, 6.5);
+      squint(HM, 5.0, 0.7);
+
+      // ---------- L3 (7.12-10.67): ko'rishlar = 3 ----------
+      cam("#camA", 7.1, 540, 1130, 1.25, 0.9, "power2.inOut");
+      tl.set($("#hudl"), { textContent: "KO'RISHLAR" }, 7.3);
+      tl.set(hudn, { textContent: "3" }, 7.3);
+      tl.fromTo(hud, { scale: 1.25 }, { scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 7.3);
+      tl.fromTo(hudn, { backgroundColor: "#c21d1d" }, { backgroundColor: "#000", duration: 0.3, immediateRender: false }, 7.3);
+      talk(HO, 7.15, 10.5);
+      tl.to(HM.head, { rotation: 10, duration: 0.3 }, 8.5);
+      squint(HM, 8.6, 1);
+      tl.to(mx, { scaleY: 0.94, duration: 0.5 }, 9.0);
+
+      // ---------- L4 (10.97-15.02): izohlarda botlar ----------
+      tl.to(hud, { opacity: 0, duration: 0.2 }, 10.9);
+      cam("#camA", 10.9, 540, 1330, 1.2, 0.8, "power2.inOut");
+      talk(HO, 11.0, 14.9);
+      const cmW = $("#cmts");
+      [["@bot_4471", "Zo'r!!!", "#8a8f9c"], ["@bot_9023", "Zo'r!!!", "#8a8f9c"], ["@bot_1156", "Zo'r!!!", "#8a8f9c"]].forEach((c, i) => {
+        const r = mk(cmW, "cm", "top:" + (170 + i * 120) + "px", c[1]); mk(r, "bl", "left:22px;top:16px;width:64px;height:64px;border-radius:12px;background:" + c[2]);
+        mk(r, "bl", "left:100px;top:4px;font-size:26px;color:#667;line-height:30px", c[0]);
+        r.style.lineHeight = "140px"; r.style.fontSize = "32px";
+        tl.fromTo(r, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, 11.4 + i * 1.0);
+      });
+      tl.to(cmW, { opacity: 0, duration: 0.2 }, 14.9);
+
+      // ---------- L5 (15.32-20.41): sotuv 0 ----------
+      tl.set(hud, { opacity: 0 }, 15.2);
+      tl.set($("#hudl"), { textContent: "SOTUV" }, 15.3);
+      tl.set(hudn, { textContent: "0" }, 15.3);
+      tl.fromTo(hud, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)", immediateRender: false }, 15.4);
+      cam("#camA", 15.3, 540, 1130, 1.25, 1.0, "power2.inOut");
+      talk(HO, 15.4, 20.3);
+      tl.to(HM.head, { rotation: 14, duration: 0.5 }, 16.0);
+      tl.to(mx, { scaleY: 0.9, duration: 0.5 }, 16.0);
+      tl.to([HM.al, HM.ar], { rotation: 0, duration: 0.1 }, 16.0);
+
+      // ---------- L6 (20.71-25.1): 100 haqiqiy tomoshabin ----------
+      tl.to(mx, { scaleY: 1, duration: 0.4 }, 20.6); tl.to(HM.head, { rotation: 0, duration: 0.4 }, 20.6);
+      tl.set($("#hudl"), { textContent: "HAQIQIY TOMOSHABIN" }, 21.4);
+      tl.set(hudn, { textContent: "0" }, 21.4);
+      tl.fromTo(hudn, { backgroundColor: "#000" }, { backgroundColor: "#1f8f3a", duration: 0.3, immediateRender: false }, 21.4);
+      tl.fromTo(hud, { scale: 1.25 }, { scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 21.4);
+      count(hudn, 21.5, 22.6, 0, 100, 10);
+      talk(HO, 20.75, 25.0);
+      tl.to(HO.ar, { rotation: -150, duration: 0.3 }, 22.7); tl.to(HO.ar, { rotation: 0, duration: 0.3 }, 24.4);
+      tl.fromTo(oy, { y: 0 }, { y: -14, duration: 0.2, yoyo: true, repeat: 7, ease: "power2.out", immediateRender: false }, 22.7);
+      tl.to(HM.ar, { rotation: -150, duration: 0.3 }, 23.0); tl.to(HM.ar, { rotation: 0, duration: 0.3 }, 24.6);
+      for (let i = 0; i < 24; i++) {
+        const c = mk(A, "bl", "left:" + (80 + (i * 89) % 900) + "px;top:600px;width:22px;height:30px;background:" + cf[i % 6] + ";opacity:0;z-index:50");
+        tl.set(c, { opacity: 1 }, 22.7 + (i % 9) * 0.06); tl.fromTo(c, { y: 0, rotation: 0 }, { y: 800 + (i % 5) * 80, rotation: 360 + i * 40, x: ((i % 7) - 3) * 30, duration: 1.8 + (i % 4) * 0.3, ease: "power1.in", immediateRender: false }, 22.7 + (i % 9) * 0.06);
+        tl.to(c, { opacity: 0, duration: 0.1 }, 24.4 + (i % 4) * 0.1);
+      }
+      tl.to(hud, { opacity: 0, duration: 0.2 }, 25.0);
+
+      // ---------- subtitrlar (Lotin) ----------
+      const capsEl = $("#caps");
+      CAPS.forEach((c) => {
+        const e = mk(capsEl, "cap", "", c[2]);
+        tl.set(e, { opacity: 0 }, 0);
+        tl.fromTo(e, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out", immediateRender: false }, c[0]);
+        tl.to(e, { opacity: 0, duration: 0.08 }, c[1] - 0.04);
+      });
+      // ================= CTA =================
+      const V = __CTAV__;
+      cut(V - 0.12, "#stCTA", "#stA", 0.3);
+      tl.fromTo("#next", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, V + 0.2);
+      tl.fromTo("#subBtn", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, V + 0.1);
+      tl.fromTo("#bell", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, V + 0.4);
+      tl.to("#subBtn", { scale: 1.05, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, V + 0.7);
+      tl.fromTo("#cursor", { opacity: 0, x: 120, y: 160 }, { opacity: 1, x: -240, y: -240, duration: 1.1, ease: "power2.inOut", immediateRender: false }, V + 0.5);
+      tl.to("#cursor", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, V + 1.7);
+      tl.to("#subBtn", { backgroundColor: "#3a3f4d", color: "#cfd6e6", duration: 0.2 }, V + 1.8);
+      tl.set("#subBtn", { textContent: "OBUNA BO'LDINGIZ ✓" }, V + 1.8);
+      tl.to("#bell", { rotation: 22, duration: 0.1, yoyo: true, repeat: 9, ease: "sine.inOut" }, V + 2.0);
+      tl.to("#cursor", { opacity: 0, duration: 0.3 }, V + 2.5);
+      tl.to("#next", { scale: 1.06, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, V + 2.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene"] = tl;
+    })();
+  </script>
+</template>

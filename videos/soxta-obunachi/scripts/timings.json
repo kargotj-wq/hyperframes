@@ -1,0 +1,98 @@
+{
+ "starts": [
+  0.3,
+  4.02,
+  7.12,
+  10.97,
+  15.32,
+  20.71,
+  25.4
+ ],
+ "durs": [
+  3.422,
+  2.795,
+  3.553,
+  4.049,
+  5.094,
+  4.389,
+  3.788
+ ],
+ "total": 32.5,
+ "chunks": [
+  [
+   0.33,
+   2.03,
+   "Maksim bir million obunachini"
+  ],
+  [
+   2.03,
+   3.66,
+   "besh ming so'mga sotib oldi!"
+  ],
+  [
+   4.05,
+   5.67,
+   "Ishonmadim, profilini"
+  ],
+  [
+   5.67,
+   6.75,
+   "ochib ko'rdim."
+  ],
+  [
+   7.15,
+   8.91,
+   "Obunachi bir million, lekin"
+  ],
+  [
+   8.91,
+   10.61,
+   "videoni uch kishi ko'rgan."
+  ],
+  [
+   11.0,
+   13.02,
+   "Izohlarda esa faqat botlar"
+  ],
+  [
+   13.02,
+   14.96,
+   "yozgan: zo'r, zo'r, zo'r."
+  ],
+  [
+   15.35,
+   16.94,
+   "Chunki soxta obunachi"
+  ],
+  [
+   16.94,
+   18.84,
+   "videoni ko'rmaydi va hech"
+  ],
+  [
+   18.84,
+   20.35,
+   "narsa sotib olmaydi."
+  ],
+  [
+   20.74,
+   23.01,
+   "Yuzta haqiqiy tomoshabin bir"
+  ],
+  [
+   23.01,
+   25.04,
+   "million botdan qimmatroq."
+  ],
+  [
+   25.43,
+   27.09,
+   "Keyingi qismini ko'rmoqchi"
+  ],
+  [
+   27.09,
+   29.13,
+   "bo'lsangiz, menga obuna bo'ling!"
+  ]
+ ]
+}

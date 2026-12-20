@@ -1,0 +1,191 @@
+{
+ "starts": [
+  0.3,
+  2.56,
+  6.96,
+  9.95,
+  14.61,
+  18.57,
+  23.99,
+  27.01,
+  31.1,
+  36.12,
+  41.8
+ ],
+ "durs": [
+  1.959,
+  4.101,
+  2.691,
+  4.362,
+  3.657,
+  5.12,
+  2.717,
+  3.788,
+  4.728,
+  5.381,
+  2.926
+ ],
+ "total": 48.0,
+ "chunks": [
+  [
+   0.33,
+   1.44,
+   "Oxirgi marta qachon"
+  ],
+  [
+   1.44,
+   2.2,
+   "yig'ladingiz?"
+  ],
+  [
+   2.59,
+   3.81,
+   "Ko'pchiligimiz"
+  ],
+  [
+   3.81,
+   5.38,
+   "yig'lashni zaiflik"
+  ],
+  [
+   5.38,
+   6.6,
+   "deb o'ylaymiz."
+  ],
+  [
+   6.99,
+   8.07,
+   "Men ham shunday"
+  ],
+  [
+   8.07,
+   9.59,
+   "o'ylardim, to'g'risi."
+  ],
+  [
+   9.98,
+   11.16,
+   "Bir kecha Maksim"
+  ],
+  [
+   11.16,
+   12.34,
+   "eshigimni qoqdi,"
+  ],
+  [
+   12.34,
+   14.25,
+   "ko'zlari qizarib ketgandi."
+  ],
+  [
+   14.64,
+   15.86,
+   "U jim turardi,"
+  ],
+  [
+   15.86,
+   16.9,
+   "lekin yuragi"
+  ],
+  [
+   16.9,
+   18.21,
+   "baqirayotgandi."
+  ],
+  [
+   18.6,
+   19.99,
+   "Olimlar aytishicha,"
+  ],
+  [
+   19.99,
+   21.08,
+   "his-tuyg'u ko'z"
+  ],
+  [
+   21.08,
+   22.32,
+   "yoshlarida stress"
+  ],
+  [
+   22.32,
+   23.63,
+   "moddalari bo'ladi."
+  ],
+  [
+   24.02,
+   25.13,
+   "Yig'laganda ular"
+  ],
+  [
+   25.13,
+   26.65,
+   "tanadan chiqib ketadi."
+  ],
+  [
+   27.04,
+   27.93,
+   "Shuning uchun"
+  ],
+  [
+   27.93,
+   29.16,
+   "yig'lagandan keyin"
+  ],
+  [
+   29.16,
+   30.74,
+   "ko'ngil yengil tortadi."
+  ],
+  [
+   31.13,
+   32.59,
+   "Yig'lash zaiflik"
+  ],
+  [
+   32.59,
+   34.04,
+   "emas, yuragingiz"
+  ],
+  [
+   34.04,
+   35.77,
+   "o'zini davolayapti."
+  ],
+  [
+   36.15,
+   37.41,
+   "Bugun o'zingizga"
+  ],
+  [
+   37.41,
+   38.52,
+   "ruxsat bering:"
+  ],
+  [
+   38.52,
+   39.78,
+   "yuragingizdagini"
+  ],
+  [
+   39.78,
+   41.44,
+   "ichingizda saqlamang."
+  ],
+  [
+   41.83,
+   42.58,
+   "Keyingi qismini"
+  ],
+  [
+   42.58,
+   43.67,
+   "ko'rmoqchi bo'lsangiz,"
+  ],
+  [
+   43.67,
+   44.67,
+   "menga obuna bo'ling!"
+  ]
+ ]
+}

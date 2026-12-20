@@ -1,0 +1,50 @@
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const mk = (parent, cls, css, html) => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; if (html) d.innerHTML = html; parent.appendChild(d); return d; };
+      const CAPS = __CAPS__;
+
+      // ---- yordamchilar ----
+      const part = (el, p) => el.querySelector('[data-p="' + p + '"]');
+      const parts = (el) => ({ head: part(el, "head"), al: part(el, "al"), ar: part(el, "ar"), ll: part(el, "ll"), lr: part(el, "lr"), el: part(el, "el"), er: part(el, "er"), m1: part(el, "m1"), mo: part(el, "mo") });
+      const gaze = (H, x, y, t, d) => tl.to([H.el, H.er], { x: x, y: y, duration: d || 0.2 }, t);
+      const squint = (H, t, v) => tl.to([H.el, H.er], { scaleY: v, duration: 0.12 }, t);
+      const talk = (H, t0, t1) => { let on = true; for (let t = t0; t < t1; t += 0.17) { tl.set(H.mo, { opacity: on ? 1 : 0 }, t); tl.set(H.m1, { opacity: on ? 0 : 1 }, t); on = !on; } tl.set(H.mo, { opacity: 0 }, t1); tl.set(H.m1, { opacity: 1 }, t1); };
+      const mouthO = (H, t, on) => { tl.set(H.mo, { opacity: on ? 1 : 0 }, t); tl.set(H.m1, { opacity: on ? 0 : 1 }, t); };
+      const adj = (cy, s) => (s <= 1.3 ? cy - 120 : cy);
+      const cam = (id, t, cx, cy, s, d, ease) => tl.to(id, { x: 540 - cx * s, y: 960 - adj(cy, s) * s, scale: s, duration: d, ease: ease || "power2.inOut" }, t);
+      const camSet = (id, t, cx, cy, s) => tl.set(id, { x: 540 - cx * s, y: 960 - adj(cy, s) * s, scale: s }, t);
+      const cut = (t, toShow, toHide, back) => {
+        tl.set("#dip", { opacity: 1 }, t - 0.05);
+        tl.set(toHide, { opacity: 0 }, t);
+        tl.set(toShow, { opacity: 1 }, t);
+        tl.to("#dip", { opacity: 0, duration: back || 0.2 }, t + 0.02);
+      };
+      const hus = (id, t) => {
+        tl.fromTo(id, { opacity: 0, scale: 0.3, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.25, ease: "back.out(2.6)", immediateRender: false }, t);
+        tl.to(id, { opacity: 0, y: -40, duration: 0.25 }, t + 0.8);
+      };
+      const bob = (el, t0, amp, n, dur) => tl.fromTo(el, { y: 0 }, { y: -amp, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+
+      // ---- shaxslar (HTML) ----
+      const base = (head, torso) => '<div class="shadow"></div><div class="leg l" data-p="ll"><i></i></div><div class="leg r" data-p="lr"><i></i></div><div class="arm l" data-p="al"><i></i></div><div class="arm r" data-p="ar"><i></i></div><div class="torso"></div>' + torso + '<div class="head" data-p="head">' + head + '<div class="eye l" data-p="el"></div><div class="eye r" data-p="er"></div><div class="mouth" data-p="m1"></div><div class="mouth o" data-p="mo"></div></div>';
+      const OYBEK = base(
+        '<div class="hair"></div><div class="spike" style="left:-6px;top:-58px;width:40px;height:42px"></div><div class="spike" style="left:34px;top:-76px;width:44px;height:60px"></div><div class="spike" style="left:80px;top:-84px;width:44px;height:68px"></div><div class="spike" style="left:122px;top:-70px;width:42px;height:56px"></div><div class="spike" style="left:150px;top:-48px;width:30px;height:36px"></div>',
+        '<div class="hood"></div><div class="pocket"></div><div class="string" style="left:204px"></div><div class="string" style="left:246px"></div>');
+      const MAX = base('<div class="capcrown"></div><div class="capbrim"></div><div class="capdot"></div>', '<div class="zip"></div><div class="collar"></div>');
+      const fig = (parent, id, cls, cx, feet, z, html, sc) => { const e = mk(parent, "fig " + cls, "left:" + (cx - 230) + "px;top:" + (feet - 620) + "px;z-index:" + z, html); e.id = id; tl.set(e, { scale: sc }, 0); return e; };
+      const shake = (t, amp, n) => { for (let k = 0; k < n; k++) tl.to("#shake", { x: (k % 2 ? -1 : 1) * amp * (1 - k / (n + 2)), y: (k % 3 ? 1 : -1) * amp * 0.6 * (1 - k / (n + 2)), duration: 0.05, ease: "none" }, t + k * 0.05); tl.to("#shake", { x: 0, y: 0, duration: 0.05 }, t + n * 0.05); };
+      const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      const count = (el, t0, t1, a, b, steps) => { for (let k = 0; k <= steps; k++) { const v = Math.round(a + (b - a) * Math.pow(k / steps, 1.6)); tl.set(el, { textContent: fmt(v) }, t0 + (t1 - t0) * k / steps); } };
+      const popIn = (el, t, t2, sc) => { tl.fromTo(el, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: sc || 1, duration: 0.25, ease: "back.out(2.4)", immediateRender: false }, t); if (t2) tl.to(el, { opacity: 0, duration: 0.2 }, t2); };
+      const cntTag = (e, txt, cls) => { const w = mk(e, "cntw", "", '<span class="cnt ' + (cls || "") + '">' + txt + "</span>"); return w.firstChild; };
+      const npcH = (o) => '<div class="shadow"></div><div class="leg l" data-p="ll"><i></i></div><div class="leg r" data-p="lr"><i></i></div><div class="arm l" data-p="al"><i></i></div><div class="arm r" data-p="ar"><i></i></div><div class="torso"></div>' + (o.torso || "") + '<div class="head" data-p="head">' + (o.hairHTML || '<div class="hair2" style="background:' + (o.hair || "#222") + '"></div>') + '<div class="eye l" data-p="el"></div><div class="eye r" data-p="er"></div><div class="mouth" data-p="m1"></div><div class="mouth o" data-p="mo"></div>' + (o.face || "") + "</div>" + (o.extra || "");
+      const npc = (parent, id, cx, feet, z, sc, o) => { const e = fig(parent, id, "npc", cx, feet, z, npcH(o), sc); e.style.cssText += ";--skin:" + (o.skin || "#f2c48d") + ";--shirt:" + o.shirt + ";--sleeve:" + o.shirt + ";--hand:" + (o.skin || "#f2c48d") + ";--pants:" + (o.pants || "#2a2f45") + ";--shoe:" + (o.shoe || "#fff"); if (o.cnt != null) { e.cnt = cntTag(e, o.cnt, o.cc); if (!o.big) e.cnt.style.fontSize = "66px"; } if (o.phone) { mk(e, "phone", "", ""); tl.set(part(e, "al"), { rotation: -55 }, 0); tl.set(part(e, "ar"), { rotation: 55 }, 0); } return e; };
+      const MON = '<div class="ml" data-p="ll" style="left:170px"><i></i></div><div class="ml" data-p="lr" style="left:404px"><i></i></div><div class="ma" data-p="al" style="left:56px"><i></i></div><div class="ma" data-p="ar" style="left:526px"><i></i></div><div class="mb"></div><div class="mh" data-p="head"><div class="horn" style="left:80px"></div><div class="horn" style="left:370px"></div><div class="brow" style="left:60px;transform:rotate(14deg)"></div><div class="brow" style="left:310px;transform:rotate(-14deg)"></div><div class="me" style="left:70px" data-p="el"><i></i></div><div class="me" style="left:320px" data-p="er"><i></i></div><div class="mm"></div></div>';
+      const mon = (parent, id, cx, feet, z, sc) => { const e = mk(parent, "mon", "left:" + (cx - 320) + "px;top:" + (feet - 1250) + "px;z-index:" + z, MON); e.id = id; tl.set(e, { scale: sc }, 0); return e; };
+      const walk = (H, t0, t1, per, amp, legsOnly) => { let s = 1, t = t0; for (; t < t1; t += per) { tl.to(H.ll, { rotation: s * amp, duration: per, ease: "sine.inOut" }, t); tl.to(H.lr, { rotation: -s * amp, duration: per, ease: "sine.inOut" }, t); if (!legsOnly) { tl.to(H.al, { rotation: -s * amp * 0.8, duration: per, ease: "sine.inOut" }, t); tl.to(H.ar, { rotation: s * amp * 0.8, duration: per, ease: "sine.inOut" }, t); } s = -s; } tl.to(legsOnly ? [H.ll, H.lr] : [H.ll, H.lr, H.al, H.ar], { rotation: 0, duration: 0.15 }, t); };
+      const tree = (parent, x, ground, w, h, col) => { const t = mk(parent, "tree", "left:" + x + "px;top:" + (ground - h) + "px;width:" + w + "px;height:" + h + "px"); mk(t, "bl", "left:" + w * 0.4 + "px;top:" + h * 0.55 + "px;width:" + w * 0.2 + "px;height:" + h * 0.45 + "px;background:#3a2412"); mk(t, "bl", "left:0;top:" + h * 0.28 + "px;width:" + w + "px;height:" + h * 0.34 + "px;background:" + col + ";border-radius:10px;box-shadow:inset -14px -10px 0 rgba(0,0,0,.25)"); mk(t, "bl", "left:" + w * 0.14 + "px;top:0;width:" + w * 0.72 + "px;height:" + h * 0.36 + "px;background:" + col + ";border-radius:10px;box-shadow:inset -14px -10px 0 rgba(0,0,0,.25)"); return t; };
+      const house = (parent, x, top, w, h, col, lit) => { mk(parent, "bl", "left:" + (x - 10) + "px;top:" + (top - 40) + "px;width:" + (w + 20) + "px;height:50px;background:#4a2a20;border-radius:6px"); const b = mk(parent, "bl", "left:" + x + "px;top:" + top + "px;width:" + w + "px;height:" + h + "px;background:" + col + ";box-shadow:inset 0 -26px 0 rgba(0,0,0,.14)"); mk(b, "bl win" + (lit ? " lit" : ""), "left:" + w * 0.12 + "px;top:" + h * 0.2 + "px;width:" + w * 0.26 + "px;height:" + h * 0.28 + "px;background:" + (lit ? "#ffd978" : "#9bd5f5") + ";box-shadow:0 0 0 6px #fff" + (lit ? ",0 0 40px 10px rgba(255,217,120,.5)" : "")); return b; };
+      const star = (parent, n, seed, w, h) => { let s = seed; for (let i = 0; i < n; i++) { s = (s * 16807) % 2147483647; const x = s % w; s = (s * 16807) % 2147483647; const y = s % h; mk(parent, "bl", "left:" + x + "px;top:" + y + "px;width:8px;height:8px;background:#fff;opacity:.8"); } };
+      const sneaker = (parent, x, y, z) => { const g = mk(parent, "prop", "left:" + x + "px;top:" + y + "px;width:200px;height:110px;z-index:" + z); mk(g, "bl", "left:0;top:20px;width:200px;height:90px;background:#e11d2e;border-radius:18px 40px 10px 10px;box-shadow:inset 0 -20px 0 #fff,inset -12px 0 0 rgba(0,0,0,.2)"); mk(g, "bl", "left:20px;top:0;width:90px;height:44px;background:#e11d2e;border-radius:12px 12px 0 0"); mk(g, "bl", "left:64px;top:30px;width:60px;height:10px;background:#fff"); return g; };

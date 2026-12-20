@@ -174,3 +174,11 @@ Eslatma: bulutli sessiyadagi konteyner vaqtinchalik — o'rnatilgan skill sessiy
 ## Soxta obunachi siri (videos/soxta-obunachi)
 - 32.5 s, 9:16. Mavzu: Maksim «1 000 000 obunachi»ni 5 000 so'mga sotib oladi, lekin ko'rishlar 3, izohlarda botlar, sotuv 0 → «100 ta haqiqiy tomoshabin 1 mln botdan qimmat». Tuzilish: HOOK (hisoblagich 12 → 1 000 000) → MUAMMO → QIZIQISH → YECHIM → CTA.
 - Foydalanuvchi mavzu bermagan — qo'llanma qoidasiga ko'ra savolsiz o'zim tanladim. Yagona bepul ovoz (tools/gen_voice.py), lotin subtitrlar, oxirida obuna CTA.
+
+## yurak-yengil — «Yurak siri» (48 s, 9:16) — namunaviy video (c0cce4e1…mp4, uyqu/Edison mavzusi) talqinida
+- Mavzu: nega yig'lagandan keyin ko'ngil yengil tortadi (ssenariy original, his-tuyg'uli: Oybek + yig'layotgan Maksim). Tuzilma: HOOK → MUAMMO → QIZIQISH → YECHIM → CTA.
+- Sahnalar: kechki xona (yomg'ir, qizil torsher, to'q yashil chiziqli devor, to'q sariq parda) → binafsha «ruyo» dunyosi (stress sharlari chiqib, fonuslarga aylanadi) → quchoq, tong, yuraklar → CTA.
+- OVOZ: yangi, avvalgilaridan farqli — MMS-TTS, lekin `VOICE_PITCH=1.14 VOICE_TEMPO=0.93` (yumshoqroq, balandroq). Eskilari: standart 0.90/1.2. `tools/gen_voice.py` shu env o'zgaruvchilarni o'qiydi (default o'zgarmagan).
+  Buyruq: `MMS_DIR=<mms papka>/ VOICE_PITCH=1.14 VOICE_TEMPO=0.93 python3 -I ../tools/gen_voice.py scripts/lines.txt assets/voice`
+- Subtitrlar: Lotin, qisqa bo'laklar (≤24 belgi), qalin oq + qora kontur. Musiqa: yumshoq pad + qo'ng'iroqcha (Am→C major 27 s dan).
+- Tekshiruv: lint 0/1, runtime 0/0, layout 0/5 (safe-zone), motion 0/0, contrast 0/0, craft 0/0, audio 0/0; −13.1 LUFS, peak −1.1.

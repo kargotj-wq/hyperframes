@@ -57,6 +57,13 @@ Men o'zbek tilida yozaman — Lotin, Kirill, ba'zan aralash.
 8. **Yetkazib berish:** tayyor mp4 (`SendUserFile`) + Instagram uchun
    3 ta sarlavha varianti, qisqa tavsif, ~20 ta Lotin heshteg.
 
+9. **Nashr jadvali — haftada 4 ta video** (2026-12-21 dan):
+   **seshanba, chorshanba, juma, shanba**, soat 19:00–21:00 (Toshkent);
+   shanba 11:00–13:00 ham bo'ladi. Dushanba, payshanba, yakshanba — dam.
+   Ya'ni **har haftada 4 ta tayyor qism** kerak. To'liq tushuntirish:
+   `videos/jim-tovuq/brand/BRAND.md` → «QO'YISH VAQTI».
+   *Birinchi hafta istisno: 21-dekabr (dushanba) → 23 → 25 → 26.*
+
 ## 4. Ssenariy tuzilmasi
 
 **HOOK** (birinchi 1–3 soniyada kuchli savol yoki da'vo — yolg'onsiz, clickbaitsiz)

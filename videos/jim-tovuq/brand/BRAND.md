@@ -156,6 +156,35 @@ Bu CTA emas — shunchaki savol, izohlarni jonlantiradi.
 
 ## QO'YISH VAQTI
 
+### Haftalik jadval — haftada 4 ta video (2026-12-21 dan)
+
+| Kun | Soat (Toshkent) | Izoh |
+|---|---|---|
+| **Seshanba** | 19:00–21:00 | hafta boshi |
+| **Chorshanba** | 19:00–21:00 | hafta o'rtasi |
+| **Juma** | 19:00–21:00 | dam olishga kirish |
+| **Shanba** | 11:00–13:00 yoki 19:00–21:00 | dam olish kuni |
+
+Dushanba, payshanba va yakshanba — dam. Bu to'rtta kun qasddan
+guruhlangan: seshanba+chorshanba bir juftlik, juma+shanba ikkinchi
+juftlik. Shunda tasmada "ikki marta ketma-ket chiqdi" hissi paydo
+bo'ladi, algoritm esa kanalni faol deb biladi.
+
+**Birinchi hafta (joriy) istisno** — dushanbadan boshlandi:
+
+| Sana | Kun | Holat |
+|---|---|---|
+| 21-dekabr | dushanba | ✅ joylandi |
+| 23-dekabr | chorshanba | navbatdagi |
+| 25-dekabr | juma | navbatdagi |
+| 26-dekabr | shanba | navbatdagi |
+
+Keyingi haftadan (28-dekabrdan) jadval yuqoridagi to'rtlikka o'tadi:
+seshanba 29-dekabr, chorshanba 30-dekabr, juma 1-yanvar, shanba 2-yanvar.
+
+**Muhimi:** kun va soat o'zgarmasin. Yuklashda `Visibility → Schedule`
+bilan oldindan rejalashtiring — har safar uyg'onib o'tirish shart emas.
+
 Shorts uchun vaqt oddiy videolarga qaraganda **kam ahamiyatli** — Shorts
 tavsiya tasmasi orqali kunlar davomida tarqaladi. Lekin birinchi 1–2 soatda
 YouTube videoni kichik guruhga sinab ko'radi, shuning uchun odamlar uyg'oq

@@ -1,37 +1,16 @@
 # HANDOFF — video loyihalari holati
 
-Bu fayl ishni boshqa agent (yoki odam) davom ettirishi uchun yozilgan. Branch: `claude/pensive-shannon-5cqn6z`.
-Foydalanuvchi o'zbek tilida (kirill va lotin aralash) yozadi — javoblar o'zbekcha, foydalanuvchi yozuviga mos.
+> **Qoidalar bu faylda EMAS.** Barcha doimiy qoidalar (subtitr, CTA, ovoz,
+> qahramonlar, texnik quvur, git, xavfsizlik) → **`videos/QOIDALAR.md`**.
+> Bu fayl faqat loyihalar tarixi va texnik saboqlar.
 
-## SERIAL QOIDALARI (foydalanuvchi talabi, 2026-12-17 dan boshlab — BUZILMAYDI)
-Har kun yangi video chiqadi. Bugundan boshlab:
-1. **Personajlar o'zgarmaydi.** Hech qachon qayta dizayn qilinmaydi. Dizayn manbasi — CSS kodning o'zi, uni nusxalang:
-   - **Alex** (bosh qahramon, «13-уй сири»dagi hikoyachi ham u): ko'k hoodie (kapyushon, cho'ntak, ikki oq ip), qora tikanli soch, qora shim, oq krossovka. CSS: `videos/house13/compositions/scene.html` (`.fig`, `heroHTML`) yoki `videos/portal/compositions/scene.html` (`#alex`).
-   - **Max**: qizil kepka (oq nuqtali, jigarrang soyabon), qizil kurtka (oq zip), to'q shim. CSS: `videos/portal/compositions/scene.html` (`#max`).
-   - **Shadow**: qora kapyushon, yuz o'rniga bo'shliq, yorqin binafsha ko'zlar, qora plash. CSS: portal `#shadow`.
-   - **Bot**: kichik uchuvchi oltin-oq robot, ko'k yonuvchi ko'zlar, antenna. CSS: portal `#bot`.
-   - Uslub: blokli 2D (Roblox ilhomi), plastik yaltiroqlik (`::before` gradient), yerdagi soya, «stud» tekstura, oldingi reja siluetlari, kinematik yorug'lik. Hech qachon 3D/foto-realizm emas.
-2. **Ovoz o'zgarmaydi:** hikoyachi — AnyToSpeech Gemini **«Fenrir»**, `uz-UZ`, `vibe`: hushed/tense storyteller. Boshqa ovoz sinab ko'rilmaydi (foydalanuvchi tanlagan).
-3. **Videolar uzluksiz bog'lanadi (serial).** Har yangi video oldingi video cliffhangeridan boshlanadi (yoki unga aniq ishora qiladi) va o'zi ham cliffhanger bilan tugaydi. Davomiylik tartibi hozircha:
-   - «Faqat bittasi qoladi» (arena, mustaqil), «Portal» 1-ep (Alex, Max, Shadow, Bot; Shadow Alexga ishora qiladi, qora ekran, binafsha ko'zlar), «13-уй сири» 1-qism (Alex 13-uy yerto'lasiga tushadi, lyuk yopiladi, **ikki qizil ko'z**).
-   - Keyingi video: «13-уй сири» 2-qismi bo'lishi kerak — qizil ko'zlar nima ekanini ochadi (qora ekrandan davom). Agar foydalanuvchi boshqacha demasa shunday qiling.
-   - Har videoda kimdir/nimadir avvalgisiga ulanadi (masalan Bot yoki Shadow cameo) — bu «umumiy olam» (shared universe) tuyg'usini beradi.
-4. Har video oxirida: keyingi qism uchun **obuna bo'ling** CTA (yozuv + ovoz) — yuqoridagi qoida bilan birga.
-5. Har videodan keyin shu faylni yangilang: nima bo'ldi, qaysi cliffhanger, keyingi qism nimadan boshlanadi.
-
-## Umumiy qoidalar
-
-- Barcha loyihalar HyperFrames (HTML → video). Avval `skills/hyperframes/SKILL.md` va loyiha ichidagi `CLAUDE.md`/`AGENTS.md` ni o'qing.
-- CLI: `node /home/user/hyperframes/skills/hyperframes/scripts/plugin-cli.mjs <buyruq>` (v0.10.46).
-  - `check --json` — lint + brauzer tekshiruvi (xatosiz o'tishi shart). Hisobot: `.hyperframes/artifacts/checks/*.json` (eng yangisini **mtime** bo'yicha oling, nomi bo'yicha emas).
-  - `snapshot --at 1,5,10 -o DIR` — kadrlarni PNG qilib ko'rish.
-  - `render -o renders/NOM.mp4 --skill=hyperframes` — render (Portal ~3,7 daqiqa).
-- Kompozitsiya qoidalari: har kompozitsiyaga bitta pauzadagi GSAP timeline `window.__timelines[id]`; `Date.now()`/`Math.random()` yo'q (seeded `rnd()` ishlating); GSAP faqat transform/opacity; bir xil elementda bir vaqtda ikki yozuvchi tween bo'lmasin (nisbiy `"+=…"` qiymatlar lint xatosi beradi).
-- Git: `videos/` gitignore'da → `git add -f`. Commit xabari oxirida attributsiya qatorlari. PR faqat so'ralsa.
-- **Hech qachon** `git add` qilmang: `packages/producer/tests/style-4-prod/output/compiled.html` va `style-7-prod/output/compiled.html`. Bular Git LFS fayllari; bu muhitda `smudge --skip` tufayli "o'zgargan" ko'rinadi, aslida mazmuni HEAD bilan bir xil. Stop-hook shu sababli ogohlantiradi — bu soxta signal.
-- Sirlar (API kalitlar) chatga yozilmaydi va commit qilinmaydi. Foydalanuvchining shaxsiy ovoz yozuvi commit qilinmagan (maxfiy).
+Branch: `claude/pensive-shannon-5cqn6z`.
 
 ## Loyihalar
+
+> ⚠️ Quyidagi eski loyihalar tavsifida «obuna CTA» uchraydi — bu **tarix**,
+> qoida emas. 20-dekabrdan boshlab yangi videolarda CTA qo'yilmaydi
+> (`QOIDALAR.md`, 3.2-band).
 
 ### 1) `videos/kim-qoladi` — «Faqat bittasi qoladi» (45 s, 9:16) — TUGAGAN
 - Yakuniy render: `renders/faqat-bittasi-qoladi-fenrir.mp4` (foydalanuvchi tanlagan; AnyToSpeech Gemini «Fenrir», `uz-UZ`).
@@ -59,12 +38,6 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
 ### 4) `videos/house13` — «13-уй сири» (45 s, 9:16) — TUGAGAN, foydalanuvchiga yuborilgan
 - Render: `renders/13-uy-siri.mp4`. Fenrir ovozi (5 bo'lak `assets/voice/seg1-5.mp3`), musiqa/SFX `scripts/make-audio.py` dan.
 - Foydalanuvchi: «Video juda zo'r chiqqan» — dizayn va uslubni (blokli Roblox, Alex qahramon, studlar, soyalar, oldingi reja) saqlang.
-
-## KEYINGI VIDEOLAR UCHUN DOIMIY QOIDALAR (foydalanuvchi talabi, 2026-12-17)
-1. **Har bir gap ekranda yozuv (subtitr) bo'lib chiqsin** — hikoyachi aytgan har bir jumla ovoz bilan sinxron, o'qiladigan katta shriftda (xavfsiz zona y 288–1248, x 120–888; shrift `Montserrat 900`, kirill+lotin fayllar `videos/house13/assets/fonts/`).
-2. **Oxirida «Keyingi qismini ko'rmoqchi bo'lsangiz menga obuna bo'ling» yozuvi chiqsin va shu reklama matni ovozda ham o'qilsin** (Fenrir, `uz-UZ`). Obuna tugmasi/CTA kartasi ekranda ko'rinsin.
-3. Bu 45 s ichiga sig'ishi kerak: hikoyani ~36–38 s ga qisqartiring, oxirgi ~6–8 s CTA uchun.
-4. Ertangi video — yangi hikoya (davomi emas, agar foydalanuvchi boshqacha demasa); skriptni avval foydalanuvchiga ko'rsating.
 
 ## Ulangan xizmatlar (muhitda)
 - AnyToSpeech (TTS; `music_generate` faqat pullik reja), ElevenLabs (bepul reja, kredit deyarli tugagan), HeyGen (o'zbek tili yo'q), vidIQ.
@@ -117,13 +90,6 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
 - Qayta yig'ish: `python3 -I scripts/make-timings.py && python3 -I scripts/make-audio.py && python3 -I scripts/build.py`.
 
 
-
-## YANGI DOIMIY QOIDA (19-dekabr 2026): subtitrlar Lotin yozuvida
-- Foydalanuvchi talabi: bundan keyingi barcha videolarda ekrandagi subtitrlar (har bir gapirilgan gap) **o‘zbek Lotin** yozuvida bo‘lsin; Kirill yozish shart emas.
-- Amalda: `scripts/make-timings.py` dagi `CAPS` ro‘yxatiga TTS matnining o‘zi (Lotin) yoziladi; CTA tugmasi/yozuvlari ham Lotinda («OBUNA BO‘LING», «OBUNA BO‘LDINGIZ ✓»). Tepa yozuv (`#badge`) foydalanuvchi qanday bersa shunday.
-- Shrift: `H13 Display` (Montserrat 900) latin subseti `ʻ` (U+02BB) va `'` ni qamrab oladi; Kirill face'larini olib tashlash shart emas.
-- Eski videolar (2–5-qism, koreys reklama) Kirill subtitrli, foydalanuvchi so‘ramaguncha qayta yasalmaydi.
-
 ## «Obunachi va maxluq» (videos/obunachi-maxluq) — 19-dekabr 2026
 - 142.4 s, 9:16, −13.4 LUFS, peak −1.0. Qahramon Oybek, do'sti Maksim (Max dizayni), obunachisi 10 ta, qog'ozda 1000. Subtitrlar LOTIN. Oxirida «Davomini bilish uchun obuna bo'ling!» + OBUNA BO'LING tugmasi.
 - OVOZ: AnyToSpeech (Fenrir) kreditlari 8 qatordan keyin tugadi → foydalanuvchi ruxsati bilan butun video MMS-TTS (o'zbek, mahalliy ONNX, Hugging Face `davron112/mms-tts-uzb-cyrl-onnx`) bilan, pitch pastlatilgan. Fenrir s01–s08 `assets/voice_fenrir/` da. Kredit tiklangach `assets/voice/sNN.mp3` ni almashtirib `make-timings.py` → `make-audio.py` → `build.py` qayta yuriting.
@@ -141,35 +107,10 @@ Talab: Roblox ruhidagi blokli 2D multfilm, bir xil qahramonlar (Alex — ko'k ho
 - Ovoz: yagona bepul MMS-TTS (`tools/gen_voice.py`), subtitrlar lotinda, oxirida obuna CTA. Komment-bait: «Sizning ham shunaqa do'stingiz bormi? Komentga yozing».
 - Qurish: make-timings → make-audio → cat parts → build.py.
 
-## Qoida: «Claude'da video qilish» qo'llanmasi (foydalanuvchi PDF'i) — har bir yangi videoda amal qilinadi
-Foydalanuvchi so'rov shabloni: `[skill] skill bilan. Video qil: [mavzu]. Matn: "[gap]". Uzunligi: [soniya]. Format: 9:16 (Reels) yoki 16:9. Uslub: [kino/neon/minimal]. Rang: [rang].`
-1. **Savol-javob yo'q.** So'rov (mavzu/matn/uzunlik) birinchi xabarda kelsa, savol bermasdan darrov ishni boshlash; yetishmagan maydonga o'zim oqilona standart tanlayman va oxirida aytaman.
-2. **Qisqa video:** foydalanuvchi uzunlik aytmasa 10–15 soniya (qo'llanma tavsiyasi). Aniq uzunlik aytilsa — shuni bajarish.
-3. **Format:** standart 9:16 (Reels/TikTok/Shorts); 16:9 faqat so'ralsa (YouTube).
-4. **Tahrir oson:** «matnni kattaroq qil / tezroq qil / rangni o'zgartir» kabi so'rovlarda faqat o'sha joyni o'zgartirib qayta render qilish.
-5. **Shablon saqlanadi:** yaxshi chiqqan uslub/rang loyihada saqlanadi, keyingi videoda faqat matn almashadi.
-6. Natija: tayyor mp4 (`SendUserFile`) + Instagram hashtaglari.
-Eslatma: avvalgi doimiy qoidalar kuchda — lotin subtitrlar, bitta bepul ovoz, oxirida obuna CTA, qahramonlar o'zgarmaydi. Qo'llanmadagi skill nomlari (cinematic-html-video, pro-video-montage, ghost-editor) bu muhitda yo'q; ularning o'rniga HyperFrames ishlatiladi.
-
-## Qoida: «Claude Code'ga skill o'rnatish (GitHub orqali)» qo'llanmasi (foydalanuvchi PDF'i)
-Foydalanuvchi GitHub'dagi skill'ni o'rnatishni so'rasa, shu tartibda ishlayman:
-1. Repozitoriydan kerakli skill papkasini topish; ichida **SKILL.md** borligini tekshirish.
-2. `git clone https://github.com/OWNER/REPO.git` — vaqtincha alohida bo'sh papkaga (loyiha ichiga emas).
-3. Skill papkasini `~/.claude/skills/<skill-nomi>/` ga nusxalash (Windows: `%USERPROFILE%\.claude\skills\`), natija `.claude/skills/<nom>/SKILL.md` bo'lishi kerak; papkalar ichma-ich takrorlanmasin.
-4. Tekshirish: `/skills` ro'yxatida ko'rinishi (ko'rinmasa — Claude Code'ni qayta ochish; SKILL.md nomi aynan shunday va to'g'ri joyda ekanini ko'rish).
-5. **Xavfsizlik (majburiy):** o'rnatishdan oldin SKILL.md va barcha qo'shimcha skriptlarni o'qib chiqaman; tushunarsiz buyruqlarni ishga tushirmayman; maxfiy API kalitlarni begona fayllarga kiritmayman.
-Eslatma: bulutli sessiyadagi konteyner vaqtinchalik — o'rnatilgan skill sessiya tugagach saqlanmaydi; foydalanuvchining shaxsiy kompyuteriga o'rnatish uchun yuqoridagi Windows buyruqlari (PowerShell) beriladi. Loyiha ichida esa `CLAUDE.md` dagi `npx hyperframes skills update` tartibiga amal qilinadi.
-
 ## Skill: SODDA MOTION (foydalanuvchi yuborgan sodda-motion.md paketi)
 - Paket tekshirildi (SKILL.md, 6 ta reference, `scripts/sodda.mjs` — ffmpeg/ffprobe va `npx hyperframes` ni chaqiradi; tarmoqqa chiqish, kalit/parol o'qish yo'q) va `~/.claude/skills/sodda-motion/` ga o'rnatildi (sessiya konteyneri vaqtinchalik; yangi sessiyada fayl qayta yuborilsa, shu tartibda o'rnatiladi).
 - Ishlatish: `node ~/.claude/skills/sodda-motion/scripts/sodda.mjs passport|speech|doctor ...` — video tahlili (format, pauzalar, loudness, kadrlar varaqlari), nutq→matn (uz/ru/en), montaj/subtitr/tekshiruv tartibi. Foydalanuvchi videosini montaj/tahlil/subtitr so'rasa shu skill bo'yicha ishlanadi.
 - `setup` (HyperFrames skill nusxalari, ~0.5 GB nutq modeli) bajarilmadi: bu repoda HyperFrames skill'lari allaqachon bor; nutqni tanish kerak bo'lsa o'zi o'rnatiladi.
-
-## O'rganilgan qo'llanmalar (foydalanuvchi yuborgan 4 ta fayl) va ulardan olingan qoidalar
-1. **SHOX MOTION skill (SHOX-TelefonMOTION-SKILL.md)** — telefon uchun motion-dizayn yo'riqnomasi. O'rnatilmadi (chat-yo'naltirilgan, bizda HyperFrames bor). Qabul qilingan: ijodiy konsepsiya (hook 1–3 s, bitta vizual g'oya, aniq CTA), «bajar, maslahat bilan cheklanma», **halol yetkazish** (faylni haqiqatan yaratmasdan «yaratdim» demaslik), subtitrlar telefonda o'qiladigan, 9:16 standart, so'ralmasa ortiqcha savol yo'q.
-2. **Tel-multic-skill.md** — Roblox/anime/Minecraft/pixel multfilm → MP4. O'rnatilmadi. Bizda allaqachon kuchliroq quvur bor (HyperFrames). Undan faqat: original qahramonlar (mualliflik huquqi), qahramon doimiyligi, harakat tekshiruvi (bo'sh kadr/yaltirash yo'q), yakuniy faylni haqiqatan tekshirish. Uning «jim video, 16:9, 30 s» standartlari bizning doimiy qoidalarimizga (ovozli, lotin subtitr, 9:16, CTA) yo'l beradi.
-3. **«Instagram'imni Claude'ga ulamoqchiman» PDF (6-dars)** — Windsor.ai connector orqali Instagram Insights ulash. Bu sessiyada Windsor connector yo'q; ulanishni foydalanuvchining o'zi Claude ilovasida (Customize → Connectors) bajaradi, parolni chatga yozmaydi. Ulangach tahlil/izoh-javob tayyorlanadi, lekin hech narsa foydalanuvchi tasdig'isiz nashr qilinmaydi/yuborilmaydi.
-4. **«Claude bilan Instagramni rivojlantirish» (premium)** — kontent promptlari. Qabul qilingan: ssenariy tuzilishi HOOK → MUAMMO → QIZIQISH → YECHIM → CTA; hook usullari (xato, savol, kutilmagan fikr, qarama-qarshilik); yolg'on va'da/clickbait yo'q; **topshirishdan oldin o'z ishini tomoshabin sifatida tanqid qilib tuzatish**; natijani o'lchash (qamrov, tomosha vaqti, saqlash, ulashish, obuna); 15/30/45 s variantlar; 30 kunlik reja so'ralsa Hook+ssenariy+CTA bilan. Eslatma: Claude obunachini o'zi ko'paytirmaydi.
 
 ## Soxta obunachi siri (videos/soxta-obunachi)
 - 32.5 s, 9:16. Mavzu: Maksim «1 000 000 obunachi»ni 5 000 so'mga sotib oladi, lekin ko'rishlar 3, izohlarda botlar, sotuv 0 → «100 ta haqiqiy tomoshabin 1 mln botdan qimmat». Tuzilish: HOOK (hisoblagich 12 → 1 000 000) → MUAMMO → QIZIQISH → YECHIM → CTA.
@@ -182,13 +123,6 @@ Eslatma: bulutli sessiyadagi konteyner vaqtinchalik — o'rnatilgan skill sessiy
   Buyruq: `MMS_DIR=<mms papka>/ VOICE_PITCH=1.14 VOICE_TEMPO=0.93 python3 -I ../tools/gen_voice.py scripts/lines.txt assets/voice`
 - Subtitrlar: Lotin, qisqa bo'laklar (≤24 belgi), qalin oq + qora kontur. Musiqa: yumshoq pad + qo'ng'iroqcha (Am→C major 27 s dan).
 - Tekshiruv: lint 0/1, runtime 0/0, layout 0/5 (safe-zone), motion 0/0, contrast 0/0, craft 0/0, audio 0/0; −13.1 LUFS, peak −1.1.
-
-## YANGI QOIDA (foydalanuvchidan, 20-dekabr): videolar oxirida «obuna bo'ling / layk bosing» chaqirig'i KERAK EMAS
-- Bundan keyingi videolarda CTA sahnasi (obuna tugmasi, kursor, qo'ng'iroqcha, «KEYINGI QISM TEZDA!») va ovozli «obuna bo'ling» gapi qo'shilmaydi. Video kuchli yakuniy gap/tasvir bilan tugaydi.
-- Eski qoida (har videoda CTA) bekor qilingan. Faqat foydalanuvchi alohida so'rasa qaytariladi. Tayyor loyihalardagi CTA qismi (`__CTAV__`, `#stCTA`) shablondan olib tashlanadi.
-- `videos/CLAUDE-CHATGA-TASHLASH-UCHUN.md` ham yangilandi.
-
----
 
 ## tarakan-trend — «Bu shaharda» (2026-12-20)
 
@@ -265,3 +199,12 @@ python3 -I scripts/build.py      # -> compositions/scene.html + index.html
 python3 -I scripts/make-audio.py # -> assets/music/score.wav (40.5 s)
 python3 -I scripts/make-sfx.py   # -> assets/sfx/*.wav (oshxona tovushlari)
 ```
+
+### `jim-tovuq/brand/` — kanal brendi (2026-12-21)
+- `avatar-ig.png` / `avatar-yt.png` — 1080×1920 emas, **1080×1080** profil rasmlari.
+  Chekkasiz, faqat qahramon. IG to'q sariq, YT ko'k (doira kesimga kichikroq).
+- `avatar-*-chicken.png` — qo'lida tovuq oyog'i bo'lgan eski variant.
+- `avatar.html` + `shot.mjs` — manba. Qayta chizish: `node shot.mjs`
+  (Playwright absolyut yo'l bilan import qilinadi: `/opt/node-tools/node_modules/playwright/index.mjs`).
+- `BRAND.md` — kanal nomi variantlari, inglizcha YouTube matnlari (About,
+  sarlavha, tavsif, teglar), o'zbekcha Instagram bio va heshteglar.

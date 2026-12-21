@@ -263,3 +263,69 @@ python3 -I scripts/build.py       # -> compositions/scene.html + index.html (42.
 python3 -I scripts/make-audio.py  # -> assets/music/score.wav (42.0 s)
 python3 -I scripts/make-sfx.py    # -> assets/sfx/*.wav
 ```
+
+---
+
+## `jim-muzlatkich` — «Jim seriya» 3-qism (2026-12-21)
+
+**42.0 s · 9:16 · ovozsiz (gap yo'q) · CTA yo'q · 1080×1920**
+Render: `videos/jim-muzlatkich/renders/jim-muzlatkich.mp4` (21.5 MB, **commit qilinmaydi**).
+
+**Hikoya.** Muzqaymoq olmoqchi bo'lib muzlatkichni ochadi → ichi iliq, muzqaymoq erib oqib ketgan →
+chiroq yonib turibdi, demak tok bor → tushkunlik → g'oya → muzlatkichni tortib, orqasiga o'tadi →
+kondensator panjarasi va ventilyator **qalin chang bilan qoplangan** → avval shnurni sug'uradi
+(xavfsizlik detali) → cho'tka bilan beshta supurishda panjarani tozalaydi → ventilyatorga tiqilib
+qolgan chang g'ujumini qo'li bilan sug'urib oladi → parrak bo'shab aylanadi → shnurni ulaydi →
+kompressor yurib ketadi → kutadi (devordagi soat tez aylanadi) → **jimlik** → eshikni ochadi:
+sovuq bug' to'kiladi, muzqaymoq qotib qolgan → yeb o'tiradi.
+1-qismga ishora: muzlatkichning yuqori tokchasida xuddi o'sha tovuqli shisha tovoq.
+
+**Uchta sahna:**
+| Stage | Dunyo | Nima |
+|---|---|---|
+| A `#stA/#camA` | 1700×2600 | Oshxona: muzlatkich (old), shkaflar, devor soati |
+| B `#stB/#camB` | 1700×2500 | Muzlatkichning orqasi: panjara, kompressor, ventilyator, shnur |
+| C `#stC/#camC` | 1700×2900 | Makro: quvurlar + chang tasmalari (yuqorida), ventilyator (pastda) |
+
+**Yangi texnik darslar**
+
+1. **`position: absolute` ni UNUTMANG.** `mk()` bilan yaratilgan har bir bola div `bl` klassini
+   olmasa, CSS'da o'zining `position: absolute` i bo'lishi shart. `.pipe`, `.fin`, `.dst` da
+   bu yo'q edi — natijada ular bir-birining ustiga tik ustun bo'lib terilib ketdi. Bu xato
+   **bir qarashda ko'rinmaydi**, faqat kadrda ko'rinadi.
+2. **Chang/mo'yna qatlami:** bitta katta dog' emas, kichik doiralar to'ri. Dog' diametri
+   `sqrt(w*h)/5.2` — patch kvadratmi yoki uzun tasmami, baribir to'g'ri o'lcham chiqadi.
+   `min(w,h)*0.4` ishlatilsa kvadrat patchda ulkan shar chiqadi.
+3. **Tozalanishni ko'rsatish:** chang tasmasiga `transform-origin: 100% 50%` qo'yib
+   `scaleX: 1 → 0` — toza yuza chapdan o'ngga ochiladi, cho'tka harakati bilan mos tushadi.
+   Oxirida `opacity: 0` ham qo'ying, aks holda ingichka chiziq qolishi mumkin.
+4. **Asbob yo'lini kamera ko'rishi kerak.** Cho'tka dunyo bo'ylab x −150 dan 1690 gacha
+   yurardi, kamera esa faqat 310–1390 ni ko'rardi — ya'ni supurishning yarmi kadrdan
+   tashqarida edi. Avval kamera ko'rinish oralig'ini hisoblang, keyin harakat chegarasini.
+5. **Ko'chadigan buyumni bitta guruhga soling.** Muzlatkichning 25 ta qismi alohida edi;
+   tortish sahnasida kamerani siljitish bilan "aldash" ishlamadi. Barchasi `FR` div ichiga
+   yig'ilgach, `tl.to(FR, {x, rotation})` bitta qatorda ishladi.
+6. **Bug'/tuman oson haddan oshadi.** 8 ta radial dog' × 0.72 alfa = butun kadr oqarib ketdi.
+   `.mist` alfasi 0.38, tween cho'qqisi 0.88, davomiyligi 1.25 s — shunda ko'rinadi, lekin
+   kadrni yemaydi.
+
+**Tovush — muammo hal bo'ldi.** 110 BPM, 16 bo'lim. 116 ta SFX, inson ovozi yo'q.
+36.00–36.88 **mutlaq jimlik**, keyin eshik ochiladi.
+Partiturada normallashtirishdan oldin **yumshoq to'yinish** qo'llandi
+(`buf = tanh(buf*2.1)/tanh(2.1)`) — cho'qqilar bosilib, o'rtacha baland chiqdi.
+Musiqa `data-volume="0.88"`. Natija: render **−13.9 LUFS / peak −1.3 dBFS** —
+birinchi urinishdayoq me'yorda, `loudnorm` **umuman kerak bo'lmadi**.
+(Taqqoslash: 1-qism −20.7, 2-qism −18.5 chiqqan va tuzatilgan edi.)
+
+**Tekshiruv:** lint 0/1 (fayl uzunligi), qolganlari 0/0, craft 0/5 — yana o'sha yolg'on
+ogohlantirishlar.
+
+**Qayta qurish:**
+```bash
+cd videos/jim-muzlatkich
+cat scripts/parts/p1_css.txt scripts/parts/p2_css_markup.txt \
+    scripts/parts/p3_helpers.txt scripts/parts/p4_scenes.txt > scripts/scene.tpl.html
+python3 -I scripts/build.py       # -> compositions/scene.html + index.html (42.0 s, 116 sfx)
+python3 -I scripts/make-audio.py  # -> assets/music/score.wav (42.0 s)
+python3 -I scripts/make-sfx.py    # -> assets/sfx/*.wav
+```

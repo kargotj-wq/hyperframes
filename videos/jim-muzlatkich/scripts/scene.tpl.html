@@ -1,0 +1,695 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .abs { position: absolute; }
+    .stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+    #shake { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .bl { position: absolute; }
+
+    /* ===================== ROBLOX NOOB RIG ===================== */
+    .nb { position: absolute; transform-origin: 50% 100%; }
+    .nb div { position: absolute; }
+    .pc { border-radius: 30px; }
+    /* plastik: tepadan yorug', pastdan soya + o'ng qirrada qorong'u yuz */
+    .pc::before { content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: linear-gradient(158deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.10) 26%, rgba(255,255,255,0) 44%, rgba(0,0,0,.10) 72%, rgba(0,0,0,.30) 100%); }
+    .pc::after { content: ""; position: absolute; left: 8%; top: 5%; width: 40%; height: 26%; border-radius: 50%;
+      background: radial-gradient(ellipse at 40% 35%, rgba(255,255,255,.62), rgba(255,255,255,0) 70%); }
+
+    .yl { background: #ffd520; box-shadow: inset -16px -20px 30px rgba(150,96,0,.42), inset 14px 16px 26px rgba(255,255,255,.34); }
+    .bu { background: #1b74ce; box-shadow: inset -16px -20px 30px rgba(0,30,70,.44), inset 14px 16px 26px rgba(255,255,255,.30); }
+    .gr { background: #a9d63b; box-shadow: inset -16px -20px 30px rgba(70,100,0,.40), inset 14px 16px 26px rgba(255,255,255,.32); }
+
+    .nb .head { left: 50px; top: 0; width: 240px; height: 258px; border-radius: 46px; z-index: 6; transform-origin: 50% 92%; }
+    .nb .torso { left: 0; top: 262px; width: 340px; height: 318px; border-radius: 26px; z-index: 4; transform-origin: 50% 0%; }
+    .nb .arm { top: 268px; width: 142px; height: 316px; border-radius: 30px; z-index: 5; transform-origin: 50% 7%; }
+    .nb .arm.l { left: -158px; }
+    .nb .arm.r { left: 356px; }
+    .nb .leg { top: 580px; width: 164px; height: 326px; border-radius: 24px; z-index: 3; transform-origin: 50% 4%; }
+    .nb .leg.l { left: 4px; }
+    .nb .leg.r { left: 172px; }
+    .nb .shadow { left: -60px; top: 866px; width: 460px; height: 86px; border-radius: 50%; z-index: 0;
+      background: radial-gradient(ellipse, rgba(0,0,0,.42), rgba(0,0,0,0) 70%); }
+
+    /* ---------- YUZ (bosma, qora) ---------- */
+    .fc { position: absolute; left: 0; top: 0; width: 240px; height: 258px; z-index: 9; }
+    .fc > div { position: absolute; }
+    .br { width: 72px; height: 19px; background: #15110b; border-radius: 10px; top: 84px; }
+    .br.l { left: 24px; } .br.r { left: 144px; }
+    .ey { width: 46px; height: 54px; background: #15110b; border-radius: 14px; top: 110px; }
+    .ey.l { left: 36px; } .ey.r { left: 158px; }
+    .eyw { width: 54px; height: 64px; background: #fdfdfb; border-radius: 50%; top: 104px; border: 5px solid #15110b; }
+    .eyw.l { left: 30px; } .eyw.r { left: 152px; }
+    .pu { width: 24px; height: 28px; background: #15110b; border-radius: 50%; top: 124px; }
+    .pu.l { left: 46px; } .pu.r { left: 168px; }
+    .arc { width: 62px; height: 34px; border-top: 17px solid #15110b; border-radius: 40px 40px 0 0; top: 112px; }
+    .arc.l { left: 30px; } .arc.r { left: 148px; }
+    .sml { left: 70px; top: 176px; width: 100px; height: 48px; border-bottom: 16px solid #15110b; border-radius: 0 0 58px 58px; }
+    .frn { left: 76px; top: 196px; width: 88px; height: 40px; border-top: 15px solid #15110b; border-radius: 52px 52px 0 0; }
+    .flt { left: 82px; top: 198px; width: 76px; height: 14px; background: #15110b; border-radius: 8px; }
+    .oh  { left: 88px; top: 174px; width: 64px; height: 56px; background: #15110b; border-radius: 30px 30px 26px 26px; }
+    .grm { left: 66px; top: 182px; width: 108px; height: 42px; background: #15110b; border-radius: 10px;
+      clip-path: polygon(0 0,100% 0,100% 100%,88% 52%,76% 100%,64% 52%,52% 100%,40% 52%,28% 100%,16% 52%,4% 100%,0 100%); }
+    .tng { left: 96px; top: 206px; width: 48px; height: 26px; background: #e2606a; border-radius: 0 0 22px 22px; }
+
+    /* ---------- umumiy effektlar ---------- */
+    #vig { position: absolute; inset: 0; pointer-events: none; z-index: 60;
+      background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 48%, rgba(0,0,0,.42) 100%); }
+    #dip { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 70; }
+    #flashW { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 68; }
+    /* ===================== OSHXONA (stage A) ===================== */
+    .wall { background:
+        repeating-linear-gradient(94deg, rgba(0,0,0,.022) 0 3px, rgba(255,255,255,.02) 3px 7px),
+        radial-gradient(ellipse at 38% 22%, #e4e1d8, #cbc8bf 58%, #b4b1a8 100%); }
+    .tilef { background:
+        repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 4px, rgba(0,0,0,0) 4px 154px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 4px, rgba(0,0,0,0) 4px 154px),
+        linear-gradient(#cdc6ba, #b4ac9f); }
+    .floorsh { background: linear-gradient(#00000038, #00000000 150px); }
+    .kickb { background: linear-gradient(#6c6358, #4e473e); }
+
+    /* ---------- muzlatkich ---------- */
+    .frbody { background: linear-gradient(104deg, #cfd5dc, #eef1f4 24%, #c6ccd4 62%, #a9b0b9);
+      border-radius: 26px; box-shadow: inset 0 0 0 8px #9ba2ab, 0 26px 46px rgba(0,0,0,.34); }
+    .frcav { background: linear-gradient(168deg, #f5f7f8, #dfe4e7 72%, #cdd3d7);
+      border-radius: 14px; box-shadow: inset 0 0 0 7px #b9c0c6, inset 0 26px 48px rgba(0,0,0,.18); }
+    .frdoor { background: linear-gradient(104deg, #d6dce3, #f4f7fa 26%, #cbd1d9 64%, #aeb5be);
+      border-radius: 26px; box-shadow: inset 0 0 0 8px #9ba2ab, 0 18px 34px rgba(0,0,0,.3);
+      transform-origin: 0% 50%; }
+    .frdoor .fh { position: absolute; right: 7%; top: 16%; width: 5%; height: 36%;
+      background: linear-gradient(#e9edf1, #9aa1aa); border-radius: 12px; box-shadow: 0 5px 10px rgba(0,0,0,.3); }
+    .frdoor .fseam { position: absolute; left: 6%; top: 36%; width: 88%; height: 10px;
+      background: rgba(0,0,0,.14); border-radius: 5px; }
+    .shlf { background: linear-gradient(rgba(234,244,250,.80), rgba(186,208,224,.55));
+      border-radius: 6px; box-shadow: 0 7px 12px rgba(0,0,0,.20), inset 0 0 0 3px rgba(255,255,255,.65); }
+    .flight { background: radial-gradient(ellipse at 50% 0%, rgba(255,228,160,.62), rgba(255,220,150,0) 68%);
+      pointer-events: none; }
+    .coldlight { background: radial-gradient(ellipse at 50% 20%, rgba(176,220,255,.42), rgba(166,212,255,0) 72%);
+      pointer-events: none; }
+    .bulbf { background: radial-gradient(circle at 44% 38%, #fff6d4, #ffd978 62%, #e0a830); border-radius: 50%;
+      box-shadow: 0 0 26px 10px rgba(255,214,120,.5); }
+
+    /* ---------- muzqaymoq, shisha, ko'lmak ---------- */
+    .tub { background: linear-gradient(104deg, #f6e2ea, #fdf6f9 30%, #eccddb 70%, #dfb4c8);
+      border-radius: 12px 12px 18px 18px; box-shadow: inset 0 -14px 20px rgba(0,0,0,.14), 0 10px 18px rgba(0,0,0,.26); }
+    .tub .lid { position: absolute; left: -4%; top: -13%; width: 108%; height: 20%;
+      background: linear-gradient(#f06ba0, #c84a7e); border-radius: 10px; box-shadow: 0 5px 9px rgba(0,0,0,.26); }
+    .tub .bnd { position: absolute; left: 10%; top: 42%; width: 80%; height: 16%;
+      background: rgba(214,112,160,.55); border-radius: 6px; }
+    .sag { border-radius: 12px 12px 50% 50% !important; }
+    .icy { background: linear-gradient(104deg, #e6f4fd, #ffffff 28%, #d2eaf8 68%, #b6d9ef) !important;
+      box-shadow: inset 0 0 0 11px rgba(240,252,255,.9), inset 0 -14px 20px rgba(0,0,0,.08),
+        0 0 40px 14px rgba(176,224,255,.55), 0 10px 18px rgba(0,0,0,.24) !important; }
+    .icy .lid { background: linear-gradient(#f3a9c8, #cf7ca3) !important; box-shadow: 0 0 18px 6px rgba(190,232,255,.6) !important; }
+    .drp { background: radial-gradient(circle at 38% 30%, #ffffff, #dfe9f0 60%, #b9c9d6);
+      border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; box-shadow: inset -3px -4px 6px rgba(0,0,0,.14); }
+    .pud { background: radial-gradient(ellipse at 42% 36%, rgba(255,255,255,.92), rgba(222,234,242,.82) 60%, rgba(190,208,222,.76));
+      border-radius: 50%; box-shadow: inset 0 0 0 3px rgba(255,255,255,.6); }
+    .btl { background: linear-gradient(104deg, rgba(120,190,150,.55), rgba(196,232,210,.72) 32%, rgba(98,166,128,.6));
+      border-radius: 14px 14px 10px 10px; box-shadow: inset 0 0 0 3px rgba(255,255,255,.4), 0 8px 14px rgba(0,0,0,.24); }
+    .btl .cp { position: absolute; left: 26%; top: -11%; width: 48%; height: 13%;
+      background: linear-gradient(#e3564a, #a8322a); border-radius: 5px; }
+    .heat { border-left: 10px solid rgba(255,150,90,.42); border-radius: 50%; }
+
+    /* ---------- shisha tovoq + tovuq (1-qismga ishora) ---------- */
+    .gb { position: absolute; }
+    .gb > div { position: absolute; }
+    .gb .gbody { left: 0; top: 8%; width: 100%; height: 92%; border-radius: 0 0 50% 50%; z-index: 1;
+      background: linear-gradient(168deg, rgba(236,245,252,.18), rgba(186,208,226,.20) 58%, rgba(150,176,198,.30));
+      box-shadow: inset -20px -22px 36px rgba(255,255,255,.28), inset 18px 6px 22px rgba(255,255,255,.24), inset 0 0 0 6px rgba(140,174,202,.42), 0 26px 36px rgba(0,0,0,.32); }
+    .gb .gglass { left: 1%; top: 10%; width: 98%; height: 90%; border-radius: 0 0 50% 50%; z-index: 7; pointer-events: none;
+      background: linear-gradient(150deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.04) 24%, rgba(255,255,255,0) 50%, rgba(255,255,255,.10) 86%);
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.20); }
+    .gb .gfs { left: 11%; top: 24%; width: 15%; height: 44%; border-radius: 50%; z-index: 8;
+      background: linear-gradient(rgba(255,255,255,.60), rgba(255,255,255,0)); transform: rotate(-10deg); }
+    .gb .grim { left: 0; top: 0; width: 100%; height: 17%; border-radius: 50%; z-index: 9;
+      background: rgba(224,238,250,.18); box-shadow: inset 0 0 0 12px rgba(252,254,255,.80), inset 0 0 0 16px rgba(130,166,196,.45), 0 7px 16px rgba(0,0,0,.26); }
+    .ck { position: absolute; }
+    .ck em { position: absolute; display: block; border-radius: 50%; }
+    .ck .cb { left: 0; top: 0; width: 100%; height: 100%; border-radius: 48% 54% 46% 52% / 52% 46% 56% 44%;
+      background: radial-gradient(ellipse at 34% 28%, var(--c2), var(--c1) 62%, var(--c3));
+      box-shadow: inset -10px -12px 18px rgba(0,0,0,.26), inset 8px 8px 14px rgba(255,255,255,.26); }
+    .gold { --c1: #ef7f20; --c2: #ffb259; --c3: #bd5810; }
+
+    /* ---------- oshxona mebeli, soat ---------- */
+    .cab { background: linear-gradient(166deg, #8d6a45, #6d4f31 60%, #5a4027); border-radius: 10px;
+      box-shadow: inset 0 0 0 6px rgba(0,0,0,.14), 0 16px 28px rgba(0,0,0,.28); }
+    .cabd { background: linear-gradient(140deg, #9b784f, #7a5937); border-radius: 7px;
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.08); }
+    .ctop { background: linear-gradient(#3f444b, #2b2f35); border-radius: 8px; box-shadow: 0 12px 22px rgba(0,0,0,.3); }
+    .clk { background: radial-gradient(circle at 42% 34%, #fdfdfb, #e2e3df 62%, #c6c7c2); border-radius: 50%;
+      box-shadow: inset 0 0 0 12px #4a4f55, 0 12px 22px rgba(0,0,0,.3); }
+    .clk i { position: absolute; left: 50%; background: #2b2f35; border-radius: 4px; transform-origin: 50% 100%; }
+    .clk u { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px;
+      background: #2b2f35; border-radius: 50%; }
+
+    /* ---------- shnur va rozetka ---------- */
+    .cord { background: #1b1d21; border-radius: 10px; }
+    .plg  { background: linear-gradient(#2b2f35, #16181c); border-radius: 7px; box-shadow: inset 0 0 0 3px #3b4047; }
+    .plg i { position: absolute; top: -18px; width: 13px; height: 22px; background: #c9ced6; border-radius: 3px; }
+    .sock { background: #e6e3da; border-radius: 9px; box-shadow: inset 0 0 0 4px #cfcbc0, 0 4px 10px rgba(0,0,0,.18); }
+    .sock i { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #2a2d33; top: 32px; }
+
+    /* ===================== MUZLATKICH ORQASI (stage B) ===================== */
+    .frbk { background: linear-gradient(158deg, #9aa0a8, #787e86 54%, #5e646c); border-radius: 18px;
+      box-shadow: inset 0 0 0 10px #656b73, inset -18px -20px 38px rgba(0,0,0,.34), 0 24px 44px rgba(0,0,0,.4); }
+    .coilbx { background: linear-gradient(168deg, #262a30, #171a1e); border-radius: 10px;
+      box-shadow: inset 0 0 0 5px #111417, 0 10px 20px rgba(0,0,0,.4); }
+    .pipe { position: absolute; background: linear-gradient(#5a6069, #272b31 42%, #15181c); border-radius: 18px;
+      box-shadow: 0 4px 8px rgba(0,0,0,.45); }
+    .fin { position: absolute; background: linear-gradient(96deg, #3a3f46, #22262b); border-radius: 3px; opacity: .9; }
+    .comp { background: radial-gradient(ellipse at 36% 26%, #4e545c, #2a2e34 58%, #15181c); border-radius: 50% 50% 44% 44%;
+      box-shadow: inset -14px -16px 28px rgba(0,0,0,.5), 0 16px 28px rgba(0,0,0,.42); }
+    .fanh { background: radial-gradient(circle at 40% 34%, #3d434a, #1d2126 62%, #101317); border-radius: 50%;
+      box-shadow: inset 0 0 0 14px #2a2f35, inset -10px -12px 24px rgba(0,0,0,.5), 0 14px 26px rgba(0,0,0,.4); }
+    .fanb { position: absolute; }
+    .fanb i { position: absolute; left: 50%; top: 50%; border-radius: 40% 40% 50% 50%;
+      background: linear-gradient(96deg, #7d848d, #aeb5be 40%, #6b717a); transform-origin: 50% 0%; }
+    .hub { border-radius: 50%; background: radial-gradient(circle at 40% 34%, #c3c9d1, #70767e 64%, #43484f);
+      box-shadow: inset -4px -5px 9px rgba(0,0,0,.4); }
+    .dst { position: absolute; border-radius: 50%;
+      background: radial-gradient(ellipse at 40% 34%, rgba(186,180,170,.90), rgba(150,144,134,.72) 50%, rgba(126,120,110,0) 76%); }
+    .dstb { border-radius: 22px; background:
+        radial-gradient(ellipse at 22% 30%, rgba(186,180,170,.62), rgba(186,180,170,0) 64%),
+        radial-gradient(ellipse at 68% 64%, rgba(170,164,154,.60), rgba(170,164,154,0) 62%),
+        linear-gradient(rgba(174,168,158,.34), rgba(146,140,130,.40)); }
+    .clmp { border-radius: 46% 54% 40% 60% / 56% 44% 58% 42%;
+      background: radial-gradient(ellipse at 36% 30%, rgba(190,184,174,.98), rgba(146,140,130,.95) 62%, rgba(112,106,98,.95));
+      box-shadow: inset -8px -10px 16px rgba(0,0,0,.22); }
+    .puf { border-radius: 50%; background: radial-gradient(circle, rgba(188,182,172,.7), rgba(188,182,172,0) 68%); }
+    .brsh { position: absolute; transform-origin: 50% 100%; }
+    .brsh .bh { position: absolute; left: 30%; top: 0; width: 40%; height: 62%; border-radius: 20px 20px 6px 6px;
+      background: linear-gradient(96deg, #9a6a3c, #cf9a5e 36%, #8a5c31); box-shadow: inset -6px 0 12px rgba(0,0,0,.28); }
+    .brsh .bk { position: absolute; left: 6%; top: 58%; width: 88%; height: 16%; border-radius: 8px;
+      background: linear-gradient(96deg, #6f4b28, #a3703e 40%, #63431f); }
+    .brsh .bb { position: absolute; left: 8%; top: 72%; width: 84%; height: 30%; border-radius: 0 0 10px 10px;
+      background: repeating-linear-gradient(90deg, #e3cfa8 0 7px, #c6ab7c 7px 14px);
+      box-shadow: inset 0 8px 12px rgba(0,0,0,.22); }
+    .tbox { background: linear-gradient(166deg, #d24a3c, #a8312a 62%, #87241e); border-radius: 12px;
+      box-shadow: inset 0 -18px 0 rgba(0,0,0,.2), inset 0 0 0 5px rgba(255,255,255,.1), 0 18px 30px rgba(0,0,0,.34); }
+    .tbox .hd { position: absolute; left: 28%; top: -16%; width: 44%; height: 20%;
+      border: 13px solid #3a3d43; border-bottom: 0; border-radius: 24px 24px 0 0; }
+    .tbox .lt { position: absolute; left: 42%; top: 40%; width: 16%; height: 26%;
+      background: linear-gradient(#d8dce2, #9aa0a8); border-radius: 4px; }
+
+    /* ===================== EFFEKTLAR ===================== */
+    .behind { background: radial-gradient(ellipse at 50% 32%, #23272d, #0c0f12 74%); }
+    .air { background: linear-gradient(90deg, rgba(190,226,255,0), rgba(190,226,255,.7) 50%, rgba(190,226,255,0));
+      border-radius: 6px; }
+    .mist { border-radius: 50%; background: radial-gradient(circle, rgba(222,240,255,.38), rgba(206,232,255,0) 68%); }
+    .frs { width: 24px; height: 24px; border-radius: 50%; background: #ffffff;
+      box-shadow: 0 0 30px 13px rgba(198,232,255,.9); }
+    .spk { width: 12px; height: 12px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 16px 6px rgba(255,228,140,.8); }
+    .ray { background: linear-gradient(rgba(255,240,190,0), rgba(255,240,190,.55)); transform-origin: 50% 100%; }
+    .pls { border-radius: 50%; border: 9px solid rgba(255,86,70,.85); box-shadow: 0 0 26px rgba(255,86,70,.5); }
+    .warmglow { background: radial-gradient(ellipse at 50% 50%, rgba(255,214,150,.42), rgba(255,190,110,0) 64%); pointer-events: none; }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="shake" data-layout-ignore>
+      <div id="stA" class="stage" data-layout-ignore><div id="camA" class="cam"></div></div>
+      <div id="stB" class="stage" data-layout-ignore><div id="camB" class="cam"></div></div>
+      <div id="stC" class="stage" data-layout-ignore><div id="camC" class="cam"></div></div>
+    </div>
+    <div id="vig" class="abs"></div><div id="flashW" class="abs"></div><div id="dip" class="abs"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const mk = (p, cls, css, html) => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; if (html) d.innerHTML = html; p.appendChild(d); return d; };
+
+      // ---------------- kamera ----------------
+      const cam = (id, t, cx, cy, s, d, ease) => tl.to(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s, duration: d, ease: ease || "power2.inOut" }, t);
+      const camSet = (id, t, cx, cy, s) => tl.set(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s }, t);
+      const cut = (t, show, hide, back) => {
+        tl.set("#dip", { opacity: 1 }, t - 0.06);
+        if (hide) tl.set(hide, { opacity: 0 }, t);
+        tl.set(show, { opacity: 1 }, t);
+        tl.to("#dip", { opacity: 0, duration: back || 0.18 }, t + 0.02);
+      };
+      const shake = (t, amp, n) => { for (let k = 0; k < n; k++) tl.to("#shake", { x: (k % 2 ? -1 : 1) * amp * (1 - k / (n + 2)), y: (k % 3 ? 1 : -1) * amp * .6 * (1 - k / (n + 2)), duration: .05, ease: "none" }, t + k * .05); tl.to("#shake", { x: 0, y: 0, duration: .05 }, t + n * .05); };
+      const flash = (t, v, d) => { tl.set("#flashW", { opacity: v }, t); tl.to("#flashW", { opacity: 0, duration: d || .3 }, t + .02); };
+      const bob = (el, t0, amp, n, dur) => tl.fromTo(el, { y: 0 }, { y: -amp, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+      const sway = (el, t0, deg, n, dur) => tl.fromTo(el, { rotation: -deg }, { rotation: deg, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+
+      // ---------------- NOOB ----------------
+      const FKEYS = ["brl", "brr", "eyl", "eyr", "ewl", "ewr", "pul", "pur", "arl", "arr", "sml", "frn", "flt", "oh", "grm", "tng"];
+      const FACE =
+        '<div class="fc"><div class="br l" data-f="brl"></div><div class="br r" data-f="brr"></div>' +
+        '<div class="ey l" data-f="eyl"></div><div class="ey r" data-f="eyr"></div>' +
+        '<div class="eyw l" data-f="ewl"></div><div class="eyw r" data-f="ewr"></div>' +
+        '<div class="pu l" data-f="pul"></div><div class="pu r" data-f="pur"></div>' +
+        '<div class="arc l" data-f="arl"></div><div class="arc r" data-f="arr"></div>' +
+        '<div class="sml" data-f="sml"></div><div class="frn" data-f="frn"></div>' +
+        '<div class="flt" data-f="flt"></div><div class="oh" data-f="oh"></div>' +
+        '<div class="grm" data-f="grm"></div><div class="tng" data-f="tng"></div></div>';
+      const noob = (p, x, baseY, z, sc) => {
+        const e = mk(p, "nb", "left:" + (x - 170) + "px;top:" + (baseY - 906) + "px;width:340px;height:906px;z-index:" + z,
+          '<div class="shadow"></div>' +
+          '<div class="leg l pc gr" data-p="ll"></div><div class="leg r pc gr" data-p="lr"></div>' +
+          '<div class="arm l pc yl" data-p="al"></div><div class="arm r pc yl" data-p="ar"></div>' +
+          '<div class="torso pc bu" data-p="to"></div>' +
+          '<div class="head pc yl" data-p="hd">' + FACE + "</div>");
+        tl.set(e, { scale: sc, transformOrigin: "50% 100%" }, 0);
+        e.P = {}; ["ll", "lr", "al", "ar", "to", "hd"].forEach((k) => (e.P[k] = e.querySelector('[data-p="' + k + '"]')));
+        e.F = {}; FKEYS.forEach((k) => (e.F[k] = e.querySelector('[data-f="' + k + '"]')));
+        return e;
+      };
+      const EXPR = {
+        cool:  { on: "brl brr sml",                 k: -5,  by: 34 },
+        happy: { on: "eyl eyr sml",                 k: 0,   by: 0 },
+        chew:  { on: "eyl eyr oh",                  k: 0,   by: 0 },
+        munch: { on: "eyl eyr oh tng",              k: 0,   by: 0 },
+        flat:  { on: "brl brr eyl eyr flt",         k: 0,   by: 12 },
+        focus: { on: "brl brr eyl eyr flt",         k: 17,  by: 6 },
+        angry: { on: "brl brr eyl eyr grm",         k: 25,  by: 12 },
+        shock: { on: "brl brr ewl ewr pul pur oh",  k: -17, by: -20 },
+        sad:   { on: "brl brr eyl eyr frn",         k: -21, by: -8 },
+        idea:  { on: "brl brr ewl ewr pul pur sml", k: -11, by: -22 },
+        bliss: { on: "arl arr sml",                 k: 0,   by: 0 },
+      };
+      const exp = (e, t, n) => {
+        const s = EXPR[n], on = s.on.split(" ");
+        FKEYS.forEach((k) => tl.set(e.F[k], { opacity: on.indexOf(k) >= 0 ? 1 : 0 }, t));
+        tl.set(e.F.brl, { rotation: s.k, y: s.by }, t);
+        tl.set(e.F.brr, { rotation: -s.k, y: s.by }, t);
+        e.ex = n;
+      };
+      const blink = (e, t) => { tl.set([e.F.eyl, e.F.eyr, e.F.ewl, e.F.ewr, e.F.pul, e.F.pur], { scaleY: .08 }, t); tl.set([e.F.eyl, e.F.eyr, e.F.ewl, e.F.ewr, e.F.pul, e.F.pur], { scaleY: 1 }, t + .1); };
+      const chew = (e, t, n, gap) => { const g = gap || .24; for (let k = 0; k < n; k++) { tl.to(e.P.hd, { scaleY: .94, duration: g * .4, ease: "sine.inOut" }, t + k * g); tl.to(e.P.hd, { scaleY: 1, duration: g * .6, ease: "sine.inOut" }, t + k * g + g * .4); } };
+      const breathe = (e, t0, t1, per, amp) => tl.fromTo(e.P.to, { y: 0 }, { y: amp, duration: per, yoyo: true, repeat: Math.max(1, Math.round((t1 - t0) / per) - 1), ease: "sine.inOut", immediateRender: false }, t0);
+      EXPR.worry = { on: "brl brr ewl ewr pul pur frn", k: -24, by: -4 };
+      EXPR.proud = { on: "brl brr eyl eyr sml", k: -14, by: 26 };
+
+      // ---------------- tovuq bo'lagi (1-qismga ishora) ----------------
+      const BUMPS = [[8, 14, 30], [48, 6, 26], [70, 34, 26], [18, 54, 28], [54, 58, 24], [36, 28, 22], [2, 40, 18], [80, 12, 18], [62, 78, 18], [26, 80, 16]];
+      const ck = (p, x, y, w, h, z, cls, rot) => {
+        let s = '<em class="cb"></em>';
+        for (const b of BUMPS) s += '<em style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + b[2] + '%;height:' + b[2] + '%;background:radial-gradient(circle at 34% 28%, var(--c2), var(--c1) 72%);box-shadow:inset -3px -4px 7px rgba(0,0,0,.24)"></em>';
+        const e = mk(p, "ck " + cls, "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z, s);
+        if (rot) tl.set(e, { rotation: rot }, 0);
+        return e;
+      };
+      const gbowl = (p, x, y, w, h, z) => mk(p, "gb", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<div class="gbody"></div><div class="gglass"></div><div class="gfs"></div><div class="grim"></div>');
+
+      // ---------------- ta'mirlash qismlari ----------------
+      const tub = (p, x, y, w, h, z) => mk(p, "tub bl", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<div class="lid"></div><div class="bnd"></div>');
+      const bottle = (p, x, y, w, h, z) => mk(p, "btl bl", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<div class="cp"></div>');
+      const clockw = (p, x, y, d, z) => {
+        const e = mk(p, "clk bl", "left:" + x + "px;top:" + y + "px;width:" + d + "px;height:" + d + "px;z-index:" + z, "<u></u>");
+        const hh = mk(e, "", "width:16px;height:" + Math.round(d * 0.24) + "px;margin-left:-8px;top:" + Math.round(d * 0.26) + "px");
+        const mh = mk(e, "", "width:12px;height:" + Math.round(d * 0.36) + "px;margin-left:-6px;top:" + Math.round(d * 0.14) + "px");
+        [hh, mh].forEach((n) => { n.style.position = "absolute"; n.style.left = "50%"; n.style.background = "#2b2f35"; n.style.borderRadius = "4px"; n.style.transformOrigin = "50% 100%"; });
+        e.HH = hh; e.MH = mh; return e;
+      };
+      const brush = (p, x, y, w, h, z) => mk(p, "brsh", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<div class="bh"></div><div class="bk"></div><div class="bb"></div>');
+      // g'altak panjarasi: gorizontal quvurlar + vertikal qanotchalar
+      const coils = (p, x, y, w, h, z, rows, cols, ph, fw) => {
+        const box = mk(p, "coilbx bl", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z);
+        const gap = (h - ph) / (rows - 1);
+        for (let i = 0; i < cols; i++)
+          mk(box, "fin", "left:" + Math.round(20 + i * (w - 40 - fw) / (cols - 1)) + "px;top:14px;width:" + fw + "px;height:" + (h - 28) + "px;z-index:2");
+        for (let i = 0; i < rows; i++)
+          mk(box, "pipe", "left:12px;top:" + Math.round(i * gap) + "px;width:" + (w - 24) + "px;height:" + ph + "px;z-index:3");
+        return box;
+      };
+      // ventilyator: korpus + parrak + markaz
+      const fan = (p, cx, cy, r, z, nb2, bw, bl) => {
+        mk(p, "fanh bl", "left:" + (cx - r) + "px;top:" + (cy - r) + "px;width:" + (2 * r) + "px;height:" + (2 * r) + "px;z-index:" + z);
+        const b = mk(p, "fanb bl", "left:" + (cx - r) + "px;top:" + (cy - r) + "px;width:" + (2 * r) + "px;height:" + (2 * r) + "px;z-index:" + (z + 1));
+        for (let i = 0; i < nb2; i++) {
+          const el = document.createElement("i");
+          el.style.cssText = "width:" + bw + "px;height:" + bl + "px;margin-left:" + (-bw / 2) + "px;transform:rotate(" + (i * 360 / nb2) + "deg)";
+          b.appendChild(el);
+        }
+        mk(p, "hub bl", "left:" + (cx - r * 0.2) + "px;top:" + (cy - r * 0.2) + "px;width:" + (r * 0.4) + "px;height:" + (r * 0.4) + "px;z-index:" + (z + 2));
+        return b;
+      };
+      // chang: mayda yumshoq dog'lardan iborat mo'ynali qatlam
+      const dustPatch = (p, x, y, w, h, z, seed) => {
+        const e = mk(p, "dstb bl", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z);
+        const d = Math.max(54, Math.sqrt(w * h) / 5.2);
+        const cols = Math.max(2, Math.round(w / (d * 0.62)));
+        const rows = Math.max(2, Math.round(h / (d * 0.62)));
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const k = r * cols + c, j2 = (k * 7 + seed * 13) % 11;
+            const dd = d * (0.70 + j2 * 0.06);
+            const ox = ((k * 5 + seed * 3) % 7 - 3) * d * 0.07;
+            const oy = ((k * 3 + seed * 5) % 7 - 3) * d * 0.07;
+            mk(e, "dst", "left:" + Math.round(c * (w - dd) / (cols - 1) + ox) + "px;top:" +
+              Math.round(r * (h - dd) / (rows - 1) + oy) + "px;width:" + Math.round(dd) + "px;height:" + Math.round(dd) + "px");
+          }
+        }
+        return e;
+      };
+      const dustBlob = (p, x, y, w, h, z) => mk(p, "clmp bl", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z);
+      const hide = (n) => { n.style.opacity = "0"; return n; };
+
+      // =============== STAGE A — OSHXONA (1700 x 2600) ===============
+      const A = $("#camA");
+      mk(A, "wall bl", "left:0;top:0;width:1700px;height:1760px");
+      mk(A, "tilef bl", "left:0;top:1760px;width:1700px;height:840px");
+      mk(A, "kickb bl", "left:0;top:1736px;width:1700px;height:26px;z-index:2");
+      mk(A, "floorsh bl", "left:0;top:1760px;width:1700px;height:150px;z-index:3");
+      // oshxona mebeli (chap)
+      mk(A, "cab bl", "left:40px;top:560px;width:330px;height:390px;z-index:4");
+      mk(A, "cabd bl", "left:58px;top:580px;width:140px;height:350px;z-index:5");
+      mk(A, "cabd bl", "left:212px;top:580px;width:140px;height:350px;z-index:5");
+      mk(A, "cab bl", "left:40px;top:1400px;width:330px;height:420px;z-index:4");
+      mk(A, "cabd bl", "left:58px;top:1424px;width:140px;height:372px;z-index:5");
+      mk(A, "cabd bl", "left:212px;top:1424px;width:140px;height:372px;z-index:5");
+      mk(A, "ctop bl", "left:20px;top:1340px;width:370px;height:62px;z-index:6");
+      const clk = clockw(A, 130, 250, 230, 6);
+      // muzlatkich (hammasi bitta guruhda — tortilganda birga qimirlaydi)
+      const FR = mk(A, "bl", "left:0;top:0;width:1700px;height:2600px;z-index:10");
+      mk(FR, "frbody bl", "left:430px;top:480px;width:660px;height:1340px;z-index:10");
+      mk(FR, "frcav bl", "left:462px;top:512px;width:596px;height:1276px;z-index:12");
+      const fLight = mk(FR, "flight bl", "left:462px;top:512px;width:596px;height:620px;z-index:13");
+      const fCold = hide(mk(FR, "coldlight bl", "left:440px;top:500px;width:640px;height:900px;z-index:28"));
+      const bulb = mk(FR, "bulbf bl", "left:718px;top:552px;width:84px;height:58px;z-index:14");
+      [900, 1230, 1560].forEach((y) => mk(FR, "shlf bl", "left:490px;top:" + y + "px;width:540px;height:20px;z-index:15"));
+      // ichidagilar
+      const gbA = gbowl(FR, 528, 712, 300, 190, 18);
+      ck(gbA, 72, 86, 110, 68, 4, "gold", -8);
+      ck(gbA, 150, 96, 100, 62, 4, "gold", 12);
+      const tubOk = tub(FR, 770, 1032, 200, 198, 18);
+      const tubSag = hide(tub(FR, 764, 1052, 212, 178, 18));
+      tubSag.classList.add("sag");
+      const tubIce = hide(tub(FR, 770, 1026, 200, 204, 19));
+      tubIce.classList.add("icy");
+      const btl = bottle(FR, 540, 1322, 104, 238, 18);
+      const pud = hide(mk(FR, "pud bl", "left:724px;top:1176px;width:296px;height:66px;z-index:17"));
+      const DRP = [];
+      for (let i = 0; i < 3; i++) DRP.push(hide(mk(FR, "drp bl", "left:" + (830 + i * 34) + "px;top:1214px;width:26px;height:36px;z-index:19")));
+      const HEAT = [];
+      for (let i = 0; i < 3; i++) HEAT.push(hide(mk(FR, "heat bl", "left:" + (806 + i * 62) + "px;top:930px;width:34px;height:130px;z-index:27")));
+      // sovuq bug' va muz uchqunlari
+      const MST = [];
+      [[430, 1240], [530, 1400], [630, 1540], [740, 1640], [860, 1560], [470, 1700], [680, 1780], [880, 1700]]
+        .forEach((m) => MST.push(hide(mk(FR, "mist bl", "left:" + m[0] + "px;top:" + m[1] + "px;width:380px;height:320px;z-index:29"))));
+      const FRS = [];
+      [[650, 980], [930, 1046], [742, 1250], [996, 1140], [560, 1430], [878, 1210], [790, 902], [1006, 1364]]
+        .forEach((f) => FRS.push(hide(mk(FR, "frs bl", "left:" + f[0] + "px;top:" + f[1] + "px;z-index:31"))));
+      const RAYA = [];
+      for (let i = 0; i < 8; i++) RAYA.push(hide(mk(FR, "ray bl", "left:752px;top:700px;width:18px;height:460px;z-index:26;transform:rotate(" + (i * 45) + "deg)")));
+      // eshik
+      const door = mk(FR, "frdoor bl", "left:430px;top:480px;width:660px;height:1340px;z-index:30",
+        '<div class="fh"></div><div class="fseam"></div>');
+      // bola
+      const kid = noob(A, 1340, 1820, 20, 0.92);
+      const handTub = hide(tub(A, 770, 1032, 200, 198, 22));
+
+      // =============== STAGE B — MUZLATKICH ORQASI (1700 x 2500) ===============
+      const B = $("#camB");
+      mk(B, "wall bl", "left:0;top:0;width:1700px;height:1700px");
+      mk(B, "tilef bl", "left:0;top:1700px;width:1700px;height:800px");
+      mk(B, "kickb bl", "left:0;top:1676px;width:1700px;height:26px;z-index:2");
+      mk(B, "floorsh bl", "left:0;top:1700px;width:1700px;height:150px;z-index:3");
+      mk(B, "frbk bl", "left:300px;top:360px;width:900px;height:1560px;z-index:5");
+      coils(B, 380, 520, 740, 660, 8, 7, 14, 46, 14);
+      mk(B, "comp bl", "left:420px;top:1300px;width:340px;height:320px;z-index:8");
+      const fanB = fan(B, 940, 1460, 180, 8, 4, 70, 150);
+      const AIRB = [];
+      for (let i = 0; i < 4; i++) AIRB.push(hide(mk(B, "air bl", "left:1130px;top:" + (1370 + i * 62) + "px;width:210px;height:14px;z-index:11")));
+      const dustCoil = dustPatch(B, 372, 512, 756, 676, 12, 1);
+      const dustFan = dustPatch(B, 786, 1306, 308, 308, 12, 4);
+      // shnur
+      mk(B, "sock bl", "left:120px;top:1380px;width:90px;height:120px;z-index:6");
+      const plug = mk(B, "plg bl", "left:206px;top:1402px;width:86px;height:76px;z-index:9",
+        '<i style="left:-16px;top:16px;width:22px;height:13px"></i><i style="left:-16px;top:46px;width:22px;height:13px"></i>');
+      const cordB = mk(B, "cord bl", "left:286px;top:1428px;width:130px;height:20px;z-index:8");
+      // asboblar va bola
+      mk(B, "tbox bl", "left:1200px;top:1700px;width:320px;height:220px;z-index:10", '<div class="hd"></div><div class="lt"></div>');
+      const brsB = hide(brush(B, 1240, 1430, 130, 320, 26));
+      const kidB = noob(B, 1430, 1920, 14, 0.80);
+      const plsB = hide(mk(B, "pls bl", "left:560px;top:620px;width:420px;height:470px;z-index:20"));
+      const RAYB = [];
+      for (let i = 0; i < 8; i++) RAYB.push(hide(mk(B, "ray bl", "left:742px;top:560px;width:18px;height:440px;z-index:19;transform:rotate(" + (i * 45) + "deg)")));
+
+      // =============== STAGE C — MAKRO (1700 x 2900) ===============
+      const C = $("#camC");
+      mk(C, "behind bl", "left:0;top:0;width:1700px;height:2900px");
+      coils(C, 250, 330, 1200, 1350, 4, 7, 16, 96, 22);
+      const DB = [];
+      for (let i = 0; i < 5; i++) {
+        const d = dustPatch(C, 250, 330 + i * 272, 1200, 282, 12, i + 1);
+        d.style.transformOrigin = "100% 50%";
+        DB.push(d);
+      }
+      const PUF = [];
+      for (let i = 0; i < 14; i++) PUF.push(hide(mk(C, "puf bl", "left:0;top:0;width:" + (200 + i * 16) + "px;height:" + (200 + i * 16) + "px;z-index:22")));
+      const brs = hide(brush(C, 0, 0, 480, 1000, 30));
+      const fanC = fan(C, 850, 2080, 430, 8, 4, 170, 360);
+      const clump = dustPatch(C, 636, 1836, 400, 300, 14, 2);
+      const hand = hide(mk(C, "pc yl bl", "left:0;top:0;width:300px;height:280px;border-radius:52px;z-index:32"));
+      const AIRC = [];
+      for (let i = 0; i < 4; i++) AIRC.push(hide(mk(C, "air bl", "left:1020px;top:" + (1880 + i * 100) + "px;width:260px;height:20px;z-index:7")));
+      const plsC = hide(mk(C, "pls bl", "left:620px;top:1800px;width:420px;height:380px;z-index:24"));
+      const RAYC = [];
+      for (let i = 0; i < 8; i++) RAYC.push(hide(mk(C, "ray bl", "left:842px;top:540px;width:18px;height:470px;z-index:21;transform:rotate(" + (i * 45) + "deg)")));
+
+      // ================================================================
+      //                        VAQT CHIZIG'I
+      // ================================================================
+      const DUR = __DUR__;
+      tl.set("#stA", { opacity: 1 }, 0);
+      camSet("#camA", 0, 820, 1300, 0.76);
+      camSet("#camB", 0, 850, 1200, 0.80);
+      camSet("#camC", 0, 850, 1010, 0.94);
+      exp(kid, 0, "happy"); exp(kidB, 0, "focus");
+      tl.set(fLight, { opacity: 0 }, 0);
+      tl.set(bulb, { opacity: 0 }, 0);
+
+      // ---- 0.0 – 1.4 : muzlatkichga boradi ----
+      cam("#camA", 0.1, 782, 1262, 0.84, 2.0, "sine.inOut");
+      breathe(kid, 0.1, 1.2, 0.6, 7);
+      tl.to(kid, { x: -118, duration: 0.62, ease: "power2.inOut" }, 0.30);
+      bob(kid.P.hd, 0.32, 10, 2, 0.31);
+      blink(kid, 0.84);
+      tl.to(kid.P.ar, { rotation: 88, duration: 0.3, ease: "power2.out" }, 1.08);
+
+      // ---- 1.40 – 2.60 : eshikni ochadi ----
+      tl.to(door, { scaleX: 0.14, x: -96, duration: 0.46, ease: "power2.out" }, 1.42);
+      tl.to([fLight, bulb], { opacity: 1, duration: 0.2 }, 1.52);
+      tl.to(kid.P.ar, { rotation: 24, duration: 0.3, ease: "power2.in" }, 1.90);
+      cam("#camA", 1.86, 766, 1164, 1.00, 0.9);
+      exp(kid, 2.02, "happy"); blink(kid, 2.34);
+
+      // ---- 2.60 – 4.60 : muzqaymoq erigan ----
+      cam("#camA", 2.66, 870, 1131, 1.40, 0.8);
+      exp(kid, 2.96, "flat");
+      tl.set(tubOk, { opacity: 0 }, 3.12);
+      tl.set(tubSag, { opacity: 1 }, 3.12);
+      tl.to(tubSag, { scaleY: 0.94, duration: 0.3, ease: "power2.out" }, 3.14);
+      DRP.forEach((d, i) => {
+        tl.fromTo(d, { opacity: 1, y: 0, scaleY: 0.7 }, { opacity: 0, y: 86, scaleY: 1.2, duration: 0.42, ease: "power2.in", immediateRender: false }, 3.26 + i * 0.3);
+      });
+      tl.fromTo(pud, { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.8, ease: "power2.out", immediateRender: false }, 3.38);
+      HEAT.forEach((h, i) => tl.fromTo(h, { opacity: 0, y: 0, rotation: -8 },
+        { opacity: 0.85, y: -70, rotation: 8, duration: 0.9, yoyo: true, repeat: 3, ease: "sine.inOut", delay: i * 0.17, immediateRender: false }, 3.56));
+      exp(kid, 4.14, "shock"); shake(4.14, 9, 4);
+      blink(kid, 4.44);
+
+      // ---- 4.60 – 5.70 : tokcha iliq ----
+      cam("#camA", 4.60, 772, 1186, 1.00, 0.6);
+      tl.to(kid.P.ar, { rotation: 94, duration: 0.2, ease: "power2.out" }, 4.88);
+      tl.to(kid.P.ar, { rotation: 20, duration: 0.18, ease: "power3.in" }, 5.12);
+      tl.to(kid.P.hd, { x: -16, duration: 0.14, ease: "power2.out" }, 5.14);
+      tl.to(kid.P.hd, { x: 0, duration: 0.26, ease: "power2.inOut" }, 5.30);
+      exp(kid, 5.34, "worry");
+
+      // ---- 5.70 – 7.30 : chiroq yonib turibdi (tok bor) ----
+      cam("#camA", 5.76, 760, 760, 1.30, 0.7);
+      tl.fromTo(bulb, { scale: 1 }, { scale: 1.16, duration: 0.34, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 5.90);
+      exp(kid, 6.40, "focus");
+      cam("#camA", 6.86, 820, 1300, 0.80, 0.7);
+
+      // ---- 7.30 – 8.80 : eshikni yopadi, tushkunlik ----
+      tl.to(door, { scaleX: 1, x: 0, duration: 0.38, ease: "power2.in" }, 7.32);
+      tl.to([fLight, bulb], { opacity: 0, duration: 0.14 }, 7.58);
+      tl.to(kid.P.ar, { rotation: 0, duration: 0.3, ease: "power2.inOut" }, 7.62);
+      exp(kid, 7.86, "sad");
+      tl.to(kid.P.hd, { y: 22, rotation: -5, duration: 0.5, ease: "power2.out" }, 7.88);
+      tl.to(kid.P.to, { scaleY: 0.95, duration: 0.5, ease: "power2.out" }, 7.88);
+      blink(kid, 8.42);
+
+      // ---- 8.80 – 11.20 : g'oya, muzlatkichni tortadi ----
+      exp(kid, 8.84, "idea"); flash(8.84, 0.44, 0.3);
+      tl.to(kid.P.hd, { y: -16, rotation: 0, duration: 0.26, ease: "back.out(2.4)" }, 8.86);
+      tl.to(kid.P.to, { scaleY: 1, duration: 0.26, ease: "back.out(2)" }, 8.86);
+      tl.to(kid.P.ar, { rotation: 128, duration: 0.24, ease: "back.out(2.6)" }, 8.88);
+      tl.to(kid.P.ar, { rotation: 30, duration: 0.3, ease: "power2.in" }, 9.24);
+      exp(kid, 9.46, "focus");
+      cam("#camA", 9.40, 740, 1290, 0.92, 0.7);
+      tl.to(kid, { x: -256, duration: 0.5, ease: "power2.inOut" }, 9.56);
+      tl.to(kid.P.al, { rotation: -56, duration: 0.3 }, 9.90);
+      tl.to(kid.P.ar, { rotation: 56, duration: 0.3 }, 9.90);
+      exp(kid, 10.10, "angry");
+      [10.20, 10.62].forEach((t, i) => {
+        tl.to(kid, { x: -256 + 52 * (i + 1), duration: 0.26, ease: "power2.out" }, t);
+        tl.to([kid.P.al, kid.P.ar], { rotation: 0, duration: 0.26, ease: "power2.out" }, t);
+        tl.to(FR, { x: 62 * (i + 1), rotation: 1.1 * (i + 1), duration: 0.26, ease: "power2.out" }, t);
+        tl.to(FR, { rotation: 0.3 * (i + 1), duration: 0.2, ease: "power2.inOut" }, t + 0.26);
+        if (i === 0) {
+          tl.to(kid.P.al, { rotation: -56, duration: 0.14 }, t + 0.26);
+          tl.to(kid.P.ar, { rotation: 56, duration: 0.14 }, t + 0.26);
+        }
+        shake(t + 0.04, 9 - i * 2, 3);
+      });
+
+      // ================= STAGE B — ORQA TOMON =================
+      cut(11.20, "#stB", "#stA", 0.22);
+      tl.set(brsB, { opacity: 0 }, 11.20);
+      exp(kidB, 11.30, "flat");
+      tl.to(kidB.P.hd, { rotation: -7, duration: 0.4, ease: "sine.inOut" }, 11.34);
+      cam("#camB", 11.58, 750, 880, 1.25, 1.0);
+      exp(kidB, 12.66, "shock"); blink(kidB, 12.98);
+      [13.02, 13.60].forEach((t) => tl.fromTo(plsB, { opacity: 0.9, scale: 0.55 },
+        { opacity: 0, scale: 1.4, duration: 0.66, ease: "power2.out", immediateRender: false }, t));
+      cam("#camB", 13.40, 850, 1150, 0.86, 0.6);
+      exp(kidB, 13.84, "focus");
+
+      // ---- 13.90 – 15.30 : avval shnurni sug'uradi ----
+      cam("#camB", 13.96, 420, 1430, 1.30, 0.6);
+      tl.to([plug, cordB], { x: 150, y: 54, duration: 0.3, ease: "power3.out" }, 14.56);
+      tl.to([plug, cordB], { rotation: -7, duration: 0.3, ease: "power2.out" }, 14.56);
+      cam("#camB", 15.06, 900, 1310, 0.90, 0.6);
+
+      // ---- 15.30 – 17.40 : cho'tkani oladi ----
+      tl.set(brsB, { opacity: 1, x: 0, y: 290, rotation: 24 }, 15.38);
+      tl.to(brsB, { y: -70, rotation: -10, duration: 0.42, ease: "power2.out" }, 15.46);
+      tl.to(kidB.P.al, { rotation: -74, duration: 0.4, ease: "power2.out" }, 15.46);
+      exp(kidB, 16.06, "proud");
+      tl.to(brsB, { rotation: 12, duration: 0.26, yoyo: true, repeat: 1, ease: "sine.inOut" }, 16.12);
+      cam("#camB", 16.76, 750, 900, 1.30, 0.5);
+      tl.to(brsB, { x: -540, y: -430, rotation: 30, duration: 0.5, ease: "power2.inOut" }, 16.80);
+
+      // ================= STAGE C — MAKRO: CHANGNI TOZALASH =================
+      cut(17.40, "#stC", "#stB", 0.22);
+      tl.set(brs, { opacity: 1, x: -170, y: -435, rotation: 16 }, 17.70);
+      for (let i = 0; i < 5; i++) {
+        const t = 18.26 + i * 1.18, yy = 330 + i * 272 + 235 - 1000;
+        tl.to(brs, { x: -40, y: yy, rotation: 16, duration: 0.26, ease: "power2.out" }, t - 0.3);
+        tl.to(brs, { x: 1230, duration: 0.8, ease: "sine.inOut" }, t);
+        tl.to(DB[i], { scaleX: 0, duration: 0.78, ease: "sine.inOut" }, t + 0.03);
+        tl.set(DB[i], { opacity: 0 }, t + 0.82);
+        for (let k = 0; k < 2; k++) {
+          const pf = PUF[i * 2 + k];
+          tl.fromTo(pf, { opacity: 0.8, x: 320 + k * 440, y: 330 + i * 272 + 70, scale: 0.35 },
+            { opacity: 0, x: 170 + k * 440, y: 150 + i * 272 - k * 70, scale: 1.6, duration: 0.8, ease: "power1.out", immediateRender: false }, t + 0.18 + k * 0.26);
+        }
+        if (i < 4) tl.to(brs, { x: -120, duration: 0.3, ease: "power2.inOut" }, t + 0.84);
+      }
+      tl.to(brs, { y: -1400, rotation: 36, duration: 0.42, ease: "power2.in" }, 24.14);
+      tl.set(brs, { opacity: 0 }, 24.58);
+      RAYC.forEach((r, i) => tl.fromTo(r, { opacity: 0, scaleY: 0.3 },
+        { opacity: 0.34, scaleY: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.out", immediateRender: false }, 24.30 + i * 0.03));
+
+      // ---- 24.90 – 28.60 : ventilyatorga tushadi, tiqilgan changni oladi ----
+      cam("#camC", 24.86, 850, 2080, 1.18, 1.0);
+      [26.00, 26.52].forEach((t) => tl.fromTo(plsC, { opacity: 0.9, scale: 0.6 },
+        { opacity: 0, scale: 1.45, duration: 0.6, ease: "power2.out", immediateRender: false }, t));
+      cam("#camC", 26.40, 820, 1990, 1.50, 0.6);
+      tl.set(hand, { opacity: 1, x: 1460, y: 1660, rotation: 14 }, 27.00);
+      tl.to(hand, { x: 675, y: 1850, rotation: 0, duration: 0.42, ease: "power2.out" }, 27.02);
+      tl.to([hand, clump], { x: "+=620", y: "-=520", rotation: 22, duration: 0.5, ease: "power2.in" }, 27.62);
+      tl.set([hand, clump], { opacity: 0 }, 28.14);
+      for (let k = 0; k < 4; k++) {
+        tl.fromTo(PUF[10 + k], { opacity: 0.8, x: 700 + k * 60, y: 1830, scale: 0.3 },
+          { opacity: 0, x: 620 + k * 90, y: 1600 - k * 50, scale: 1.6, duration: 0.7, ease: "power1.out", immediateRender: false }, 27.66 + k * 0.1);
+      }
+
+      // ---- 28.60 – 31.00 : parrak bo'shadi, aylanadi ----
+      cam("#camC", 28.20, 850, 2080, 1.20, 0.6);
+      tl.to(fanC, { rotation: 44, duration: 0.16, ease: "power2.out" }, 28.62);
+      tl.to(fanC, { rotation: 1420, duration: 1.9, ease: "power1.out" }, 28.86);
+      AIRC.forEach((a, i) => tl.fromTo(a, { opacity: 0, x: -150, scaleX: 0.4 },
+        { opacity: 0.85, x: 70, scaleX: 1, duration: 0.5, yoyo: true, repeat: 2, ease: "sine.inOut", delay: i * 0.1, immediateRender: false }, 29.30));
+      cam("#camC", 30.26, 850, 1760, 0.95, 0.66);
+
+      // ================= STAGE B — QAYTA ULAYDI =================
+      cut(31.00, "#stB", "#stC", 0.2);
+      tl.set([dustCoil, dustFan], { opacity: 0 }, 31.00);
+      tl.set(brsB, { opacity: 0 }, 31.00);
+      tl.set(kidB.P.al, { rotation: 0 }, 31.00);
+      camSet("#camB", 31.02, 420, 1430, 1.30);
+      tl.set([plug, cordB], { x: 150, y: 54, rotation: -7 }, 31.02);
+      tl.to([plug, cordB], { x: 0, y: 0, rotation: 0, duration: 0.26, ease: "power3.in" }, 31.18);
+      cam("#camB", 31.44, 940, 1460, 1.20, 0.6);
+      tl.to(fanB, { rotation: 2300, duration: 2.1, ease: "power1.in" }, 31.90);
+      AIRB.forEach((a, i) => tl.fromTo(a, { opacity: 0, x: -120, scaleX: 0.4 },
+        { opacity: 0.9, x: 60, scaleX: 1, duration: 0.44, yoyo: true, repeat: 2, ease: "sine.inOut", delay: i * 0.09, immediateRender: false }, 32.02));
+      cam("#camB", 32.56, 850, 1200, 0.80, 0.6);
+      exp(kidB, 33.00, "proud");
+      RAYB.forEach((r, i) => tl.fromTo(r, { opacity: 0, scaleY: 0.3 },
+        { opacity: 0.5, scaleY: 1.05, duration: 0.26, yoyo: true, repeat: 1, ease: "sine.out", immediateRender: false }, 32.98 + i * 0.03));
+
+      // ================= STAGE A — KUTISH VA NATIJA =================
+      cut(33.60, "#stA", "#stB", 0.2);
+      camSet("#camA", 33.62, 820, 1300, 0.80);
+      tl.set(FR, { x: 0, rotation: 0 }, 33.62);
+      tl.set(kid, { x: -118 }, 33.62);
+      tl.set([kid.P.al, kid.P.ar], { rotation: 0 }, 33.62);
+      tl.set(kid.P.hd, { y: 0, rotation: 0, x: 0 }, 33.62);
+      tl.set(kid.P.to, { scaleY: 1 }, 33.62);
+      exp(kid, 33.66, "flat");
+      cam("#camA", 33.90, 245, 385, 2.50, 0.7);
+      tl.fromTo(clk.MH, { rotation: 0 }, { rotation: 1440, duration: 1.3, ease: "power1.inOut", immediateRender: false }, 34.02);
+      tl.fromTo(clk.HH, { rotation: 0 }, { rotation: 120, duration: 1.3, ease: "power1.inOut", immediateRender: false }, 34.02);
+      cam("#camA", 35.30, 820, 1300, 0.80, 0.5);
+      exp(kid, 35.62, "focus");
+      tl.to(kid.P.ar, { rotation: 86, duration: 0.3, ease: "power2.out" }, 35.90);
+      // ... JIMLIK 36.00 – 36.88 ...
+      blink(kid, 36.30);
+
+      // ---- 36.88 : eshik ochiladi, sovuq ----
+      tl.to(door, { scaleX: 0.14, x: -96, duration: 0.42, ease: "power2.out" }, 36.90);
+      tl.to([fLight, bulb], { opacity: 1, duration: 0.16 }, 36.96);
+      tl.fromTo(fCold, { opacity: 0 }, { opacity: 0.78, duration: 0.3, immediateRender: false }, 37.00);
+      tl.to(fLight, { opacity: 0.55, duration: 0.5 }, 37.10);
+      flash(37.00, 0.62, 0.42);
+      tl.set(tubSag, { opacity: 0 }, 37.02);
+      tl.set(tubIce, { opacity: 1 }, 37.02);
+      tl.to(pud, { opacity: 0, duration: 0.3 }, 37.02);
+      MST.forEach((m, i) => tl.fromTo(m, { opacity: 0.88, x: 0, y: -110, scale: 0.35 },
+        { opacity: 0, x: -130 - i * 16, y: 330 + i * 26, scale: 1.9, duration: 1.25, ease: "power1.out", delay: i * 0.08, immediateRender: false }, 36.96));
+      FRS.forEach((f, i) => tl.fromTo(f, { opacity: 0, scale: 0.3 },
+        { opacity: 1, scale: 1.5, duration: 0.4, yoyo: true, repeat: 7, ease: "sine.inOut", delay: i * 0.1, immediateRender: false }, 37.06));
+      tl.to(kid.P.ar, { rotation: 22, duration: 0.3, ease: "power2.in" }, 37.26);
+      exp(kid, 37.30, "shock");
+      tl.to(kid, { y: -34, duration: 0.18, ease: "power2.out" }, 37.34);
+      tl.to(kid, { y: 0, duration: 0.26, ease: "bounce.out" }, 37.52);
+      exp(kid, 37.80, "bliss");
+      RAYA.forEach((r, i) => tl.fromTo(r, { opacity: 0, scaleY: 0.3 },
+        { opacity: 0.45, scaleY: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.out", immediateRender: false }, 37.42 + i * 0.03));
+      cam("#camA", 37.98, 880, 1140, 1.26, 0.8);
+      blink(kid, 38.46);
+
+      // ---- 38.90 : muzqaymoqni oladi ----
+      tl.set(tubIce, { opacity: 0 }, 38.92);
+      tl.set(handTub, { opacity: 1 }, 38.92);
+      tl.to(handTub, { x: 462, y: 252, scale: 0.92, duration: 0.5, ease: "power2.inOut" }, 38.94);
+      tl.to([kid.P.al, kid.P.ar], { rotation: 0, duration: 0.3 }, 38.94);
+      tl.to(kid.P.al, { rotation: -74, duration: 0.34, ease: "power2.out" }, 39.00);
+      tl.to(kid.P.ar, { rotation: 74, duration: 0.34, ease: "power2.out" }, 39.00);
+      cam("#camA", 39.36, 1120, 1330, 0.98, 0.8);
+      tl.to(door, { scaleX: 1, x: 0, duration: 0.34, ease: "power2.in" }, 39.86);
+      tl.to([fLight, bulb, fCold], { opacity: 0, duration: 0.16 }, 40.04);
+      exp(kid, 40.14, "munch");
+      chew(kid, 40.20, 4, 0.26);
+      tl.to(handTub, { y: 206, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 40.22);
+      exp(kid, 41.26, "bliss");
+      tl.to(kid.P.hd, { rotation: -5, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 41.30);
+      tl.to("#dip", { opacity: 1, duration: 0.42, ease: "power2.in" }, DUR - 0.42);
+
+      window.__timelines["scene"] = tl;
+    })();
+  </script>
+</template>

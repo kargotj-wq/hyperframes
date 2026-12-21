@@ -1,0 +1,156 @@
+    /* ===================== OSHXONA (stage A) ===================== */
+    .wall { background:
+        repeating-linear-gradient(94deg, rgba(0,0,0,.022) 0 3px, rgba(255,255,255,.02) 3px 7px),
+        radial-gradient(ellipse at 38% 22%, #e4e1d8, #cbc8bf 58%, #b4b1a8 100%); }
+    .tilef { background:
+        repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 4px, rgba(0,0,0,0) 4px 154px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 4px, rgba(0,0,0,0) 4px 154px),
+        linear-gradient(#cdc6ba, #b4ac9f); }
+    .floorsh { background: linear-gradient(#00000038, #00000000 150px); }
+    .kickb { background: linear-gradient(#6c6358, #4e473e); }
+
+    /* ---------- muzlatkich ---------- */
+    .frbody { background: linear-gradient(104deg, #cfd5dc, #eef1f4 24%, #c6ccd4 62%, #a9b0b9);
+      border-radius: 26px; box-shadow: inset 0 0 0 8px #9ba2ab, 0 26px 46px rgba(0,0,0,.34); }
+    .frcav { background: linear-gradient(168deg, #f5f7f8, #dfe4e7 72%, #cdd3d7);
+      border-radius: 14px; box-shadow: inset 0 0 0 7px #b9c0c6, inset 0 26px 48px rgba(0,0,0,.18); }
+    .frdoor { background: linear-gradient(104deg, #d6dce3, #f4f7fa 26%, #cbd1d9 64%, #aeb5be);
+      border-radius: 26px; box-shadow: inset 0 0 0 8px #9ba2ab, 0 18px 34px rgba(0,0,0,.3);
+      transform-origin: 0% 50%; }
+    .frdoor .fh { position: absolute; right: 7%; top: 16%; width: 5%; height: 36%;
+      background: linear-gradient(#e9edf1, #9aa1aa); border-radius: 12px; box-shadow: 0 5px 10px rgba(0,0,0,.3); }
+    .frdoor .fseam { position: absolute; left: 6%; top: 36%; width: 88%; height: 10px;
+      background: rgba(0,0,0,.14); border-radius: 5px; }
+    .shlf { background: linear-gradient(rgba(234,244,250,.80), rgba(186,208,224,.55));
+      border-radius: 6px; box-shadow: 0 7px 12px rgba(0,0,0,.20), inset 0 0 0 3px rgba(255,255,255,.65); }
+    .flight { background: radial-gradient(ellipse at 50% 0%, rgba(255,228,160,.62), rgba(255,220,150,0) 68%);
+      pointer-events: none; }
+    .coldlight { background: radial-gradient(ellipse at 50% 20%, rgba(176,220,255,.42), rgba(166,212,255,0) 72%);
+      pointer-events: none; }
+    .bulbf { background: radial-gradient(circle at 44% 38%, #fff6d4, #ffd978 62%, #e0a830); border-radius: 50%;
+      box-shadow: 0 0 26px 10px rgba(255,214,120,.5); }
+
+    /* ---------- muzqaymoq, shisha, ko'lmak ---------- */
+    .tub { background: linear-gradient(104deg, #f6e2ea, #fdf6f9 30%, #eccddb 70%, #dfb4c8);
+      border-radius: 12px 12px 18px 18px; box-shadow: inset 0 -14px 20px rgba(0,0,0,.14), 0 10px 18px rgba(0,0,0,.26); }
+    .tub .lid { position: absolute; left: -4%; top: -13%; width: 108%; height: 20%;
+      background: linear-gradient(#f06ba0, #c84a7e); border-radius: 10px; box-shadow: 0 5px 9px rgba(0,0,0,.26); }
+    .tub .bnd { position: absolute; left: 10%; top: 42%; width: 80%; height: 16%;
+      background: rgba(214,112,160,.55); border-radius: 6px; }
+    .sag { border-radius: 12px 12px 50% 50% !important; }
+    .icy { background: linear-gradient(104deg, #e6f4fd, #ffffff 28%, #d2eaf8 68%, #b6d9ef) !important;
+      box-shadow: inset 0 0 0 11px rgba(240,252,255,.9), inset 0 -14px 20px rgba(0,0,0,.08),
+        0 0 40px 14px rgba(176,224,255,.55), 0 10px 18px rgba(0,0,0,.24) !important; }
+    .icy .lid { background: linear-gradient(#f3a9c8, #cf7ca3) !important; box-shadow: 0 0 18px 6px rgba(190,232,255,.6) !important; }
+    .drp { background: radial-gradient(circle at 38% 30%, #ffffff, #dfe9f0 60%, #b9c9d6);
+      border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; box-shadow: inset -3px -4px 6px rgba(0,0,0,.14); }
+    .pud { background: radial-gradient(ellipse at 42% 36%, rgba(255,255,255,.92), rgba(222,234,242,.82) 60%, rgba(190,208,222,.76));
+      border-radius: 50%; box-shadow: inset 0 0 0 3px rgba(255,255,255,.6); }
+    .btl { background: linear-gradient(104deg, rgba(120,190,150,.55), rgba(196,232,210,.72) 32%, rgba(98,166,128,.6));
+      border-radius: 14px 14px 10px 10px; box-shadow: inset 0 0 0 3px rgba(255,255,255,.4), 0 8px 14px rgba(0,0,0,.24); }
+    .btl .cp { position: absolute; left: 26%; top: -11%; width: 48%; height: 13%;
+      background: linear-gradient(#e3564a, #a8322a); border-radius: 5px; }
+    .heat { border-left: 10px solid rgba(255,150,90,.42); border-radius: 50%; }
+
+    /* ---------- shisha tovoq + tovuq (1-qismga ishora) ---------- */
+    .gb { position: absolute; }
+    .gb > div { position: absolute; }
+    .gb .gbody { left: 0; top: 8%; width: 100%; height: 92%; border-radius: 0 0 50% 50%; z-index: 1;
+      background: linear-gradient(168deg, rgba(236,245,252,.18), rgba(186,208,226,.20) 58%, rgba(150,176,198,.30));
+      box-shadow: inset -20px -22px 36px rgba(255,255,255,.28), inset 18px 6px 22px rgba(255,255,255,.24), inset 0 0 0 6px rgba(140,174,202,.42), 0 26px 36px rgba(0,0,0,.32); }
+    .gb .gglass { left: 1%; top: 10%; width: 98%; height: 90%; border-radius: 0 0 50% 50%; z-index: 7; pointer-events: none;
+      background: linear-gradient(150deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.04) 24%, rgba(255,255,255,0) 50%, rgba(255,255,255,.10) 86%);
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.20); }
+    .gb .gfs { left: 11%; top: 24%; width: 15%; height: 44%; border-radius: 50%; z-index: 8;
+      background: linear-gradient(rgba(255,255,255,.60), rgba(255,255,255,0)); transform: rotate(-10deg); }
+    .gb .grim { left: 0; top: 0; width: 100%; height: 17%; border-radius: 50%; z-index: 9;
+      background: rgba(224,238,250,.18); box-shadow: inset 0 0 0 12px rgba(252,254,255,.80), inset 0 0 0 16px rgba(130,166,196,.45), 0 7px 16px rgba(0,0,0,.26); }
+    .ck { position: absolute; }
+    .ck em { position: absolute; display: block; border-radius: 50%; }
+    .ck .cb { left: 0; top: 0; width: 100%; height: 100%; border-radius: 48% 54% 46% 52% / 52% 46% 56% 44%;
+      background: radial-gradient(ellipse at 34% 28%, var(--c2), var(--c1) 62%, var(--c3));
+      box-shadow: inset -10px -12px 18px rgba(0,0,0,.26), inset 8px 8px 14px rgba(255,255,255,.26); }
+    .gold { --c1: #ef7f20; --c2: #ffb259; --c3: #bd5810; }
+
+    /* ---------- oshxona mebeli, soat ---------- */
+    .cab { background: linear-gradient(166deg, #8d6a45, #6d4f31 60%, #5a4027); border-radius: 10px;
+      box-shadow: inset 0 0 0 6px rgba(0,0,0,.14), 0 16px 28px rgba(0,0,0,.28); }
+    .cabd { background: linear-gradient(140deg, #9b784f, #7a5937); border-radius: 7px;
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.08); }
+    .ctop { background: linear-gradient(#3f444b, #2b2f35); border-radius: 8px; box-shadow: 0 12px 22px rgba(0,0,0,.3); }
+    .clk { background: radial-gradient(circle at 42% 34%, #fdfdfb, #e2e3df 62%, #c6c7c2); border-radius: 50%;
+      box-shadow: inset 0 0 0 12px #4a4f55, 0 12px 22px rgba(0,0,0,.3); }
+    .clk i { position: absolute; left: 50%; background: #2b2f35; border-radius: 4px; transform-origin: 50% 100%; }
+    .clk u { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px;
+      background: #2b2f35; border-radius: 50%; }
+
+    /* ---------- shnur va rozetka ---------- */
+    .cord { background: #1b1d21; border-radius: 10px; }
+    .plg  { background: linear-gradient(#2b2f35, #16181c); border-radius: 7px; box-shadow: inset 0 0 0 3px #3b4047; }
+    .plg i { position: absolute; top: -18px; width: 13px; height: 22px; background: #c9ced6; border-radius: 3px; }
+    .sock { background: #e6e3da; border-radius: 9px; box-shadow: inset 0 0 0 4px #cfcbc0, 0 4px 10px rgba(0,0,0,.18); }
+    .sock i { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #2a2d33; top: 32px; }
+
+    /* ===================== MUZLATKICH ORQASI (stage B) ===================== */
+    .frbk { background: linear-gradient(158deg, #9aa0a8, #787e86 54%, #5e646c); border-radius: 18px;
+      box-shadow: inset 0 0 0 10px #656b73, inset -18px -20px 38px rgba(0,0,0,.34), 0 24px 44px rgba(0,0,0,.4); }
+    .coilbx { background: linear-gradient(168deg, #262a30, #171a1e); border-radius: 10px;
+      box-shadow: inset 0 0 0 5px #111417, 0 10px 20px rgba(0,0,0,.4); }
+    .pipe { position: absolute; background: linear-gradient(#5a6069, #272b31 42%, #15181c); border-radius: 18px;
+      box-shadow: 0 4px 8px rgba(0,0,0,.45); }
+    .fin { position: absolute; background: linear-gradient(96deg, #3a3f46, #22262b); border-radius: 3px; opacity: .9; }
+    .comp { background: radial-gradient(ellipse at 36% 26%, #4e545c, #2a2e34 58%, #15181c); border-radius: 50% 50% 44% 44%;
+      box-shadow: inset -14px -16px 28px rgba(0,0,0,.5), 0 16px 28px rgba(0,0,0,.42); }
+    .fanh { background: radial-gradient(circle at 40% 34%, #3d434a, #1d2126 62%, #101317); border-radius: 50%;
+      box-shadow: inset 0 0 0 14px #2a2f35, inset -10px -12px 24px rgba(0,0,0,.5), 0 14px 26px rgba(0,0,0,.4); }
+    .fanb { position: absolute; }
+    .fanb i { position: absolute; left: 50%; top: 50%; border-radius: 40% 40% 50% 50%;
+      background: linear-gradient(96deg, #7d848d, #aeb5be 40%, #6b717a); transform-origin: 50% 0%; }
+    .hub { border-radius: 50%; background: radial-gradient(circle at 40% 34%, #c3c9d1, #70767e 64%, #43484f);
+      box-shadow: inset -4px -5px 9px rgba(0,0,0,.4); }
+    .dst { position: absolute; border-radius: 50%;
+      background: radial-gradient(ellipse at 40% 34%, rgba(186,180,170,.90), rgba(150,144,134,.72) 50%, rgba(126,120,110,0) 76%); }
+    .dstb { border-radius: 22px; background:
+        radial-gradient(ellipse at 22% 30%, rgba(186,180,170,.62), rgba(186,180,170,0) 64%),
+        radial-gradient(ellipse at 68% 64%, rgba(170,164,154,.60), rgba(170,164,154,0) 62%),
+        linear-gradient(rgba(174,168,158,.34), rgba(146,140,130,.40)); }
+    .clmp { border-radius: 46% 54% 40% 60% / 56% 44% 58% 42%;
+      background: radial-gradient(ellipse at 36% 30%, rgba(190,184,174,.98), rgba(146,140,130,.95) 62%, rgba(112,106,98,.95));
+      box-shadow: inset -8px -10px 16px rgba(0,0,0,.22); }
+    .puf { border-radius: 50%; background: radial-gradient(circle, rgba(188,182,172,.7), rgba(188,182,172,0) 68%); }
+    .brsh { position: absolute; transform-origin: 50% 100%; }
+    .brsh .bh { position: absolute; left: 30%; top: 0; width: 40%; height: 62%; border-radius: 20px 20px 6px 6px;
+      background: linear-gradient(96deg, #9a6a3c, #cf9a5e 36%, #8a5c31); box-shadow: inset -6px 0 12px rgba(0,0,0,.28); }
+    .brsh .bk { position: absolute; left: 6%; top: 58%; width: 88%; height: 16%; border-radius: 8px;
+      background: linear-gradient(96deg, #6f4b28, #a3703e 40%, #63431f); }
+    .brsh .bb { position: absolute; left: 8%; top: 72%; width: 84%; height: 30%; border-radius: 0 0 10px 10px;
+      background: repeating-linear-gradient(90deg, #e3cfa8 0 7px, #c6ab7c 7px 14px);
+      box-shadow: inset 0 8px 12px rgba(0,0,0,.22); }
+    .tbox { background: linear-gradient(166deg, #d24a3c, #a8312a 62%, #87241e); border-radius: 12px;
+      box-shadow: inset 0 -18px 0 rgba(0,0,0,.2), inset 0 0 0 5px rgba(255,255,255,.1), 0 18px 30px rgba(0,0,0,.34); }
+    .tbox .hd { position: absolute; left: 28%; top: -16%; width: 44%; height: 20%;
+      border: 13px solid #3a3d43; border-bottom: 0; border-radius: 24px 24px 0 0; }
+    .tbox .lt { position: absolute; left: 42%; top: 40%; width: 16%; height: 26%;
+      background: linear-gradient(#d8dce2, #9aa0a8); border-radius: 4px; }
+
+    /* ===================== EFFEKTLAR ===================== */
+    .behind { background: radial-gradient(ellipse at 50% 32%, #23272d, #0c0f12 74%); }
+    .air { background: linear-gradient(90deg, rgba(190,226,255,0), rgba(190,226,255,.7) 50%, rgba(190,226,255,0));
+      border-radius: 6px; }
+    .mist { border-radius: 50%; background: radial-gradient(circle, rgba(222,240,255,.38), rgba(206,232,255,0) 68%); }
+    .frs { width: 24px; height: 24px; border-radius: 50%; background: #ffffff;
+      box-shadow: 0 0 30px 13px rgba(198,232,255,.9); }
+    .spk { width: 12px; height: 12px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 16px 6px rgba(255,228,140,.8); }
+    .ray { background: linear-gradient(rgba(255,240,190,0), rgba(255,240,190,.55)); transform-origin: 50% 100%; }
+    .pls { border-radius: 50%; border: 9px solid rgba(255,86,70,.85); box-shadow: 0 0 26px rgba(255,86,70,.5); }
+    .warmglow { background: radial-gradient(ellipse at 50% 50%, rgba(255,214,150,.42), rgba(255,190,110,0) 64%); pointer-events: none; }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="shake" data-layout-ignore>
+      <div id="stA" class="stage" data-layout-ignore><div id="camA" class="cam"></div></div>
+      <div id="stB" class="stage" data-layout-ignore><div id="camB" class="cam"></div></div>
+      <div id="stC" class="stage" data-layout-ignore><div id="camC" class="cam"></div></div>
+    </div>
+    <div id="vig" class="abs"></div><div id="flashW" class="abs"></div><div id="dip" class="abs"></div>
+  </div>

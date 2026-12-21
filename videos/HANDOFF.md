@@ -208,3 +208,58 @@ python3 -I scripts/make-sfx.py   # -> assets/sfx/*.wav (oshxona tovushlari)
   (Playwright absolyut yo'l bilan import qilinadi: `/opt/node-tools/node_modules/playwright/index.mjs`).
 - `BRAND.md` — kanal nomi variantlari, inglizcha YouTube matnlari (About,
   sarlavha, tavsif, teglar), o'zbekcha Instagram bio va heshteglar.
+
+---
+
+## `jim-televizor` — «Jim seriya» 2-qism (2026-12-21)
+
+**42.0 s · 9:16 · ovozsiz (gap yo'q) · CTA yo'q · 1080×1920**
+Render: `videos/jim-televizor/renders/jim-televizor.mp4` (19 MB, **commit qilinmaydi**).
+
+**Hikoya.** O'yin o'ynab o'tirgan Roblox noob'ning televizori o'chib qoladi →
+pult ham, tugma ham, rozetka ham yordam bermaydi → g'oyа → asboblar qutisi →
+orqa qopqoqni 4 ta vint bilan ochadi → platada **kuygan kondensator** (shishgan, qorayg'an, tutayapti) →
+payvandlagich bilan ikki oyog'ini eritadi, pinset bilan sug'uradi →
+laganchadan yangisini oladi, o'rniga qo'yadi, payvandlaydi → qopqoqni yopadi →
+tugmani bosadi → **jimlik** → televizor yonadi → o'yin davom etadi.
+Birinchi qism bilan bog'liqlik: xuddi o'sha xona, stol ustida xuddi o'sha tovuqli tovoq.
+
+**Uchta sahna (stage), har biri alohida kamera dunyosi:**
+| Stage | Dunyo | Nima |
+|---|---|---|
+| A `#stA/#camA` | 1700×2500 | Mehmonxona: televizor, divan, gilam, tovoq, bola |
+| B `#stB/#camB` | 1700×2400 | Televizorning orqasi: qopqoq, 4 vint, ichidagi bo'shliq |
+| C `#stC/#camC` | 1700×2400 | Plataning makro plani: kondensatorlar, chiplar, asboblar |
+
+**Aniq koordinatalar (yana tegishga to'g'ri kelsa).**
+Stage C'da payvandlash nuqtalari `S1 (870, 1356)` va `S2 (940, 1356)` — kondensator tagida.
+Payvandlagich `ironT(C, 1180, 560, 230, 760)`, `transform-origin: 50% 100%` →
+**uchi** `(1295, 1320)`da. Shuning uchun S1 ga tushirish = `x:-425, y:36`, S2 = `x:-355, y:36`.
+Pinset `tweez(C, 1160, 300, 150, 620)`, `transform-origin: 50% 0%` → **uchlari** `(1235, 920)`da.
+Payvandlagichni **`rotation: 30`** bilan qiya ushlash kerak, aks holda sopi kondensatorni
+"teshib o'tgandek" ko'rinadi.
+
+**Dars: asbobni ko'z bilan emas, hisob bilan joylashtir.** Birinchi urinishda otvyortka ham,
+payvandlagich ham, pinset ham nishondan 100–700 px chetda edi — chunki offsetlar "taxminan"
+yozilgan edi. To'g'ri yo'l: elementning *ishchi uchi* dunyo koordinatasida qayerda ekanini
+hisobla (`left + w/2`, `top + h` yoki `top`), nishon markazidan ayir — shu offset.
+
+**Tovush.** 112 BPM numpy partitura, 11 bo'lim: cozy · dead · worry · sad · idea · work ·
+wonder · fix · hold · win · warm. 96 ta SFX — **inson ovozi yo'q**.
+38.00–38.85 orasida **ataylab mutlaq jimlik**, keyin televizor yonadi.
+Musiqa `data-volume="0.70"` (1-qismda 0.42 edi) — shunda ham render −18.5 LUFS chiqdi,
+`loudnorm` + `alimiter` bilan **−13.8 LUFS / peak −0.9 dBFS** ga keltirildi.
+Keyingi safar: manba wav'larning o'zini yana ~1.6× ko'tarish kerak (data-volume 1.0 dan oshmaydi).
+
+**Tekshiruv:** lint 0/1 (faqat fayl uzunligi), runtime/layout/motion/contrast/audio 0/0,
+craft 0/5 — craft ogohlantirishlari yana **yolg'on** (1-qismdagi kabi).
+
+**Qayta qurish:**
+```bash
+cd videos/jim-televizor
+cat scripts/parts/p1_css.txt scripts/parts/p2_css_markup.txt \
+    scripts/parts/p3_helpers.txt scripts/parts/p4_scenes.txt > scripts/scene.tpl.html
+python3 -I scripts/build.py       # -> compositions/scene.html + index.html (42.0 s, 96 sfx)
+python3 -I scripts/make-audio.py  # -> assets/music/score.wav (42.0 s)
+python3 -I scripts/make-sfx.py    # -> assets/sfx/*.wav
+```

@@ -1,0 +1,103 @@
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const mk = (p, cls, css, html) => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; if (html) d.innerHTML = html; p.appendChild(d); return d; };
+
+      // ---------------- kamera ----------------
+      const cam = (id, t, cx, cy, s, d, ease) => tl.to(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s, duration: d, ease: ease || "power2.inOut" }, t);
+      const camSet = (id, t, cx, cy, s) => tl.set(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s }, t);
+      const cut = (t, show, hide, back) => {
+        tl.set("#dip", { opacity: 1 }, t - 0.06);
+        if (hide) tl.set(hide, { opacity: 0 }, t);
+        tl.set(show, { opacity: 1 }, t);
+        tl.to("#dip", { opacity: 0, duration: back || 0.18 }, t + 0.02);
+      };
+      const shake = (t, amp, n) => { for (let k = 0; k < n; k++) tl.to("#shake", { x: (k % 2 ? -1 : 1) * amp * (1 - k / (n + 2)), y: (k % 3 ? 1 : -1) * amp * .6 * (1 - k / (n + 2)), duration: .05, ease: "none" }, t + k * .05); tl.to("#shake", { x: 0, y: 0, duration: .05 }, t + n * .05); };
+      const flash = (t, v, d) => { tl.set("#flashW", { opacity: v }, t); tl.to("#flashW", { opacity: 0, duration: d || .3 }, t + .02); };
+      const bob = (el, t0, amp, n, dur) => tl.fromTo(el, { y: 0 }, { y: -amp, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+      const sway = (el, t0, deg, n, dur) => tl.fromTo(el, { rotation: -deg }, { rotation: deg, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+
+      // ---------------- NOOB ----------------
+      const FKEYS = ["brl", "brr", "eyl", "eyr", "ewl", "ewr", "pul", "pur", "arl", "arr", "sml", "frn", "flt", "oh", "grm", "tng"];
+      const FACE =
+        '<div class="fc"><div class="br l" data-f="brl"></div><div class="br r" data-f="brr"></div>' +
+        '<div class="ey l" data-f="eyl"></div><div class="ey r" data-f="eyr"></div>' +
+        '<div class="eyw l" data-f="ewl"></div><div class="eyw r" data-f="ewr"></div>' +
+        '<div class="pu l" data-f="pul"></div><div class="pu r" data-f="pur"></div>' +
+        '<div class="arc l" data-f="arl"></div><div class="arc r" data-f="arr"></div>' +
+        '<div class="sml" data-f="sml"></div><div class="frn" data-f="frn"></div>' +
+        '<div class="flt" data-f="flt"></div><div class="oh" data-f="oh"></div>' +
+        '<div class="grm" data-f="grm"></div><div class="tng" data-f="tng"></div></div>';
+      const noob = (p, x, baseY, z, sc) => {
+        const e = mk(p, "nb", "left:" + (x - 170) + "px;top:" + (baseY - 906) + "px;width:340px;height:906px;z-index:" + z,
+          '<div class="shadow"></div>' +
+          '<div class="leg l pc gr" data-p="ll"></div><div class="leg r pc gr" data-p="lr"></div>' +
+          '<div class="arm l pc yl" data-p="al"></div><div class="arm r pc yl" data-p="ar"></div>' +
+          '<div class="torso pc bu" data-p="to"></div>' +
+          '<div class="head pc yl" data-p="hd">' + FACE + "</div>");
+        tl.set(e, { scale: sc, transformOrigin: "50% 100%" }, 0);
+        e.P = {}; ["ll", "lr", "al", "ar", "to", "hd"].forEach((k) => (e.P[k] = e.querySelector('[data-p="' + k + '"]')));
+        e.F = {}; FKEYS.forEach((k) => (e.F[k] = e.querySelector('[data-f="' + k + '"]')));
+        return e;
+      };
+      const EXPR = {
+        cool:  { on: "brl brr sml",                 k: -5,  by: 34 },
+        happy: { on: "eyl eyr sml",                 k: 0,   by: 0 },
+        chew:  { on: "eyl eyr oh",                  k: 0,   by: 0 },
+        munch: { on: "eyl eyr oh tng",              k: 0,   by: 0 },
+        flat:  { on: "brl brr eyl eyr flt",         k: 0,   by: 12 },
+        focus: { on: "brl brr eyl eyr flt",         k: 17,  by: 6 },
+        angry: { on: "brl brr eyl eyr grm",         k: 25,  by: 12 },
+        shock: { on: "brl brr ewl ewr pul pur oh",  k: -17, by: -20 },
+        sad:   { on: "brl brr eyl eyr frn",         k: -21, by: -8 },
+        idea:  { on: "brl brr ewl ewr pul pur sml", k: -11, by: -22 },
+        bliss: { on: "arl arr sml",                 k: 0,   by: 0 },
+      };
+      const exp = (e, t, n) => {
+        const s = EXPR[n], on = s.on.split(" ");
+        FKEYS.forEach((k) => tl.set(e.F[k], { opacity: on.indexOf(k) >= 0 ? 1 : 0 }, t));
+        tl.set(e.F.brl, { rotation: s.k, y: s.by }, t);
+        tl.set(e.F.brr, { rotation: -s.k, y: s.by }, t);
+        e.ex = n;
+      };
+      const blink = (e, t) => { tl.set([e.F.eyl, e.F.eyr, e.F.ewl, e.F.ewr, e.F.pul, e.F.pur], { scaleY: .08 }, t); tl.set([e.F.eyl, e.F.eyr, e.F.ewl, e.F.ewr, e.F.pul, e.F.pur], { scaleY: 1 }, t + .1); };
+      const chew = (e, t, n, gap) => { const g = gap || .24; for (let k = 0; k < n; k++) { tl.to(e.P.hd, { scaleY: .94, duration: g * .4, ease: "sine.inOut" }, t + k * g); tl.to(e.P.hd, { scaleY: 1, duration: g * .6, ease: "sine.inOut" }, t + k * g + g * .4); } };
+      const breathe = (e, t0, t1, per, amp) => tl.fromTo(e.P.to, { y: 0 }, { y: amp, duration: per, yoyo: true, repeat: Math.max(1, Math.round((t1 - t0) / per) - 1), ease: "sine.inOut", immediateRender: false }, t0);
+      EXPR.worry = { on: "brl brr ewl ewr pul pur frn", k: -24, by: -4 };
+      EXPR.proud = { on: "brl brr eyl eyr sml", k: -14, by: 26 };
+
+      // ---------------- tovuq bo'lagi (1-qismga ishora) ----------------
+      const BUMPS = [[8, 14, 30], [48, 6, 26], [70, 34, 26], [18, 54, 28], [54, 58, 24], [36, 28, 22], [2, 40, 18], [80, 12, 18], [62, 78, 18], [26, 80, 16]];
+      const ck = (p, x, y, w, h, z, cls, rot) => {
+        let s = '<em class="cb"></em>';
+        for (const b of BUMPS) s += '<em style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + b[2] + '%;height:' + b[2] + '%;background:radial-gradient(circle at 34% 28%, var(--c2), var(--c1) 72%);box-shadow:inset -3px -4px 7px rgba(0,0,0,.24)"></em>';
+        const e = mk(p, "ck " + cls, "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z, s);
+        if (rot) tl.set(e, { rotation: rot }, 0);
+        return e;
+      };
+      const gbowl = (p, x, y, w, h, z) => mk(p, "gb", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<div class="gbody"></div><div class="gglass"></div><div class="gfs"></div><div class="grim"></div>');
+
+      // ---------------- ta'mirlash qismlari ----------------
+      const screw = (p, x, y, d, z) => mk(p, "scrw bl", "left:" + x + "px;top:" + y + "px;width:" + d + "px;height:" + d + "px;z-index:" + z, "<i></i>");
+      const hole = (p, x, y, d, z) => mk(p, "hol bl", "left:" + x + "px;top:" + y + "px;width:" + d + "px;height:" + d + "px;z-index:" + z);
+      const cap = (p, x, y, w, h, z, cls) => mk(p, "cap " + (cls || "cblue"), "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<div class="bdy"></div><div class="top"></div><div class="krs"></div><div class="krs2"></div><div class="stp"></div>');
+      const chip = (p, x, y, w, h, z, np) => {
+        const e = mk(p, "chip bl", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z, "<u></u>");
+        const n = np || 6, pw = Math.round(w / (n * 2.2)), gap = (w - pw) / (n - 1);
+        for (let i = 0; i < n; i++) {
+          mk(e, "pinr", "left:" + Math.round(i * gap) + "px;top:" + (-Math.round(h * .18)) + "px;width:" + pw + "px;height:" + Math.round(h * .2) + "px");
+          mk(e, "pinr", "left:" + Math.round(i * gap) + "px;top:" + Math.round(h * .98) + "px;width:" + pw + "px;height:" + Math.round(h * .2) + "px");
+        }
+        return e;
+      };
+      const resi = (p, x, y, w, h, z, c1, c2) => mk(p, "resi bl", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<i style="left:22%;background:' + c1 + '"></i><i style="left:40%;background:' + c2 + '"></i><i style="left:58%;background:' + c1 + '"></i>');
+      const sdriver = (p, x, y, w, h, z) => mk(p, "sdrv", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<div class="hdl"></div><div class="shf"></div><div class="tip"></div>');
+      const ironT = (p, x, y, w, h, z) => mk(p, "iron", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<div class="ih"></div><div class="ig"></div><div class="is"></div><div class="it"></div>');
+      const tweez = (p, x, y, w, h, z) => mk(p, "twz", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<i style="left:14%;transform:rotate(3deg)"></i><i style="left:70%;transform:rotate(-3deg)"></i>');

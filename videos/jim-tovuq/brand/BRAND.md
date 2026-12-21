@@ -68,7 +68,7 @@ New episodes every week.
 3. When the chicken runs out... he makes more 🍗
 ```
 
-### Tavsif
+### Tavsif — oddiy video uchun (Shorts emas)
 
 ```
 He was watching TV with a bucket of fried chicken.
@@ -90,8 +90,9 @@ and music, so it works in any language.
 ```
 
 > Diqqat: video 40 soniya, ya'ni **Shorts**. Shorts'da vaqt belgilari
-> ko'rinmaydi. Agar oddiy video sifatida qo'ysangiz — ko'rinadi.
-> Shorts uchun oxirgi 7 qatorni olib tashlang.
+> ko'rinmaydi — quyidagi Shorts variantini ishlating. Yuqoridagisi faqat
+> videoni oddiy (vertikal bo'lmagan yoki 3 daqiqadan uzun) video sifatida
+> qo'ysangiz kerak bo'ladi.
 
 ### Teglar
 
@@ -100,6 +101,95 @@ animation, silent animation, no dialogue, blocky animation, animated short,
 fried chicken animation, cooking animation, funny animation, 3d animation,
 cartoon, shorts, no words, satisfying animation, character animation, animated story
 ```
+
+---
+
+## YOUTUBE SHORTS — tayyor blok
+
+Bu video 40 soniya, ya'ni Shorts. Quyidagisini to'g'ridan-to'g'ri nusxalang.
+
+### Sarlavha
+
+```
+He ran out of chicken — so he made his own 🍗 #Shorts
+```
+
+### Tavsif
+
+```
+He ran out of chicken. So he made his own. 🍗
+
+No words, no narration — just flour, milk, hot oil and one very
+determined blocky guy. It works in any language.
+
+#Shorts #animation #silentanimation
+#friedchicken #cookinganimation #animatedshort #blockyanimation
+#nodialogue #satisfying #funnyanimation #3danimation #cartoon
+#shortfilm #animatedstory #foodanimation
+```
+
+### Ikki muhim qoida
+
+1. **Xeshteg 15 tadan oshmasin.** Oshsa, YouTube **hammasini** e'tiborsiz
+   qoldiradi. Yuqoridagi ro'yxat roppa-rosa 15 ta — bittasini qo'shsangiz,
+   bittasini olib tashlang.
+2. **Birinchi uchta xeshteg sarlavha tepasida ko'rinadi.** Shuning uchun
+   tartib muhim: `#Shorts #animation #silentanimation`. Almashtirmang.
+
+### Teglar maydoni (yashirin, Tags)
+
+```
+silent animation, no dialogue animation, blocky animation, fried chicken animation,
+cooking animation, animated short, funny animation, 3d animation, cartoon shorts,
+satisfying animation, character animation, animated story, food animation
+```
+
+### Mahkamlangan izoh (ixtiyoriy)
+
+```
+Which step was the most satisfying? 👀
+```
+
+Bu CTA emas — shunchaki savol, izohlarni jonlantiradi.
+
+---
+
+## QO'YISH VAQTI
+
+Shorts uchun vaqt oddiy videolarga qaraganda **kam ahamiyatli** — Shorts
+tavsiya tasmasi orqali kunlar davomida tarqaladi. Lekin birinchi 1–2 soatda
+YouTube videoni kichik guruhga sinab ko'radi, shuning uchun odamlar uyg'oq
+bo'lgani ma'qul.
+
+### Tavsiya: ish kunlari 19:00–21:00 (Toshkent)
+
+Bir vaqtning o'zida uchta auditoriyani ushlaydi:
+
+| Mintaqa | Ularda soat | Holat |
+|---|---|---|
+| O'zbekiston | 19:00–21:00 | kechki cho'qqi |
+| Yevropa | 15:00–17:00 | ish kuni oxiri |
+| AQSh (sharq) | 09:00–11:00 | ertalabki tasma |
+
+Video so'zsiz va teglari inglizcha — auditoriya faqat mahalliy emas.
+
+**Dam olish kunlari:** 11:00–13:00 yoki 19:00–21:00.
+
+### Aniq javobni analitika beradi
+
+- **YouTube Studio** → Analytics → Audience → *«When your viewers are on YouTube»*
+  Issiqlik xaritasidagi eng to'q kataklardan **1–2 soat oldin** qo'ying.
+- **Instagram:** Professional dashboard → Total followers → *Most active times*
+
+### Vaqtdan muhimroq ikki narsa
+
+1. **Muntazamlik** — har safar bir xil kun va soat. Auditoriya ham,
+   algoritm ham shunga o'rganadi.
+2. **Rejalashtirish** — yuklashda `Visibility → Schedule`, uyg'onib
+   o'tirish shart emas.
+
+> Kanal yangi va obunachi kam bo'lsa, vaqtni umuman o'ylamang.
+> Birinchi 10–20 videoda muhimi: miqdor va muntazamlik.
 
 ---
 

@@ -329,3 +329,80 @@ python3 -I scripts/build.py       # -> compositions/scene.html + index.html (42.
 python3 -I scripts/make-audio.py  # -> assets/music/score.wav (42.0 s)
 python3 -I scripts/make-sfx.py    # -> assets/sfx/*.wav
 ```
+
+---
+
+## jim-yangi-yil — «Jim seriya» 4-qism (2026-12-22)
+
+**Hikoya.** 31-dekabr, soat 23:38. Yalang'och archa turibdi. Noob o'yinchoq
+osadi, mishura tortadi, girlyandani archaga yoyadi — **vilkani suqsa, yonmaydi**.
+Tok bor-yo'qligini tekshiradi, girlyandani ko'zdan kechiradi → **makroda bitta
+kuygan qora lampochka** topiladi. Buraб chiqaradi, yangisini qo'yadi →
+**oltita lampochka birin-ketin yonadi**. Archa chaqnaydi, lekin yulduzga qo'li
+yetmaydi — qutini tortib ustiga chiqadi va yulduzni qo'yadi. Soat 23:59 →
+**00:00**, qo'ng'iroq. **Jimlik.** Derazada birinchi mushak. Tashqariga chiqamiz:
+butun bino, yorug' deraza, osmonda mushakbozlik, qor yog'yapti.
+
+**Uzunlik:** 52.0 s (foydalanuvchi «uzunlik muhim emas, Short bo'lsa bo'ldi»
+degani uchun 42 dan uzaytirildi). CTA yo'q, gap yo'q, subtitr yo'q.
+
+| Sahna | Olam | Nima bor |
+|---|---|---|
+| **A** — xona | 1800×3000 | devor, deraza (oy + yulduzlar), devor soati, tumba, rozetka, 5 pog'onali archa, girlyanda (14 lampochka × 2 qatlam), 5 o'yinchoq, 3 mishura, yulduz, karton quti, vilka, noob |
+| **B** — girlyanda makro | 1700×**3400** | qalin sim, **6 ta yirik lampochka** (o'chgan / yongan / kuygan qora — uchta qatlam), katta qo'l, xira bargli fon (`.foli`) |
+| **C** — tashqaridan | 1700×2800 | tungi osmon, uchta bino, yorug' katta deraza (ichida mitti archa + siluet), qor, 6 ta mushak portlashi |
+
+### Shu qismda o'rganilgan narsalar
+
+1. **Qo'l pivoti markazdan ancha chetda.** `kid.P.ar` ning yelkasi noob
+   markazidan ~236 world px o'ngda. Qahramon kadr chetiga yaqin tursa yelka
+   kadrdan chiqib ketadi va cho'zilish «havoga cho'zilgandek» ko'rinadi.
+   **Chapdagi narsaga YUQORIGA cho'zilish uchun `kid.P.al` ishlating.**
+   `ar` faqat tana oldidan pastga-chapga cho'zilishga yaroqli.
+2. **Aylanish musbat = soat strelkasi yo'nalishi** (devor soati millari bilan
+   tekshirildi). Osilib turgan qo'l +74 da pastga-chapga qaraydi.
+3. **Bir xil rangdagi ikki narsa qo'shilib ketadi.** Vilka ham, rozetka ham
+   krem rangda edi — kadrda bitta oq dog' bo'lib ko'rindi. O'zaro ta'sirlashadigan
+   qismlarni qarama-qarshi tonda bering (vilka ko'mir rangga o'zgartirildi).
+4. **2D da lampochkani to'liq aylantirmang.** `rotation: -540` buraш emas,
+   yiqilish bo'lib ko'rinadi. To'g'risi: **±10° chayqalish + `scaleX` 0.88↔1
+   puls** — bu aniq «burayapti» deb o'qiladi.
+5. **Kamera chegarasi olam o'lchamini belgilaydi.** Biror narsani `s` masshtabda
+   kadr markaziga qo'yish uchun `cy ≥ 960/s` VA `cy ≤ worldH − 960/s`.
+   Lampochkalar qatorini s=0.70 da markazga olish uchun B olamini
+   2600 → **3400** ga kattalashtirishga to'g'ri keldi.
+6. **Makro kadrdagi bo'sh joyni xira dog'lar bilan to'ldiring** (`.foli` —
+   fokusdan chiqqan barglar). Juda arzon, chuqurlik beradi.
+7. **Mushaklarni «osmonga» emas, YAQIN kadr ko'radigan sohaga qo'ying.**
+   Birinchi urinishda portlashlar kadrning chap-yuqori burchagidan tashqarida
+   qolib ketgan edi. Har bir portlash uchun `screen = 540 + (wx−cx)·s` hisoblang.
+8. **Har bir zarraga turlicha radius bering** (`rad * (0.70 + k*0.092)`) —
+   aks holda portlash halqa bo'lib chiqadi, chaqnash emas.
+
+### Tovush
+
+110 → **112 BPM**, 20 bo'lim, **130 ta effekt**, inson ovozi yo'q.
+Yangi asboblar: `sleigh()` (chana qo'ng'irog'i — yangi yil tovushi) va
+`bellt()` (yarim tun qo'ng'irog'i, 48-nota).
+**46.40–47.10 — JIMLIK** (musiqa konverti 0 ga tushadi), lekin qo'ng'iroq
+SFX jimlik orasidan jaranglab turadi — eng kuchli tovush lahzasi.
+3-qismdagi `tanh` to'yinishi saqlandi (k=2.1) → render **−14.5 LUFS /
+peak −1.1 dBFS / LRA 6.2**, keyingi ishlov **kerak bo'lmadi**.
+
+### Tekshiruv
+
+`lint E0 W1` (529 qator), `runtime/layout/motion/contrast/audio E0 W0`,
+`craft E0 W5` — o'sha uchala qismdagi kabi **soxta ogohlantirishlar**
+(tekshirgich faqat ildiz klip transformini namuna oladi; kadrlar bilan
+solishtirib tasdiqlandi). **Jami xato: 0.**
+
+### Qayta qurish
+
+```bash
+cd videos/jim-yangi-yil
+cat scripts/parts/p1_css.txt scripts/parts/p2_css_markup.txt \
+    scripts/parts/p3_helpers.txt scripts/parts/p4_scenes.txt > scripts/scene.tpl.html
+python3 -I scripts/build.py       # -> compositions/scene.html + index.html (52.0 s, 130 sfx)
+python3 -I scripts/make-audio.py  # -> assets/music/score.wav (52.0 s)
+python3 -I scripts/make-sfx.py    # -> assets/sfx/*.wav
+```

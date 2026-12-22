@@ -1,0 +1,726 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .abs { position: absolute; }
+    .stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+    #shake { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .bl { position: absolute; }
+
+    /* ===================== ROBLOX NOOB RIG ===================== */
+    .nb { position: absolute; transform-origin: 50% 100%; }
+    .nb div { position: absolute; }
+    .pc { border-radius: 30px; }
+    /* plastik: tepadan yorug', pastdan soya + o'ng qirrada qorong'u yuz */
+    .pc::before { content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: linear-gradient(158deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.10) 26%, rgba(255,255,255,0) 44%, rgba(0,0,0,.10) 72%, rgba(0,0,0,.30) 100%); }
+    .pc::after { content: ""; position: absolute; left: 8%; top: 5%; width: 40%; height: 26%; border-radius: 50%;
+      background: radial-gradient(ellipse at 40% 35%, rgba(255,255,255,.62), rgba(255,255,255,0) 70%); }
+
+    .yl { background: #ffd520; box-shadow: inset -16px -20px 30px rgba(150,96,0,.42), inset 14px 16px 26px rgba(255,255,255,.34); }
+    .bu { background: #1b74ce; box-shadow: inset -16px -20px 30px rgba(0,30,70,.44), inset 14px 16px 26px rgba(255,255,255,.30); }
+    .gr { background: #a9d63b; box-shadow: inset -16px -20px 30px rgba(70,100,0,.40), inset 14px 16px 26px rgba(255,255,255,.32); }
+
+    .nb .head { left: 50px; top: 0; width: 240px; height: 258px; border-radius: 46px; z-index: 6; transform-origin: 50% 92%; }
+    .nb .torso { left: 0; top: 262px; width: 340px; height: 318px; border-radius: 26px; z-index: 4; transform-origin: 50% 0%; }
+    .nb .arm { top: 268px; width: 142px; height: 316px; border-radius: 30px; z-index: 5; transform-origin: 50% 7%; }
+    .nb .arm.l { left: -158px; }
+    .nb .arm.r { left: 356px; }
+    .nb .leg { top: 580px; width: 164px; height: 326px; border-radius: 24px; z-index: 3; transform-origin: 50% 4%; }
+    .nb .leg.l { left: 4px; }
+    .nb .leg.r { left: 172px; }
+    .nb .shadow { left: -60px; top: 866px; width: 460px; height: 86px; border-radius: 50%; z-index: 0;
+      background: radial-gradient(ellipse, rgba(0,0,0,.42), rgba(0,0,0,0) 70%); }
+
+    /* ---------- YUZ (bosma, qora) ---------- */
+    .fc { position: absolute; left: 0; top: 0; width: 240px; height: 258px; z-index: 9; }
+    .fc > div { position: absolute; }
+    .br { width: 72px; height: 19px; background: #15110b; border-radius: 10px; top: 84px; }
+    .br.l { left: 24px; } .br.r { left: 144px; }
+    .ey { width: 46px; height: 54px; background: #15110b; border-radius: 14px; top: 110px; }
+    .ey.l { left: 36px; } .ey.r { left: 158px; }
+    .eyw { width: 54px; height: 64px; background: #fdfdfb; border-radius: 50%; top: 104px; border: 5px solid #15110b; }
+    .eyw.l { left: 30px; } .eyw.r { left: 152px; }
+    .pu { width: 24px; height: 28px; background: #15110b; border-radius: 50%; top: 124px; }
+    .pu.l { left: 46px; } .pu.r { left: 168px; }
+    .arc { width: 62px; height: 34px; border-top: 17px solid #15110b; border-radius: 40px 40px 0 0; top: 112px; }
+    .arc.l { left: 30px; } .arc.r { left: 148px; }
+    .sml { left: 70px; top: 176px; width: 100px; height: 48px; border-bottom: 16px solid #15110b; border-radius: 0 0 58px 58px; }
+    .frn { left: 76px; top: 196px; width: 88px; height: 40px; border-top: 15px solid #15110b; border-radius: 52px 52px 0 0; }
+    .flt { left: 82px; top: 198px; width: 76px; height: 14px; background: #15110b; border-radius: 8px; }
+    .oh  { left: 88px; top: 174px; width: 64px; height: 56px; background: #15110b; border-radius: 30px 30px 26px 26px; }
+    .grm { left: 66px; top: 182px; width: 108px; height: 42px; background: #15110b; border-radius: 10px;
+      clip-path: polygon(0 0,100% 0,100% 100%,88% 52%,76% 100%,64% 52%,52% 100%,40% 52%,28% 100%,16% 52%,4% 100%,0 100%); }
+    .tng { left: 96px; top: 206px; width: 48px; height: 26px; background: #e2606a; border-radius: 0 0 22px 22px; }
+
+    /* ---------- umumiy effektlar ---------- */
+    #vig { position: absolute; inset: 0; pointer-events: none; z-index: 60;
+      background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 48%, rgba(0,0,0,.42) 100%); }
+    #dip { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 70; }
+    #flashW { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 68; }
+
+    /* ===================== XONA (A) ===================== */
+    .wallny { background: linear-gradient(176deg, #2a2440, #352b4a 38%, #40334f 72%, #4a3a56);
+      box-shadow: inset 0 -60px 90px rgba(0,0,0,.34); }
+    .wallpat { position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 54px, rgba(0,0,0,.030) 54px 108px); }
+    .skirt { background: linear-gradient(#5d4a63, #3b2f44); box-shadow: 0 6px 12px rgba(0,0,0,.3); }
+    .floorny { background: repeating-linear-gradient(90deg, #4a3526 0 112px, #543d2c 112px 224px);
+      box-shadow: inset 0 24px 46px rgba(0,0,0,.42); }
+    .floorsh { background: linear-gradient(rgba(0,0,0,.44), rgba(0,0,0,0)); }
+
+    /* deraza */
+    .win { background: #2b2338; border-radius: 10px;
+      box-shadow: inset 0 0 0 20px #6b5673, 0 16px 30px rgba(0,0,0,.4); }
+    .wing { position: absolute; left: 20px; top: 20px; right: 20px; bottom: 20px;
+      background: linear-gradient(185deg, #0d1430, #16214a 52%, #1d2b56); overflow: hidden; }
+    .wbar { position: absolute; background: #6b5673; border-radius: 3px; z-index: 4; }
+    .wsill { background: linear-gradient(#7d6685, #4e3f58); border-radius: 6px;
+      box-shadow: 0 12px 20px rgba(0,0,0,.36); }
+    .sstar { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #fff;
+      box-shadow: 0 0 9px 3px rgba(214,232,255,.8); }
+    .moon { position: absolute; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #fffdf2, #e4e2cd 66%, #cfcdb6);
+      box-shadow: 0 0 46px 16px rgba(255,252,220,.34); }
+
+    /* soat */
+    .clk { border-radius: 50%; background: radial-gradient(circle at 38% 30%, #fffdf6, #e8e2d2 68%, #cfc7b4);
+      box-shadow: inset 0 0 0 13px #4a4038, inset 0 -16px 24px rgba(0,0,0,.14), 0 14px 26px rgba(0,0,0,.4); }
+    .clk u { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+      border-radius: 50%; background: #2b2f35; z-index: 5; }
+
+    /* past tumba */
+    .cab { background: linear-gradient(170deg, #6a4f3a, #4e392a 70%, #3d2c20); border-radius: 10px;
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,.07), 0 16px 26px rgba(0,0,0,.36); }
+    .cabd { position: absolute; background: linear-gradient(168deg, #7a5c44, #5a422f); border-radius: 7px;
+      box-shadow: inset 0 0 0 4px rgba(0,0,0,.14); }
+
+    /* ===================== ARCHA ===================== */
+    .tier { background: linear-gradient(166deg, #3f8f3c, #2d7030 44%, #1f5626 78%, #17441f); border-radius: 16px;
+      box-shadow: inset 0 0 0 6px rgba(255,255,255,.09), inset 0 -22px 30px rgba(0,0,0,.26), 0 14px 24px rgba(0,0,0,.3); }
+    .tiertop { position: absolute; left: 6%; top: 0; width: 88%; height: 26%; border-radius: 12px;
+      background: linear-gradient(rgba(255,255,255,.20), rgba(255,255,255,0)); }
+    .trunk { background: linear-gradient(96deg, #6b4a2a, #4a3119 72%); border-radius: 7px;
+      box-shadow: inset 0 0 0 4px rgba(0,0,0,.18); }
+    .pot { background: linear-gradient(168deg, #c7453a, #9c2f28 62%, #7d211c); border-radius: 10px 10px 22px 22px;
+      box-shadow: inset 0 0 0 6px rgba(255,255,255,.1), inset 0 -20px 0 rgba(0,0,0,.18), 0 16px 26px rgba(0,0,0,.4); }
+    .potrim { position: absolute; left: -5%; top: -4%; width: 110%; height: 20%; border-radius: 10px;
+      background: linear-gradient(#e05a4c, #b03a31); box-shadow: 0 6px 10px rgba(0,0,0,.26); }
+
+    .bbl { border-radius: 50%; box-shadow: inset -9px -11px 16px rgba(0,0,0,.34), inset 7px 8px 12px rgba(255,255,255,.4),
+      0 8px 12px rgba(0,0,0,.3); }
+    .bbl.r1 { background: radial-gradient(circle at 34% 28%, #ff7a6a, #cf3326 72%); }
+    .bbl.g1 { background: radial-gradient(circle at 34% 28%, #ffe28a, #d8a32a 72%); }
+    .bbl.b1 { background: radial-gradient(circle at 34% 28%, #7ab6f0, #2a6cb8 72%); }
+    .bbl i { position: absolute; left: 38%; top: -11%; width: 24%; height: 16%; background: #cfc7b0; border-radius: 3px; }
+    .tins { background: linear-gradient(92deg, rgba(255,226,138,.25), #ffe28a 36%, #d8a32a 64%, rgba(255,226,138,.25));
+      border-radius: 9px; box-shadow: 0 4px 10px rgba(0,0,0,.26); }
+
+    .gwire { background: linear-gradient(#4f4330, #2f2a1e); border-radius: 7px; box-shadow: 0 3px 6px rgba(0,0,0,.3); }
+    .gb2 { border-radius: 50% 50% 46% 46%; background: linear-gradient(170deg, #8a8070, #5d5547);
+      box-shadow: inset 2px 3px 5px rgba(255,255,255,.2); }
+    .gb2.on { background: radial-gradient(circle at 40% 32%, #fffdf0, #ffd86a 62%, #f2a81e);
+      box-shadow: 0 0 30px 11px rgba(255,208,100,.85), inset 2px 3px 6px rgba(255,255,255,.6); }
+
+    .str { background: linear-gradient(166deg, #8a8070, #5a523f);
+      clip-path: polygon(50% 0,61% 35%,100% 35%,69% 58%,80% 100%,50% 74%,20% 100%,31% 58%,0 35%,39% 35%); }
+    .str.on { background: radial-gradient(circle at 48% 40%, #fffdf0, #ffdf7a 54%, #f0ab1c);
+      filter: drop-shadow(0 0 26px rgba(255,214,96,.95)); }
+    .treeglow { border-radius: 50%; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 50%, rgba(255,206,110,.34), rgba(255,186,80,0) 66%); }
+
+    /* ===================== QUTI, VILKA ===================== */
+    .bx { background: linear-gradient(168deg, #c79a60, #a87a44 64%, #8b6134); border-radius: 8px;
+      box-shadow: inset 0 0 0 5px rgba(0,0,0,.12), 0 16px 26px rgba(0,0,0,.4); }
+    .bxf { position: absolute; background: linear-gradient(#d8ad74, #b2834c); border-radius: 5px;
+      box-shadow: 0 5px 9px rgba(0,0,0,.24); transform-origin: 50% 100%; }
+    .sock2 { background: linear-gradient(#ece6da, #c3bcae); border-radius: 9px;
+      box-shadow: inset 0 0 0 4px rgba(0,0,0,.1), 0 6px 12px rgba(0,0,0,.26); }
+    .sock2 i { position: absolute; top: 34%; width: 11%; height: 30%; background: #2e2a24; border-radius: 3px; }
+    .plg2 { background: linear-gradient(168deg, #5a6068, #33383f 62%, #22262b); border-radius: 10px;
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,.1), inset 0 -12px 18px rgba(0,0,0,.4), 0 10px 18px rgba(0,0,0,.44); }
+    .plg2 i { position: absolute; left: -14%; top: 24%; width: 20%; height: 22%;
+      background: linear-gradient(#f0e3a8, #c9b472); border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,.3); }
+    .plg2 b { position: absolute; left: -14%; top: 56%; width: 20%; height: 22%;
+      background: linear-gradient(#f0e3a8, #c9b472); border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,.3); }
+    .cord2 { background: #2f2a1e; border-radius: 8px; }
+
+    /* ===================== B — GIRLYANDA MAKRO ===================== */
+    .behind { background: radial-gradient(ellipse at 50% 38%, #272036, #0b0a12 76%); }
+    .foli { border-radius: 46% 54% 52% 48%;
+      background: radial-gradient(ellipse at 40% 34%, rgba(48,102,54,.46), rgba(18,44,24,0) 72%); }
+    .mwire { background: linear-gradient(#564831, #2c2619); border-radius: 18px;
+      box-shadow: 0 8px 16px rgba(0,0,0,.42); }
+    .mbulb { position: absolute; }
+    .mbulb .bs { position: absolute; left: 26%; top: 0; width: 48%; height: 25%;
+      background: repeating-linear-gradient(#e8d396 0 9px, #a08a4e 9px 18px); border-radius: 7px 7px 0 0;
+      box-shadow: inset -9px 0 14px rgba(0,0,0,.36), inset 7px 0 10px rgba(255,255,255,.3),
+        0 6px 12px rgba(0,0,0,.4); z-index: 3; }
+    .mbulb .gl { position: absolute; left: 0; top: 19%; width: 100%; height: 81%;
+      border-radius: 44% 44% 50% 50%; background: linear-gradient(166deg, #d6cfbd, #a39b89 54%, #776f5e);
+      box-shadow: inset 16px 18px 30px rgba(255,255,255,.45), inset -16px -18px 28px rgba(0,0,0,.3),
+        0 14px 24px rgba(0,0,0,.4); z-index: 2; }
+    .mbulb .fl { position: absolute; left: 40%; top: 42%; width: 20%; height: 26%;
+      background: #5d5542; border-radius: 4px; box-shadow: inset 0 0 0 3px rgba(0,0,0,.2); z-index: 4; }
+    .mbulb.on .gl { background: radial-gradient(circle at 42% 34%, #fffef6, #ffdf84 52%, #f4ad22 86%);
+      box-shadow: 0 0 70px 26px rgba(255,206,92,.8), inset 8px 10px 18px rgba(255,255,255,.7); }
+    .mbulb.on .fl { background: #fffdf0; box-shadow: 0 0 22px 8px rgba(255,240,170,.95); }
+    .mbulb.dead .gl { background: linear-gradient(168deg, #3b352c, #221e18 64%, #14110d);
+      box-shadow: inset 8px 10px 16px rgba(255,255,255,.08), inset -10px -12px 18px rgba(0,0,0,.5); }
+    .mbulb.dead .fl { background: #0e0c09; }
+    .mhand { border-radius: 52px; }
+    .mspare { position: absolute; }
+
+    /* ===================== C — TASHQARIDAN ===================== */
+    .nsky { background: linear-gradient(183deg, #090f26, #121c42 46%, #1c2a56 76%, #2a3a66); }
+    .bldg { background: linear-gradient(94deg, #241e33, #2e2740 56%, #1d1829);
+      box-shadow: inset 0 0 0 6px rgba(255,255,255,.04), 0 -20px 50px rgba(0,0,0,.4); }
+    .bwin { position: absolute; border-radius: 6px; background: linear-gradient(170deg, #1a2238, #121828);
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,.05); }
+    .bwin.lit2 { background: linear-gradient(170deg, #6e5a3a, #4a3b24); }
+    .bigwin { background: #2b2338; border-radius: 10px;
+      box-shadow: inset 0 0 0 16px #6b5673, 0 0 60px 20px rgba(255,200,110,.3); }
+    .bigwing { position: absolute; left: 16px; top: 16px; right: 16px; bottom: 16px;
+      background: radial-gradient(ellipse at 50% 60%, #ffd98f, #e8a944 54%, #b97c28); overflow: hidden; }
+    .minitree { position: absolute; background: linear-gradient(166deg, #2d7030, #17441f); border-radius: 9px;
+      box-shadow: 0 4px 8px rgba(0,0,0,.3); }
+    .mfig { position: absolute; background: #4a3718; border-radius: 10px; opacity: .72; }
+    .snowg { background: linear-gradient(#f2f6fb, #cdd9e8 60%, #aebdd0); border-radius: 30px 30px 0 0;
+      box-shadow: inset 0 14px 22px rgba(255,255,255,.6); }
+    .snow { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 3px rgba(255,255,255,.5); }
+
+    /* ===================== EFFEKTLAR ===================== */
+    .fwp { position: absolute; border-radius: 50%; }
+    .fwc { position: absolute; }
+    .spk { width: 12px; height: 12px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 16px 6px rgba(255,228,140,.8); }
+    .ray { background: linear-gradient(rgba(255,240,190,0), rgba(255,240,190,.55)); transform-origin: 50% 100%; }
+    .pls { border-radius: 50%; border: 9px solid rgba(255,86,70,.85); box-shadow: 0 0 26px rgba(255,86,70,.5); }
+    .warmglow { background: radial-gradient(ellipse at 50% 50%, rgba(255,214,150,.42), rgba(255,190,110,0) 64%); pointer-events: none; }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-start="0" data-duration="52.0" data-width="1080" data-height="1920">
+    <div id="shake" data-layout-ignore>
+      <div id="stA" class="stage" data-layout-ignore><div id="camA" class="cam"></div></div>
+      <div id="stB" class="stage" data-layout-ignore><div id="camB" class="cam"></div></div>
+      <div id="stC" class="stage" data-layout-ignore><div id="camC" class="cam"></div></div>
+    </div>
+    <div id="vig" class="abs"></div><div id="flashW" class="abs"></div><div id="dip" class="abs"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const mk = (p, cls, css, html) => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; if (html) d.innerHTML = html; p.appendChild(d); return d; };
+
+      // ---------------- kamera ----------------
+      const cam = (id, t, cx, cy, s, d, ease) => tl.to(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s, duration: d, ease: ease || "power2.inOut" }, t);
+      const camSet = (id, t, cx, cy, s) => tl.set(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s }, t);
+      const cut = (t, show, hide, back) => {
+        tl.set("#dip", { opacity: 1 }, t - 0.06);
+        if (hide) tl.set(hide, { opacity: 0 }, t);
+        tl.set(show, { opacity: 1 }, t);
+        tl.to("#dip", { opacity: 0, duration: back || 0.18 }, t + 0.02);
+      };
+      const shake = (t, amp, n) => { for (let k = 0; k < n; k++) tl.to("#shake", { x: (k % 2 ? -1 : 1) * amp * (1 - k / (n + 2)), y: (k % 3 ? 1 : -1) * amp * .6 * (1 - k / (n + 2)), duration: .05, ease: "none" }, t + k * .05); tl.to("#shake", { x: 0, y: 0, duration: .05 }, t + n * .05); };
+      const flash = (t, v, d) => { tl.set("#flashW", { opacity: v }, t); tl.to("#flashW", { opacity: 0, duration: d || .3 }, t + .02); };
+      const bob = (el, t0, amp, n, dur) => tl.fromTo(el, { y: 0 }, { y: -amp, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+      const sway = (el, t0, deg, n, dur) => tl.fromTo(el, { rotation: -deg }, { rotation: deg, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+
+      // ---------------- NOOB ----------------
+      const FKEYS = ["brl", "brr", "eyl", "eyr", "ewl", "ewr", "pul", "pur", "arl", "arr", "sml", "frn", "flt", "oh", "grm", "tng"];
+      const FACE =
+        '<div class="fc"><div class="br l" data-f="brl"></div><div class="br r" data-f="brr"></div>' +
+        '<div class="ey l" data-f="eyl"></div><div class="ey r" data-f="eyr"></div>' +
+        '<div class="eyw l" data-f="ewl"></div><div class="eyw r" data-f="ewr"></div>' +
+        '<div class="pu l" data-f="pul"></div><div class="pu r" data-f="pur"></div>' +
+        '<div class="arc l" data-f="arl"></div><div class="arc r" data-f="arr"></div>' +
+        '<div class="sml" data-f="sml"></div><div class="frn" data-f="frn"></div>' +
+        '<div class="flt" data-f="flt"></div><div class="oh" data-f="oh"></div>' +
+        '<div class="grm" data-f="grm"></div><div class="tng" data-f="tng"></div></div>';
+      const noob = (p, x, baseY, z, sc) => {
+        const e = mk(p, "nb", "left:" + (x - 170) + "px;top:" + (baseY - 906) + "px;width:340px;height:906px;z-index:" + z,
+          '<div class="shadow"></div>' +
+          '<div class="leg l pc gr" data-p="ll"></div><div class="leg r pc gr" data-p="lr"></div>' +
+          '<div class="arm l pc yl" data-p="al"></div><div class="arm r pc yl" data-p="ar"></div>' +
+          '<div class="torso pc bu" data-p="to"></div>' +
+          '<div class="head pc yl" data-p="hd">' + FACE + "</div>");
+        tl.set(e, { scale: sc, transformOrigin: "50% 100%" }, 0);
+        e.P = {}; ["ll", "lr", "al", "ar", "to", "hd"].forEach((k) => (e.P[k] = e.querySelector('[data-p="' + k + '"]')));
+        e.F = {}; FKEYS.forEach((k) => (e.F[k] = e.querySelector('[data-f="' + k + '"]')));
+        return e;
+      };
+      const EXPR = {
+        cool:  { on: "brl brr sml",                 k: -5,  by: 34 },
+        happy: { on: "eyl eyr sml",                 k: 0,   by: 0 },
+        chew:  { on: "eyl eyr oh",                  k: 0,   by: 0 },
+        munch: { on: "eyl eyr oh tng",              k: 0,   by: 0 },
+        flat:  { on: "brl brr eyl eyr flt",         k: 0,   by: 12 },
+        focus: { on: "brl brr eyl eyr flt",         k: 17,  by: 6 },
+        angry: { on: "brl brr eyl eyr grm",         k: 25,  by: 12 },
+        shock: { on: "brl brr ewl ewr pul pur oh",  k: -17, by: -20 },
+        sad:   { on: "brl brr eyl eyr frn",         k: -21, by: -8 },
+        idea:  { on: "brl brr ewl ewr pul pur sml", k: -11, by: -22 },
+        bliss: { on: "arl arr sml",                 k: 0,   by: 0 },
+      };
+      const exp = (e, t, n) => {
+        const s = EXPR[n], on = s.on.split(" ");
+        FKEYS.forEach((k) => tl.set(e.F[k], { opacity: on.indexOf(k) >= 0 ? 1 : 0 }, t));
+        tl.set(e.F.brl, { rotation: s.k, y: s.by }, t);
+        tl.set(e.F.brr, { rotation: -s.k, y: s.by }, t);
+        e.ex = n;
+      };
+      const blink = (e, t) => { tl.set([e.F.eyl, e.F.eyr, e.F.ewl, e.F.ewr, e.F.pul, e.F.pur], { scaleY: .08 }, t); tl.set([e.F.eyl, e.F.eyr, e.F.ewl, e.F.ewr, e.F.pul, e.F.pur], { scaleY: 1 }, t + .1); };
+      const chew = (e, t, n, gap) => { const g = gap || .24; for (let k = 0; k < n; k++) { tl.to(e.P.hd, { scaleY: .94, duration: g * .4, ease: "sine.inOut" }, t + k * g); tl.to(e.P.hd, { scaleY: 1, duration: g * .6, ease: "sine.inOut" }, t + k * g + g * .4); } };
+      const breathe = (e, t0, t1, per, amp) => tl.fromTo(e.P.to, { y: 0 }, { y: amp, duration: per, yoyo: true, repeat: Math.max(1, Math.round((t1 - t0) / per) - 1), ease: "sine.inOut", immediateRender: false }, t0);
+      EXPR.worry = { on: "brl brr ewl ewr pul pur frn", k: -24, by: -4 };
+      EXPR.proud = { on: "brl brr eyl eyr sml", k: -14, by: 26 };
+
+      // ---------------- tovuq bo'lagi (1-qismga ishora) ----------------
+      const BUMPS = [[8, 14, 30], [48, 6, 26], [70, 34, 26], [18, 54, 28], [54, 58, 24], [36, 28, 22], [2, 40, 18], [80, 12, 18], [62, 78, 18], [26, 80, 16]];
+      const ck = (p, x, y, w, h, z, cls, rot) => {
+        let s = '<em class="cb"></em>';
+        for (const b of BUMPS) s += '<em style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + b[2] + '%;height:' + b[2] + '%;background:radial-gradient(circle at 34% 28%, var(--c2), var(--c1) 72%);box-shadow:inset -3px -4px 7px rgba(0,0,0,.24)"></em>';
+        const e = mk(p, "ck " + cls, "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z, s);
+        if (rot) tl.set(e, { rotation: rot }, 0);
+        return e;
+      };
+      const gbowl = (p, x, y, w, h, z) => mk(p, "gb", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<div class="gbody"></div><div class="gglass"></div><div class="gfs"></div><div class="grim"></div>');
+
+      // ---------------- ta'mirlash qismlari ----------------
+      const tub = (p, x, y, w, h, z) => mk(p, "tub bl", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<div class="lid"></div><div class="bnd"></div>');
+      const bottle = (p, x, y, w, h, z) => mk(p, "btl bl", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<div class="cp"></div>');
+      const clockw = (p, x, y, d, z) => {
+        const e = mk(p, "clk bl", "left:" + x + "px;top:" + y + "px;width:" + d + "px;height:" + d + "px;z-index:" + z, "<u></u>");
+        const hh = mk(e, "", "width:24px;height:" + Math.round(d * 0.23) + "px;margin-left:-12px;top:" + Math.round(d * 0.27) + "px");
+        const mh = mk(e, "", "width:12px;height:" + Math.round(d * 0.39) + "px;margin-left:-6px;top:" + Math.round(d * 0.11) + "px");
+        [hh, mh].forEach((n) => { n.style.position = "absolute"; n.style.left = "50%"; n.style.background = "#2b2f35"; n.style.borderRadius = "4px"; n.style.transformOrigin = "50% 100%"; });
+        e.HH = hh; e.MH = mh; return e;
+      };
+
+      // ---------------- YANGI YIL qismlari ----------------
+      // archa: pastdan tepaga toraygan bloklar
+      const TIERS = [[600, 1880, 600, 262], [650, 1662, 500, 240], [700, 1450, 400, 232], [750, 1252, 300, 220], [800, 1070, 200, 210]];
+      const tree = (p, z) => {
+        mk(p, "trunk bl", "left:855px;top:2110px;width:90px;height:130px;z-index:" + z);
+        TIERS.forEach((r, i) => mk(p, "tier bl", "left:" + r[0] + "px;top:" + r[1] + "px;width:" + r[2] +
+          "px;height:" + r[3] + "px;z-index:" + (z + 2 + (4 - i) * 2), '<div class="tiertop"></div>'));
+        mk(p, "pot bl", "left:762px;top:2196px;width:276px;height:196px;z-index:" + (z + 20), '<div class="potrim"></div>');
+      };
+      // girlyanda: simlar tiersga yotadi, lampochkalar ostiga osiladi
+      const GROW = [[625, 1930, 550, 5], [672, 1712, 456, 4], [722, 1500, 356, 3], [772, 1300, 256, 2]];
+      const garwire = (p, z) => GROW.map((r) =>
+        mk(p, "gwire bl", "left:" + r[0] + "px;top:" + r[1] + "px;width:" + r[2] + "px;height:13px;z-index:" + z));
+      const garbulbs = (p, z, cls) => {
+        const out = [];
+        GROW.forEach((r) => {
+          for (let i = 0; i < r[3]; i++)
+            out.push(mk(p, cls, "left:" + Math.round(r[0] + i * (r[2] - 36) / (r[3] - 1)) + "px;top:" +
+              (r[1] + 9) + "px;width:36px;height:44px;z-index:" + z));
+        });
+        return out;
+      };
+      const bauble = (p, x, y, d, z, cls) => mk(p, "bbl " + cls + " bl",
+        "left:" + x + "px;top:" + y + "px;width:" + d + "px;height:" + d + "px;z-index:" + z, "<i></i>");
+      // deraza: tungi osmon, yulduzlar, oy
+      const SKY = [[62, 88], [148, 196], [252, 72], [330, 258], [96, 320], [398, 140], [204, 410], [436, 352], [300, 150], [130, 470], [370, 480], [254, 540]];
+      const win = (p, x, y, w, h, z) => {
+        const e = mk(p, "win bl", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+          '<div class="wing"></div>');
+        const g = e.querySelector(".wing");
+        mk(g, "moon", "left:306px;top:54px;width:104px;height:104px");
+        SKY.forEach((s) => mk(g, "sstar", "left:" + s[0] + "px;top:" + s[1] + "px"));
+        mk(e, "wbar", "left:50%;top:20px;width:16px;height:" + (h - 40) + "px;margin-left:-8px");
+        mk(e, "wbar", "left:20px;top:50%;width:" + (w - 40) + "px;height:16px;margin-top:-8px");
+        return e;
+      };
+      // B sahnasi: katta lampochka
+      const bulbM = (p, cx, top, w, h, z, cls) => mk(p, "mbulb " + cls,
+        "left:" + (cx - w / 2) + "px;top:" + top + "px;width:" + w + "px;height:" + h + "px;z-index:" + z,
+        '<div class="bs"></div><div class="gl"></div><div class="fl"></div>');
+      // C sahnasi: bino peshtoqi va derazalari
+      const facade = (p, x, y, w, h, z, cols, rows, lit) => {
+        const e = mk(p, "bldg bl", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z);
+        const bw = Math.round(w / (cols * 2.1)), bh = Math.round(bw * 1.35);
+        for (let r = 0; r < rows; r++)
+          for (let c = 0; c < cols; c++) {
+            const k = r * cols + c;
+            mk(e, "bwin" + (lit.indexOf(k) >= 0 ? " lit2" : ""),
+              "left:" + Math.round((c + 0.5) * w / cols - bw / 2) + "px;top:" + Math.round(70 + r * bh * 2.1) +
+              "px;width:" + bw + "px;height:" + bh + "px");
+          }
+        return e;
+      };
+      // mushakbozlik: markazdan tarqaladigan zarralar
+      const firework = (p, cx, cy, z, n, col, rad) => {
+        const out = [];
+        for (let i = 0; i < n; i++) {
+          const a = (i * 2 * Math.PI) / n;
+          const d = mk(p, "fwp", "left:" + (cx - 16) + "px;top:" + (cy - 16) + "px;width:32px;height:32px;background:" +
+            col + ";box-shadow:0 0 34px 14px " + col + ", 0 0 10px 4px #fff;z-index:" + z);
+          const rr = rad * (0.70 + ((i * 5) % 7) * 0.092);
+          d.dx = Math.round(Math.cos(a) * rr);
+          d.dy = Math.round(Math.sin(a) * rr);
+          out.push(d);
+        }
+        return out;
+      };
+      const hide = (n) => { n.style.opacity = "0"; return n; };
+      const DUR = 52.0;
+
+      // =============== STAGE A — XONA (1800 x 3000) ===============
+      const A = $("#camA");
+      mk(A, "wallny bl", "left:0;top:0;width:1800px;height:2040px", '<div class="wallpat"></div>');
+      mk(A, "skirt bl", "left:0;top:2008px;width:1800px;height:34px;z-index:2");
+      mk(A, "floorny bl", "left:0;top:2040px;width:1800px;height:960px");
+      mk(A, "floorsh bl", "left:0;top:2040px;width:1800px;height:170px;z-index:3");
+      const winA = win(A, 120, 520, 520, 640, 6);
+      const wgA = winA.querySelector(".wing");
+      mk(A, "wsill bl", "left:96px;top:1152px;width:568px;height:34px;z-index:7");
+      const clk = clockw(A, 1315, 405, 230, 6);
+      mk(A, "cab bl", "left:1400px;top:1780px;width:340px;height:380px;z-index:5");
+      mk(A, "cabd bl", "left:1420px;top:1802px;width:138px;height:336px;z-index:6");
+      mk(A, "cabd bl", "left:1582px;top:1802px;width:138px;height:336px;z-index:6");
+      mk(A, "sock2 bl", "left:1230px;top:1836px;width:130px;height:160px;z-index:6",
+        '<i style="left:24%"></i><i style="left:64%"></i>');
+      mk(A, "cord2 bl", "left:1026px;top:2322px;width:190px;height:16px;z-index:13");
+
+      // --- ARCHA (bitta guruh) ---
+      const TR = mk(A, "bl", "left:0;top:0;width:1800px;height:3000px;z-index:10");
+      tree(TR, 0);
+      const GW = garwire(TR, 30);
+      GW.forEach((w) => { w.style.transformOrigin = "0% 50%"; hide(w); });
+      const gbD = garbulbs(TR, 31, "gb2 bl");
+      const gbL = garbulbs(TR, 32, "gb2 on bl");
+      gbD.forEach(hide); gbL.forEach(hide);
+      const ROWIDX = [[0, 5], [5, 9], [9, 12], [12, 14]];
+      const TINS = [[628, 1912, 544], [676, 1694, 448], [726, 1482, 348]].map((r) => {
+        const e = mk(TR, "tins bl", "left:" + r[0] + "px;top:" + r[1] + "px;width:" + r[2] + "px;height:22px;z-index:29");
+        e.style.transformOrigin = "0% 50%"; return hide(e);
+      });
+      const BB = [[686, 1958, 78, "r1"], [1040, 1948, 74, "g1"], [766, 1752, 70, "b1"],
+                  [1000, 1738, 66, "r1"], [838, 1536, 62, "g1"]].map((b) => hide(bauble(TR, b[0], b[1], b[2], 33, b[3])));
+      const star  = hide(mk(TR, "str bl",    "left:820px;top:940px;width:160px;height:160px;z-index:36"));
+      const starL = hide(mk(TR, "str on bl", "left:820px;top:940px;width:160px;height:160px;z-index:37"));
+      const tglow = hide(mk(A, "treeglow bl", "left:420px;top:760px;width:960px;height:1800px;z-index:44"));
+
+      // --- quti (ustiga chiqadi) ---
+      const BOX = mk(A, "bl", "left:0;top:0;width:1800px;height:3000px;z-index:12");
+      mk(BOX, "bx bl", "left:1150px;top:2126px;width:290px;height:224px");
+      const bf1 = mk(BOX, "bxf", "left:1150px;top:2112px;width:144px;height:26px");
+      const bf2 = mk(BOX, "bxf", "left:1296px;top:2112px;width:144px;height:26px");
+      tl.set(bf1, { rotation: -32 }, 0); tl.set(bf2, { rotation: 30 }, 0);
+
+      // --- vilka ---
+      const PLG = hide(mk(A, "bl", "left:0;top:0;width:1800px;height:3000px;z-index:14"));
+      mk(PLG, "plg2 bl", "left:1086px;top:2220px;width:150px;height:118px", "<i></i><b></b>");
+      mk(PLG, "cord2 bl", "left:946px;top:2258px;width:158px;height:22px");
+
+      // --- effektlar (A) ---
+      const RAYA = []; for (let i = 0; i < 8; i++) RAYA.push(hide(mk(A, "ray bl",
+        "left:" + (886 + i * 2) + "px;top:1000px;width:26px;height:620px;z-index:43;transform:rotate(" + (i * 45) + "deg)")));
+      const SPKA = []; for (let i = 0; i < 12; i++) SPKA.push(hide(mk(A, "spk bl", "left:894px;top:1012px;z-index:45")));
+      const plsA = hide(mk(A, "pls bl", "left:1125px;top:1746px;width:340px;height:340px;z-index:20"));
+      const fwA = firework(wgA, 238, 176, 9, 10, "#ffd890", 158);
+      fwA.forEach(hide);
+
+      const kid = noob(A, 1500, 2400, 50, 0.92);
+      exp(kid, 0, "flat");
+
+      // =============== STAGE B — GIRLYANDA MAKRO (1700 x 2600) ===============
+      const B = $("#camB");
+      mk(B, "behind bl", "left:0;top:0;width:1700px;height:3400px");
+      [[60, 2060, 560, 470], [600, 2280, 680, 560], [1160, 2120, 540, 480],
+       [300, 700, 600, 450], [1000, 620, 640, 470]].forEach((f) =>
+        mk(B, "foli bl", "left:" + f[0] + "px;top:" + f[1] + "px;width:" + f[2] + "px;height:" + f[3] + "px;z-index:2"));
+      mk(B, "mwire bl", "left:150px;top:1496px;width:1400px;height:48px;z-index:4");
+      const NB = 6, DEADI = 3, MBd = [], MBl = [], MBX = [];
+      for (let i = 0; i < NB; i++) {
+        const cx = 400 + i * 220; MBX.push(cx);
+        MBd.push(bulbM(B, cx, 1520, 200, 300, 8, i === DEADI ? "dead" : ""));
+        MBl.push(hide(bulbM(B, cx, 1520, 200, 300, 9, "on")));
+      }
+      MBd.forEach((b) => tl.set(b, { transformOrigin: "50% 12%" }, 0));
+      MBl.forEach((b) => tl.set(b, { transformOrigin: "50% 12%" }, 0));
+      const deadB = MBd[DEADI];
+      const newb = hide(bulbM(B, MBX[DEADI], 1520, 200, 300, 10, ""));
+      tl.set(newb, { transformOrigin: "50% 12%" }, 0);
+      const mhand = hide(mk(B, "mhand pc yl bl", "left:890px;top:1880px;width:340px;height:330px;z-index:14"));
+      const plsB = hide(mk(B, "pls bl", "left:900px;top:1510px;width:320px;height:320px;z-index:16"));
+      const glowB = hide(mk(B, "warmglow bl", "left:40px;top:1060px;width:1620px;height:1280px;z-index:18"));
+      const SPKB = []; for (let i = 0; i < 10; i++) SPKB.push(hide(mk(B, "spk bl", "left:1054px;top:1660px;z-index:20")));
+      const GLB = []; for (let i = 0; i < 3; i++) GLB.push(hide(mk(B, "spk bl",
+        "left:" + (MBX[i] - 6) + "px;top:1640px;z-index:12")));
+
+      // =============== STAGE C — TASHQARIDAN (1700 x 2800) ===============
+      const C = $("#camC");
+      mk(C, "nsky bl", "left:0;top:0;width:1700px;height:2800px");
+      facade(C, 0, 1400, 600, 1400, 4, 2, 3, [1, 3, 4]);
+      facade(C, 1100, 1400, 600, 1400, 4, 2, 3, [0, 2, 5]);
+      mk(C, "bldg bl", "left:600px;top:1360px;width:500px;height:1440px;z-index:5");
+      const bigw = mk(C, "bigwin bl", "left:660px;top:1560px;width:380px;height:460px;z-index:8",
+        '<div class="bigwing"></div>');
+      const bwg = bigw.querySelector(".bigwing");
+      [[41, 22, 18, 20], [37, 40, 26, 20], [33, 58, 34, 22]].forEach((r) =>
+        mk(bwg, "minitree", "left:" + r[0] + "%;top:" + r[1] + "%;width:" + r[2] + "%;height:" + r[3] + "%"));
+      mk(bwg, "mfig", "left:64%;top:52%;width:15%;height:17%");
+      mk(bwg, "mfig", "left:62%;top:68%;width:19%;height:22%");
+      mk(C, "snowg bl", "left:-60px;top:2560px;width:1820px;height:260px;z-index:10");
+      const FWC = [];
+      const FW = [[560, 1000, 16, "#ffd890", 300], [1180, 880, 14, "#ff9a8a", 270],
+                  [860, 1120, 18, "#9ad8ff", 330], [500, 780, 14, "#ffe9a0", 280],
+                  [1280, 860, 16, "#c8a6ff", 300], [880, 700, 15, "#9dffc6", 300]].map((f) => {
+        const a = firework(C, f[0], f[1], 15, f[2], f[3], f[4]); a.forEach(hide);
+        FWC.push(hide(mk(C, "fwc", "left:" + (f[0] - 170) + "px;top:" + (f[1] - 170) +
+          "px;width:340px;height:340px;z-index:13;border-radius:50%;background:radial-gradient(circle," +
+          f[3] + ", rgba(255,255,255,0) 66%)")));
+        return a;
+      });
+      const SNW = []; for (let i = 0; i < 18; i++) SNW.push(mk(C, "snow",
+        "left:" + (50 + i * 94) + "px;top:" + (180 + ((i * 5) % 7) * 168) + "px;width:" + (16 + (i % 3) * 7) +
+        "px;height:" + (16 + (i % 3) * 7) + "px;z-index:12"));
+
+      // =============== TAYMLAYN ===============
+      tl.set("#stA", { opacity: 1 }, 0);
+      camSet("#camA", 0, 900, 1700, 0.78);
+      camSet("#camB", 0, 480, 1670, 1.25);
+      camSet("#camC", 0, 850, 1560, 1.15);
+      tl.set(clk.MH, { rotation: 228 }, 0);
+      tl.set(clk.HH, { rotation: 349 }, 0);
+
+      const walk = (e, t0, n, gap) => {
+        for (let k = 0; k < n; k++) {
+          const s = k % 2 ? -1 : 1;
+          tl.to(e.P.ll, { rotation: 22 * s,  duration: gap, ease: "sine.inOut" }, t0 + k * gap);
+          tl.to(e.P.lr, { rotation: -22 * s, duration: gap, ease: "sine.inOut" }, t0 + k * gap);
+          tl.to(e.P.al, { rotation: -15 * s, duration: gap, ease: "sine.inOut" }, t0 + k * gap);
+          tl.to(e.P.ar, { rotation: 15 * s,  duration: gap, ease: "sine.inOut" }, t0 + k * gap);
+        }
+        tl.to([e.P.ll, e.P.lr, e.P.al, e.P.ar], { rotation: 0, duration: gap * 0.8, ease: "sine.out" }, t0 + n * gap);
+      };
+      const puff = (arr, t, n, sp, dx, dy) => {
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2;
+          tl.fromTo(arr[i % arr.length], { opacity: 1, x: 0, y: 0, scale: 0.4 },
+            { opacity: 0, x: dx + Math.cos(a) * sp, y: dy + Math.sin(a) * sp, scale: 1.5,
+              duration: 0.62, ease: "power2.out", immediateRender: false }, t + i * 0.035);
+        }
+      };
+
+      // ---------- 1. kiradi, yalang'och archa, soat 23:38 ----------
+      walk(kid, 0.14, 5, 0.3);
+      tl.to(kid, { x: -210, duration: 1.5, ease: "none" }, 0.14);
+      exp(kid, 1.72, "focus");
+      tl.to(kid.P.hd, { rotation: -7, duration: 0.3, ease: "power2.out" }, 1.74);
+      blink(kid, 1.96);
+      cam("#camA", 2.00, 900, 1900, 1.00, 1.0);
+
+      // ---------- 2. o'yinchoqlarni osadi ----------
+      BB.forEach((b, i) => {
+        const t = 2.50 + i * 0.90;
+        tl.to(kid.P.ar, { rotation: 96, duration: 0.26, ease: "power2.out" }, t - 0.32);
+        tl.to(kid.P.ar, { rotation: 8,  duration: 0.32, ease: "power2.inOut" }, t + 0.12);
+        tl.fromTo(b, { scale: 0, opacity: 1 }, { scale: 1, duration: 0.36, ease: "back.out(2.4)", immediateRender: false }, t);
+        tl.fromTo(b, { rotation: -10 }, { rotation: 0, duration: 0.5, ease: "elastic.out(1,0.4)", immediateRender: false }, t + 0.3);
+        if (i % 2 === 0) blink(kid, t + 0.5);
+      });
+      exp(kid, 6.90, "happy");
+
+      // ---------- 3. mishura ----------
+      TINS.forEach((e, i) => {
+        const t = 6.95 + i * 0.42;
+        tl.to(kid.P.ar, { rotation: 88, duration: 0.2, ease: "power2.out" }, t - 0.22);
+        tl.fromTo(e, { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.42, ease: "power2.out", immediateRender: false }, t);
+      });
+      tl.to(kid.P.ar, { rotation: 0, duration: 0.3, ease: "power2.inOut" }, 8.30);
+
+      // ---------- 4. ortga chekinadi, mamnun ----------
+      cam("#camA", 8.30, 900, 1760, 0.86, 1.0);
+      tl.to(kid, { x: -120, duration: 0.6, ease: "power2.inOut" }, 8.36);
+      exp(kid, 9.00, "proud");
+      bob(kid, 9.04, 16, 1, 0.3);
+
+      // ---------- 5. girlyandani archaga osadi ----------
+      cam("#camA", 9.70, 900, 1740, 1.00, 0.9);
+      exp(kid, 10.10, "focus");
+      [3, 2, 1, 0].forEach((ri, k) => {
+        const t = 10.60 + k * 0.62;
+        tl.to(kid.P.ar, { rotation: 100 - ri * 6, duration: 0.24, ease: "power2.out" }, t - 0.26);
+        tl.fromTo(GW[ri], { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.46, ease: "power2.out", immediateRender: false }, t);
+        for (let i = ROWIDX[ri][0]; i < ROWIDX[ri][1]; i++)
+          tl.fromTo(gbD[i], { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.3,
+            ease: "power2.out", immediateRender: false }, t + 0.16 + (i - ROWIDX[ri][0]) * 0.05);
+      });
+      tl.to(kid.P.ar, { rotation: 0, duration: 0.3, ease: "power2.inOut" }, 13.10);
+
+      // ---------- 6. vilkani rozetkaga — HECH NARSA ----------
+      tl.to(kid, { x: 120, duration: 0.5, ease: "power2.inOut" }, 13.00);
+      cam("#camA", 13.30, 1240, 2000, 1.35, 0.9);
+      tl.set(PLG, { opacity: 1 }, 13.56);
+      exp(kid, 13.60, "focus");
+      tl.to(kid.P.ar, { rotation: 74, duration: 0.26, ease: "power2.out" }, 13.70);
+      tl.to(PLG, { x: 128, y: -356, duration: 0.46, ease: "power2.inOut" }, 13.96);
+      tl.to(PLG, { x: 136, y: -364, duration: 0.1, ease: "power2.in" }, 14.44);
+      exp(kid, 14.70, "flat");
+      blink(kid, 14.84);
+      tl.to(PLG, { x: 76, y: -312, duration: 0.26, ease: "power2.out" }, 14.96);
+      tl.to(PLG, { x: 136, y: -364, duration: 0.24, ease: "power2.in" }, 15.30);
+      cam("#camA", 15.58, 1360, 1880, 1.24, 0.6);
+      exp(kid, 15.66, "worry");
+      tl.to(kid.P.hd, { rotation: 8, duration: 0.26, yoyo: true, repeat: 3, ease: "sine.inOut" }, 15.70);
+      tl.to(kid.P.ar, { rotation: 0, duration: 0.3, ease: "power2.inOut" }, 15.74);
+      tl.fromTo(plsA, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.6,
+        ease: "power2.out", immediateRender: false }, 14.48);
+
+      // ---------- 7. soat: 23:46 — vaqt ketyapti ----------
+      cam("#camA", 16.00, 1430, 520, 2.40, 0.8);
+      tl.to(clk.MH, { rotation: 276, duration: 0.9, ease: "power1.inOut" }, 16.40);
+      tl.to(clk.HH, { rotation: 353, duration: 0.9, ease: "power1.inOut" }, 16.40);
+
+      // ---------- 8. girlyandani ko'zdan kechiradi ----------
+      cam("#camA", 17.40, 900, 1820, 1.20, 0.9);
+      exp(kid, 17.70, "focus");
+      tl.to(kid.P.to, { rotation: -7, duration: 0.5, ease: "power2.inOut" }, 17.80);
+      tl.to(kid, { x: -180, duration: 0.7, ease: "power2.inOut" }, 17.82);
+
+      // =============== B: MAKRO — NOSOZ LAMPOCHKANI QIDIRADI ===============
+      cut(18.80, "#stB", "#stA", 0.22);
+      cam("#camB", 19.30, 1150, 1670, 1.25, 3.50, "sine.inOut");
+      GLB.forEach((g, i) => tl.fromTo(g, { opacity: 0.95, scale: 0.3 },
+        { opacity: 0, scale: 2.0, duration: 0.46, ease: "power2.out", immediateRender: false }, 19.90 + i * 1.02));
+
+      // o'chgan lampochka topildi
+      cam("#camB", 23.30, 1060, 1660, 1.60, 0.90);
+      tl.fromTo(plsB, { opacity: 0.95, scale: 0.5 }, { opacity: 0, scale: 1.7, duration: 0.7,
+        ease: "power2.out", immediateRender: false }, 23.90);
+
+      // qo'l keladi, buraydi, sug'uradi
+      tl.set(mhand, { opacity: 1, y: 300, x: 0, rotation: 0 }, 24.30);
+      tl.to(mhand, { y: -150, duration: 0.70, ease: "power2.out" }, 24.32);
+      for (let k = 0; k < 5; k++) {
+        tl.to([mhand, deadB], { rotation: k % 2 ? 10 : -10, duration: 0.26, ease: "sine.inOut" }, 25.10 + k * 0.26);
+        tl.to(deadB, { scaleX: k % 2 ? 0.88 : 1, duration: 0.26, ease: "sine.inOut" }, 25.10 + k * 0.26);
+      }
+      tl.to([mhand, deadB], { rotation: 0, duration: 0.18, ease: "sine.out" }, 26.40);
+      tl.to(deadB, { scaleX: 1, duration: 0.18, ease: "sine.out" }, 26.40);
+      tl.to(deadB, { y: 240, x: 200, duration: 0.52, ease: "power2.out" }, 26.56);
+      tl.to(mhand, { y: 90,  x: 200, duration: 0.52, ease: "power2.out" }, 26.56);
+      tl.to(deadB, { y: -170, duration: 0.60, ease: "power2.inOut" }, 27.14);
+      tl.to(mhand, { y: -320, duration: 0.60, ease: "power2.inOut" }, 27.14);
+      tl.to(deadB, { y: 600, x: 250, duration: 0.60, ease: "power2.in" }, 28.20);
+      tl.to(mhand, { y: 450, x: 250, duration: 0.60, ease: "power2.in" }, 28.20);
+      tl.set([mhand, deadB], { opacity: 0 }, 28.86);
+
+      // yangi lampochka keladi, buraladi
+      tl.set(newb,  { opacity: 1, x: 0, y: 330, rotation: -10, scaleX: 1 }, 29.00);
+      tl.set(mhand, { opacity: 1, x: 0, y: 180, rotation: -10 }, 29.00);
+      tl.to(newb,  { y: 0,    duration: 0.86, ease: "power2.out" }, 29.02);
+      tl.to(mhand, { y: -150, duration: 0.86, ease: "power2.out" }, 29.02);
+      for (let k = 0; k < 4; k++) {
+        tl.to([mhand, newb], { rotation: k % 2 ? -10 : 10, duration: 0.30, ease: "sine.inOut" }, 30.00 + k * 0.30);
+        tl.to(newb, { scaleX: k % 2 ? 1 : 0.88, duration: 0.30, ease: "sine.inOut" }, 30.00 + k * 0.30);
+      }
+      tl.to([mhand, newb], { rotation: 0, duration: 0.22, ease: "sine.out" }, 31.20);
+      tl.to(newb, { scaleX: 1, duration: 0.22, ease: "sine.out" }, 31.20);
+      tl.to(mhand, { y: 430, duration: 0.56, ease: "power2.in" }, 31.34);
+      tl.set(mhand, { opacity: 0 }, 31.92);
+
+      // ---------- YECHIM: butun girlyanda yonadi ----------
+      cam("#camB", 32.00, 850, 1640, 0.70, 1.10);
+      for (let i = 0; i < NB; i++) {
+        const t = 33.20 + i * 0.42;
+        tl.set(i === DEADI ? newb : MBd[i], { opacity: 0 }, t);
+        tl.fromTo(MBl[i], { opacity: 0, scale: 0.84 }, { opacity: 1, scale: 1, duration: 0.34,
+          ease: "back.out(2.2)", immediateRender: false }, t);
+      }
+      tl.fromTo(glowB, { opacity: 0 }, { opacity: 1, duration: 2.4, ease: "power1.out", immediateRender: false }, 33.30);
+      puff(SPKB, 33.40, 10, 240, 0, -40);
+
+      // =============== A: ARCHA YONDI ===============
+      cut(36.60, "#stA", "#stB", 0.24);
+      camSet("#camA", 36.60, 900, 1760, 1.00);
+      tl.set(gbD, { opacity: 0 }, 36.60);
+      tl.set(gbL, { opacity: 1 }, 36.60);
+      tl.set(tglow, { opacity: 0.85 }, 36.60);
+      tl.set(kid.P.to, { rotation: 0 }, 36.60);
+      exp(kid, 36.70, "shock");
+      tl.to(kid.P.hd, { scale: 1.07, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 36.72);
+      exp(kid, 37.20, "happy");
+      bob(kid, 37.24, 22, 1, 0.26);
+      RAYA.forEach((r, i) => tl.fromTo(r, { opacity: 0, scaleY: 0.3 }, { opacity: 0.55, scaleY: 1,
+        duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 37.56 + i * 0.03));
+
+      cam("#camA", 38.30, 900, 1700, 0.86, 0.9);
+      exp(kid, 38.90, "bliss");
+
+      // ---------- yulduz: yetolmaydi ----------
+      cam("#camA", 39.30, 980, 1700, 0.90, 0.9);
+      exp(kid, 39.40, "focus");
+      tl.to(kid, { x: -210, duration: 0.7, ease: "power2.inOut" }, 39.34);
+      walk(kid, 39.34, 2, 0.34);
+      tl.to(kid.P.al, { rotation: 170, duration: 0.42, ease: "power2.out" }, 40.06);
+      tl.to(kid, { y: -70, duration: 0.24, yoyo: true, repeat: 1, ease: "power2.out" }, 40.52);
+      exp(kid, 41.00, "worry");
+      tl.to(kid.P.al, { rotation: 0, duration: 0.3, ease: "power2.inOut" }, 41.04);
+
+      // ---------- qutini tortadi, ustiga chiqadi ----------
+      exp(kid, 41.30, "idea");
+      tl.to(BOX, { x: -110, duration: 0.74, ease: "power2.inOut" }, 41.36);
+      tl.to(kid.P.to, { rotation: 9, duration: 0.36, yoyo: true, repeat: 1, ease: "sine.inOut" }, 41.40);
+      exp(kid, 42.00, "focus");
+      tl.to(kid, { x: -315, duration: 0.3, ease: "power2.inOut" }, 42.00);
+      tl.to(kid, { y: -266, duration: 0.46, ease: "power2.out" }, 42.08);
+
+      // ---------- yulduzni qo'yadi ----------
+      tl.to(kid.P.al, { rotation: 176, duration: 0.4, ease: "power2.out" }, 42.60);
+      tl.fromTo(star, { opacity: 1, scale: 0.2, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.42,
+        ease: "back.out(2.2)", immediateRender: false }, 42.92);
+      tl.set(star, { opacity: 0 }, 43.40);
+      tl.set(starL, { opacity: 1 }, 43.40);
+      flash(43.40, 0.5, 0.42);
+      puff(SPKA, 43.42, 12, 300, 0, 0);
+      exp(kid, 43.52, "bliss");
+      tl.fromTo(starL, { scale: 1 }, { scale: 1.12, duration: 0.5, yoyo: true, repeat: 3,
+        ease: "sine.inOut", immediateRender: false }, 43.50);
+
+      // ---------- tushadi ----------
+      tl.to(kid.P.al, { rotation: 0, duration: 0.3, ease: "power2.inOut" }, 43.70);
+      tl.to(kid, { y: 0, duration: 0.4, ease: "power2.in" }, 43.74);
+
+      // ---------- soat: 23:59 -> 00:00 ----------
+      cam("#camA", 44.20, 1430, 520, 2.40, 0.8);
+      tl.to(clk.MH, { rotation: 354, duration: 1.20, ease: "power1.inOut" }, 44.40);
+      tl.to(clk.HH, { rotation: 359.4, duration: 1.20, ease: "power1.inOut" }, 44.40);
+      tl.to(clk.MH, { rotation: 360, duration: 0.18, ease: "back.out(3)" }, 45.80);
+      tl.to(clk.HH, { rotation: 360, duration: 0.18, ease: "back.out(3)" }, 45.80);
+
+      // ---------- JIMLIK 46.40 - 47.10 ----------
+
+      // ---------- derazada birinchi mushak ----------
+      cam("#camA", 47.10, 460, 840, 1.30, 0.7);
+      flash(47.62, 0.42, 0.5);
+      fwA.forEach((d, i) => tl.fromTo(d, { opacity: 1, x: 0, y: 0, scale: 0.3 },
+        { opacity: 0, x: d.dx, y: d.dy, scale: 1.1, duration: 0.95, ease: "power2.out", immediateRender: false }, 47.64));
+      shake(47.64, 7, 4);
+
+      // =============== C: TASHQARIDAN — MUSHAKBOZLIK ===============
+      cut(48.50, "#stC", "#stA", 0.26);
+      SNW.forEach((s, i) => tl.fromTo(s, { y: 0, x: 0 },
+        { y: 660 + (i % 4) * 90, x: (i % 2 ? 70 : -54), duration: 3.40, ease: "none", immediateRender: false }, 48.50));
+      [[48.70, 0, 1.15], [49.22, 1, 1.15], [49.84, 2, 1.15], [50.34, 3, 1.15],
+       [50.78, 4, 1.10], [51.12, 5, 0.86]].forEach((f) => {
+        const t = f[0], arr = FW[f[1]], du = f[2];
+        arr.forEach((d) => tl.fromTo(d, { opacity: 1, x: 0, y: 0, scale: 0.25 },
+          { opacity: 0, x: d.dx, y: d.dy + 60, scale: 1.25, duration: du, ease: "power2.out", immediateRender: false }, t));
+        tl.fromTo(FWC[f[1]], { opacity: 0.95, scale: 0.18 }, { opacity: 0, scale: 2.3, duration: Math.min(0.8, du - 0.06),
+          ease: "power2.out", immediateRender: false }, t);
+        flash(t, 0.22, 0.34);
+      });
+      cam("#camC", 49.90, 850, 1540, 0.82, 1.90);
+      tl.to("#dip", { opacity: 1, duration: 0.42, ease: "power2.in" }, DUR - 0.42);
+
+      window.__timelines["scene"] = tl;
+    })();
+  </script>
+</template>

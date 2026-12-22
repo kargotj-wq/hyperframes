@@ -1,0 +1,358 @@
+      const hide = (n) => { n.style.opacity = "0"; return n; };
+      const DUR = __DUR__;
+
+      // =============== STAGE A — XONA (1800 x 3000) ===============
+      const A = $("#camA");
+      mk(A, "wallny bl", "left:0;top:0;width:1800px;height:2040px", '<div class="wallpat"></div>');
+      mk(A, "skirt bl", "left:0;top:2008px;width:1800px;height:34px;z-index:2");
+      mk(A, "floorny bl", "left:0;top:2040px;width:1800px;height:960px");
+      mk(A, "floorsh bl", "left:0;top:2040px;width:1800px;height:170px;z-index:3");
+      const winA = win(A, 120, 520, 520, 640, 6);
+      const wgA = winA.querySelector(".wing");
+      mk(A, "wsill bl", "left:96px;top:1152px;width:568px;height:34px;z-index:7");
+      const clk = clockw(A, 1315, 405, 230, 6);
+      mk(A, "cab bl", "left:1400px;top:1780px;width:340px;height:380px;z-index:5");
+      mk(A, "cabd bl", "left:1420px;top:1802px;width:138px;height:336px;z-index:6");
+      mk(A, "cabd bl", "left:1582px;top:1802px;width:138px;height:336px;z-index:6");
+      mk(A, "sock2 bl", "left:1230px;top:1836px;width:130px;height:160px;z-index:6",
+        '<i style="left:24%"></i><i style="left:64%"></i>');
+      mk(A, "cord2 bl", "left:1026px;top:2322px;width:190px;height:16px;z-index:13");
+
+      // --- ARCHA (bitta guruh) ---
+      const TR = mk(A, "bl", "left:0;top:0;width:1800px;height:3000px;z-index:10");
+      tree(TR, 0);
+      const GW = garwire(TR, 30);
+      GW.forEach((w) => { w.style.transformOrigin = "0% 50%"; hide(w); });
+      const gbD = garbulbs(TR, 31, "gb2 bl");
+      const gbL = garbulbs(TR, 32, "gb2 on bl");
+      gbD.forEach(hide); gbL.forEach(hide);
+      const ROWIDX = [[0, 5], [5, 9], [9, 12], [12, 14]];
+      const TINS = [[628, 1912, 544], [676, 1694, 448], [726, 1482, 348]].map((r) => {
+        const e = mk(TR, "tins bl", "left:" + r[0] + "px;top:" + r[1] + "px;width:" + r[2] + "px;height:22px;z-index:29");
+        e.style.transformOrigin = "0% 50%"; return hide(e);
+      });
+      const BB = [[686, 1958, 78, "r1"], [1040, 1948, 74, "g1"], [766, 1752, 70, "b1"],
+                  [1000, 1738, 66, "r1"], [838, 1536, 62, "g1"]].map((b) => hide(bauble(TR, b[0], b[1], b[2], 33, b[3])));
+      const star  = hide(mk(TR, "str bl",    "left:820px;top:940px;width:160px;height:160px;z-index:36"));
+      const starL = hide(mk(TR, "str on bl", "left:820px;top:940px;width:160px;height:160px;z-index:37"));
+      const tglow = hide(mk(A, "treeglow bl", "left:420px;top:760px;width:960px;height:1800px;z-index:44"));
+
+      // --- quti (ustiga chiqadi) ---
+      const BOX = mk(A, "bl", "left:0;top:0;width:1800px;height:3000px;z-index:12");
+      mk(BOX, "bx bl", "left:1150px;top:2126px;width:290px;height:224px");
+      const bf1 = mk(BOX, "bxf", "left:1150px;top:2112px;width:144px;height:26px");
+      const bf2 = mk(BOX, "bxf", "left:1296px;top:2112px;width:144px;height:26px");
+      tl.set(bf1, { rotation: -32 }, 0); tl.set(bf2, { rotation: 30 }, 0);
+
+      // --- vilka ---
+      const PLG = hide(mk(A, "bl", "left:0;top:0;width:1800px;height:3000px;z-index:14"));
+      mk(PLG, "plg2 bl", "left:1086px;top:2220px;width:150px;height:118px", "<i></i><b></b>");
+      mk(PLG, "cord2 bl", "left:946px;top:2258px;width:158px;height:22px");
+
+      // --- effektlar (A) ---
+      const RAYA = []; for (let i = 0; i < 8; i++) RAYA.push(hide(mk(A, "ray bl",
+        "left:" + (886 + i * 2) + "px;top:1000px;width:26px;height:620px;z-index:43;transform:rotate(" + (i * 45) + "deg)")));
+      const SPKA = []; for (let i = 0; i < 12; i++) SPKA.push(hide(mk(A, "spk bl", "left:894px;top:1012px;z-index:45")));
+      const plsA = hide(mk(A, "pls bl", "left:1125px;top:1746px;width:340px;height:340px;z-index:20"));
+      const fwA = firework(wgA, 238, 176, 9, 10, "#ffd890", 158);
+      fwA.forEach(hide);
+
+      const kid = noob(A, 1500, 2400, 50, 0.92);
+      exp(kid, 0, "flat");
+
+      // =============== STAGE B — GIRLYANDA MAKRO (1700 x 2600) ===============
+      const B = $("#camB");
+      mk(B, "behind bl", "left:0;top:0;width:1700px;height:3400px");
+      [[60, 2060, 560, 470], [600, 2280, 680, 560], [1160, 2120, 540, 480],
+       [300, 700, 600, 450], [1000, 620, 640, 470]].forEach((f) =>
+        mk(B, "foli bl", "left:" + f[0] + "px;top:" + f[1] + "px;width:" + f[2] + "px;height:" + f[3] + "px;z-index:2"));
+      mk(B, "mwire bl", "left:150px;top:1496px;width:1400px;height:48px;z-index:4");
+      const NB = 6, DEADI = 3, MBd = [], MBl = [], MBX = [];
+      for (let i = 0; i < NB; i++) {
+        const cx = 400 + i * 220; MBX.push(cx);
+        MBd.push(bulbM(B, cx, 1520, 200, 300, 8, i === DEADI ? "dead" : ""));
+        MBl.push(hide(bulbM(B, cx, 1520, 200, 300, 9, "on")));
+      }
+      MBd.forEach((b) => tl.set(b, { transformOrigin: "50% 12%" }, 0));
+      MBl.forEach((b) => tl.set(b, { transformOrigin: "50% 12%" }, 0));
+      const deadB = MBd[DEADI];
+      const newb = hide(bulbM(B, MBX[DEADI], 1520, 200, 300, 10, ""));
+      tl.set(newb, { transformOrigin: "50% 12%" }, 0);
+      const mhand = hide(mk(B, "mhand pc yl bl", "left:890px;top:1880px;width:340px;height:330px;z-index:14"));
+      const plsB = hide(mk(B, "pls bl", "left:900px;top:1510px;width:320px;height:320px;z-index:16"));
+      const glowB = hide(mk(B, "warmglow bl", "left:40px;top:1060px;width:1620px;height:1280px;z-index:18"));
+      const SPKB = []; for (let i = 0; i < 10; i++) SPKB.push(hide(mk(B, "spk bl", "left:1054px;top:1660px;z-index:20")));
+      const GLB = []; for (let i = 0; i < 3; i++) GLB.push(hide(mk(B, "spk bl",
+        "left:" + (MBX[i] - 6) + "px;top:1640px;z-index:12")));
+
+      // =============== STAGE C — TASHQARIDAN (1700 x 2800) ===============
+      const C = $("#camC");
+      mk(C, "nsky bl", "left:0;top:0;width:1700px;height:2800px");
+      facade(C, 0, 1400, 600, 1400, 4, 2, 3, [1, 3, 4]);
+      facade(C, 1100, 1400, 600, 1400, 4, 2, 3, [0, 2, 5]);
+      mk(C, "bldg bl", "left:600px;top:1360px;width:500px;height:1440px;z-index:5");
+      const bigw = mk(C, "bigwin bl", "left:660px;top:1560px;width:380px;height:460px;z-index:8",
+        '<div class="bigwing"></div>');
+      const bwg = bigw.querySelector(".bigwing");
+      [[41, 22, 18, 20], [37, 40, 26, 20], [33, 58, 34, 22]].forEach((r) =>
+        mk(bwg, "minitree", "left:" + r[0] + "%;top:" + r[1] + "%;width:" + r[2] + "%;height:" + r[3] + "%"));
+      mk(bwg, "mfig", "left:64%;top:52%;width:15%;height:17%");
+      mk(bwg, "mfig", "left:62%;top:68%;width:19%;height:22%");
+      mk(C, "snowg bl", "left:-60px;top:2560px;width:1820px;height:260px;z-index:10");
+      const FWC = [];
+      const FW = [[560, 1000, 16, "#ffd890", 300], [1180, 880, 14, "#ff9a8a", 270],
+                  [860, 1120, 18, "#9ad8ff", 330], [500, 780, 14, "#ffe9a0", 280],
+                  [1280, 860, 16, "#c8a6ff", 300], [880, 700, 15, "#9dffc6", 300]].map((f) => {
+        const a = firework(C, f[0], f[1], 15, f[2], f[3], f[4]); a.forEach(hide);
+        FWC.push(hide(mk(C, "fwc", "left:" + (f[0] - 170) + "px;top:" + (f[1] - 170) +
+          "px;width:340px;height:340px;z-index:13;border-radius:50%;background:radial-gradient(circle," +
+          f[3] + ", rgba(255,255,255,0) 66%)")));
+        return a;
+      });
+      const SNW = []; for (let i = 0; i < 18; i++) SNW.push(mk(C, "snow",
+        "left:" + (50 + i * 94) + "px;top:" + (180 + ((i * 5) % 7) * 168) + "px;width:" + (16 + (i % 3) * 7) +
+        "px;height:" + (16 + (i % 3) * 7) + "px;z-index:12"));
+
+      // =============== TAYMLAYN ===============
+      tl.set("#stA", { opacity: 1 }, 0);
+      camSet("#camA", 0, 900, 1700, 0.78);
+      camSet("#camB", 0, 480, 1670, 1.25);
+      camSet("#camC", 0, 850, 1560, 1.15);
+      tl.set(clk.MH, { rotation: 228 }, 0);
+      tl.set(clk.HH, { rotation: 349 }, 0);
+
+      const walk = (e, t0, n, gap) => {
+        for (let k = 0; k < n; k++) {
+          const s = k % 2 ? -1 : 1;
+          tl.to(e.P.ll, { rotation: 22 * s,  duration: gap, ease: "sine.inOut" }, t0 + k * gap);
+          tl.to(e.P.lr, { rotation: -22 * s, duration: gap, ease: "sine.inOut" }, t0 + k * gap);
+          tl.to(e.P.al, { rotation: -15 * s, duration: gap, ease: "sine.inOut" }, t0 + k * gap);
+          tl.to(e.P.ar, { rotation: 15 * s,  duration: gap, ease: "sine.inOut" }, t0 + k * gap);
+        }
+        tl.to([e.P.ll, e.P.lr, e.P.al, e.P.ar], { rotation: 0, duration: gap * 0.8, ease: "sine.out" }, t0 + n * gap);
+      };
+      const puff = (arr, t, n, sp, dx, dy) => {
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2;
+          tl.fromTo(arr[i % arr.length], { opacity: 1, x: 0, y: 0, scale: 0.4 },
+            { opacity: 0, x: dx + Math.cos(a) * sp, y: dy + Math.sin(a) * sp, scale: 1.5,
+              duration: 0.62, ease: "power2.out", immediateRender: false }, t + i * 0.035);
+        }
+      };
+
+      // ---------- 1. kiradi, yalang'och archa, soat 23:38 ----------
+      walk(kid, 0.14, 5, 0.3);
+      tl.to(kid, { x: -210, duration: 1.5, ease: "none" }, 0.14);
+      exp(kid, 1.72, "focus");
+      tl.to(kid.P.hd, { rotation: -7, duration: 0.3, ease: "power2.out" }, 1.74);
+      blink(kid, 1.96);
+      cam("#camA", 2.00, 900, 1900, 1.00, 1.0);
+
+      // ---------- 2. o'yinchoqlarni osadi ----------
+      BB.forEach((b, i) => {
+        const t = 2.50 + i * 0.90;
+        tl.to(kid.P.ar, { rotation: 96, duration: 0.26, ease: "power2.out" }, t - 0.32);
+        tl.to(kid.P.ar, { rotation: 8,  duration: 0.32, ease: "power2.inOut" }, t + 0.12);
+        tl.fromTo(b, { scale: 0, opacity: 1 }, { scale: 1, duration: 0.36, ease: "back.out(2.4)", immediateRender: false }, t);
+        tl.fromTo(b, { rotation: -10 }, { rotation: 0, duration: 0.5, ease: "elastic.out(1,0.4)", immediateRender: false }, t + 0.3);
+        if (i % 2 === 0) blink(kid, t + 0.5);
+      });
+      exp(kid, 6.90, "happy");
+
+      // ---------- 3. mishura ----------
+      TINS.forEach((e, i) => {
+        const t = 6.95 + i * 0.42;
+        tl.to(kid.P.ar, { rotation: 88, duration: 0.2, ease: "power2.out" }, t - 0.22);
+        tl.fromTo(e, { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.42, ease: "power2.out", immediateRender: false }, t);
+      });
+      tl.to(kid.P.ar, { rotation: 0, duration: 0.3, ease: "power2.inOut" }, 8.30);
+
+      // ---------- 4. ortga chekinadi, mamnun ----------
+      cam("#camA", 8.30, 900, 1760, 0.86, 1.0);
+      tl.to(kid, { x: -120, duration: 0.6, ease: "power2.inOut" }, 8.36);
+      exp(kid, 9.00, "proud");
+      bob(kid, 9.04, 16, 1, 0.3);
+
+      // ---------- 5. girlyandani archaga osadi ----------
+      cam("#camA", 9.70, 900, 1740, 1.00, 0.9);
+      exp(kid, 10.10, "focus");
+      [3, 2, 1, 0].forEach((ri, k) => {
+        const t = 10.60 + k * 0.62;
+        tl.to(kid.P.ar, { rotation: 100 - ri * 6, duration: 0.24, ease: "power2.out" }, t - 0.26);
+        tl.fromTo(GW[ri], { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.46, ease: "power2.out", immediateRender: false }, t);
+        for (let i = ROWIDX[ri][0]; i < ROWIDX[ri][1]; i++)
+          tl.fromTo(gbD[i], { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.3,
+            ease: "power2.out", immediateRender: false }, t + 0.16 + (i - ROWIDX[ri][0]) * 0.05);
+      });
+      tl.to(kid.P.ar, { rotation: 0, duration: 0.3, ease: "power2.inOut" }, 13.10);
+
+      // ---------- 6. vilkani rozetkaga — HECH NARSA ----------
+      tl.to(kid, { x: 120, duration: 0.5, ease: "power2.inOut" }, 13.00);
+      cam("#camA", 13.30, 1240, 2000, 1.35, 0.9);
+      tl.set(PLG, { opacity: 1 }, 13.56);
+      exp(kid, 13.60, "focus");
+      tl.to(kid.P.ar, { rotation: 74, duration: 0.26, ease: "power2.out" }, 13.70);
+      tl.to(PLG, { x: 128, y: -356, duration: 0.46, ease: "power2.inOut" }, 13.96);
+      tl.to(PLG, { x: 136, y: -364, duration: 0.1, ease: "power2.in" }, 14.44);
+      exp(kid, 14.70, "flat");
+      blink(kid, 14.84);
+      tl.to(PLG, { x: 76, y: -312, duration: 0.26, ease: "power2.out" }, 14.96);
+      tl.to(PLG, { x: 136, y: -364, duration: 0.24, ease: "power2.in" }, 15.30);
+      cam("#camA", 15.58, 1360, 1880, 1.24, 0.6);
+      exp(kid, 15.66, "worry");
+      tl.to(kid.P.hd, { rotation: 8, duration: 0.26, yoyo: true, repeat: 3, ease: "sine.inOut" }, 15.70);
+      tl.to(kid.P.ar, { rotation: 0, duration: 0.3, ease: "power2.inOut" }, 15.74);
+      tl.fromTo(plsA, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.6,
+        ease: "power2.out", immediateRender: false }, 14.48);
+
+      // ---------- 7. soat: 23:46 — vaqt ketyapti ----------
+      cam("#camA", 16.00, 1430, 520, 2.40, 0.8);
+      tl.to(clk.MH, { rotation: 276, duration: 0.9, ease: "power1.inOut" }, 16.40);
+      tl.to(clk.HH, { rotation: 353, duration: 0.9, ease: "power1.inOut" }, 16.40);
+
+      // ---------- 8. girlyandani ko'zdan kechiradi ----------
+      cam("#camA", 17.40, 900, 1820, 1.20, 0.9);
+      exp(kid, 17.70, "focus");
+      tl.to(kid.P.to, { rotation: -7, duration: 0.5, ease: "power2.inOut" }, 17.80);
+      tl.to(kid, { x: -180, duration: 0.7, ease: "power2.inOut" }, 17.82);
+
+      // =============== B: MAKRO — NOSOZ LAMPOCHKANI QIDIRADI ===============
+      cut(18.80, "#stB", "#stA", 0.22);
+      cam("#camB", 19.30, 1150, 1670, 1.25, 3.50, "sine.inOut");
+      GLB.forEach((g, i) => tl.fromTo(g, { opacity: 0.95, scale: 0.3 },
+        { opacity: 0, scale: 2.0, duration: 0.46, ease: "power2.out", immediateRender: false }, 19.90 + i * 1.02));
+
+      // o'chgan lampochka topildi
+      cam("#camB", 23.30, 1060, 1660, 1.60, 0.90);
+      tl.fromTo(plsB, { opacity: 0.95, scale: 0.5 }, { opacity: 0, scale: 1.7, duration: 0.7,
+        ease: "power2.out", immediateRender: false }, 23.90);
+
+      // qo'l keladi, buraydi, sug'uradi
+      tl.set(mhand, { opacity: 1, y: 300, x: 0, rotation: 0 }, 24.30);
+      tl.to(mhand, { y: -150, duration: 0.70, ease: "power2.out" }, 24.32);
+      for (let k = 0; k < 5; k++) {
+        tl.to([mhand, deadB], { rotation: k % 2 ? 10 : -10, duration: 0.26, ease: "sine.inOut" }, 25.10 + k * 0.26);
+        tl.to(deadB, { scaleX: k % 2 ? 0.88 : 1, duration: 0.26, ease: "sine.inOut" }, 25.10 + k * 0.26);
+      }
+      tl.to([mhand, deadB], { rotation: 0, duration: 0.18, ease: "sine.out" }, 26.40);
+      tl.to(deadB, { scaleX: 1, duration: 0.18, ease: "sine.out" }, 26.40);
+      tl.to(deadB, { y: 240, x: 200, duration: 0.52, ease: "power2.out" }, 26.56);
+      tl.to(mhand, { y: 90,  x: 200, duration: 0.52, ease: "power2.out" }, 26.56);
+      tl.to(deadB, { y: -170, duration: 0.60, ease: "power2.inOut" }, 27.14);
+      tl.to(mhand, { y: -320, duration: 0.60, ease: "power2.inOut" }, 27.14);
+      tl.to(deadB, { y: 600, x: 250, duration: 0.60, ease: "power2.in" }, 28.20);
+      tl.to(mhand, { y: 450, x: 250, duration: 0.60, ease: "power2.in" }, 28.20);
+      tl.set([mhand, deadB], { opacity: 0 }, 28.86);
+
+      // yangi lampochka keladi, buraladi
+      tl.set(newb,  { opacity: 1, x: 0, y: 330, rotation: -10, scaleX: 1 }, 29.00);
+      tl.set(mhand, { opacity: 1, x: 0, y: 180, rotation: -10 }, 29.00);
+      tl.to(newb,  { y: 0,    duration: 0.86, ease: "power2.out" }, 29.02);
+      tl.to(mhand, { y: -150, duration: 0.86, ease: "power2.out" }, 29.02);
+      for (let k = 0; k < 4; k++) {
+        tl.to([mhand, newb], { rotation: k % 2 ? -10 : 10, duration: 0.30, ease: "sine.inOut" }, 30.00 + k * 0.30);
+        tl.to(newb, { scaleX: k % 2 ? 1 : 0.88, duration: 0.30, ease: "sine.inOut" }, 30.00 + k * 0.30);
+      }
+      tl.to([mhand, newb], { rotation: 0, duration: 0.22, ease: "sine.out" }, 31.20);
+      tl.to(newb, { scaleX: 1, duration: 0.22, ease: "sine.out" }, 31.20);
+      tl.to(mhand, { y: 430, duration: 0.56, ease: "power2.in" }, 31.34);
+      tl.set(mhand, { opacity: 0 }, 31.92);
+
+      // ---------- YECHIM: butun girlyanda yonadi ----------
+      cam("#camB", 32.00, 850, 1640, 0.70, 1.10);
+      for (let i = 0; i < NB; i++) {
+        const t = 33.20 + i * 0.42;
+        tl.set(i === DEADI ? newb : MBd[i], { opacity: 0 }, t);
+        tl.fromTo(MBl[i], { opacity: 0, scale: 0.84 }, { opacity: 1, scale: 1, duration: 0.34,
+          ease: "back.out(2.2)", immediateRender: false }, t);
+      }
+      tl.fromTo(glowB, { opacity: 0 }, { opacity: 1, duration: 2.4, ease: "power1.out", immediateRender: false }, 33.30);
+      puff(SPKB, 33.40, 10, 240, 0, -40);
+
+      // =============== A: ARCHA YONDI ===============
+      cut(36.60, "#stA", "#stB", 0.24);
+      camSet("#camA", 36.60, 900, 1760, 1.00);
+      tl.set(gbD, { opacity: 0 }, 36.60);
+      tl.set(gbL, { opacity: 1 }, 36.60);
+      tl.set(tglow, { opacity: 0.85 }, 36.60);
+      tl.set(kid.P.to, { rotation: 0 }, 36.60);
+      exp(kid, 36.70, "shock");
+      tl.to(kid.P.hd, { scale: 1.07, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 36.72);
+      exp(kid, 37.20, "happy");
+      bob(kid, 37.24, 22, 1, 0.26);
+      RAYA.forEach((r, i) => tl.fromTo(r, { opacity: 0, scaleY: 0.3 }, { opacity: 0.55, scaleY: 1,
+        duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 37.56 + i * 0.03));
+
+      cam("#camA", 38.30, 900, 1700, 0.86, 0.9);
+      exp(kid, 38.90, "bliss");
+
+      // ---------- yulduz: yetolmaydi ----------
+      cam("#camA", 39.30, 980, 1700, 0.90, 0.9);
+      exp(kid, 39.40, "focus");
+      tl.to(kid, { x: -210, duration: 0.7, ease: "power2.inOut" }, 39.34);
+      walk(kid, 39.34, 2, 0.34);
+      tl.to(kid.P.al, { rotation: 170, duration: 0.42, ease: "power2.out" }, 40.06);
+      tl.to(kid, { y: -70, duration: 0.24, yoyo: true, repeat: 1, ease: "power2.out" }, 40.52);
+      exp(kid, 41.00, "worry");
+      tl.to(kid.P.al, { rotation: 0, duration: 0.3, ease: "power2.inOut" }, 41.04);
+
+      // ---------- qutini tortadi, ustiga chiqadi ----------
+      exp(kid, 41.30, "idea");
+      tl.to(BOX, { x: -110, duration: 0.74, ease: "power2.inOut" }, 41.36);
+      tl.to(kid.P.to, { rotation: 9, duration: 0.36, yoyo: true, repeat: 1, ease: "sine.inOut" }, 41.40);
+      exp(kid, 42.00, "focus");
+      tl.to(kid, { x: -315, duration: 0.3, ease: "power2.inOut" }, 42.00);
+      tl.to(kid, { y: -266, duration: 0.46, ease: "power2.out" }, 42.08);
+
+      // ---------- yulduzni qo'yadi ----------
+      tl.to(kid.P.al, { rotation: 176, duration: 0.4, ease: "power2.out" }, 42.60);
+      tl.fromTo(star, { opacity: 1, scale: 0.2, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.42,
+        ease: "back.out(2.2)", immediateRender: false }, 42.92);
+      tl.set(star, { opacity: 0 }, 43.40);
+      tl.set(starL, { opacity: 1 }, 43.40);
+      flash(43.40, 0.5, 0.42);
+      puff(SPKA, 43.42, 12, 300, 0, 0);
+      exp(kid, 43.52, "bliss");
+      tl.fromTo(starL, { scale: 1 }, { scale: 1.12, duration: 0.5, yoyo: true, repeat: 3,
+        ease: "sine.inOut", immediateRender: false }, 43.50);
+
+      // ---------- tushadi ----------
+      tl.to(kid.P.al, { rotation: 0, duration: 0.3, ease: "power2.inOut" }, 43.70);
+      tl.to(kid, { y: 0, duration: 0.4, ease: "power2.in" }, 43.74);
+
+      // ---------- soat: 23:59 -> 00:00 ----------
+      cam("#camA", 44.20, 1430, 520, 2.40, 0.8);
+      tl.to(clk.MH, { rotation: 354, duration: 1.20, ease: "power1.inOut" }, 44.40);
+      tl.to(clk.HH, { rotation: 359.4, duration: 1.20, ease: "power1.inOut" }, 44.40);
+      tl.to(clk.MH, { rotation: 360, duration: 0.18, ease: "back.out(3)" }, 45.80);
+      tl.to(clk.HH, { rotation: 360, duration: 0.18, ease: "back.out(3)" }, 45.80);
+
+      // ---------- JIMLIK 46.40 - 47.10 ----------
+
+      // ---------- derazada birinchi mushak ----------
+      cam("#camA", 47.10, 460, 840, 1.30, 0.7);
+      flash(47.62, 0.42, 0.5);
+      fwA.forEach((d, i) => tl.fromTo(d, { opacity: 1, x: 0, y: 0, scale: 0.3 },
+        { opacity: 0, x: d.dx, y: d.dy, scale: 1.1, duration: 0.95, ease: "power2.out", immediateRender: false }, 47.64));
+      shake(47.64, 7, 4);
+
+      // =============== C: TASHQARIDAN — MUSHAKBOZLIK ===============
+      cut(48.50, "#stC", "#stA", 0.26);
+      SNW.forEach((s, i) => tl.fromTo(s, { y: 0, x: 0 },
+        { y: 660 + (i % 4) * 90, x: (i % 2 ? 70 : -54), duration: 3.40, ease: "none", immediateRender: false }, 48.50));
+      [[48.70, 0, 1.15], [49.22, 1, 1.15], [49.84, 2, 1.15], [50.34, 3, 1.15],
+       [50.78, 4, 1.10], [51.12, 5, 0.86]].forEach((f) => {
+        const t = f[0], arr = FW[f[1]], du = f[2];
+        arr.forEach((d) => tl.fromTo(d, { opacity: 1, x: 0, y: 0, scale: 0.25 },
+          { opacity: 0, x: d.dx, y: d.dy + 60, scale: 1.25, duration: du, ease: "power2.out", immediateRender: false }, t));
+        tl.fromTo(FWC[f[1]], { opacity: 0.95, scale: 0.18 }, { opacity: 0, scale: 2.3, duration: Math.min(0.8, du - 0.06),
+          ease: "power2.out", immediateRender: false }, t);
+        flash(t, 0.22, 0.34);
+      });
+      cam("#camC", 49.90, 850, 1540, 0.82, 1.90);
+      tl.to("#dip", { opacity: 1, duration: 0.42, ease: "power2.in" }, DUR - 0.42);
+
+      window.__timelines["scene"] = tl;
+    })();
+  </script>
+</template>

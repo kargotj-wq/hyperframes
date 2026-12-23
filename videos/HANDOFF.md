@@ -406,3 +406,77 @@ python3 -I scripts/build.py       # -> compositions/scene.html + index.html (52.
 python3 -I scripts/make-audio.py  # -> assets/music/score.wav (52.0 s)
 python3 -I scripts/make-sfx.py    # -> assets/sfx/*.wav
 ```
+
+---
+
+## blocktown-yomgir — «Blocktown» 1-qism (2026-12-23)
+
+Foydalanuvchining AI-video prompti asosida, lekin **kredit sarflamasdan**,
+HyperFrames'da qo'lda qurildi (vidIQ balansi atigi 36 kredit edi).
+
+**Hikoya.** Yomg'irli tun, neonli blokli shahar. Qora hudili yolg'iz qahramon
+soyabon ostida ko'chada ketyapti. Ho'l asfaltda neon aks etadi. Ko'lmakda
+uning teskari aksi — katta tomchi tushib aksni parchalaydi, u sekin qayta
+yig'iladi. Qahramon to'xtab, soyabonni orqaga egib osmonga qaraydi, keyin
+shahar ichiga singib ketadi. Gap yo'q, CTA yo'q.
+
+**Uzunlik:** 32.0 s · 9:16 · **ikki fayl**: ovozli va butunlay ovozsiz
+(prompt «no sound, silent video, mute» deganini hurmat qilib).
+
+| Sahna | Olam | Nima bor |
+|---|---|---|
+| **A** — ko'cha | 3400×3200 | tungi osmon, uzoq siluetlar, 6 bino (yorug' derazalar), 6 neon belgi + ho'l yo'lda aksi, piyodayo'l, 3 chiroq ustuni (nur konusi), 4 ko'lmak + halqalar, 3 qatlam yomg'ir, qahramon + soyabon |
+| **B** — ko'lmak makro | 1800×2400 | suv, neon aksi, **qahramonning teskari aksi** (ko'k siluet), suv yuzasi chiziqlari, tarqaluvchi halqalar |
+
+### Yangi texnikalar
+
+1. **Uzluksiz yomg'ir — bitta tween.** Har bir zarrani alohida aylantirish
+   o'rniga: balandligi **2H** bo'lgan qatlam yasaladi, ichidagi naqsh **H**
+   davriyligida ikki marta takrorlanadi, keyin qatlam `y: 0 → H` ga
+   `repeat: ceil(DUR/per)` bilan suriladi. Chok ko'rinmaydi, 1 tween = 1 qatlam.
+2. **Deterministik tasodif.** `Math.random()` taqiqlangani uchun oddiy LCG:
+   `_s = (_s * 1103515245 + 12345) & 0x7fffffff`. Har renderda bir xil natija.
+3. **Qahramon + soyabon bitta o'ramda.** `GUY` — 0×0 o'lchamli div,
+   `transform-origin: 0 0`, chap-tepasi **oyoq ostidagi nuqtada**. Shunda
+   `scale` oyoq ostida kichiklashtiradi (uzoqlashish effekti), `x/y` esa
+   siljitadi. Bolalar manfiy koordinatalarda joylashadi.
+4. **Ho'l asfaltda o'z aksi.** Soya qora yo'lda ko'rinmaydi. O'rniga oyoq
+   ostidan pastga cho'zilgan gradient (`rgba(16,22,38,.82)` → shaffof) +
+   tegish nuqtasida yupqa ko'k yaltiroq. Shusiz qahramon havoda osilib turadi.
+5. **Neon aksi — radial gradient, chiziqli emas.** `linear-gradient` qattiq
+   chekkali «tabletka» beradi. `radial-gradient(ellipse 46% 52% at 50% 2%, ...)`
+   esa haqiqiy nur dog'i.
+6. **Soyabon tebranishi alohida o'ramda** (`UMBW`), chunki soyabonning
+   o'zida «orqaga egilish» tween'i bor — bitta `rotation` ustida ikki tween
+   urushib qoladi (HANDOFF darsi #1).
+
+### ⚠️ Uchinchi marta takrorlangan xato
+
+`position: absolute` **uch marta** unutildi: `GUY`, `UMBW` va `.umb` da.
+Loyiha CSS'ida `.tier`, `.clk`, `.umb` kabi klasslar faqat ko'rinishni
+beradi — joylashuvni `mk()` qo'shadigan `bl` klassi beradi. **`mk()` ga
+`bl` bermasangiz yoki inline `position:absolute` yozmasangiz, element
+`static` bo'lib oqimda yo'qoladi.** Natija: qahramon ham, soyabon ham
+kadrda umuman ko'rinmadi, lekin `check` 0 xato berdi — chunki tekshirgich
+buni ko'rmaydi. **Doim kadrga qarang.**
+
+### Tovush
+
+Yomg'ir — uchta filtrlangan shovqin qatlami (1.8–11 kHz shitirlash,
+0.6–2.6 kHz tomchilar, 45–260 Hz bosim) + uzoq shahar guvillashi.
+Ustida 8 akkordli sokin garmoniya (Am–F–C–G), siyrak pianino kuyi,
+ikki uzoq momaqaldiroq, tomchilar. Ko'lmak kadrida konvert 0.76 ga
+tushadi — yomg'ir uzoqlashadi, tomchilar yaqinlashadi.
+Render: **−13.3 LUFS / peak −1.6 dBFS**.
+
+### Qayta qurish
+
+```bash
+cd videos/blocktown-yomgir
+cat scripts/parts/p1_css.txt scripts/parts/p2_css_markup.txt \
+    scripts/parts/p3_helpers.txt scripts/parts/p4_scenes.txt > scripts/scene.tpl.html
+python3 -I scripts/build.py       # -> compositions/scene.html + index.html (32.0 s)
+python3 -I scripts/make-audio.py  # -> assets/music/score.wav (32.0 s)
+# ovozsiz nusxa:
+ffmpeg -i renders/blocktown-yomgir.mp4 -an -c:v copy renders/blocktown-yomgir-ovozsiz.mp4
+```

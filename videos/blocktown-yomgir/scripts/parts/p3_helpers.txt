@@ -1,0 +1,133 @@
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const mk = (p, cls, css, html) => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; if (html) d.innerHTML = html; p.appendChild(d); return d; };
+      const hide = (n) => { n.style.opacity = "0"; return n; };
+
+      // ---------------- kamera ----------------
+      const cam = (id, t, cx, cy, s, d, ease) => tl.to(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s, duration: d, ease: ease || "sine.inOut" }, t);
+      const camSet = (id, t, cx, cy, s) => tl.set(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s }, t);
+      const cut = (t, show, hd, back) => {
+        tl.set("#dip", { opacity: 1 }, t - 0.06);
+        if (hd) tl.set(hd, { opacity: 0 }, t);
+        tl.set(show, { opacity: 1 }, t);
+        tl.to("#dip", { opacity: 0, duration: back || 0.22 }, t + 0.02);
+      };
+      const flash = (t, v, d) => { tl.set("#flashW", { opacity: v }, t); tl.to("#flashW", { opacity: 0, duration: d || .4 }, t + .02); };
+      const sway = (el, t0, deg, n, dur) => tl.fromTo(el, { rotation: -deg }, { rotation: deg, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+
+      // ---------------- aniq (deterministik) tasodif ----------------
+      let _s = 20261223;
+      const rnd = () => ((_s = (_s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+      const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+
+      // ---------------- HUDLI QAHRAMON ----------------
+      // x = markaz, baseY = oyoq ostidagi chiziq
+      const hoodie = (p, x, baseY, z, sc) => {
+        const e = mk(p, "nb", "left:" + (x - 170) + "px;top:" + (baseY - 906) + "px;width:340px;height:906px;z-index:" + z,
+          '<div class="shadow"></div>' +
+          '<div class="leg l pc dn" data-p="ll"></div><div class="leg r pc dn" data-p="lr"></div>' +
+          '<div class="arm l pc bk rimM" data-p="al"></div><div class="arm r pc bk rimC" data-p="ar"></div>' +
+          '<div class="hood pc bk2"></div>' +
+          '<div class="torso pc bk rimC" data-p="to"></div>' +
+          '<div class="head pc bk2" data-p="hd"></div>' +
+          '<div class="fshade"></div><div class="brim"></div>' +
+          '<div class="eyeb l" data-p="el"></div><div class="eyeb r" data-p="er"></div>');
+        tl.set(e, { scale: sc, transformOrigin: "50% 100%" }, 0);
+        e.P = {};
+        ["ll", "lr", "al", "ar", "to", "hd", "el", "er"].forEach((k) => (e.P[k] = e.querySelector('[data-p="' + k + '"]')));
+        return e;
+      };
+      // ko'z pirpiratish
+      const blink = (e, t) => {
+        tl.set([e.P.el, e.P.er], { scaleY: 0.1 }, t);
+        tl.set([e.P.el, e.P.er], { scaleY: 1 }, t + 0.1);
+      };
+      // yurish: oyoq va qo'l tebranishi
+      const walk = (e, t0, n, gap) => {
+        for (let k = 0; k < n; k++) {
+          const s = k % 2 ? 1 : -1, t = t0 + k * gap;
+          tl.to(e.P.ll, { rotation: 19 * s,  duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.lr, { rotation: -19 * s, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.al, { rotation: -11 * s, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e, { y: k % 2 ? -8 : 0, duration: gap, ease: "sine.inOut" }, t);
+        }
+        const te = t0 + n * gap;
+        tl.to([e.P.ll, e.P.lr, e.P.al], { rotation: 0, duration: gap * 0.9, ease: "sine.out" }, te);
+        tl.to(e, { y: 0, duration: gap * 0.9, ease: "sine.out" }, te);
+      };
+
+      // ---------------- SOYABON ----------------
+      const umbrella = (p, x, y, w, z) => {
+        const h = Math.round(w * 0.46);
+        return mk(p, "umb", "left:" + (x - w / 2) + "px;top:" + y + "px;width:" + w + "px;height:" + h +
+          "px;z-index:" + z + ";transform-origin:50% 118%",
+          '<div class="ucan"></div><div class="ugloss"></div><div class="utip"></div><div class="ustick"></div>');
+      };
+
+      // ---------------- BINO ----------------
+      const building = (p, x, y, w, h, z, cols, rows) => {
+        const b = mk(p, "bldgx bl", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z);
+        const mx = 26, my = 34, ww = Math.round((w - mx * (cols + 1)) / cols), wh = 46;
+        for (let r = 0; r < rows; r++)
+          for (let c = 0; c < cols; c++) {
+            const k = rnd(), cl = k > 0.72 ? " on1" : k > 0.56 ? " on2" : "";
+            mk(b, "bwinx" + cl, "left:" + (mx + c * (ww + mx)) + "px;top:" + (my + r * (wh + my)) +
+              "px;width:" + ww + "px;height:" + wh + "px");
+          }
+        return b;
+      };
+
+      // ---------------- NEON + AKS ----------------
+      // n = 1..5, vert = tik belgi
+      const neon = (p, x, y, w, h, z, n, roadY, vert) => {
+        const s = mk(p, "neon n" + n + " bl", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;z-index:" + z);
+        const bars = vert ? 4 : 3;
+        for (let i = 0; i < bars; i++)
+          mk(s, "nbar", vert
+            ? "left:28%;top:" + (12 + i * 22) + "%;width:44%;height:9%"
+            : "left:" + (10 + i * 28) + "%;top:26%;width:19%;height:48%");
+        mk(p, "nglow g" + n + " bl", "left:" + (x - w * 0.9) + "px;top:" + (y - h * 1.1) + "px;width:" +
+          (w * 2.8) + "px;height:" + (h * 3.2) + "px;z-index:" + (z - 1));
+        if (roadY) {
+          const rw = Math.round(w * 2.0), rh = 1180;
+          const r = mk(p, "refl r" + n + " bl", "left:" + (x + w / 2 - rw / 2) + "px;top:" + roadY +
+            "px;width:" + rw + "px;height:" + rh + "px;z-index:12");
+          r.kind = n;
+          return [s, r];
+        }
+        return [s, null];
+      };
+
+      // ---------------- CHIROQ USTUNI ----------------
+      const lamp = (p, x, groundY, h, z) => {
+        const top = groundY - h;
+        mk(p, "pole bl", "left:" + (x - 13) + "px;top:" + top + "px;width:26px;height:" + h + "px;z-index:" + z);
+        mk(p, "lhead bl", "left:" + (x - 48) + "px;top:" + (top - 34) + "px;width:96px;height:40px;z-index:" + (z + 1));
+        mk(p, "lbulb bl", "left:" + (x - 26) + "px;top:" + (top - 2) + "px;width:52px;height:26px;z-index:" + (z + 1));
+        mk(p, "cone bl", "left:" + (x - 230) + "px;top:" + (top + 8) + "px;width:460px;height:" + (h + 360) +
+          "px;z-index:" + (z - 1));
+      };
+
+      // ---------------- YOMG'IR (uzluksiz aylanuvchi qatlam) ----------------
+      // Naqsh balandligi = H, qatlam 2H: pastki nusxa yuqorisini takrorlaydi -> uzluksiz
+      const rainLayer = (p, W, H, z, count, dw, dh, op, tilt) => {
+        const L = mk(p, "rainL", "left:0;top:" + (-H) + "px;width:" + W + "px;height:" + (H * 2) + "px;z-index:" + z);
+        for (let i = 0; i < count; i++) {
+          const x = Math.round(rnd() * W), y = Math.round(rnd() * H), len = dh + ri(-10, 16);
+          for (let c = 0; c < 2; c++)
+            mk(L, "drop", "left:" + x + "px;top:" + (y + c * H) + "px;width:" + dw + "px;height:" + len +
+              "px;opacity:" + op + ";transform:rotate(" + tilt + "deg);" +
+              "background:linear-gradient(rgba(200,225,255,0),rgba(205,230,255,.95) 55%,rgba(200,225,255,0))");
+        }
+        return L;
+      };
+
+      // ---------------- KO'LMAK ----------------
+      const puddle = (p, x, y, w, h, z) => mk(p, "pud bl", "left:" + x + "px;top:" + y + "px;width:" + w +
+        "px;height:" + h + "px;z-index:" + z);
+      // tarqaluvchi halqa
+      const ripple = (p, cx, cy, z, r) => hide(mk(p, "ring2 bl", "left:" + (cx - r) + "px;top:" + (cy - r * 0.3) +
+        "px;width:" + (r * 2) + "px;height:" + (r * 0.6) + "px;z-index:" + z));
+      const pop = (n, t, d, sc, rep) => tl.fromTo(n, { opacity: 0.55, scale: 0.16 },
+        { opacity: 0, scale: sc, duration: d, ease: "power2.out", repeat: rep || 0, immediateRender: false }, t);

@@ -1,0 +1,98 @@
+    /* ===================== TUNGI SHAHAR (A) ===================== */
+    .nsky2 { background: linear-gradient(182deg, #070a18 0%, #0c1330 34%, #141b3e 62%, #1b2246 82%, #241f3e 100%); }
+    .skyhz { background: radial-gradient(ellipse at 50% 100%, rgba(120,70,160,.34), rgba(120,70,160,0) 68%); }
+    .far   { background: linear-gradient(#171c38, #10142a); border-radius: 4px; box-shadow: inset 0 0 0 3px rgba(255,255,255,.03); }
+    .bldgx { background: linear-gradient(96deg, #1a1a2a, #22223a 54%, #14141f);
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,.045), 0 -24px 60px rgba(0,0,0,.5); border-radius: 3px; }
+    .bldgx::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+      background: linear-gradient(180deg, rgba(10,14,34,.55), rgba(10,14,34,0) 42%); }
+    .bwinx { position: absolute; border-radius: 3px; background: #11162c; box-shadow: inset 0 0 0 3px rgba(255,255,255,.04); }
+    .bwinx.on1 { background: linear-gradient(170deg, #6b5a34, #40351d); box-shadow: inset 0 0 0 3px rgba(255,255,255,.06), 0 0 16px 3px rgba(255,190,90,.2); }
+    .bwinx.on2 { background: linear-gradient(170deg, #2f4a5e, #1d2f3c); box-shadow: inset 0 0 0 3px rgba(255,255,255,.06), 0 0 16px 3px rgba(90,190,255,.16); }
+
+    /* neon belgilar */
+    .neon { border-radius: 8px; }
+    .neon::after { content: ""; position: absolute; inset: 22%; border-radius: 4px; background: rgba(255,255,255,.55); filter: none; }
+    .n1 { background: #ff3d8b; box-shadow: 0 0 52px 16px rgba(255,61,139,.5), 0 0 16px 4px rgba(255,61,139,.75), inset 0 0 14px rgba(255,255,255,.5); }
+    .n2 { background: #2fe6ff; box-shadow: 0 0 52px 16px rgba(47,230,255,.46), 0 0 16px 4px rgba(47,230,255,.7), inset 0 0 14px rgba(255,255,255,.5); }
+    .n3 { background: #ffb13d; box-shadow: 0 0 52px 16px rgba(255,177,61,.46), 0 0 16px 4px rgba(255,177,61,.7), inset 0 0 14px rgba(255,255,255,.5); }
+    .n4 { background: #a855ff; box-shadow: 0 0 52px 16px rgba(168,85,255,.48), 0 0 16px 4px rgba(168,85,255,.7), inset 0 0 14px rgba(255,255,255,.5); }
+    .n5 { background: #35ff9e; box-shadow: 0 0 52px 16px rgba(53,255,158,.42), 0 0 16px 4px rgba(53,255,158,.66), inset 0 0 14px rgba(255,255,255,.5); }
+    .nbar { position: absolute; border-radius: 3px; background: rgba(255,255,255,.8); box-shadow: 0 0 10px rgba(255,255,255,.7); }
+    .nglow { border-radius: 50%; pointer-events: none; }
+    .g1 { background: radial-gradient(ellipse, rgba(255,61,139,.30), rgba(255,61,139,0) 68%); }
+    .g2 { background: radial-gradient(ellipse, rgba(47,230,255,.28), rgba(47,230,255,0) 68%); }
+    .g3 { background: radial-gradient(ellipse, rgba(255,177,61,.28), rgba(255,177,61,0) 68%); }
+    .g4 { background: radial-gradient(ellipse, rgba(168,85,255,.30), rgba(168,85,255,0) 68%); }
+    .g5 { background: radial-gradient(ellipse, rgba(53,255,158,.24), rgba(53,255,158,0) 68%); }
+
+    /* ko'cha va ho'l asfalt */
+    .side { background: linear-gradient(#3a3a4c, #2a2a38); box-shadow: inset 0 5px 0 rgba(255,255,255,.07), 0 10px 20px rgba(0,0,0,.5); }
+    .kerb { background: linear-gradient(#4a4a60, #30303f); box-shadow: inset 0 4px 0 rgba(255,255,255,.1); }
+    .road { background: linear-gradient(181deg, #15151f 0%, #101019 38%, #0b0b12 100%); }
+    .roadsheen { background: linear-gradient(181deg, rgba(150,180,230,.17) 0%, rgba(120,150,210,.07) 30%, rgba(0,0,0,0) 72%); }
+    .lane { background: linear-gradient(90deg, rgba(220,220,200,0), rgba(220,220,200,.22) 20%, rgba(220,220,200,.22) 80%, rgba(220,220,200,0)); border-radius: 4px; }
+
+    /* aks etish */
+    .refl { pointer-events: none; transform-origin: 50% 0%; border-radius: 0; }
+    .r1 { background: radial-gradient(ellipse 46% 52% at 50% 2%, rgba(255,61,139,.34), rgba(255,61,139,.08) 44%, rgba(255,61,139,0) 76%); }
+    .r2 { background: radial-gradient(ellipse 46% 52% at 50% 2%, rgba(47,230,255,.32), rgba(47,230,255,.08) 44%, rgba(47,230,255,0) 76%); }
+    .r3 { background: radial-gradient(ellipse 46% 52% at 50% 2%, rgba(255,177,61,.32), rgba(255,177,61,.08) 44%, rgba(255,177,61,0) 76%); }
+    .r4 { background: radial-gradient(ellipse 46% 52% at 50% 2%, rgba(168,85,255,.32), rgba(168,85,255,.08) 44%, rgba(168,85,255,0) 76%); }
+    .r5 { background: radial-gradient(ellipse 46% 52% at 50% 2%, rgba(53,255,158,.26), rgba(53,255,158,.07) 44%, rgba(53,255,158,0) 76%); }
+
+    .pud { border-radius: 50%; background: linear-gradient(170deg, rgba(150,190,240,.16), rgba(90,130,200,.07) 60%, rgba(0,0,0,0));
+      box-shadow: inset 0 0 26px rgba(170,210,255,.14); }
+    .ring2 { border-radius: 50%; border: 3px solid rgba(190,225,255,.5); }
+
+    /* chiroq ustuni */
+    .pole { background: linear-gradient(94deg, #3b3b4c, #22222e); border-radius: 5px; }
+    .lhead { background: linear-gradient(#55556c, #33333f); border-radius: 8px 8px 4px 4px;
+      box-shadow: 0 6px 12px rgba(0,0,0,.5); }
+    .lbulb { border-radius: 50%; background: radial-gradient(circle at 44% 36%, #fffbe8, #ffd98a 56%, #f0a830);
+      box-shadow: 0 0 60px 20px rgba(255,200,110,.5); }
+    .cone { background: linear-gradient(180deg, rgba(255,206,130,.34), rgba(255,206,130,.10) 48%, rgba(255,206,130,0) 100%);
+      clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); }
+
+    /* yomg'ir */
+    .rainL { position: absolute; left: 0; top: 0; }
+    .drop { position: absolute; border-radius: 3px; }
+    .splash { border-radius: 50%; border: 2px solid rgba(190,225,255,.42); }
+    .haze { border-radius: 50%; pointer-events: none; }
+    .hz1 { background: radial-gradient(ellipse, rgba(120,150,220,.16), rgba(120,150,220,0) 70%); }
+    .hz2 { background: radial-gradient(ellipse, rgba(200,110,190,.14), rgba(200,110,190,0) 70%); }
+
+    /* ===================== KO'LMAK MAKRO (B) ===================== */
+    .water { background: linear-gradient(176deg, #0a0d1a, #070910 60%, #04050a); }
+    .wrefl { pointer-events: none; border-radius: 46% 46% 50% 50%; }
+    .wband { position: absolute; left: 0; width: 100%; background: rgba(4,6,14,.38);
+      box-shadow: 0 -2px 6px rgba(150,190,240,.10); }
+    /* suvdagi siluet — suv ko'kida, qorong'i fonda ko'rinadigan */
+    .wsil .bk, .wsil .bk2, .wsil .dn { background: #35557e;
+      box-shadow: inset -12px -16px 24px rgba(0,0,0,.42), inset 10px 12px 20px rgba(150,205,255,.22); }
+    .wsil .ucan   { background: linear-gradient(168deg, #35537c, #22395a 60%, #1a2c47); }
+    .wsil .brim   { background: linear-gradient(#24395c, #17273f); }
+    .wsil .fshade { background: linear-gradient(#1b2d49 0%, rgba(27,45,73,.8) 44%, rgba(27,45,73,.3)); }
+    .wsil .eyeb   { background: #a8d8ff; box-shadow: 0 0 18px 6px rgba(150,210,255,.7); }
+    .wsil .shadow { opacity: 0; }
+    .wring { border-radius: 50%; border: 4px solid rgba(190,225,255,.42); }
+    .boot { background: linear-gradient(168deg, #1e222e, #0e1017 62%, #080a0f); border-radius: 22px 22px 8px 8px;
+      box-shadow: inset 8px 10px 18px rgba(130,170,220,.10), 0 22px 36px rgba(0,0,0,.7); }
+
+    /* ===================== effektlar ===================== */
+    #grade { position: absolute; inset: 0; pointer-events: none; z-index: 58;
+      background: linear-gradient(192deg, rgba(60,20,90,.16) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0) 64%, rgba(10,30,60,.22) 100%); }
+    #vig { position: absolute; inset: 0; pointer-events: none; z-index: 60;
+      background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 40%, rgba(0,0,0,.62) 100%); }
+    #dip { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 70; }
+    #flashW { position: absolute; inset: 0; background: #dfefff; opacity: 0; z-index: 68; }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="shake" data-layout-ignore>
+      <div id="stA" class="stage" data-layout-ignore><div id="camA" class="cam"></div></div>
+      <div id="stB" class="stage" data-layout-ignore><div id="camB" class="cam"></div></div>
+    </div>
+    <div id="grade" class="abs"></div>
+    <div id="vig" class="abs"></div><div id="flashW" class="abs"></div><div id="dip" class="abs"></div>
+  </div>

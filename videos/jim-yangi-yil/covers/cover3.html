@@ -1,0 +1,210 @@
+<!doctype html><html><head><meta charset="utf-8"><title>YANGI YIL</title><style>    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .abs { position: absolute; }
+    .stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+    #shake { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .bl { position: absolute; }
+
+    /* ===================== ROBLOX NOOB RIG ===================== */
+    .nb { position: absolute; transform-origin: 50% 100%; }
+    .nb div { position: absolute; }
+    .pc { border-radius: 30px; }
+    /* plastik: tepadan yorug', pastdan soya + o'ng qirrada qorong'u yuz */
+    .pc::before { content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: linear-gradient(158deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.10) 26%, rgba(255,255,255,0) 44%, rgba(0,0,0,.10) 72%, rgba(0,0,0,.30) 100%); }
+    .pc::after { content: ""; position: absolute; left: 8%; top: 5%; width: 40%; height: 26%; border-radius: 50%;
+      background: radial-gradient(ellipse at 40% 35%, rgba(255,255,255,.62), rgba(255,255,255,0) 70%); }
+
+    .yl { background: #ffd520; box-shadow: inset -16px -20px 30px rgba(150,96,0,.42), inset 14px 16px 26px rgba(255,255,255,.34); }
+    .bu { background: #1b74ce; box-shadow: inset -16px -20px 30px rgba(0,30,70,.44), inset 14px 16px 26px rgba(255,255,255,.30); }
+    .gr { background: #a9d63b; box-shadow: inset -16px -20px 30px rgba(70,100,0,.40), inset 14px 16px 26px rgba(255,255,255,.32); }
+
+    .nb .head { left: 50px; top: 0; width: 240px; height: 258px; border-radius: 46px; z-index: 6; transform-origin: 50% 92%; }
+    .nb .torso { left: 0; top: 262px; width: 340px; height: 318px; border-radius: 26px; z-index: 4; transform-origin: 50% 0%; }
+    .nb .arm { top: 268px; width: 142px; height: 316px; border-radius: 30px; z-index: 5; transform-origin: 50% 7%; }
+    .nb .arm.l { left: -158px; }
+    .nb .arm.r { left: 356px; }
+    .nb .leg { top: 580px; width: 164px; height: 326px; border-radius: 24px; z-index: 3; transform-origin: 50% 4%; }
+    .nb .leg.l { left: 4px; }
+    .nb .leg.r { left: 172px; }
+    .nb .shadow { left: -60px; top: 866px; width: 460px; height: 86px; border-radius: 50%; z-index: 0;
+      background: radial-gradient(ellipse, rgba(0,0,0,.42), rgba(0,0,0,0) 70%); }
+
+    /* ---------- YUZ (bosma, qora) ---------- */
+    .fc { position: absolute; left: 0; top: 0; width: 240px; height: 258px; z-index: 9; }
+    .fc > div { position: absolute; }
+    .br { width: 72px; height: 19px; background: #15110b; border-radius: 10px; top: 84px; }
+    .br.l { left: 24px; } .br.r { left: 144px; }
+    .ey { width: 46px; height: 54px; background: #15110b; border-radius: 14px; top: 110px; }
+    .ey.l { left: 36px; } .ey.r { left: 158px; }
+    .eyw { width: 54px; height: 64px; background: #fdfdfb; border-radius: 50%; top: 104px; border: 5px solid #15110b; }
+    .eyw.l { left: 30px; } .eyw.r { left: 152px; }
+    .pu { width: 24px; height: 28px; background: #15110b; border-radius: 50%; top: 124px; }
+    .pu.l { left: 46px; } .pu.r { left: 168px; }
+    .arc { width: 62px; height: 34px; border-top: 17px solid #15110b; border-radius: 40px 40px 0 0; top: 112px; }
+    .arc.l { left: 30px; } .arc.r { left: 148px; }
+    .sml { left: 70px; top: 176px; width: 100px; height: 48px; border-bottom: 16px solid #15110b; border-radius: 0 0 58px 58px; }
+    .frn { left: 76px; top: 196px; width: 88px; height: 40px; border-top: 15px solid #15110b; border-radius: 52px 52px 0 0; }
+    .flt { left: 82px; top: 198px; width: 76px; height: 14px; background: #15110b; border-radius: 8px; }
+    .oh  { left: 88px; top: 174px; width: 64px; height: 56px; background: #15110b; border-radius: 30px 30px 26px 26px; }
+    .grm { left: 66px; top: 182px; width: 108px; height: 42px; background: #15110b; border-radius: 10px;
+      clip-path: polygon(0 0,100% 0,100% 100%,88% 52%,76% 100%,64% 52%,52% 100%,40% 52%,28% 100%,16% 52%,4% 100%,0 100%); }
+    .tng { left: 96px; top: 206px; width: 48px; height: 26px; background: #e2606a; border-radius: 0 0 22px 22px; }
+
+    /* ---------- umumiy effektlar ---------- */
+    #vig { position: absolute; inset: 0; pointer-events: none; z-index: 60;
+      background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 48%, rgba(0,0,0,.42) 100%); }
+    #dip { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 70; }
+    #flashW { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 68; }
+
+    /* ===================== XONA (A) ===================== */
+    .wallny { background: linear-gradient(176deg, #2a2440, #352b4a 38%, #40334f 72%, #4a3a56);
+      box-shadow: inset 0 -60px 90px rgba(0,0,0,.34); }
+    .wallpat { position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 54px, rgba(0,0,0,.030) 54px 108px); }
+    .skirt { background: linear-gradient(#5d4a63, #3b2f44); box-shadow: 0 6px 12px rgba(0,0,0,.3); }
+    .floorny { background: repeating-linear-gradient(90deg, #4a3526 0 112px, #543d2c 112px 224px);
+      box-shadow: inset 0 24px 46px rgba(0,0,0,.42); }
+    .floorsh { background: linear-gradient(rgba(0,0,0,.44), rgba(0,0,0,0)); }
+
+    /* deraza */
+    .win { background: #2b2338; border-radius: 10px;
+      box-shadow: inset 0 0 0 20px #6b5673, 0 16px 30px rgba(0,0,0,.4); }
+    .wing { position: absolute; left: 20px; top: 20px; right: 20px; bottom: 20px;
+      background: linear-gradient(185deg, #0d1430, #16214a 52%, #1d2b56); overflow: hidden; }
+    .wbar { position: absolute; background: #6b5673; border-radius: 3px; z-index: 4; }
+    .wsill { background: linear-gradient(#7d6685, #4e3f58); border-radius: 6px;
+      box-shadow: 0 12px 20px rgba(0,0,0,.36); }
+    .sstar { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #fff;
+      box-shadow: 0 0 9px 3px rgba(214,232,255,.8); }
+    .moon { position: absolute; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #fffdf2, #e4e2cd 66%, #cfcdb6);
+      box-shadow: 0 0 46px 16px rgba(255,252,220,.34); }
+
+    /* soat */
+    .clk { border-radius: 50%; background: radial-gradient(circle at 38% 30%, #fffdf6, #e8e2d2 68%, #cfc7b4);
+      box-shadow: inset 0 0 0 13px #4a4038, inset 0 -16px 24px rgba(0,0,0,.14), 0 14px 26px rgba(0,0,0,.4); }
+    .clk u { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+      border-radius: 50%; background: #2b2f35; z-index: 5; }
+
+    /* past tumba */
+    .cab { background: linear-gradient(170deg, #6a4f3a, #4e392a 70%, #3d2c20); border-radius: 10px;
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,.07), 0 16px 26px rgba(0,0,0,.36); }
+    .cabd { position: absolute; background: linear-gradient(168deg, #7a5c44, #5a422f); border-radius: 7px;
+      box-shadow: inset 0 0 0 4px rgba(0,0,0,.14); }
+
+    /* ===================== ARCHA ===================== */
+    .tier { background: linear-gradient(166deg, #3f8f3c, #2d7030 44%, #1f5626 78%, #17441f); border-radius: 16px;
+      box-shadow: inset 0 0 0 6px rgba(255,255,255,.09), inset 0 -22px 30px rgba(0,0,0,.26), 0 14px 24px rgba(0,0,0,.3); }
+    .tiertop { position: absolute; left: 6%; top: 0; width: 88%; height: 26%; border-radius: 12px;
+      background: linear-gradient(rgba(255,255,255,.20), rgba(255,255,255,0)); }
+    .trunk { background: linear-gradient(96deg, #6b4a2a, #4a3119 72%); border-radius: 7px;
+      box-shadow: inset 0 0 0 4px rgba(0,0,0,.18); }
+    .pot { background: linear-gradient(168deg, #c7453a, #9c2f28 62%, #7d211c); border-radius: 10px 10px 22px 22px;
+      box-shadow: inset 0 0 0 6px rgba(255,255,255,.1), inset 0 -20px 0 rgba(0,0,0,.18), 0 16px 26px rgba(0,0,0,.4); }
+    .potrim { position: absolute; left: -5%; top: -4%; width: 110%; height: 20%; border-radius: 10px;
+      background: linear-gradient(#e05a4c, #b03a31); box-shadow: 0 6px 10px rgba(0,0,0,.26); }
+
+    .bbl { border-radius: 50%; box-shadow: inset -9px -11px 16px rgba(0,0,0,.34), inset 7px 8px 12px rgba(255,255,255,.4),
+      0 8px 12px rgba(0,0,0,.3); }
+    .bbl.r1 { background: radial-gradient(circle at 34% 28%, #ff7a6a, #cf3326 72%); }
+    .bbl.g1 { background: radial-gradient(circle at 34% 28%, #ffe28a, #d8a32a 72%); }
+    .bbl.b1 { background: radial-gradient(circle at 34% 28%, #7ab6f0, #2a6cb8 72%); }
+    .bbl i { position: absolute; left: 38%; top: -11%; width: 24%; height: 16%; background: #cfc7b0; border-radius: 3px; }
+    .tins { background: linear-gradient(92deg, rgba(255,226,138,.25), #ffe28a 36%, #d8a32a 64%, rgba(255,226,138,.25));
+      border-radius: 9px; box-shadow: 0 4px 10px rgba(0,0,0,.26); }
+
+    .gwire { background: linear-gradient(#4f4330, #2f2a1e); border-radius: 7px; box-shadow: 0 3px 6px rgba(0,0,0,.3); }
+    .gb2 { border-radius: 50% 50% 46% 46%; background: linear-gradient(170deg, #8a8070, #5d5547);
+      box-shadow: inset 2px 3px 5px rgba(255,255,255,.2); }
+    .gb2.on { background: radial-gradient(circle at 40% 32%, #fffdf0, #ffd86a 62%, #f2a81e);
+      box-shadow: 0 0 30px 11px rgba(255,208,100,.85), inset 2px 3px 6px rgba(255,255,255,.6); }
+
+    .str { background: linear-gradient(166deg, #8a8070, #5a523f);
+      clip-path: polygon(50% 0,61% 35%,100% 35%,69% 58%,80% 100%,50% 74%,20% 100%,31% 58%,0 35%,39% 35%); }
+    .str.on { background: radial-gradient(circle at 48% 40%, #fffdf0, #ffdf7a 54%, #f0ab1c);
+      filter: drop-shadow(0 0 26px rgba(255,214,96,.95)); }
+    .treeglow { border-radius: 50%; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 50%, rgba(255,206,110,.34), rgba(255,186,80,0) 66%); }
+
+    /* ===================== QUTI, VILKA ===================== */
+    .bx { background: linear-gradient(168deg, #c79a60, #a87a44 64%, #8b6134); border-radius: 8px;
+      box-shadow: inset 0 0 0 5px rgba(0,0,0,.12), 0 16px 26px rgba(0,0,0,.4); }
+    .bxf { position: absolute; background: linear-gradient(#d8ad74, #b2834c); border-radius: 5px;
+      box-shadow: 0 5px 9px rgba(0,0,0,.24); transform-origin: 50% 100%; }
+    .sock2 { background: linear-gradient(#ece6da, #c3bcae); border-radius: 9px;
+      box-shadow: inset 0 0 0 4px rgba(0,0,0,.1), 0 6px 12px rgba(0,0,0,.26); }
+    .sock2 i { position: absolute; top: 34%; width: 11%; height: 30%; background: #2e2a24; border-radius: 3px; }
+    .plg2 { background: linear-gradient(168deg, #5a6068, #33383f 62%, #22262b); border-radius: 10px;
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,.1), inset 0 -12px 18px rgba(0,0,0,.4), 0 10px 18px rgba(0,0,0,.44); }
+    .plg2 i { position: absolute; left: -14%; top: 24%; width: 20%; height: 22%;
+      background: linear-gradient(#f0e3a8, #c9b472); border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,.3); }
+    .plg2 b { position: absolute; left: -14%; top: 56%; width: 20%; height: 22%;
+      background: linear-gradient(#f0e3a8, #c9b472); border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,.3); }
+    .cord2 { background: #2f2a1e; border-radius: 8px; }
+
+    /* ===================== B — GIRLYANDA MAKRO ===================== */
+    .behind { background: radial-gradient(ellipse at 50% 38%, #272036, #0b0a12 76%); }
+    .foli { border-radius: 46% 54% 52% 48%;
+      background: radial-gradient(ellipse at 40% 34%, rgba(48,102,54,.46), rgba(18,44,24,0) 72%); }
+    .mwire { background: linear-gradient(#564831, #2c2619); border-radius: 18px;
+      box-shadow: 0 8px 16px rgba(0,0,0,.42); }
+    .mbulb { position: absolute; }
+    .mbulb .bs { position: absolute; left: 26%; top: 0; width: 48%; height: 25%;
+      background: repeating-linear-gradient(#e8d396 0 9px, #a08a4e 9px 18px); border-radius: 7px 7px 0 0;
+      box-shadow: inset -9px 0 14px rgba(0,0,0,.36), inset 7px 0 10px rgba(255,255,255,.3),
+        0 6px 12px rgba(0,0,0,.4); z-index: 3; }
+    .mbulb .gl { position: absolute; left: 0; top: 19%; width: 100%; height: 81%;
+      border-radius: 44% 44% 50% 50%; background: linear-gradient(166deg, #d6cfbd, #a39b89 54%, #776f5e);
+      box-shadow: inset 16px 18px 30px rgba(255,255,255,.45), inset -16px -18px 28px rgba(0,0,0,.3),
+        0 14px 24px rgba(0,0,0,.4); z-index: 2; }
+    .mbulb .fl { position: absolute; left: 40%; top: 42%; width: 20%; height: 26%;
+      background: #5d5542; border-radius: 4px; box-shadow: inset 0 0 0 3px rgba(0,0,0,.2); z-index: 4; }
+    .mbulb.on .gl { background: radial-gradient(circle at 42% 34%, #fffef6, #ffdf84 52%, #f4ad22 86%);
+      box-shadow: 0 0 70px 26px rgba(255,206,92,.8), inset 8px 10px 18px rgba(255,255,255,.7); }
+    .mbulb.on .fl { background: #fffdf0; box-shadow: 0 0 22px 8px rgba(255,240,170,.95); }
+    .mbulb.dead .gl { background: linear-gradient(168deg, #3b352c, #221e18 64%, #14110d);
+      box-shadow: inset 8px 10px 16px rgba(255,255,255,.08), inset -10px -12px 18px rgba(0,0,0,.5); }
+    .mbulb.dead .fl { background: #0e0c09; }
+    .mhand { border-radius: 52px; }
+    .mspare { position: absolute; }
+
+    /* ===================== C — TASHQARIDAN ===================== */
+    .nsky { background: linear-gradient(183deg, #090f26, #121c42 46%, #1c2a56 76%, #2a3a66); }
+    .bldg { background: linear-gradient(94deg, #241e33, #2e2740 56%, #1d1829);
+      box-shadow: inset 0 0 0 6px rgba(255,255,255,.04), 0 -20px 50px rgba(0,0,0,.4); }
+    .bwin { position: absolute; border-radius: 6px; background: linear-gradient(170deg, #1a2238, #121828);
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,.05); }
+    .bwin.lit2 { background: linear-gradient(170deg, #6e5a3a, #4a3b24); }
+    .bigwin { background: #2b2338; border-radius: 10px;
+      box-shadow: inset 0 0 0 16px #6b5673, 0 0 60px 20px rgba(255,200,110,.3); }
+    .bigwing { position: absolute; left: 16px; top: 16px; right: 16px; bottom: 16px;
+      background: radial-gradient(ellipse at 50% 60%, #ffd98f, #e8a944 54%, #b97c28); overflow: hidden; }
+    .minitree { position: absolute; background: linear-gradient(166deg, #2d7030, #17441f); border-radius: 9px;
+      box-shadow: 0 4px 8px rgba(0,0,0,.3); }
+    .mfig { position: absolute; background: #4a3718; border-radius: 10px; opacity: .72; }
+    .snowg { background: linear-gradient(#f2f6fb, #cdd9e8 60%, #aebdd0); border-radius: 30px 30px 0 0;
+      box-shadow: inset 0 14px 22px rgba(255,255,255,.6); }
+    .snow { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 3px rgba(255,255,255,.5); }
+
+    /* ===================== EFFEKTLAR ===================== */
+    .fwp { position: absolute; border-radius: 50%; }
+    .fwc { position: absolute; }
+    .spk { width: 12px; height: 12px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 16px 6px rgba(255,228,140,.8); }
+    .ray { background: linear-gradient(rgba(255,240,190,0), rgba(255,240,190,.55)); transform-origin: 50% 100%; }
+    .pls { border-radius: 50%; border: 9px solid rgba(255,86,70,.85); box-shadow: 0 0 26px rgba(255,86,70,.5); }
+    .warmglow { background: radial-gradient(ellipse at 50% 50%, rgba(255,214,150,.42), rgba(255,190,110,0) 64%); pointer-events: none; }
+  @font-face { font-family: Mont; font-weight: 900; font-style: normal; font-display: block;
+    src: url("../assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); }
+  html, body { margin: 0; padding: 0; background: #000; }
+  body { width: 1080px; height: 1920px; overflow: hidden; position: relative; }
+  #root { position: absolute; inset: 0; overflow: hidden; }
+  #root div { position: absolute; }
+  .tx { position: absolute; font-family: Mont, system-ui, sans-serif; font-weight: 900;
+    text-align: center; width: 100%; left: 0; letter-spacing: -2px; line-height: .92;
+    -webkit-font-smoothing: antialiased; }
+  .kick { position: absolute; width: 100%; left: 0; text-align: center;
+    font-family: Mont, system-ui, sans-serif; font-weight: 900; letter-spacing: 9px; }
+  .ring { position: absolute; border-radius: 50%; }
+  .spk2 { position: absolute; border-radius: 50%; background: #fff6d2; }
+  .grad { position: absolute; left: 0; width: 100%; }
+</style></head><body><div id="root"><div class="wallny" style="position:absolute;left:0;top:0;width:1080px;height:1420px"><div class="wallpat"></div></div><div class="skirt" style="position:absolute;left:0;top:1392px;width:1080px;height:34px;z-index:3"></div><div class="floorny" style="position:absolute;left:0;top:1420px;width:1080px;height:500px"></div><div class="floorsh" style="position:absolute;left:0;top:1420px;width:1080px;height:190px;z-index:2"></div><div class="treeglow" style="position:absolute;left:100px;top:420px;width:880px;height:1240px;z-index:4"></div><div class="pot" style="left:400px;top:1420px;width:280px;height:140px;z-index:28"><div class="potrim"></div></div><div class="trunk" style="left:505px;top:1368px;width:70px;height:72px;z-index:6"></div><div class="tier" style="left:280px;top:1200px;width:520px;height:180px;z-index:16"><div class="tiertop"></div></div><div class="tier" style="left:320px;top:1055px;width:440px;height:170px;z-index:14"><div class="tiertop"></div></div><div class="tier" style="left:360px;top:920px;width:360px;height:160px;z-index:12"><div class="tiertop"></div></div><div class="tier" style="left:400px;top:795px;width:280px;height:150px;z-index:10"><div class="tiertop"></div></div><div class="tier" style="left:440px;top:680px;width:200px;height:140px;z-index:8"><div class="tiertop"></div></div><div class="gb2 on" style="position:absolute;left:320px;top:1206px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:420px;top:1206px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:520px;top:1206px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:620px;top:1206px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:710px;top:1206px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:352px;top:1062px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:442px;top:1062px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:532px;top:1062px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:622px;top:1062px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:702px;top:1062px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:388px;top:928px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:468px;top:928px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:548px;top:928px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:628px;top:928px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:424px;top:804px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:500px;top:804px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:576px;top:804px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:648px;top:804px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:462px;top:690px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:534px;top:690px;width:34px;height:42px;z-index:22"></div><div class="gb2 on" style="position:absolute;left:606px;top:690px;width:34px;height:42px;z-index:22"></div><div class="bbl r1" style="position:absolute;left:372px;top:1268px;width:64px;height:64px;z-index:24"><i></i></div><div class="bbl b1" style="position:absolute;left:628px;top:1272px;width:60px;height:60px;z-index:24"><i></i></div><div class="bbl g1" style="position:absolute;left:430px;top:1120px;width:58px;height:58px;z-index:24"><i></i></div><div class="bbl r1" style="position:absolute;left:640px;top:1116px;width:56px;height:56px;z-index:24"><i></i></div><div class="bbl b1" style="position:absolute;left:470px;top:982px;width:54px;height:54px;z-index:24"><i></i></div><div class="bbl g1" style="position:absolute;left:598px;top:856px;width:50px;height:50px;z-index:24"><i></i></div><div class="str on" style="position:absolute;left:450px;top:542px;width:180px;height:180px;z-index:26"></div><div class="nb" style="left:730px;top:694px;width:340px;height:906px;z-index:24;transform:scale(1.0);transform-origin:50% 100%"><div class="shadow"></div><div class="leg l pc gr"></div><div class="leg r pc gr"></div><div class="arm l pc yl" style="transform:rotate(0deg)"></div><div class="arm r pc yl" style="transform:rotate(0deg)"></div><div class="torso pc bu"></div><div class="head pc yl"><div class="fc"><div class="br l" style="opacity:0"></div><div class="br r" style="opacity:0"></div><div class="ey l" style="opacity:0"></div><div class="ey r" style="opacity:0"></div><div class="eyw l" style="opacity:0"></div><div class="eyw r" style="opacity:0"></div><div class="pu l" style="opacity:0"></div><div class="pu r" style="opacity:0"></div><div class="arc l" style=""></div><div class="arc r" style=""></div><div class="sml" style=""></div><div class="frn" style="opacity:0"></div><div class="flt" style="opacity:0"></div><div class="oh" style="opacity:0"></div><div class="grm" style="opacity:0"></div><div class="tng" style="opacity:0"></div></div></div></div><div class="spk2" style="left:318px;top:470px;width:15px;height:15px;z-index:34;box-shadow:0 0 30px 7px rgba(255,228,150,.9)"></div><div class="spk2" style="left:742px;top:418px;width:19px;height:19px;z-index:34;box-shadow:0 0 38px 9px rgba(255,228,150,.9)"></div><div class="spk2" style="left:210px;top:760px;width:13px;height:13px;z-index:34;box-shadow:0 0 26px 6px rgba(255,228,150,.9)"></div><div class="spk2" style="left:862px;top:712px;width:16px;height:16px;z-index:34;box-shadow:0 0 32px 8px rgba(255,228,150,.9)"></div><div class="spk2" style="left:404px;top:356px;width:12px;height:12px;z-index:34;box-shadow:0 0 24px 6px rgba(255,228,150,.9)"></div><div class="spk2" style="left:660px;top:300px;width:17px;height:17px;z-index:34;box-shadow:0 0 34px 8px rgba(255,228,150,.9)"></div><div class="spk2" style="left:158px;top:1010px;width:12px;height:12px;z-index:34;box-shadow:0 0 24px 6px rgba(255,228,150,.9)"></div><div class="spk2" style="left:916px;top:980px;width:14px;height:14px;z-index:34;box-shadow:0 0 28px 7px rgba(255,228,150,.9)"></div><div class="spk2" style="left:540px;top:300px;width:13px;height:13px;z-index:34;box-shadow:0 0 26px 6px rgba(255,228,150,.9)"></div><div class="spk2" style="left:268px;top:290px;width:11px;height:11px;z-index:34;box-shadow:0 0 22px 5px rgba(255,228,150,.9)"></div><div class="spk2" style="left:800px;top:560px;width:12px;height:12px;z-index:34;box-shadow:0 0 24px 6px rgba(255,228,150,.9)"></div><div class="spk2" style="left:120px;top:560px;width:14px;height:14px;z-index:34;box-shadow:0 0 28px 7px rgba(255,228,150,.9)"></div><div class="grad" style="top:0;height:520px;z-index:30;background:linear-gradient(rgba(10,6,20,.9),rgba(10,6,20,.5) 62%,rgba(10,6,20,0))"></div><div class="kick" style="top:142px;font-size:40px;color:#ffd86a;z-index:32">00:00 &middot; JIM SERIYA</div><div class="tx" style="top:196px;font-size:176px;color:#fff;z-index:32;line-height:.88;text-shadow:0 0 70px rgba(255,190,70,.6),0 16px 0 rgba(0,0,0,.42)">YANGI<br>YIL</div><div id="vig"></div></div></body></html>

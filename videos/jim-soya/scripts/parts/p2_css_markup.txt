@@ -1,0 +1,51 @@
+
+    /* ===================== KUNDUZGI MAYDON ===================== */
+    .sky2 { position: absolute; left: 0; top: 0; width: 3000px; height: 3000px;
+      background: linear-gradient(177deg, #4fa8e8 0%, #8fd0f2 32%, #cfeaf8 58%, #ffe6b4 74%, #ffd089 100%); }
+    .sun { position: absolute; border-radius: 50%; background: #fff6d2;
+      box-shadow: 0 0 120px 60px rgba(255,236,170,.85), 0 0 300px 180px rgba(255,214,120,.45); }
+    .cld { position: absolute; border-radius: 999px; background: #ffffff; opacity: .9;
+      box-shadow: 0 18px 34px rgba(90,140,180,.16); }
+    .cld i, .cld b { position: absolute; border-radius: 50%; background: #ffffff; }
+
+    .hill { position: absolute; left: 0; width: 3000px; border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+      background: linear-gradient(180deg, #7fc24a, #5ea238); opacity: .9; }
+    .hs { position: absolute; border-radius: 10px 10px 4px 4px; }
+    .hs i { position: absolute; left: -8%; top: -16%; width: 116%; height: 26%;
+      border-radius: 12px 12px 0 0; background: #c4553f; }
+    .hs b { position: absolute; border-radius: 4px; background: #fff3c4; }
+
+    .grnd { position: absolute; left: 0; width: 3000px;
+      background: linear-gradient(180deg, #6fb63f 0%, #5aa233 36%, #4a8c2b 100%); }
+    .gtx { position: absolute; border-radius: 50%; background: rgba(255,255,255,.08); }
+    .plaza { position: absolute; left: 0; width: 3000px;
+      background: linear-gradient(180deg, #d9d2bd 0%, #cdc4ac 46%, #bdb39a 100%);
+      box-shadow: inset 0 8px 0 rgba(255,255,255,.3), inset 0 -10px 22px rgba(90,80,55,.22); }
+    .tile { position: absolute; background: rgba(120,106,78,.22); }
+
+    .trk { position: absolute; border-radius: 12px;
+      background: linear-gradient(96deg, #8a5a33, #6b4324 62%, #553518);
+      box-shadow: inset 8px 0 14px rgba(255,215,160,.2), 0 10px 20px rgba(0,0,0,.18); }
+    .lef { position: absolute; border-radius: 50% 50% 46% 46%;
+      background: linear-gradient(168deg, #7fd14a, #4f9c2b 62%, #3d7d22);
+      box-shadow: inset -18px -22px 34px rgba(30,70,10,.4), inset 16px 18px 28px rgba(220,255,180,.34); }
+
+    .bsh { position: absolute; border-radius: 50% 50% 40% 40%;
+      background: linear-gradient(170deg, #6fbe3c, #4c9329); }
+
+    #grade { position: absolute; inset: 0; pointer-events: none; z-index: 58;
+      background: linear-gradient(176deg, rgba(255,226,160,.16), rgba(255,180,90,0) 52%); }
+    #gloom { position: absolute; inset: 0; pointer-events: none; z-index: 56; opacity: 0;
+      background: linear-gradient(180deg, rgba(30,46,76,.52), rgba(20,32,58,.62)); }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="shake">
+      <div class="stage" id="stA"><div class="cam" id="camA"></div></div>
+      <div id="grade"></div>
+      <div id="gloom"></div>
+      <div id="vig"></div>
+      <div id="flashW"></div>
+      <div id="dip"></div>
+    </div>
+  </div>

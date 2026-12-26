@@ -1,0 +1,144 @@
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const mk = (p, cls, css, html) => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; if (html) d.innerHTML = html; p.appendChild(d); return d; };
+
+      // ---------------- kamera ----------------
+      const cam = (id, t, cx, cy, s, d, ease) => tl.to(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s, duration: d, ease: ease || "power2.inOut" }, t);
+      const camSet = (id, t, cx, cy, s) => tl.set(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s }, t);
+      const cut = (t, show, hide, back) => {
+        tl.set("#dip", { opacity: 1 }, t - 0.06);
+        if (hide) tl.set(hide, { opacity: 0 }, t);
+        tl.set(show, { opacity: 1 }, t);
+        tl.to("#dip", { opacity: 0, duration: back || 0.18 }, t + 0.02);
+      };
+      const shake = (t, amp, n) => { for (let k = 0; k < n; k++) tl.to("#shake", { x: (k % 2 ? -1 : 1) * amp * (1 - k / (n + 2)), y: (k % 3 ? 1 : -1) * amp * .6 * (1 - k / (n + 2)), duration: .05, ease: "none" }, t + k * .05); tl.to("#shake", { x: 0, y: 0, duration: .05 }, t + n * .05); };
+      const flash = (t, v, d) => { tl.set("#flashW", { opacity: v }, t); tl.to("#flashW", { opacity: 0, duration: d || .3 }, t + .02); };
+      const bob = (el, t0, amp, n, dur) => tl.fromTo(el, { y: 0 }, { y: -amp, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+      const sway = (el, t0, deg, n, dur) => tl.fromTo(el, { rotation: -deg }, { rotation: deg, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+
+      // ---------------- NOOB ----------------
+      const FKEYS = ["brl", "brr", "eyl", "eyr", "ewl", "ewr", "pul", "pur", "arl", "arr", "sml", "frn", "flt", "oh", "grm", "tng"];
+      const FACE =
+        '<div class="fc"><div class="br l" data-f="brl"></div><div class="br r" data-f="brr"></div>' +
+        '<div class="ey l" data-f="eyl"></div><div class="ey r" data-f="eyr"></div>' +
+        '<div class="eyw l" data-f="ewl"></div><div class="eyw r" data-f="ewr"></div>' +
+        '<div class="pu l" data-f="pul"></div><div class="pu r" data-f="pur"></div>' +
+        '<div class="arc l" data-f="arl"></div><div class="arc r" data-f="arr"></div>' +
+        '<div class="sml" data-f="sml"></div><div class="frn" data-f="frn"></div>' +
+        '<div class="flt" data-f="flt"></div><div class="oh" data-f="oh"></div>' +
+        '<div class="grm" data-f="grm"></div><div class="tng" data-f="tng"></div></div>';
+      const noob = (p, x, baseY, z, sc) => {
+        const e = mk(p, "nb", "left:" + (x - 170) + "px;top:" + (baseY - 906) + "px;width:340px;height:906px;z-index:" + z,
+          '<div class="shadow"></div>' +
+          '<div class="leg l pc gr" data-p="ll"></div><div class="leg r pc gr" data-p="lr"></div>' +
+          '<div class="arm l pc yl" data-p="al"></div><div class="arm r pc yl" data-p="ar"></div>' +
+          '<div class="torso pc bu" data-p="to"></div>' +
+          '<div class="head pc yl" data-p="hd">' + FACE + "</div>");
+        tl.set(e, { scale: sc, transformOrigin: "50% 100%" }, 0);
+        e.P = {}; ["ll", "lr", "al", "ar", "to", "hd"].forEach((k) => (e.P[k] = e.querySelector('[data-p="' + k + '"]')));
+        e.F = {}; FKEYS.forEach((k) => (e.F[k] = e.querySelector('[data-f="' + k + '"]')));
+        return e;
+      };
+      const EXPR = {
+        cool:  { on: "brl brr sml",                 k: -5,  by: 34 },
+        happy: { on: "eyl eyr sml",                 k: 0,   by: 0 },
+        chew:  { on: "eyl eyr oh",                  k: 0,   by: 0 },
+        munch: { on: "eyl eyr oh tng",              k: 0,   by: 0 },
+        flat:  { on: "brl brr eyl eyr flt",         k: 0,   by: 12 },
+        focus: { on: "brl brr eyl eyr flt",         k: 17,  by: 6 },
+        angry: { on: "brl brr eyl eyr grm",         k: 25,  by: 12 },
+        shock: { on: "brl brr ewl ewr pul pur oh",  k: -17, by: -20 },
+        sad:   { on: "brl brr eyl eyr frn",         k: -21, by: -8 },
+        idea:  { on: "brl brr ewl ewr pul pur sml", k: -11, by: -22 },
+        bliss: { on: "arl arr sml",                 k: 0,   by: 0 },
+      };
+      const exp = (e, t, n) => {
+        const s = EXPR[n], on = s.on.split(" ");
+        FKEYS.forEach((k) => tl.set(e.F[k], { opacity: on.indexOf(k) >= 0 ? 1 : 0 }, t));
+        tl.set(e.F.brl, { rotation: s.k, y: s.by }, t);
+        tl.set(e.F.brr, { rotation: -s.k, y: s.by }, t);
+        e.ex = n;
+      };
+      const blink = (e, t) => { tl.set([e.F.eyl, e.F.eyr, e.F.ewl, e.F.ewr, e.F.pul, e.F.pur], { scaleY: .08 }, t); tl.set([e.F.eyl, e.F.eyr, e.F.ewl, e.F.ewr, e.F.pul, e.F.pur], { scaleY: 1 }, t + .1); };
+      const chew = (e, t, n, gap) => { const g = gap || .24; for (let k = 0; k < n; k++) { tl.to(e.P.hd, { scaleY: .94, duration: g * .4, ease: "sine.inOut" }, t + k * g); tl.to(e.P.hd, { scaleY: 1, duration: g * .6, ease: "sine.inOut" }, t + k * g + g * .4); } };
+      const breathe = (e, t0, t1, per, amp) => tl.fromTo(e.P.to, { y: 0 }, { y: amp, duration: per, yoyo: true, repeat: Math.max(1, Math.round((t1 - t0) / per) - 1), ease: "sine.inOut", immediateRender: false }, t0);
+      EXPR.worry = { on: "brl brr ewl ewr pul pur frn", k: -24, by: -4 };
+      EXPR.proud = { on: "brl brr eyl eyr sml", k: -14, by: 26 };
+
+      const hide = (n) => { n.style.opacity = "0"; return n; };
+
+      // ---------------- SOYA ----------------
+      // Oyoq ostidan chiqadigan, yotiq va qiyshaygan qora nusxa.
+      const SKEW = 0, SQSH = 0.86;
+      const shadowOf = (p, x, baseY, z) => {
+        const w = mk(p, "sw", "position:absolute;left:" + x + "px;top:" + baseY + "px;z-index:" + z);
+        const e = noob(w, 0, 0, 10, 1);
+        tl.set(w, { skewX: SKEW, scaleY: SQSH, transformOrigin: "50% 100%" }, 0);
+        w.N = e;
+        return w;
+      };
+
+      // ---------------- yurish ----------------
+      const walk = (e, t0, n, gap) => {
+        for (let k = 0; k < n; k++) {
+          const a = k % 2 ? 1 : -1, t = t0 + k * gap;
+          tl.to(e.P.ll, { rotation: a * 22, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.lr, { rotation: -a * 22, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.al, { rotation: -a * 15, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.ar, { rotation: a * 15, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.to, { y: k % 2 ? -9 : 0, duration: gap, ease: "sine.inOut" }, t);
+        }
+        tl.to([e.P.ll, e.P.lr, e.P.al, e.P.ar], { rotation: 0, duration: gap * 0.8 }, t0 + n * gap);
+        tl.to(e.P.to, { y: 0, duration: gap * 0.8 }, t0 + n * gap);
+      };
+
+      // bitta qo'l silkitish (o'ng qo'l yuqoriga, keyin yon-yon)
+      const wave = (e, t0, n) => {
+        tl.to(e.P.ar, { rotation: 158, duration: 0.42, ease: "back.out(1.6)" }, t0);
+        for (let k = 0; k < n; k++)
+          tl.to(e.P.ar, { rotation: k % 2 ? 136 : 176, duration: 0.24, ease: "sine.inOut" }, t0 + 0.42 + k * 0.24);
+        tl.to(e.P.ar, { rotation: 0, duration: 0.42, ease: "power2.inOut" }, t0 + 0.42 + n * 0.24);
+      };
+
+      // ---------------- sahna buyumlari ----------------
+      const cloud = (p, x, y, w, z) => {
+        const h = Math.round(w * 0.34);
+        const c = mk(p, "cld", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h +
+          "px;z-index:" + z, "<i></i><b></b>");
+        const i = c.querySelector("i"), b = c.querySelector("b");
+        i.style.cssText = "left:14%;top:-58%;width:46%;height:150%";
+        b.style.cssText = "left:50%;top:-30%;width:34%;height:116%";
+        return c;
+      };
+      const house = (p, x, y, w, h, z, col) => {
+        const e = mk(p, "hs bl", "left:" + x + "px;top:" + (y - h) + "px;width:" + w + "px;height:" + h +
+          "px;z-index:" + z + ";background:" + col, "<i></i>");
+        for (let r = 0; r < 2; r++)
+          for (let c = 0; c < 2; c++)
+            mk(e, "", "position:absolute;left:" + (16 + c * 50) + "%;top:" + (20 + r * 38) +
+              "%;width:28%;height:22%;border-radius:4px;background:#fff3c4");
+        return e;
+      };
+      const tree = (p, x, baseY, sc, z) => {
+        const g = mk(p, "", "position:absolute;left:" + x + "px;top:" + baseY + "px;width:0;height:0;z-index:" + z);
+        mk(g, "trk", "left:" + (-26 * sc) + "px;top:" + (-300 * sc) + "px;width:" + (52 * sc) +
+          "px;height:" + (300 * sc) + "px");
+        [[0, -620, 420], [-150, -500, 300], [150, -510, 290], [-70, -760, 300], [90, -745, 280]].forEach((b) =>
+          mk(g, "lef", "left:" + ((b[0] - b[2] / 2) * sc) + "px;top:" + (b[1] * sc) + "px;width:" +
+            (b[2] * sc) + "px;height:" + (b[2] * 0.86 * sc) + "px"));
+        return g;
+      };
+      const flower = (p, x, baseY, sc, z, dark) => {
+        const w = 150 * sc, h = 300 * sc;
+        const f = mk(p, "fl" + (dark ? " dk" : ""), "left:" + (x - w / 2) + "px;top:" + (baseY - h) +
+          "px;width:" + w + "px;height:" + h + "px;z-index:" + z);
+        mk(f, "flf l", ""); mk(f, "flf r", ""); mk(f, "fstm", "");
+        [[33, 0], [8, 18], [58, 18], [17, 44], [49, 44]].forEach((q) =>
+          mk(f, "fpt", "left:" + q[0] + "%;top:" + q[1] + "%"));
+        mk(f, "fcr", "");
+        return f;
+      };
+      const pop = (n, t, d, sc, rep) => tl.fromTo(n, { scale: 0.2, opacity: 0 },
+        { scale: sc || 1, opacity: 1, duration: d, ease: "back.out(2)", immediateRender: false }, t);

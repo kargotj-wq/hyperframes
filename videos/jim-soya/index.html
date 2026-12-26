@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.0" data-width="1080" data-height="1920">
+      <div id="scene" data-composition-id="scene" data-composition-src="compositions/scene.html" data-start="0" data-duration="32.0" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    <audio id="music" class="clip" src="assets/music/score.wav" data-start="0" data-duration="32.0" data-track-index="1" data-volume="0.96"></audio>
+    <audio id="amb0" class="clip" src="assets/sfx/birds.wav" data-start="0.0" data-duration="2.4" data-track-index="3" data-volume="0.17"></audio>
+    <audio id="w0" class="clip" src="assets/sfx/hus.wav" data-start="0.14" data-duration="0.34" data-track-index="4" data-volume="0.17"></audio>
+    <audio id="w1" class="clip" src="assets/sfx/hus.wav" data-start="0.66" data-duration="0.3" data-track-index="4" data-volume="0.14"></audio>
+    <audio id="lk" class="clip" src="assets/sfx/hus.wav" data-start="1.74" data-duration="0.42" data-track-index="4" data-volume="0.2"></audio>
+    <audio id="sl" class="clip" src="assets/sfx/hus.wav" data-start="2.5" data-duration="0.5" data-track-index="3" data-volume="0.16"></audio>
+    <audio id="sh1" class="clip" src="assets/sfx/sting.wav" data-start="3.44" data-duration="0.7" data-track-index="3" data-volume="0.3"></audio>
+    <audio id="jmp" class="clip" src="assets/sfx/hus.wav" data-start="4.04" data-duration="0.34" data-track-index="4" data-volume="0.26"></audio>
+    <audio id="lnd" class="clip" src="assets/sfx/thud.wav" data-start="4.38" data-duration="0.5" data-track-index="3" data-volume="0.46"></audio>
+    <audio id="a0" class="clip" src="assets/sfx/step.wav" data-start="5.42" data-duration="0.28" data-track-index="3" data-volume="0.34"></audio>
+    <audio id="a1" class="clip" src="assets/sfx/step.wav" data-start="5.72" data-duration="0.28" data-track-index="3" data-volume="0.34"></audio>
+    <audio id="a2" class="clip" src="assets/sfx/step.wav" data-start="6.02" data-duration="0.28" data-track-index="3" data-volume="0.34"></audio>
+    <audio id="amb1" class="clip" src="assets/sfx/birds.wav" data-start="6.2" data-duration="2.4" data-track-index="4" data-volume="0.14"></audio>
+    <audio id="sh2" class="clip" src="assets/sfx/click.wav" data-start="6.62" data-duration="0.25" data-track-index="3" data-volume="0.26"></audio>
+    <audio id="b0" class="clip" src="assets/sfx/step.wav" data-start="7.62" data-duration="0.24" data-track-index="3" data-volume="0.4"></audio>
+    <audio id="b1" class="clip" src="assets/sfx/step.wav" data-start="7.81" data-duration="0.24" data-track-index="5" data-volume="0.4"></audio>
+    <audio id="b2" class="clip" src="assets/sfx/step.wav" data-start="8.0" data-duration="0.24" data-track-index="3" data-volume="0.4"></audio>
+    <audio id="b3" class="clip" src="assets/sfx/step.wav" data-start="8.19" data-duration="0.24" data-track-index="5" data-volume="0.4"></audio>
+    <audio id="b4" class="clip" src="assets/sfx/step.wav" data-start="8.38" data-duration="0.24" data-track-index="3" data-volume="0.4"></audio>
+    <audio id="up1" class="clip" src="assets/sfx/rumble.wav" data-start="9.96" data-duration="1.6" data-track-index="3" data-volume="0.42"></audio>
+    <audio id="up2" class="clip" src="assets/sfx/whoosh.wav" data-start="10.04" data-duration="0.8" data-track-index="4" data-volume="0.34"></audio>
+    <audio id="sh3" class="clip" src="assets/sfx/sting.wav" data-start="10.32" data-duration="0.8" data-track-index="5" data-volume="0.34"></audio>
+    <audio id="rec" class="clip" src="assets/sfx/thud.wav" data-start="10.62" data-duration="0.42" data-track-index="6" data-volume="0.3"></audio>
+    <audio id="c0" class="clip" src="assets/sfx/step.wav" data-start="11.32" data-duration="0.26" data-track-index="4" data-volume="0.26"></audio>
+    <audio id="c1" class="clip" src="assets/sfx/step.wav" data-start="11.6" data-duration="0.26" data-track-index="3" data-volume="0.23"></audio>
+    <audio id="c2" class="clip" src="assets/sfx/step.wav" data-start="11.88" data-duration="0.26" data-track-index="3" data-volume="0.2"></audio>
+    <audio id="c3" class="clip" src="assets/sfx/step.wav" data-start="12.16" data-duration="0.26" data-track-index="3" data-volume="0.17"></audio>
+    <audio id="c4" class="clip" src="assets/sfx/step.wav" data-start="12.44" data-duration="0.26" data-track-index="3" data-volume="0.14"></audio>
+    <audio id="gone" class="clip" src="assets/sfx/sweep.wav" data-start="12.5" data-duration="0.9" data-track-index="4" data-volume="0.26"></audio>
+    <audio id="c5" class="clip" src="assets/sfx/step.wav" data-start="12.72" data-duration="0.26" data-track-index="3" data-volume="0.11000000000000001"></audio>
+    <audio id="d0" class="clip" src="assets/sfx/step.wav" data-start="13.62" data-duration="0.28" data-track-index="3" data-volume="0.26"></audio>
+    <audio id="d1" class="clip" src="assets/sfx/step.wav" data-start="13.96" data-duration="0.28" data-track-index="3" data-volume="0.26"></audio>
+    <audio id="d2" class="clip" src="assets/sfx/step.wav" data-start="14.3" data-duration="0.28" data-track-index="3" data-volume="0.26"></audio>
+    <audio id="d3" class="clip" src="assets/sfx/step.wav" data-start="14.64" data-duration="0.28" data-track-index="3" data-volume="0.26"></audio>
+    <audio id="rch" class="clip" src="assets/sfx/hus.wav" data-start="15.44" data-duration="0.44" data-track-index="3" data-volume="0.16"></audio>
+    <audio id="wnd" class="clip" src="assets/sfx/wind.wav" data-start="16.4" data-duration="7.0" data-track-index="3" data-volume="0.26"></audio>
+    <audio id="wnd2" class="clip" src="assets/sfx/wind.wav" data-start="19.6" data-duration="7.0" data-track-index="4" data-volume="0.2"></audio>
+    <audio id="e0" class="clip" src="assets/sfx/step.wav" data-start="20.72" data-duration="0.26" data-track-index="5" data-volume="0.22"></audio>
+    <audio id="e1" class="clip" src="assets/sfx/step.wav" data-start="20.98" data-duration="0.26" data-track-index="6" data-volume="0.22"></audio>
+    <audio id="amb2" class="clip" src="assets/sfx/birds.wav" data-start="21.2" data-duration="2.4" data-track-index="5" data-volume="0.18"></audio>
+    <audio id="e2" class="clip" src="assets/sfx/step.wav" data-start="21.24" data-duration="0.26" data-track-index="7" data-volume="0.22"></audio>
+    <audio id="e3" class="clip" src="assets/sfx/step.wav" data-start="21.5" data-duration="0.26" data-track-index="6" data-volume="0.22"></audio>
+    <audio id="e4" class="clip" src="assets/sfx/step.wav" data-start="21.76" data-duration="0.26" data-track-index="7" data-volume="0.22"></audio>
+    <audio id="see" class="clip" src="assets/sfx/pop.wav" data-start="22.32" data-duration="0.25" data-track-index="6" data-volume="0.3"></audio>
+    <audio id="put" class="clip" src="assets/sfx/pop.wav" data-start="24.62" data-duration="0.25" data-track-index="3" data-volume="0.38"></audio>
+    <audio id="bnd" class="clip" src="assets/sfx/hus.wav" data-start="25.54" data-duration="0.5" data-track-index="3" data-volume="0.16"></audio>
+    <audio id="bloom" class="clip" src="assets/sfx/chime.wav" data-start="26.36" data-duration="2.2" data-track-index="3" data-volume="0.52"></audio>
+    <audio id="bl2" class="clip" src="assets/sfx/poof.wav" data-start="26.4" data-duration="0.6" data-track-index="5" data-volume="0.28"></audio>
+    <audio id="lift" class="clip" src="assets/sfx/hus.wav" data-start="26.66" data-duration="0.46" data-track-index="4" data-volume="0.18"></audio>
+    <audio id="joy" class="clip" src="assets/sfx/ping.wav" data-start="27.14" data-duration="0.6" data-track-index="4" data-volume="0.26"></audio>
+    <audio id="amb3" class="clip" src="assets/sfx/birds.wav" data-start="27.4" data-duration="2.4" data-track-index="5" data-volume="0.16"></audio>
+    <audio id="f0" class="clip" src="assets/sfx/step.wav" data-start="28.92" data-duration="0.26" data-track-index="3" data-volume="0.28"></audio>
+    <audio id="f1" class="clip" src="assets/sfx/step.wav" data-start="29.2" data-duration="0.26" data-track-index="3" data-volume="0.28"></audio>
+    <audio id="f2" class="clip" src="assets/sfx/step.wav" data-start="29.48" data-duration="0.26" data-track-index="3" data-volume="0.28"></audio>
+    <audio id="wv1" class="clip" src="assets/sfx/hus.wav" data-start="30.14" data-duration="0.36" data-track-index="3" data-volume="0.2"></audio>
+    <audio id="wv2" class="clip" src="assets/sfx/hus.wav" data-start="30.66" data-duration="0.32" data-track-index="3" data-volume="0.16"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,162 @@
+
+      const DUR = __DUR__;
+      const A = document.getElementById("camA");
+      const WW = 3000, HZ = 1700, GY = 2080;
+      tl.set("#stA", { opacity: 1 }, 0);
+
+      // ===================== OLAM =====================
+      mk(A, "sky2", "z-index:1");
+      mk(A, "sun", "left:300px;top:600px;width:280px;height:280px;z-index:2");
+      cloud(A, 430, 520, 430, 3); cloud(A, 1560, 420, 540, 3); cloud(A, 2420, 640, 380, 3);
+      mk(A, "hill", "top:" + (HZ - 240) + "px;height:420px;z-index:4");
+      [[180, 150, 170, "#e8d9b4"], [470, 120, 140, "#cfe2ef"], [2180, 135, 150, "#e8cfb4"],
+       [2520, 165, 185, "#dbe7cf"]].forEach((h) => house(A, h[0], HZ + 16, h[1], h[2], 5, h[3]));
+      mk(A, "grnd", "top:" + HZ + "px;height:" + (WW - HZ) + "px;z-index:6");
+      mk(A, "plaza", "top:1960px;height:560px;z-index:7");
+      for (let i = 0; i < 7; i++)
+        mk(A, "tile", "left:" + (i * 460) + "px;top:1960px;width:5px;height:560px;z-index:8");
+      mk(A, "tile", "left:0;top:2250px;width:3000px;height:5px;z-index:8");
+      [[230, 1.0], [2360, 0.92]].forEach((t) => tree(A, t[0], 1992, t[1], 9));
+      [[660, 150], [900, 110], [2060, 132], [2660, 108]].forEach((b) =>
+        mk(A, "bsh bl", "left:" + b[0] + "px;top:" + (1944 - b[1] * 0.6) + "px;width:" + b[1] +
+          "px;height:" + (b[1] * 0.6) + "px;z-index:9"));
+
+      // ===================== QAHRAMON VA SOYA =====================
+      const NX = 1240;
+      const SW = shadowOf(A, NX + 236, GY, 14);
+      const sh = SW.N;
+      const KID = mk(A, "", "position:absolute;left:" + NX + "px;top:" + GY +
+        "px;width:0;height:0;z-index:20;transform-origin:0 0");
+      const kid = noob(KID, 0, 0, 10, 1);
+      // oyoq ostidagi tegish soyasi qoladi — soyani oyoqqa bog'laydi
+
+      // soya qo'lidagi qora gul (qaytganda)
+      const SFL = hide(flower(SW, 252, -336, 0.62, 20, true));
+      // yerdagi gullar
+      const DFL = hide(flower(A, 1470, GY, 1.32, 26, true));
+      const FLW = mk(A, "", "position:absolute;left:0;top:0;width:0;height:0;z-index:30");
+      const CFL = hide(flower(FLW, 1470, GY, 1.32, 30, false));
+
+      // ===================== KAMERA =====================
+      camSet("#camA", 0, 1350, 1700, 0.80);
+      cam("#camA", 0.0, 1340, 1712, 0.85, 5.0, "sine.inOut");
+      cam("#camA", 5.0, 1480, 1720, 0.76, 5.0, "sine.inOut");
+      cam("#camA", 10.0, 1700, 1620, 0.70, 3.4, "sine.inOut");
+      cam("#camA", 13.4, 1340, 1740, 0.90, 3.0, "sine.inOut");
+      cam("#camA", 16.6, 1420, 1560, 0.68, 3.8, "sine.inOut");
+      cam("#camA", 20.6, 1400, 1740, 0.88, 3.6, "sine.inOut");
+      cam("#camA", 25.6, 1330, 1800, 1.00, 3.2, "sine.inOut");
+      cam("#camA", 29.2, 1350, 1700, 0.80, 2.8, "sine.inOut");
+
+      // ===================== 0.0-5.2  HOOK: soya javob bermaydi =====================
+      exp(kid, 0, "happy"); exp(sh, 0, "happy");
+      tl.set(kid.P.ar, { rotation: 160 }, 0);          // qo'l allaqachon tepada
+      for (let k = 0; k < 4; k++)
+        tl.to(kid.P.ar, { rotation: k % 2 ? 134 : 176, duration: 0.26, ease: "sine.inOut" }, 0.12 + k * 0.26);
+      tl.to(kid.P.ar, { rotation: 0, duration: 0.40, ease: "power2.inOut" }, 1.20);
+      exp(kid, 1.62, "flat");
+      tl.to(kid.P.hd, { rotation: 13, duration: 0.5, ease: "sine.inOut" }, 1.70);
+      tl.to(kid.P.to, { rotation: 5, duration: 0.5, ease: "sine.inOut" }, 1.70);
+      exp(kid, 2.30, "focus");
+      tl.to(kid.P.ar, { rotation: 150, duration: 0.85, ease: "sine.inOut" }, 2.46);
+      tl.to(kid.P.ar, { rotation: 0, duration: 0.55, ease: "sine.inOut" }, 3.52);
+      exp(kid, 3.44, "shock");
+      // sakrash — soya qimirlamaydi
+      tl.to(KID, { y: -185, duration: 0.34, ease: "power2.out" }, 4.02);
+      tl.to(KID, { y: 0, duration: 0.34, ease: "power2.in" }, 4.36);
+      tl.to([kid.P.ll, kid.P.lr], { rotation: -16, duration: 0.34 }, 4.02);
+      tl.to([kid.P.ll, kid.P.lr], { rotation: 0, duration: 0.3 }, 4.40);
+      shake(4.70, 10, 4);
+      blink(kid, 5.00);
+
+      // ===================== 5.4-9.8  ESKALATSIYA: soya teskari ketadi ==========
+      walk(kid, 5.40, 3, 0.30); tl.to(KID, { x: -210, duration: 0.92, ease: "sine.inOut" }, 5.40);
+      walk(sh, 5.40, 3, 0.30); tl.to(SW, { x: 200, duration: 0.92, ease: "sine.inOut" }, 5.40);
+      exp(kid, 6.60, "shock");
+      tl.to(kid.P.hd, { rotation: 18, duration: 0.4 }, 6.60);
+      walk(kid, 7.60, 5, 0.19); tl.to(KID, { x: 96, duration: 0.98, ease: "power2.inOut" }, 7.60);
+      walk(sh, 7.70, 5, 0.19); tl.to(SW, { x: 448, duration: 1.10, ease: "power2.inOut" }, 7.70);
+      tl.to(kid.P.hd, { rotation: 8, duration: 0.5 }, 8.80);
+      blink(kid, 9.30);
+
+      // ===================== 10.0-13.4  SOYA TIK TURADI VA KETADI ===============
+      tl.to(SW, { skewX: 0, scaleY: 1, duration: 1.05, ease: "back.out(1.4)" }, 10.00);
+      tl.fromTo(SW, { scaleX: 1 }, { scaleX: 1.07, duration: 0.5, yoyo: true, repeat: 1,
+        ease: "sine.inOut", immediateRender: false }, 10.05);
+      tl.to(sh, { opacity: 1, duration: 0.9, ease: "sine.out" }, 10.00);
+      tl.to(sh, { opacity: 0.82, duration: 0.8 }, 21.00);
+      tl.to(SW, { y: 0, duration: 1.05 }, 10.00);
+      exp(kid, 10.30, "shock");
+      tl.to(KID, { x: -36, duration: 0.5, ease: "power2.out" }, 10.56);
+      tl.to([kid.P.al, kid.P.ar], { rotation: -26, duration: 0.5 }, 10.56);
+      shake(10.60, 14, 5);
+      tl.to([kid.P.al, kid.P.ar], { rotation: 0, duration: 0.6 }, 11.30);
+      walk(sh, 11.30, 6, 0.28); tl.to(SW, { x: 940, duration: 1.76, ease: "sine.in" }, 11.30);
+      tl.to(SW, { opacity: 0, duration: 0.70, ease: "sine.in" }, 12.46);
+      tl.to(kid.querySelector(".shadow"), { opacity: 0.25, duration: 0.6 }, 12.46);
+      exp(kid, 12.20, "sad");
+
+      // ===================== 13.4-16.4  YOLG'IZ ==================================
+      walk(kid, 13.60, 4, 0.34); tl.to(KID, { x: 120, duration: 1.36, ease: "sine.inOut" }, 13.60);
+      tl.to(kid.P.hd, { rotation: 16, duration: 0.6, ease: "sine.inOut" }, 15.10);
+      tl.to(kid.P.al, { rotation: 42, duration: 0.7, ease: "sine.inOut" }, 15.40);
+      tl.to(kid.P.al, { rotation: 0, duration: 0.7, ease: "sine.inOut" }, 16.40);
+      blink(kid, 16.10);
+
+      // ===================== 16.6-20.4  QORONG'ILASHADI ==========================
+      tl.to("#gloom", { opacity: 0.52, duration: 2.0, ease: "sine.inOut" }, 16.60);
+      tl.to(kid.P.to, { y: 16, rotation: 7, duration: 1.2, ease: "sine.inOut" }, 17.00);
+      tl.to(kid.P.hd, { rotation: 21, duration: 1.2, ease: "sine.inOut" }, 17.00);
+      tl.fromTo(kid.P.to, { y: 16 }, { y: 24, duration: 1.5, yoyo: true, repeat: 1,
+        ease: "sine.inOut", immediateRender: false }, 18.30);
+      blink(kid, 19.60);
+
+      // ===================== 20.6-24.0  SOYA QAYTADI =============================
+      tl.set(SW, { skewX: SKEW, scaleY: SQSH, x: 1180, opacity: 1 }, 20.60);
+      tl.to(kid.querySelector(".shadow"), { opacity: 1, duration: 1.2 }, 21.00);
+      tl.set(sh.P.ar, { rotation: 34 }, 20.60);
+      tl.set(SFL, { opacity: 1 }, 20.60);
+      walk(sh, 20.70, 5, 0.26); tl.to(SW, { x: 330, duration: 1.50, ease: "sine.out" }, 20.70);
+      tl.to("#gloom", { opacity: 0, duration: 2.0, ease: "sine.inOut" }, 21.20);
+      exp(kid, 22.30, "shock");
+      tl.to(kid.P.hd, { rotation: -4, duration: 0.5, ease: "back.out(2)" }, 22.30);
+      tl.to(kid.P.to, { y: 0, rotation: 0, duration: 0.6, ease: "sine.out" }, 22.30);
+      blink(kid, 23.20);
+
+      // ===================== 24.2-27.4  SOVG'A =================================
+      tl.to(sh.P.ar, { rotation: -6, duration: 0.6, ease: "sine.inOut" }, 24.20);
+      tl.set(SFL, { opacity: 0 }, 24.62);
+      pop(DFL, 24.60, 0.42, 1);
+      exp(kid, 24.90, "idea");
+      tl.to(kid.P.to, { rotation: 13, duration: 0.7, ease: "sine.inOut" }, 25.50);
+      tl.to(kid.P.hd, { rotation: 15, duration: 0.7, ease: "sine.inOut" }, 25.50);
+      tl.to(kid.P.ar, { rotation: 44, duration: 0.7, ease: "sine.inOut" }, 25.50);
+      // qora gul -> rangli gul
+      flash(26.40, 0.5, 0.45);
+      tl.to(DFL, { opacity: 0, duration: 0.26 }, 26.38);
+      tl.to(CFL, { opacity: 1, duration: 0.30 }, 26.40);
+      tl.to(FLW, { y: -366, x: 254, duration: 0.95, ease: "power2.out" }, 26.62);
+      tl.to(kid.P.to, { rotation: 0, duration: 0.85, ease: "sine.inOut" }, 26.62);
+      tl.to(kid.P.hd, { rotation: 0, duration: 0.85, ease: "sine.inOut" }, 26.62);
+      tl.to(kid.P.ar, { rotation: -22, duration: 0.85, ease: "sine.inOut" }, 26.62);
+      exp(kid, 27.10, "bliss");
+      tl.fromTo(kid.P.hd, { y: 0 }, { y: -12, duration: 0.42, yoyo: true, repeat: 3,
+        ease: "sine.inOut", immediateRender: false }, 27.20);
+
+      // ===================== 29.0-32.0  LOOP: birga silkitishadi ================
+      walk(kid, 28.90, 3, 0.28); tl.to(KID, { x: 0, duration: 0.86, ease: "sine.inOut" }, 28.90);
+      tl.to(FLW, { x: 214, duration: 0.86, ease: "sine.inOut" }, 28.90);
+      walk(sh, 28.90, 3, 0.28); tl.to(SW, { x: 0, duration: 0.86, ease: "sine.inOut" }, 28.90);
+      exp(kid, 29.90, "happy");
+      tl.to(kid.P.ar, { rotation: 160, duration: 0.46, ease: "back.out(1.5)" }, 30.10);
+      tl.to(sh.P.ar, { rotation: 160, duration: 0.46, ease: "back.out(1.5)" }, 30.10);
+      for (let k = 0; k < 3; k++) {
+        tl.to(kid.P.ar, { rotation: k % 2 ? 134 : 176, duration: 0.28, ease: "sine.inOut" }, 30.60 + k * 0.28);
+        tl.to(sh.P.ar, { rotation: k % 2 ? 134 : 176, duration: 0.28, ease: "sine.inOut" }, 30.60 + k * 0.28);
+      }
+      tl.to([kid.P.ar, sh.P.ar], { rotation: 160, duration: 0.30, ease: "sine.inOut" }, 31.44);
+
+      window.__timelines["scene"] = tl;
+    })();
+  </script>
+</template>

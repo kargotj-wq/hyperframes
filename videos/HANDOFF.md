@@ -480,3 +480,79 @@ python3 -I scripts/make-audio.py  # -> assets/music/score.wav (32.0 s)
 # ovozsiz nusxa:
 ffmpeg -i renders/blocktown-yomgir.mp4 -an -c:v copy renders/blocktown-yomgir-ovozsiz.mp4
 ```
+
+---
+
+## jim-soya — «Jim seriya» 5-qism (2026-12-26)
+
+**Vazifa boshqacha edi:** "shunaqa video yozki, tomoshabin o'tkazib yubora olmasin,
+oxirigacha ko'rsin, like bossin, obuna bo'lsin." Ya'ni g'oya emas — **ushlab turish
+tizimi** so'raldi. Epizod shunga qarab qurildi.
+
+**Hikoya.** Quyoshli maydon. Noob qo'l silkitadi — **soyasi javob bermaydi**.
+Sakraydi — soya qimirlamaydi. Chapga yuradi — soya o'ngga ketadi. Keyin soya
+yerdan **tik turadi** va ketib qoladi. Noob yolg'iz qoladi, quyosh bulut ostida
+qoladi. Soya qaytadi — qo'lida gul bor. Gulni yerga qo'yadi, gul **rangga
+kiradi**. Noob jilmayadi. Ikkisi birga qo'l silkitadi — **oxirgi kadr birinchi
+kadrning o'zi**, faqat endi qo'lida gul bor.
+
+**Uzunlik:** 32.0 s · 9:16 · gapsiz · CTA yo'q · −13.4 LUFS / peak −1.0 / LRA 7.8
+
+### Ushlab turish tizimi (har bir element nega bor)
+
+| Vaqt | Nima | Nega |
+|---|---|---|
+| **0.00 s** | qo'li allaqachon tepada, soyaniki pastda | Anomaliya **nol kadrda**. Sarlavha, intro, tanishtirish yo'q. Ijtimoiy pleyerda birinchi kadr — muqova, shuning uchun savol o'sha yerda turishi kerak. |
+| 1.7–4.4 s | qaraydi → sekin ko'taradi → sakraydi | Har 1.5–2 s da **yangi tekshirish**. Tomoshabin "endi javob beradimi?" deb kutadi. |
+| 5.4–9.6 s | teskari yurish, oraliq kengayadi | Eskalatsiya: muammo kattalashadi. |
+| **10.0 s** | soya tik turadi | Burilish. Bu yerda "nima bo'ldi?" degan savol "endi nima bo'ladi?" ga aylanadi. |
+| 13.4–20.4 s | yolg'izlik, quyosh so'nadi, keng kadr | **Hissiy pastlik.** Like aynan shu yerda tug'iladi — kulgidan emas, achinishdan. |
+| 20.6–26.4 s | soya qaytadi, gul olib keladi | Yechim kutilmagan: soya dushman emas edi. |
+| **26.4 s** | gul rangga kiradi | Yagona rangli portlash — eng yorqin kadr eng oxirida. |
+| **29–32 s** | birga silkitishadi, kadr = 0-kadr | **Loop.** YouTube qayta ko'rishni juda qattiq hisoblaydi. Gul farqi — "boshida gul bormidi?" deb qaytib ko'rishga undaydi. |
+
+**CTA yo'q va bo'lmaydi.** Obuna "obuna bo'ling" deyilgani uchun emas, qahramon
+yoqqani uchun bosiladi. Loop CTA'dan kuchliroq ishlaydi.
+
+### Soya qanday qilingan — 6 urinishdan keyingi yechim
+
+`shadowOf()` — **noob rigining qora nusxasi**, 0×0 o'ramda, `transform-origin: 50% 100%`.
+Yakuniy sozlama: `SKEW = 0, SQSH = 0.86`, oyoqdan **+236 px o'ngda**.
+
+Sinab ko'rilgan va **rad etilgan** yo'llar (keyingi safar takrorlamaslik uchun):
+
+1. `skewX(-58) scaleY(0.44)` — geometrik jihatdan to'g'ri yotiq soya. **O'qilmaydi:**
+   qismlar gorizontal tarqalib ketadi, bosh tanadan uzoqlashadi, natija — sochilgan
+   parallelogrammlar.
+2. `box-shadow: 0 0 0 16px` bilan qismlarni birlashtirish. **O'qilmaydi:** siluet
+   plyus belgisiga aylanadi (tor bosh, keng qo'llar, tor oyoq).
+3. Qo'llarni tanaga yaqinlashtirish. Plyus muammosi qoladi.
+4. `skewX(-15) scaleY(0.80)` + bo'g'in bo'shliqlari. Yaxshiroq, lekin baribir lumpy.
+5. **Ishlagan yo'l:** qiyalikni butunlay olib tashlash. Qora, yuzsiz, 14% pastroq
+   nusxa — ko'z uni darhol "soya" deb o'qiydi, chunki **proporsiya saqlanadi**.
+
+> **Dars:** yassi 2D blokli uslubda geometrik jihatdan to'g'ri soya o'qilmaydi.
+> Multfilm tili aniqlikdan ustun turadi.
+
+**Soya ko'rinmay qolgan ikki sabab** (ikkalasi ham kadrga qaraганda topildi):
+- qahramon o'z soyasini **to'sib** turardi → soyani +236 px chetga surdik;
+- `width: 100%` butun olam emas, **kamera kengligini** (1080 px) oladi → osmon,
+  yer va maydon 3000 px li olamda 1080 px lik tasma bo'lib qolgan edi. Fon
+  elementlariga **aniq piksel kengligi** berish kerak.
+
+### Tovush
+
+Marimba motivi (6 nota) boshida va oxirida **bir xil** — musiqa ham loop qiladi.
+O'rtada: tarang minor variant → qorong'i dron + zarba (10.0 s) → siyrak pianino
+(yolg'izlik, konvert 0.55 ga tushadi) → umid qaytishi → gul ochilganda shimmer.
+55 ta tovush effekti, 7 lane. `k = 2.6` saturatsiya, `data-volume="0.96"`.
+
+### Qayta qurish
+
+```bash
+cd videos/jim-soya
+cat scripts/parts/p1_css.txt scripts/parts/p2_css_markup.txt \
+    scripts/parts/p3_helpers.txt scripts/parts/p4_scenes.txt > scripts/scene.tpl.html
+python3 -I scripts/build.py       # -> compositions/scene.html + index.html (32.0 s)
+python3 -I scripts/make-audio.py  # -> assets/music/score.wav
+```

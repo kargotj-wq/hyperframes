@@ -1,0 +1,109 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .abs { position: absolute; }
+    .stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+    #shake { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .bl { position: absolute; }
+
+    /* ===================== ROBLOX NOOB RIG ===================== */
+    .nb { position: absolute; transform-origin: 50% 100%; }
+    .nb div { position: absolute; }
+    .pc { border-radius: 30px; }
+    /* plastik: tepadan yorug', pastdan soya + o'ng qirrada qorong'u yuz */
+    .pc::before { content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: linear-gradient(158deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.10) 26%, rgba(255,255,255,0) 44%, rgba(0,0,0,.10) 72%, rgba(0,0,0,.30) 100%); }
+    .pc::after { content: ""; position: absolute; left: 8%; top: 5%; width: 40%; height: 26%; border-radius: 50%;
+      background: radial-gradient(ellipse at 40% 35%, rgba(255,255,255,.62), rgba(255,255,255,0) 70%); }
+
+    .yl { background: #ffd520; box-shadow: inset -16px -20px 30px rgba(150,96,0,.42), inset 14px 16px 26px rgba(255,255,255,.34); }
+    .bu { background: #1b74ce; box-shadow: inset -16px -20px 30px rgba(0,30,70,.44), inset 14px 16px 26px rgba(255,255,255,.30); }
+    .gr { background: #a9d63b; box-shadow: inset -16px -20px 30px rgba(70,100,0,.40), inset 14px 16px 26px rgba(255,255,255,.32); }
+
+    .nb .head { left: 50px; top: 0; width: 240px; height: 258px; border-radius: 46px; z-index: 6; transform-origin: 50% 92%; }
+    .nb .torso { left: 0; top: 262px; width: 340px; height: 318px; border-radius: 26px; z-index: 4; transform-origin: 50% 0%; }
+    .nb .arm { top: 268px; width: 142px; height: 316px; border-radius: 30px; z-index: 5; transform-origin: 50% 7%; }
+    .nb .arm.l { left: -158px; }
+    .nb .arm.r { left: 356px; }
+    .nb .leg { top: 580px; width: 164px; height: 326px; border-radius: 24px; z-index: 3; transform-origin: 50% 4%; }
+    .nb .leg.l { left: 4px; }
+    .nb .leg.r { left: 172px; }
+    .nb .shadow { left: -36px; top: 858px; width: 412px; height: 96px; border-radius: 50%; z-index: 0;
+      background: radial-gradient(ellipse, rgba(10,40,20,.5), rgba(10,40,20,0) 68%); }
+
+    /* ---------- YUZ (bosma, qora) ---------- */
+    .fc { position: absolute; left: 0; top: 0; width: 240px; height: 258px; z-index: 9; }
+    .fc > div { position: absolute; }
+    .br { width: 72px; height: 19px; background: #15110b; border-radius: 10px; top: 84px; }
+    .br.l { left: 24px; } .br.r { left: 144px; }
+    .ey { width: 46px; height: 54px; background: #15110b; border-radius: 14px; top: 110px; }
+    .ey.l { left: 36px; } .ey.r { left: 158px; }
+    .eyw { width: 54px; height: 64px; background: #fdfdfb; border-radius: 50%; top: 104px; border: 5px solid #15110b; }
+    .eyw.l { left: 30px; } .eyw.r { left: 152px; }
+    .pu { width: 24px; height: 28px; background: #15110b; border-radius: 50%; top: 124px; }
+    .pu.l { left: 46px; } .pu.r { left: 168px; }
+    .arc { width: 62px; height: 34px; border-top: 17px solid #15110b; border-radius: 40px 40px 0 0; top: 112px; }
+    .arc.l { left: 30px; } .arc.r { left: 148px; }
+    .sml { left: 70px; top: 176px; width: 100px; height: 48px; border-bottom: 16px solid #15110b; border-radius: 0 0 58px 58px; }
+    .frn { left: 76px; top: 196px; width: 88px; height: 40px; border-top: 15px solid #15110b; border-radius: 52px 52px 0 0; }
+    .flt { left: 82px; top: 198px; width: 76px; height: 14px; background: #15110b; border-radius: 8px; }
+    .oh  { left: 88px; top: 174px; width: 64px; height: 56px; background: #15110b; border-radius: 30px 30px 26px 26px; }
+    .grm { left: 66px; top: 182px; width: 108px; height: 42px; background: #15110b; border-radius: 10px;
+      clip-path: polygon(0 0,100% 0,100% 100%,88% 52%,76% 100%,64% 52%,52% 100%,40% 52%,28% 100%,16% 52%,4% 100%,0 100%); }
+    .tng { left: 96px; top: 206px; width: 48px; height: 26px; background: #e2606a; border-radius: 0 0 22px 22px; }
+
+    /* ---------- umumiy effektlar ---------- */
+    #vig { position: absolute; inset: 0; pointer-events: none; z-index: 60;
+      background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 56%, rgba(0,0,0,.26) 100%); }
+    #dip { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 70; }
+    #flashW { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 68; }
+
+
+    /* ===================== QANOT (qo'lda yasalgan) ===================== */
+    .wg { position: absolute; width: 0; height: 0; z-index: 7; }
+    .sl { position: absolute; border-radius: 20px; transform-origin: 0 50%; }
+    .sl.card { background: #e3b57a;
+      box-shadow: inset -9px -11px 18px rgba(118,72,22,.46), inset 8px 9px 14px rgba(255,255,255,.34),
+                  0 7px 0 rgba(52,30,8,.22); }
+    .sl.leaf { background: #7ad64a;
+      box-shadow: inset -9px -11px 18px rgba(26,78,10,.46), inset 8px 9px 14px rgba(255,255,255,.34),
+                  0 7px 0 rgba(14,48,4,.26); }
+    .sl.brk { background: #9d7445; }
+    .strap { position: absolute; background: #8a5f33; border-radius: 8px; z-index: 8; }
+
+    /* ===================== TABIAT ===================== */
+    .skyg { position: absolute; left: 0; top: 0; }
+    .sun2 { position: absolute; border-radius: 50%; background: #fff6c4;
+      box-shadow: 0 0 150px 90px rgba(255,241,170,.52); }
+    .cl { position: absolute; border-radius: 50%; background: #ffffff; }
+    .cl i, .cl b { position: absolute; border-radius: 50%; background: inherit; }
+    .cl.gy { background: #e8eef6; }
+    .hl { position: absolute; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+    .grn { position: absolute; }
+    .blade { position: absolute; border-radius: 50% 50% 0 0 / 90% 90% 0 0; background: #4f9a2c; }
+    .bsh2 { position: absolute; border-radius: 50% 50% 22% 22% / 62% 62% 28% 28%; background: #3f8a26;
+      box-shadow: inset -14px -16px 26px rgba(20,58,6,.40), inset 12px 14px 22px rgba(255,255,255,.22); }
+    .trk2 { position: absolute; border-radius: 16px; background: #7b5230;
+      box-shadow: inset -12px 0 20px rgba(48,28,10,.46), inset 10px 0 16px rgba(255,255,255,.14); }
+    .lef2 { position: absolute; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: #4c9a2a;
+      box-shadow: inset -16px -18px 30px rgba(20,58,6,.38), inset 14px 16px 24px rgba(255,255,255,.24); }
+    .lf1 { position: absolute; border-radius: 50% 8% 50% 8%; background: #d9872f;
+      box-shadow: inset -5px -6px 10px rgba(110,54,6,.40); }
+
+    /* zarralar: chang, uchqun, barg */
+    .pt { position: absolute; border-radius: 50%; }
+    .dst { background: rgba(214,196,160,.88); }
+    .spk { background: #ffe066; }
+
+    /* chuqurlik: old va orqa qatlam xiraligi */
+    .dof1 { filter: blur(3px); }
+    .dof2 { filter: blur(7px); }
+    .dof3 { filter: blur(14px); }
+
+    /* yorug'lik nurlari */
+    .ray { position: absolute; transform-origin: 50% 0%;
+      background: linear-gradient(180deg, rgba(255,246,198,.30), rgba(255,246,198,0) 78%); }
+    #warm { position: absolute; inset: 0; z-index: 56; pointer-events: none; opacity: 0; }
+    #speed { position: absolute; inset: 0; z-index: 54; pointer-events: none; opacity: 0;
+      background: radial-gradient(ellipse 58% 42% at 50% 50%, rgba(255,255,255,0) 40%, rgba(255,255,255,.22) 100%); }

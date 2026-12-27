@@ -1,0 +1,36 @@
+
+    /* ===================== A SAHNA: TEPALIK ===================== */
+    .skyA { background: linear-gradient(180deg,
+      #4aa6e8 0%, #74c0f0 30%, #a8dcf6 58%, #d9f0fb 80%, #eef8fd 100%); }
+    .farhl { background: linear-gradient(180deg, #a8cf9a, #8fc088); opacity: .72; }
+    .midhl { background: linear-gradient(180deg, #7bbf63, #5fa74b); }
+    .nearhl { background: linear-gradient(180deg, #62ad44, #4c9433); }
+    .gndA { position: absolute; background: linear-gradient(180deg, #67b347 0%, #4f9a2c 26%, #468c27 100%); }
+    .gtex { position: absolute; background: rgba(255,255,255,.07); border-radius: 50%; }
+
+    /* ===================== B SAHNA: PARVOZ ===================== */
+    .skyB { background: linear-gradient(180deg,
+      #2f7fd4 0%, #57a4e4 26%, #8fcbf0 54%, #c6e7f8 78%, #e7f5fd 100%); }
+    .skyS { background: linear-gradient(180deg,
+      #1d3f84 0%, #5a5fae 20%, #c2709a 44%, #f0975f 66%, #ffc764 84%, #ffe9a8 100%); opacity: 0; }
+    .wrld { position: absolute; }
+    .farg { position: absolute; border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      background: linear-gradient(180deg, #74b95c 0%, #5aa043 38%, #4b8e35 100%); }
+    .haze { position: absolute; background: linear-gradient(180deg, rgba(214,236,250,0), rgba(214,236,250,.85)); }
+
+    #grade { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0;
+      background: linear-gradient(180deg, rgba(255,196,120,.30), rgba(255,150,90,.18)); }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="shake">
+      <div class="stage" id="stA"><div class="cam" id="camA"></div></div>
+      <div class="stage" id="stB"><div class="cam" id="camB"></div></div>
+      <div id="grade"></div>
+      <div id="warm"></div>
+      <div id="speed"></div>
+      <div id="vig"></div>
+      <div id="flashW"></div>
+      <div id="dip"></div>
+    </div>
+  </div>

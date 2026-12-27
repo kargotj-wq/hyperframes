@@ -556,3 +556,67 @@ cat scripts/parts/p1_css.txt scripts/parts/p2_css_markup.txt \
 python3 -I scripts/build.py       # -> compositions/scene.html + index.html (32.0 s)
 python3 -I scripts/make-audio.py  # -> assets/music/score.wav
 ```
+
+---
+
+## jim-uchish — «Jim seriya» 6-qism «UCHISH» (2026-12-27)
+
+**Brif:** «20 yillik animator sifatida, eng chuqur animatsiyalardan foydalanib, 2D formatda».
+Uch qismli turkumning birinchisi (UCHISH → TUSH → BIR YIL). Beovoz, personaj o'zgarmaydi.
+
+**Hikoya:** noob qo'lda qanot yasaydi → yiqiladi → kattaroq yasaydi → yana yiqiladi →
+yerda o'tirib bir **bargning spiral bo'lib tushishini** ko'radi → egri qanot yasaydi →
+qoqmaydi, **yoyadi** — va uchadi. Yakun: bulutlar ustida, oltin kun botishi. CTA yo'q.
+
+| Vaqt | Beat | Texnika |
+|---|---|---|
+| 0.0–3.2 | Shoxda, qanot bilan. Kamera orqaga | pull-back reveal |
+| 3.2–8.5 | 1-urinish, qulash, buta | anticipation → squash → chang zarralari |
+| 8.6–14.5 | Qayta qurish, bolg'a | ritmik montaj, uchqunlar |
+| 14.5–17.2 | Sirg'alish — umid | torlar kiradi, mavzu yarmi |
+| 17.2–19.0 | Shamol zarbasi, tumble | 1100° aylanish, `#speed` vinyetka |
+| 19.0–21.3 | Tub nuqta | musiqa 0.52 ga tushadi |
+| 21.4–26.0 | BARG spiral bo'lib tushadi | `spiral()` — 12 qadamli sinus yo'l |
+| 26.0–30.4 | Fikr → egri qanot → sakrash | match cut, `back.out` pop |
+| 31.5–42 | PARVOZ | **multiplane: 4 chuqurlik qatlami har xil tezlikda** |
+| 42–48 | Kun botishi, kamera cheksiz orqaga | `BW` wrapper scale 1→0.34 |
+
+### Yangi texnikalar (keyingi loyihalar uchun)
+
+1. **Multiplane parallaks** — bitta kamera hamma narsani bir tezlikda siljitadi, shuning uchun
+   chuqurlik HOSIL BO'LMAYDI. Yechim: har bir qatlamni alohida `drift()` bilan surish.
+   Tezlik ∝ 1/masofa. Bu yerda: uzoq bulut −300 px, o'rta −1600, yaqin −4000 (bir xil vaqtda).
+2. **Kamera orqaga ketishi = wrapper scale.** Haqiqiy kamerani kichraytirsak dunyo chetlari
+   ko'rinadi. O'rniga: osmon to'liq kadrda qoladi, qolgan hamma narsa `BW` wrapper ichida
+   `scale: 1 → 0.34` bilan kichrayadi. Chet yo'q, cheksiz chuqurlik hissi bor.
+3. **Qanot rigi.** Yelka nuqtasida 0×0 wrapper, undan 5 ta slat yelpig'ich bo'lib chiqadi.
+   `dir: ±1` — chap qanotda `left` manfiy va `transform-origin: 100% 50%`.
+   `scaleX(-1)` ISHLAMAYDI: GSAP matritsasi T·R·Sk·Sc, ya'ni aks ettirilgandan keyin
+   aylantiradi, shuning uchun ikki qanot bir tomonga qoqadi.
+4. **`.sl` slat balandligi 52 px bo'lsa cho'pga o'xshaydi.** 100–124 px va ustma-ust qo'yilsa
+   qanotga o'xshaydi. Kontrast uchun `0 7px 0 rgba(...)` pastki soya shart.
+5. **O'tirish pozasi:** `kid.P.to` ni `y` bo'yicha surish MUMKIN EMAS — bosh, qo'l va oyoq
+   alohida element, tanani surganda bo'yin uziladi. To'g'ri yo'l: oyoqni 78° burish +
+   butun `KID` ni `y: FALL + 215` ga tushirish.
+6. **Mavzu (motif) qaytishi.** 6 notali melodiya 0.3 s da yolg'iz marimbada, 30.8 s da
+   to'liq orkestrda qaytadi. Hissiy yakunni shu yaratadi, tasvir emas.
+7. **`.cl { border-radius: 999px }` katta bulutda to'rtburchak beradi** (radius balandlikning
+   yarmida cheklanadi). `border-radius: 50%` — haqiqiy ellips.
+
+### ⚠️ `position: absolute` — BESHINCHI MARTA
+Bu safar `.gndA` va `.farg` da yo'q edi → yer butunlay yo'qoldi, kadr pastida qora chiziq.
+**Qoida: p2 dagi HAR BIR yangi class `position: absolute` bilan boshlanadi.**
+
+### Audio
+`make-audio.py`: 23 akkordli garmoniya, 6 notali MOTIF, `strg()` torlar, `horn()` cholg'u,
+`box()` musiqa qutisi (barg sahnasi), `riser()`, `dim_hit()` (shamol zarbasi).
+`k = 1.9`, `data-volume = 0.90` → **−13.1 LUFS / peak −1.0 dBFS**.
+`sfx.py`: 101 cue, 11 lane.
+
+### Qayta qurish
+```bash
+cd videos/jim-uchish
+cat scripts/parts/p1_css.txt scripts/parts/p2_css_markup.txt \
+    scripts/parts/p3_helpers.txt scripts/parts/p4_scenes.txt > scripts/scene.tpl.html
+python3 -I scripts/build.py && python3 -I scripts/make-audio.py
+```

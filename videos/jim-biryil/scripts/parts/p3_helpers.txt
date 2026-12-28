@@ -1,0 +1,238 @@
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const mk = (p, cls, css, html) => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; if (html) d.innerHTML = html; p.appendChild(d); return d; };
+
+      // ---------------- kamera ----------------
+      const cam = (id, t, cx, cy, s, d, ease) => tl.to(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s, duration: d, ease: ease || "power2.inOut" }, t);
+      const camSet = (id, t, cx, cy, s) => tl.set(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s }, t);
+      const cut = (t, show, hide, back) => {
+        tl.set("#dip", { opacity: 1 }, t - 0.06);
+        if (hide) tl.set(hide, { opacity: 0 }, t);
+        tl.set(show, { opacity: 1 }, t);
+        tl.to("#dip", { opacity: 0, duration: back || 0.18 }, t + 0.02);
+      };
+      const shake = (t, amp, n) => { for (let k = 0; k < n; k++) tl.to("#shake", { x: (k % 2 ? -1 : 1) * amp * (1 - k / (n + 2)), y: (k % 3 ? 1 : -1) * amp * .6 * (1 - k / (n + 2)), duration: .05, ease: "none" }, t + k * .05); tl.to("#shake", { x: 0, y: 0, duration: .05 }, t + n * .05); };
+      const flash = (t, v, d) => { tl.set("#flashW", { opacity: v }, t); tl.to("#flashW", { opacity: 0, duration: d || .3 }, t + .02); };
+      const bob = (el, t0, amp, n, dur) => tl.fromTo(el, { y: 0 }, { y: -amp, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+      const sway = (el, t0, deg, n, dur) => tl.fromTo(el, { rotation: -deg }, { rotation: deg, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+
+      // ---------------- NOOB ----------------
+      const FKEYS = ["brl", "brr", "eyl", "eyr", "ewl", "ewr", "pul", "pur", "arl", "arr", "sml", "frn", "flt", "oh", "grm", "tng"];
+      const FACE =
+        '<div class="fc"><div class="br l" data-f="brl"></div><div class="br r" data-f="brr"></div>' +
+        '<div class="ey l" data-f="eyl"></div><div class="ey r" data-f="eyr"></div>' +
+        '<div class="eyw l" data-f="ewl"></div><div class="eyw r" data-f="ewr"></div>' +
+        '<div class="pu l" data-f="pul"></div><div class="pu r" data-f="pur"></div>' +
+        '<div class="arc l" data-f="arl"></div><div class="arc r" data-f="arr"></div>' +
+        '<div class="sml" data-f="sml"></div><div class="frn" data-f="frn"></div>' +
+        '<div class="flt" data-f="flt"></div><div class="oh" data-f="oh"></div>' +
+        '<div class="grm" data-f="grm"></div><div class="tng" data-f="tng"></div></div>';
+      const noob = (p, x, baseY, z, sc) => {
+        const e = mk(p, "nb", "left:" + (x - 170) + "px;top:" + (baseY - 906) + "px;width:340px;height:906px;z-index:" + z,
+          '<div class="shadow"></div>' +
+          '<div class="leg l pc gr" data-p="ll"></div><div class="leg r pc gr" data-p="lr"></div>' +
+          '<div class="arm l pc yl" data-p="al"></div><div class="arm r pc yl" data-p="ar"></div>' +
+          '<div class="torso pc bu" data-p="to"></div>' +
+          '<div class="head pc yl" data-p="hd">' + FACE + "</div>");
+        tl.set(e, { scale: sc, transformOrigin: "50% 100%" }, 0);
+        e.P = {}; ["ll", "lr", "al", "ar", "to", "hd"].forEach((k) => (e.P[k] = e.querySelector('[data-p="' + k + '"]')));
+        e.F = {}; FKEYS.forEach((k) => (e.F[k] = e.querySelector('[data-f="' + k + '"]')));
+        return e;
+      };
+      const EXPR = {
+        cool:  { on: "brl brr sml",                 k: -5,  by: 34 },
+        happy: { on: "eyl eyr sml",                 k: 0,   by: 0 },
+        chew:  { on: "eyl eyr oh",                  k: 0,   by: 0 },
+        munch: { on: "eyl eyr oh tng",              k: 0,   by: 0 },
+        flat:  { on: "brl brr eyl eyr flt",         k: 0,   by: 12 },
+        focus: { on: "brl brr eyl eyr flt",         k: 17,  by: 6 },
+        angry: { on: "brl brr eyl eyr grm",         k: 25,  by: 12 },
+        shock: { on: "brl brr ewl ewr pul pur oh",  k: -17, by: -20 },
+        sad:   { on: "brl brr eyl eyr frn",         k: -21, by: -8 },
+        idea:  { on: "brl brr ewl ewr pul pur sml", k: -11, by: -22 },
+        bliss: { on: "arl arr sml",                 k: 0,   by: 0 },
+      };
+      const exp = (e, t, n) => {
+        const s = EXPR[n], on = s.on.split(" ");
+        FKEYS.forEach((k) => tl.set(e.F[k], { opacity: on.indexOf(k) >= 0 ? 1 : 0 }, t));
+        tl.set(e.F.brl, { rotation: s.k, y: s.by }, t);
+        tl.set(e.F.brr, { rotation: -s.k, y: s.by }, t);
+        e.ex = n;
+      };
+      const blink = (e, t) => { tl.set([e.F.eyl, e.F.eyr, e.F.ewl, e.F.ewr, e.F.pul, e.F.pur], { scaleY: .08 }, t); tl.set([e.F.eyl, e.F.eyr, e.F.ewl, e.F.ewr, e.F.pul, e.F.pur], { scaleY: 1 }, t + .1); };
+      const chew = (e, t, n, gap) => { const g = gap || .24; for (let k = 0; k < n; k++) { tl.to(e.P.hd, { scaleY: .94, duration: g * .4, ease: "sine.inOut" }, t + k * g); tl.to(e.P.hd, { scaleY: 1, duration: g * .6, ease: "sine.inOut" }, t + k * g + g * .4); } };
+      const breathe = (e, t0, t1, per, amp) => tl.fromTo(e.P.to, { y: 0 }, { y: amp, duration: per, yoyo: true, repeat: Math.max(1, Math.round((t1 - t0) / per) - 1), ease: "sine.inOut", immediateRender: false }, t0);
+      EXPR.worry = { on: "brl brr ewl ewr pul pur frn", k: -24, by: -4 };
+      EXPR.proud = { on: "brl brr eyl eyr sml", k: -14, by: 26 };
+      const hide = (n) => { n.style.opacity = "0"; return n; };
+
+
+      // ============ ANIMATSIYA ASOSLARI: squash & stretch, anticipation ============
+      const sq = (el, t, sx, sy, d, back) => {
+        tl.to(el, { scaleX: sx, scaleY: sy, duration: d, ease: "power2.out" }, t);
+        tl.to(el, { scaleX: 1, scaleY: 1, duration: back || d * 1.8, ease: "elastic.out(1,.5)" }, t + d);
+      };
+      const anticip = (el, t, dip, d) => {
+        tl.to(el, { scaleY: 1 - dip, scaleX: 1 + dip * .72, duration: d, ease: "power2.inOut" }, t);
+      };
+
+      // ---------------- yurish / yugurish ----------------
+      const walk = (e, t0, n, gap, amp) => {
+        const a = amp || 22;
+        for (let k = 0; k < n; k++) {
+          const s = k % 2 ? 1 : -1, t = t0 + k * gap;
+          tl.to(e.P.ll, { rotation: a * s, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.lr, { rotation: -a * s, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.al, { rotation: -a * .68 * s, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.ar, { rotation: a * .68 * s, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.to, { y: k % 2 ? -9 : 0, duration: gap, ease: "sine.inOut" }, t);
+        }
+      };
+      const rest = (e, t, d) => {
+        ["ll", "lr", "al", "ar"].forEach((k) => tl.to(e.P[k], { rotation: 0, duration: d || .26, ease: "sine.out" }, t));
+        tl.to(e.P.to, { y: 0, duration: d || .26 }, t);
+      };
+
+      // ---------------- QANOT ----------------
+      // ---------------- ZARRALAR ----------------
+      const burst = (p, x, y, t, n, cls, rad, dur, z) => {
+        for (let k = 0; k < n; k++) {
+          const a = (k / n) * Math.PI * 2 + (k % 3) * .21;
+          const r = rad * (.58 + (k % 7) * .072), sz = 12 + (k % 5) * 8;
+          const d = mk(p, "pt " + cls, "left:" + (x - sz / 2) + "px;top:" + (y - sz / 2) + "px;width:" + sz +
+            "px;height:" + sz + "px;z-index:" + z + ";opacity:0");
+          tl.set(d, { opacity: .95, x: 0, y: 0, scale: .35 }, t);
+          tl.to(d, { x: Math.cos(a) * r, y: Math.sin(a) * r * .46 - 52, scale: 1, duration: dur * .40, ease: "power3.out" }, t);
+          tl.to(d, { y: Math.sin(a) * r * .46 + 58, opacity: 0, scale: .45, duration: dur * .60, ease: "power1.in" }, t + dur * .40);
+        }
+      };
+      const spiral = (el, t, dy, amp, dur, turns, spin) => {
+        const N = 12;
+        for (let k = 1; k <= N; k++) {
+          const f = k / N;
+          tl.to(el, { y: dy * f, x: Math.sin(f * Math.PI * turns) * amp, rotation: f * spin,
+            duration: dur / N, ease: "none" }, t + (k - 1) * dur / N);
+        }
+      };
+      const drift = (el, t, dx, dy, dur) => tl.to(el, { x: dx, y: dy, duration: dur, ease: "none" }, t);
+
+      // ================= MANZARA =================
+      const cloud3 = (p, x, y, w, z, op) => {
+        const h = Math.round(w * .46);
+        const c = mk(p, "cl3", "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h +
+          "px;z-index:" + z + ";opacity:" + op,
+          '<i style="left:' + Math.round(w * .10) + 'px;top:' + (-Math.round(h * .46)) + 'px;width:' +
+            Math.round(w * .46) + 'px;height:' + Math.round(h * .96) + 'px"></i>' +
+          '<b style="left:' + Math.round(w * .44) + 'px;top:' + (-Math.round(h * .62)) + 'px;width:' +
+            Math.round(w * .50) + 'px;height:' + Math.round(h * 1.14) + 'px"></b>');
+        return c;
+      };
+      const grassRow3 = (p, y, x0, x1, step, z, h, col) => {
+        const out = [];
+        for (let x = x0; x <= x1; x += step) {
+          const hh = h + ((x / step) % 4) * 7;
+          out.push(mk(p, "gtx", "left:" + x + "px;top:" + (y - hh) + "px;width:" +
+            (14 + ((x / step) % 3) * 5) + "px;height:" + hh + "px;z-index:" + z + ";background:" + col));
+        }
+        return out;
+      };
+
+      // ================= DARAXT =================
+      const CANP = [[-258, -1150, 430, 310], [196, -1216, 450, 330], [-66, -1414, 530, 372],
+                    [-336, -956, 338, 258], [286, -982, 358, 266], [16, -1566, 372, 268],
+                    [-206, -1332, 368, 276], [236, -1392, 348, 258]];
+      const makeTree = (p, x, baseY, z) => {
+        const g = mk(p, "", "position:absolute;left:" + x + "px;top:" + baseY +
+          "px;width:0;height:0;z-index:" + z);
+        tl.set(g, { transformOrigin: "50% 100%" }, 0);
+        mk(g, "trk3", "left:-108px;top:-130px;width:216px;height:136px;border-radius:40px 40px 12px 12px");
+        mk(g, "trk3", "left:-66px;top:-1200px;width:132px;height:1210px");
+        // [tirqish x, y, uzunlik, qalinlik, burchak]  burchak>0 = CHAP shox, <0 = O'NG shox.
+        // Chap shox tanadan CHAPGA cho'ziladi, shuning uchun left = x - uzunlik.
+        const BRD = [[-44, -742, 310, 52, 36], [44, -866, 336, 52, -31], [-40, -1006, 262, 42, 46],
+                     [40, -1086, 272, 42, -41], [-30, -1178, 210, 34, 30], [30, -1232, 196, 32, -26],
+                     [-36, -900, 170, 32, 18], [36, -1010, 180, 32, -16], [-24, -1262, 140, 26, 44]];
+        g.BR = BRD.map((b) => {
+          const L = b[4] > 0;
+          const e = mk(g, "brn", "left:" + (L ? b[0] - b[2] : b[0]) + "px;top:" + b[1] + "px;width:" +
+            b[2] + "px;height:" + b[3] + "px;z-index:4");
+          tl.set(e, { rotation: b[4], transformOrigin: L ? "100% 50%" : "0% 50%" }, 0);
+          // uchidagi ingichka novda
+          mk(e, "brn", "left:" + (L ? -4 : b[2] - 50) + "px;top:" + (-b[3] * .9) + "px;width:" +
+            Math.round(b[2] * .46) + "px;height:" + Math.round(b[3] * .52) + "px;transform:rotate(" +
+            (L ? 26 : -26) + "deg);transform-origin:" + (L ? "100% 50%" : "0% 50%"));
+          e.CAP = hide(mk(e, "snowcap", "left:8px;top:-17px;width:" + (b[2] - 16) + "px;height:24px"));
+          return e;
+        });
+        const layer = (col, zz, sh) => CANP.map((c) =>
+          mk(g, "can", "left:" + c[0] + "px;top:" + c[1] + "px;width:" + c[2] + "px;height:" + c[3] +
+            "px;z-index:" + zz + ";background:" + col + ";box-shadow:" + sh));
+        g.GRN = layer("#4fae3a", 6,
+          "inset -20px -24px 40px rgba(16,58,8,.44), inset 16px 18px 30px rgba(255,255,255,.30)");
+        g.ORN = layer("#e08a2a", 7,
+          "inset -20px -24px 40px rgba(110,48,4,.44), inset 16px 18px 30px rgba(255,255,255,.32)");
+        g.PNK = layer("#f7b3cd", 8,
+          "inset -20px -24px 40px rgba(150,60,96,.34), inset 16px 18px 30px rgba(255,255,255,.44)");
+        g.CAP = g.BR.map((e) => e.CAP);
+        g.CAP.push(hide(mk(g, "snowcap", "left:-76px;top:-1300px;width:152px;height:32px;z-index:9")));
+        g.ORN.forEach(hide); g.PNK.forEach(hide);
+        return g;
+      };
+
+      // ================= ZARRACHALAR =================
+      const mkCol = (p, cls, n, z, wmin, wstep, ratio, extra) => {
+        const out = [];
+        for (let i = 0; i < n; i++) {
+          const x = ((i * 977) % 1180) - 50;
+          const w = wmin + (i % 5) * wstep;
+          out.push(hide(mk(p, cls, "left:" + x + "px;top:-180px;width:" + w + "px;height:" +
+            Math.round(w * ratio) + "px;z-index:" + z + (extra ? ";" + extra(i) : ""))));
+        }
+        return out;
+      };
+      const fallRun = (els, t0, t1, dmin, dstep, stag, sway, spin) => els.forEach((e, i) => {
+        const d = dmin + (i % 6) * dstep;
+        const off = t0 + (i % 13) * stag;
+        const reps = Math.max(0, Math.round((t1 - off) / d) - 1);
+        if (reps < 0) return;
+        tl.to(e, { opacity: 1, duration: .25 }, off);
+        tl.fromTo(e, { y: 0 }, { y: 2240, duration: d, repeat: reps, ease: "none",
+          immediateRender: false }, off);
+        if (sway)
+          tl.fromTo(e, { x: -sway }, { x: sway, duration: 1.3 + (i % 4) * .4, yoyo: true,
+            repeat: Math.max(1, Math.round((t1 - off) / 1.5)), ease: "sine.inOut",
+            immediateRender: false }, off);
+        if (spin)
+          tl.fromTo(e, { rotation: 0 }, { rotation: spin * (i % 2 ? 1 : -1), duration: d,
+            repeat: reps, ease: "none", immediateRender: false }, off);
+        tl.to(e, { opacity: 0, duration: .45 }, t1);
+      });
+      // changlar: pastdan yuqoriga suzadi
+      const riseRun = (els, t0, t1, dmin, dstep, stag) => els.forEach((e, i) => {
+        const d = dmin + (i % 5) * dstep;
+        const off = t0 + (i % 9) * stag;
+        const reps = Math.max(0, Math.round((t1 - off) / d) - 1);
+        if (reps < 0) return;
+        tl.to(e, { opacity: .9, duration: .5 }, off);
+        tl.fromTo(e, { y: 0 }, { y: -1100, duration: d, repeat: reps, ease: "none",
+          immediateRender: false }, off);
+        tl.fromTo(e, { x: -40 }, { x: 40, duration: 2.0 + (i % 3) * .6, yoyo: true,
+          repeat: Math.max(1, Math.round((t1 - off) / 2.2)), ease: "sine.inOut",
+          immediateRender: false }, off);
+        tl.to(e, { opacity: 0, duration: .6 }, t1);
+      });
+      // bargning daraxtdan uzilib tushishi (aniq joydan)
+      const dropLeaf = (p, x, y, t, col, z) => {
+        const e = hide(mk(p, "lf3", "left:" + x + "px;top:" + y + "px;width:38px;height:30px;z-index:" +
+          z + ";background:" + col));
+        tl.set(e, { opacity: 1 }, t);
+        spiral(e, t, 1920 - y + 60, 130, 3.2, 3, 540);
+        tl.to(e, { opacity: 0, duration: .4 }, t + 3.0);
+        return e;
+      };
+      const xfade = (showEls, hideEls, t, d) => {
+        if (hideEls) tl.to(hideEls, { opacity: 0, duration: d, ease: "sine.inOut" }, t);
+        if (showEls) tl.to(showEls, { opacity: 1, duration: d, ease: "sine.inOut" }, t);
+      };

@@ -1,0 +1,32 @@
+
+    /* osmon qatlamlari — fasl bo'yicha */
+    .skSP { background: linear-gradient(180deg, #8fc8ee 0%, #bfe2f6 56%, #ddf0fb 100%); }
+    .skSU { background: linear-gradient(180deg, #4ea7e8 0%, #8fcdf2 50%, #cfeafb 100%); opacity: 0; }
+    .skRA { background: linear-gradient(180deg, #697f93 0%, #8fa4b5 54%, #b4c4cf 100%); opacity: 0; }
+    .skAU { background: linear-gradient(180deg, #e8a85a 0%, #f2c98a 48%, #f6ddb4 100%); opacity: 0; }
+    .skWI { background: linear-gradient(180deg, #7c8fa6 0%, #a7b8c9 52%, #d4dee7 100%); opacity: 0; }
+    .skS2 { background: linear-gradient(180deg, #8ec6f0 0%, #cfe6f8 46%, #ffe8f0 100%); opacity: 0; }
+
+    /* yer qatlamlari */
+    .grSP { background: linear-gradient(180deg, #74c64e 0%, #5aab38 30%, #4e9a30 100%); }
+    .grSU { background: linear-gradient(180deg, #5db83c 0%, #46992a 32%, #3a8623 100%); opacity: 0; }
+    .grAU { background: linear-gradient(180deg, #b99a46 0%, #9a7d33 34%, #86692a 100%); opacity: 0; }
+    .grWI { background: linear-gradient(180deg, #f2f7fc 0%, #dde8f2 36%, #cbd9e6 100%); opacity: 0; }
+    .grS2 { background: linear-gradient(180deg, #7fd156 0%, #63b63f 30%, #54a434 100%); opacity: 0; }
+
+    /* tepaliklar */
+    .hlSP { background: linear-gradient(180deg, #8ccf6c, #6bb24a); }
+    .hlAU { background: linear-gradient(180deg, #cfa95e, #b08c3f); opacity: 0; }
+    .hlWI { background: linear-gradient(180deg, #e8f0f8, #cfdce8); opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="shake">
+      <div class="stage" id="stA"><div class="cam" id="camA"></div></div>
+      <div id="grade2"></div>
+      <div id="warm2"></div>
+      <div id="vig"></div>
+      <div id="flashW"></div>
+      <div id="dip"></div>
+    </div>
+  </div>

@@ -672,3 +672,57 @@ uyg'onadi: oddiy xona, hech narsa yo'q → qo'lini ochadi — **yorug'lik o'sha 
 `make-audio.py`: 22 akkordli garmoniya (ag'darilishda **butun tonli** akkordlar — noaniqlik),
 6 notali beshik mavzusi, musiqa qutisi (`box`), torlar, cholg'u. `k = 3.0`, `data-volume = 1.0`
 → **−13.6 LUFS / peak −1.4 dBFS / LRA 6.9**. `sfx.py`: 116 cue, 12 lane.
+
+---
+
+## jim-biryil — «Jim seriya» 8-qism «BIR YIL» (2026-12-28)
+
+Uch qismli turkumning uchinchisi (UCHISH → TUSH → **BIR YIL**). Beovoz, personaj o'zgarmagan.
+
+**Asosiy qoida: KAMERA BIR MARTA HAM QIMIRLAMAYDI.** Bitta `camSet(540, 960, 1.0)`,
+52 soniya davomida birorta `cam()` chaqirig'i yo'q. Hamma o'zgarish kadr ichida sodir bo'ladi.
+Bu cheklov emas — bu vosita: qimirlamaydigan ramka vaqt o'tishini ko'rsatishning eng kuchli yo'li.
+
+| Vaqt | Fasl | Nima bo'ladi |
+|---|---|---|
+| 0–7 | Bahor | Keladi, chuqur qaziydi, urug' ekadi, tuproqni bosadi |
+| 8–12 | Yomg'ir | Osmon kulrangga aylanadi, 56 tomchi, yerda ko'pik halqalari, **nihol chiqadi** |
+| 12–22 | Yoz | Rang to'yinadi, quyosh ko'tariladi, chang zarrachalari suzadi, daraxt bo'yi bilan teng |
+| 22–34 | Kuz | Amber rang, shamol, yashil→sariq to'lqin, 34 barg + 8 ta aniq uzilish |
+| 34–43.6 | Qish | Ko'k-kulrang, qor, yalang'och shoxlar, **musiqa 0.44 ga tushadi** |
+| 43.6–52 | Bahor | Qor eriydi, **gullaydi** — daraxt endi undan baland |
+
+### Texnikalar
+
+1. **Fasl o'zgarishi = qatlam crossfade.** Har bir element uchun 4–6 ta rang qatlami
+   ustma-ust turadi (`skSP/skSU/skRA/skAU/skWI/skS2`, `grSP/grSU/grAU/grWI/grS2`,
+   `hlSP/hlAU/hlWI`). Bitta `xfade(show, hide, t, d)` yordamchisi hammasini boshqaradi.
+   Rangni tween qilishdan ko'ra qatlamni crossfade qilish ancha ishonchli.
+2. **Besh zarracha tizimi** bitta `fallRun()`/`riseRun()` bilan: yomg'ir (56), qor (76),
+   barg (34), gulbarg (42), chang (22). Har biri `fromTo` + `repeat` — seekable qoladi.
+   Yon tebranish va aylanish alohida tweenlarda, aks holda `y` bilan to'qnashadi.
+3. **Daraxt bitta guruh, uch rang qatlami.** `GRN`/`ORN`/`PNK` — bir xil 8 ta blob,
+   faqat rangi boshqa. Fasl o'zgarganda to'lqin bo'lib (har biri 0.26 s kechikib)
+   crossfade bo'ladi — bir vaqtda emas. Daraxt butun film davomida
+   `scale 0.001 → 0.78` ga uzluksiz o'sadi.
+4. **Qor shoxning BOLASI bo'lishi kerak.** Avval qorni alohida element qilib
+   qo'ygandim — shox burchagini hisoblab joylashtirish kerak bo'ldi va u yonida suzdi.
+   To'g'risi: `mk(branchEl, "snowcap", …)` — shox bilan birga aylanadi.
+
+### ⚠️ Yalang'och daraxt «elektr ustuni» bo'lib qolgan edi
+Ikki xato birgalikda:
+- **Shox chapga cho'zilishi uchun `left = x − uzunlik` bo'lishi kerak.** `left = x` deb
+  yozsak, shox tananing O'NG tomoniga chiziladi, `transform-origin: 100% 50%` esa
+  bo'shliqdagi nuqtaga tushadi. Natijada hamma shox bir tomonda — narvon.
+- **Burchak ishorasi:** `transform-origin: 100% 50%` (chap shox) uchun yuqoriga
+  ko'tarilish **musbat** burchak; `0% 50%` (o'ng shox) uchun **manfiy**. Men teskarisini
+  yozgandim, shuning uchun hamma shox osilib turardi.
+Barglar bilan bu ko'rinmaydi — faqat qishda ochiladi. **Yalang'och holatni alohida
+tekshiring.**
+
+### Audio
+22 akkordli garmoniya, 7 notali xalq kuyi mavzusi. Kuzda mavzu **yarim ton pastga**
+siljiydi (`semi=-1`) — minorga og'ish. Qishda musiqa 0.44 ga tushadi va faqat
+musiqa qutisining uch notasi qoladi. Bahor qaytganda **qushlar qaytadi** —
+eng kuchli audio lahza. `k = 3.4`, `data-volume = 1.0` →
+**−14.0 LUFS / peak −1.0 dBFS / LRA 8.0**. `sfx.py`: 101 cue, 12 lane.

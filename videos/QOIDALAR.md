@@ -54,8 +54,15 @@ Men o'zbek tilida yozaman — Lotin, Kirill, ba'zan aralash.
 
 7. **Haqiqiy brend, logotip yoki real odamga o'xshatish yo'q.**
 
-8. **Yetkazib berish:** tayyor mp4 (`SendUserFile`) + Instagram uchun
-   3 ta sarlavha varianti, qisqa tavsif, ~20 ta Lotin heshteg.
+8. **Yetkazib berish — FAQAT YOUTUBE SHORTS UCHUN, FAQAT INGLIZ TILIDA.**
+   Instagram uchun hech narsa kerak emas. Har bir video bilan birga:
+   - tayyor mp4 (`SendUserFile`)
+   - 3 ta sarlavha varianti (ingliz tilida)
+   - tavsif / description (ingliz tilida)
+   - 12 ta heshteg — **15 tadan oshmasin**, aks holda YouTube hammasini
+     e'tiborsiz qoldiradi; birinchi 3 tasi sarlavha ustida ko'rinadi
+   - teglar qatori (ingliz tilida, 500 belgidan kam)
+   - pin-izoh (ingliz tilida)
 
 9. **Nashr jadvali — haftada 4 ta video** (2026-12-21 dan):
    **seshanba, chorshanba, juma, shanba**, soat 19:00–21:00 (Toshkent);

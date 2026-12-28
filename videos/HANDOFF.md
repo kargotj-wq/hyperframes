@@ -620,3 +620,55 @@ cat scripts/parts/p1_css.txt scripts/parts/p2_css_markup.txt \
     scripts/parts/p3_helpers.txt scripts/parts/p4_scenes.txt > scripts/scene.tpl.html
 python3 -I scripts/build.py && python3 -I scripts/make-audio.py
 ```
+
+---
+
+## jim-tush — «Jim seriya» 7-qism «TUSH» (2026-12-28)
+
+Uch qismli turkumning ikkinchisi (UCHISH → **TUSH** → BIR YIL). Beovoz, personaj o'zgarmagan.
+
+**Hikoya:** uxlayotgan noob → xona to'lqinlanadi → pol suvga aylanadi, karavot suzadi →
+devorlar gulbarg kabi ochiladi → yorqin tush o'rmoni, oyoq ostida bloklar paydo bo'ladi →
+**OLAM AG'DARILADI**, u shiftda yurishda davom etadi → yo'l tugaydi, pastga qadam tashlaydi →
+rang halqalaridan o'tib **fonarlar maydoni**ga chiqadi → bitta fonarga qo'l cho'zadi →
+uyg'onadi: oddiy xona, hech narsa yo'q → qo'lini ochadi — **yorug'lik o'sha yerda.**
+
+### Yangi texnikalar
+
+1. **180° gravitatsiya ag'darilishi — simmetrik yo'l.** Olam RC=(1260,1870) atrofida
+   aylanadi, personajning `BOD2` si −180° ga teskari aylanadi, shuning uchun u ekranda
+   tik turadi va «shift»da yuradi. Hal qiluvchi nuqta: **yo'l bloklari RC ga nisbatan
+   simmetrik joylashtirilgan** (x = 300…2220, qadam 240, markaz 1260), shuning uchun
+   180° dan keyin ular **xuddi shu koordinatalarda** qoladi va kamera o'zgarmagan
+   koordinata tizimida ishlayveradi. Aks holda har bir kamera kalit kadrini
+   (2·RCx − x, 2·RCy − y) bo'yicha qayta hisoblash kerak bo'lardi.
+2. **Ag'darilgandan keyin ekranda o'ngga yurish = dunyoda x KAMAYISHI.** Aks ettirish
+   yo'nalishni teskari qiladi; `walk()` ning o'zi simmetrik, shuning uchun ko'rinishi bir xil.
+3. **Aylanadigan olamning osmoni 9200×9200 bo'lishi shart.** 4800×4600 osmon 180°
+   aylanganda kadrning yarmini ochiq qoldirdi — qora burchak. Aylanish markazidan eng uzoq
+   nuqtagacha bo'lgan masofaning **ikki barobari** kerak.
+4. **Tunnel (ring pass).** 13 ta halqa, 0.17 s oraliq, `scale .14 → 5.4`, yarmi kameradan
+   **oldinda** (z+24), yarmi orqada — shundagina «ichidan o'tish» hissi paydo bo'ladi.
+5. **Fonar = gradient + ikki qatlamli bloom.** Tekis `background: #ffd98a` kulrang dog'
+   bo'lib ko'rindi. To'g'risi: `radial-gradient(circle at 40% 34%, #fffdf2, #ffe6a8 34%, #ffc766)`
+   + `box-shadow: 0 0 38px 13px rgba(255,198,110,.62), 0 0 90px 30px rgba(255,170,70,.26)`.
+   **Uzoq qatlamga `blur()` qo'ymang** — bloomni o'ldiradi.
+6. **Musiqadagi eng kuchli vosita — JIMLIK.** 37.6–42.0 da musiqa 0.46 ga tushadi va
+   faqat qush ovozi qoladi. Tushdan keyingi bo'shliq. Yakundagi mavzu shundan keyin
+   ikki barobar kuchli eshitiladi.
+7. **Mavzu teskari chalinadi.** Ag'darilish paytida MOTIF notalari teskari tartibda va
+   1.22× cho'zilgan holda chalinadi — olam ag'darilgani quloqqa ham yetadi.
+
+### ⚠️ Takrorlangan xatolar
+- **`mush(ROT, x, y, sc, z, col)` — argument tartibi.** `(…, sc, col, z)` deb chaqirgan edim:
+  `z-index:#7de3ff` (yaroqsiz) va `background:8` (shaffof) → **daraxtlar umuman ko'rinmadi.**
+  Yordamchi funksiya yozgandan keyin uni **birinchi marta chaqirganda** argumentlarni sanab chiqing.
+- **Dunyo balandligi kamera masshtabidan kelib chiqadi.** `s = 0.70` da ko'rinish
+  1920/0.70 = 2743 px. Dunyo 2600 edi → pastda qora chiziq. Qoida: `worldH ≥ 1920 / s_min`.
+- **O'tirish pozasi:** son matras sathida bo'lishi kerak → `KID.y = matrasY + oyoq·sc − KID.top`.
+  Bu yerda 215 px. (UCHISH da ham xuddi shu raqam chiqqan edi.)
+
+### Audio
+`make-audio.py`: 22 akkordli garmoniya (ag'darilishda **butun tonli** akkordlar — noaniqlik),
+6 notali beshik mavzusi, musiqa qutisi (`box`), torlar, cholg'u. `k = 3.0`, `data-volume = 1.0`
+→ **−13.6 LUFS / peak −1.4 dBFS / LRA 6.9**. `sfx.py`: 116 cue, 12 lane.

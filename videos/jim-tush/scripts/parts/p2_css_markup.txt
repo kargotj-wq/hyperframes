@@ -1,0 +1,33 @@
+
+    /* A: xona — kecha va tong */
+    .wnight { background: linear-gradient(180deg, #2b3a56 0%, #33425f 52%, #3a4a68 100%); }
+    .wmorn  { background: linear-gradient(180deg, #f3e3c6 0%, #eed9b6 54%, #e4cda6 100%); opacity: 0; }
+    .fnight { background: linear-gradient(180deg, #32405c 0%, #2a3650 100%); }
+    .fmorn  { background: linear-gradient(180deg, #c89a62 0%, #b1824c 100%); opacity: 0; }
+    .snight { background: linear-gradient(180deg, #0d1733 0%, #1b2c53 62%, #2b4270 100%); }
+    .smorn  { background: linear-gradient(180deg, #8fc6ee 0%, #bfe0f4 60%, #e8f4fb 100%); opacity: 0; }
+    .water  { background: linear-gradient(180deg, #2f5f86 0%, #24496b 48%, #1a3550 100%); opacity: 0; }
+
+    /* B: tush o'rmoni */
+    .dskyA { background: radial-gradient(ellipse 80% 60% at 50% 34%,
+      #46356e 0%, #2e2652 34%, #1b1a3c 66%, #10112a 100%); }
+
+    /* C: fonarlar maydoni */
+    .cskyA { background: radial-gradient(ellipse 70% 52% at 50% 54%,
+      #5a3f74 0%, #3a2a5c 36%, #221c42 68%, #13122b 100%); }
+    .cwarm { background: radial-gradient(ellipse 58% 40% at 50% 50%,
+      rgba(255,206,130,.60), rgba(255,170,90,.12) 56%, rgba(40,28,60,0) 82%); opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="shake">
+      <div class="stage" id="stA"><div class="cam" id="camA"></div></div>
+      <div class="stage" id="stB"><div class="cam" id="camB"></div></div>
+      <div class="stage" id="stC"><div class="cam" id="camC"></div></div>
+      <div id="tint"></div>
+      <div id="glowfull"></div>
+      <div id="vig"></div>
+      <div id="flashW"></div>
+      <div id="dip"></div>
+    </div>
+  </div>

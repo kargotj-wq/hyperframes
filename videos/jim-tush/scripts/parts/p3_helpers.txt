@@ -1,0 +1,205 @@
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const mk = (p, cls, css, html) => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; if (html) d.innerHTML = html; p.appendChild(d); return d; };
+
+      // ---------------- kamera ----------------
+      const cam = (id, t, cx, cy, s, d, ease) => tl.to(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s, duration: d, ease: ease || "power2.inOut" }, t);
+      const camSet = (id, t, cx, cy, s) => tl.set(id, { x: 540 - cx * s, y: 960 - cy * s, scale: s }, t);
+      const cut = (t, show, hide, back) => {
+        tl.set("#dip", { opacity: 1 }, t - 0.06);
+        if (hide) tl.set(hide, { opacity: 0 }, t);
+        tl.set(show, { opacity: 1 }, t);
+        tl.to("#dip", { opacity: 0, duration: back || 0.18 }, t + 0.02);
+      };
+      const shake = (t, amp, n) => { for (let k = 0; k < n; k++) tl.to("#shake", { x: (k % 2 ? -1 : 1) * amp * (1 - k / (n + 2)), y: (k % 3 ? 1 : -1) * amp * .6 * (1 - k / (n + 2)), duration: .05, ease: "none" }, t + k * .05); tl.to("#shake", { x: 0, y: 0, duration: .05 }, t + n * .05); };
+      const flash = (t, v, d) => { tl.set("#flashW", { opacity: v }, t); tl.to("#flashW", { opacity: 0, duration: d || .3 }, t + .02); };
+      const bob = (el, t0, amp, n, dur) => tl.fromTo(el, { y: 0 }, { y: -amp, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+      const sway = (el, t0, deg, n, dur) => tl.fromTo(el, { rotation: -deg }, { rotation: deg, duration: dur, yoyo: true, repeat: n, ease: "sine.inOut", immediateRender: false }, t0);
+
+      // ---------------- NOOB ----------------
+      const FKEYS = ["brl", "brr", "eyl", "eyr", "ewl", "ewr", "pul", "pur", "arl", "arr", "sml", "frn", "flt", "oh", "grm", "tng"];
+      const FACE =
+        '<div class="fc"><div class="br l" data-f="brl"></div><div class="br r" data-f="brr"></div>' +
+        '<div class="ey l" data-f="eyl"></div><div class="ey r" data-f="eyr"></div>' +
+        '<div class="eyw l" data-f="ewl"></div><div class="eyw r" data-f="ewr"></div>' +
+        '<div class="pu l" data-f="pul"></div><div class="pu r" data-f="pur"></div>' +
+        '<div class="arc l" data-f="arl"></div><div class="arc r" data-f="arr"></div>' +
+        '<div class="sml" data-f="sml"></div><div class="frn" data-f="frn"></div>' +
+        '<div class="flt" data-f="flt"></div><div class="oh" data-f="oh"></div>' +
+        '<div class="grm" data-f="grm"></div><div class="tng" data-f="tng"></div></div>';
+      const noob = (p, x, baseY, z, sc) => {
+        const e = mk(p, "nb", "left:" + (x - 170) + "px;top:" + (baseY - 906) + "px;width:340px;height:906px;z-index:" + z,
+          '<div class="shadow"></div>' +
+          '<div class="leg l pc gr" data-p="ll"></div><div class="leg r pc gr" data-p="lr"></div>' +
+          '<div class="arm l pc yl" data-p="al"></div><div class="arm r pc yl" data-p="ar"></div>' +
+          '<div class="torso pc bu" data-p="to"></div>' +
+          '<div class="head pc yl" data-p="hd">' + FACE + "</div>");
+        tl.set(e, { scale: sc, transformOrigin: "50% 100%" }, 0);
+        e.P = {}; ["ll", "lr", "al", "ar", "to", "hd"].forEach((k) => (e.P[k] = e.querySelector('[data-p="' + k + '"]')));
+        e.F = {}; FKEYS.forEach((k) => (e.F[k] = e.querySelector('[data-f="' + k + '"]')));
+        return e;
+      };
+      const EXPR = {
+        cool:  { on: "brl brr sml",                 k: -5,  by: 34 },
+        happy: { on: "eyl eyr sml",                 k: 0,   by: 0 },
+        chew:  { on: "eyl eyr oh",                  k: 0,   by: 0 },
+        munch: { on: "eyl eyr oh tng",              k: 0,   by: 0 },
+        flat:  { on: "brl brr eyl eyr flt",         k: 0,   by: 12 },
+        focus: { on: "brl brr eyl eyr flt",         k: 17,  by: 6 },
+        angry: { on: "brl brr eyl eyr grm",         k: 25,  by: 12 },
+        shock: { on: "brl brr ewl ewr pul pur oh",  k: -17, by: -20 },
+        sad:   { on: "brl brr eyl eyr frn",         k: -21, by: -8 },
+        idea:  { on: "brl brr ewl ewr pul pur sml", k: -11, by: -22 },
+        bliss: { on: "arl arr sml",                 k: 0,   by: 0 },
+      };
+      const exp = (e, t, n) => {
+        const s = EXPR[n], on = s.on.split(" ");
+        FKEYS.forEach((k) => tl.set(e.F[k], { opacity: on.indexOf(k) >= 0 ? 1 : 0 }, t));
+        tl.set(e.F.brl, { rotation: s.k, y: s.by }, t);
+        tl.set(e.F.brr, { rotation: -s.k, y: s.by }, t);
+        e.ex = n;
+      };
+      const blink = (e, t) => { tl.set([e.F.eyl, e.F.eyr, e.F.ewl, e.F.ewr, e.F.pul, e.F.pur], { scaleY: .08 }, t); tl.set([e.F.eyl, e.F.eyr, e.F.ewl, e.F.ewr, e.F.pul, e.F.pur], { scaleY: 1 }, t + .1); };
+      const chew = (e, t, n, gap) => { const g = gap || .24; for (let k = 0; k < n; k++) { tl.to(e.P.hd, { scaleY: .94, duration: g * .4, ease: "sine.inOut" }, t + k * g); tl.to(e.P.hd, { scaleY: 1, duration: g * .6, ease: "sine.inOut" }, t + k * g + g * .4); } };
+      const breathe = (e, t0, t1, per, amp) => tl.fromTo(e.P.to, { y: 0 }, { y: amp, duration: per, yoyo: true, repeat: Math.max(1, Math.round((t1 - t0) / per) - 1), ease: "sine.inOut", immediateRender: false }, t0);
+      EXPR.worry = { on: "brl brr ewl ewr pul pur frn", k: -24, by: -4 };
+      EXPR.proud = { on: "brl brr eyl eyr sml", k: -14, by: 26 };
+      const hide = (n) => { n.style.opacity = "0"; return n; };
+
+
+      // ============ ANIMATSIYA ASOSLARI: squash & stretch, anticipation ============
+      const sq = (el, t, sx, sy, d, back) => {
+        tl.to(el, { scaleX: sx, scaleY: sy, duration: d, ease: "power2.out" }, t);
+        tl.to(el, { scaleX: 1, scaleY: 1, duration: back || d * 1.8, ease: "elastic.out(1,.5)" }, t + d);
+      };
+      const anticip = (el, t, dip, d) => {
+        tl.to(el, { scaleY: 1 - dip, scaleX: 1 + dip * .72, duration: d, ease: "power2.inOut" }, t);
+      };
+
+      // ---------------- yurish / yugurish ----------------
+      const walk = (e, t0, n, gap, amp) => {
+        const a = amp || 22;
+        for (let k = 0; k < n; k++) {
+          const s = k % 2 ? 1 : -1, t = t0 + k * gap;
+          tl.to(e.P.ll, { rotation: a * s, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.lr, { rotation: -a * s, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.al, { rotation: -a * .68 * s, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.ar, { rotation: a * .68 * s, duration: gap, ease: "sine.inOut" }, t);
+          tl.to(e.P.to, { y: k % 2 ? -9 : 0, duration: gap, ease: "sine.inOut" }, t);
+        }
+      };
+      const rest = (e, t, d) => {
+        ["ll", "lr", "al", "ar"].forEach((k) => tl.to(e.P[k], { rotation: 0, duration: d || .26, ease: "sine.out" }, t));
+        tl.to(e.P.to, { y: 0, duration: d || .26 }, t);
+      };
+
+      // ---------------- QANOT ----------------
+      // ---------------- ZARRALAR ----------------
+      const burst = (p, x, y, t, n, cls, rad, dur, z) => {
+        for (let k = 0; k < n; k++) {
+          const a = (k / n) * Math.PI * 2 + (k % 3) * .21;
+          const r = rad * (.58 + (k % 7) * .072), sz = 12 + (k % 5) * 8;
+          const d = mk(p, "pt " + cls, "left:" + (x - sz / 2) + "px;top:" + (y - sz / 2) + "px;width:" + sz +
+            "px;height:" + sz + "px;z-index:" + z + ";opacity:0");
+          tl.set(d, { opacity: .95, x: 0, y: 0, scale: .35 }, t);
+          tl.to(d, { x: Math.cos(a) * r, y: Math.sin(a) * r * .46 - 52, scale: 1, duration: dur * .40, ease: "power3.out" }, t);
+          tl.to(d, { y: Math.sin(a) * r * .46 + 58, opacity: 0, scale: .45, duration: dur * .60, ease: "power1.in" }, t + dur * .40);
+        }
+      };
+      const spiral = (el, t, dy, amp, dur, turns, spin) => {
+        const N = 12;
+        for (let k = 1; k <= N; k++) {
+          const f = k / N;
+          tl.to(el, { y: dy * f, x: Math.sin(f * Math.PI * turns) * amp, rotation: f * spin,
+            duration: dur / N, ease: "none" }, t + (k - 1) * dur / N);
+        }
+      };
+      const drift = (el, t, dx, dy, dur) => tl.to(el, { x: dx, y: dy, duration: dur, ease: "none" }, t);
+
+      // ================= XONA =================
+      const planks = (p, x, y, w, h, n, z, cls) => {
+        const out = [];
+        for (let k = 0; k < n; k++)
+          out.push(mk(p, "plank " + cls, "left:" + x + "px;top:" + (y + k * (h / n)) + "px;width:" + w +
+            "px;height:" + Math.round(h / n - 5) + "px;z-index:" + z +
+            ";background:linear-gradient(180deg," + (k % 2 ? "#c2945e,#a87c47" : "#b98a55,#a07441") + ")"));
+        return out;
+      };
+      // devor panellari — nafas oladi / to'lqinlanadi
+      const wallPanels = (p, x0, x1, y, h, n, z, cls) => {
+        const w = (x1 - x0) / n, out = [];
+        for (let k = 0; k < n; k++)
+          out.push(mk(p, "wpn " + cls, "left:" + Math.round(x0 + k * w) + "px;top:" + y + "px;width:" +
+            Math.ceil(w + 1) + "px;height:" + h + "px;z-index:" + z));
+        return out;
+      };
+      const ripple = (els, t, amp, dur, cycles) => {
+        els.forEach((e, i) => {
+          const ph = i * 0.42;
+          for (let c = 0; c < cycles; c++) {
+            tl.to(e, { y: Math.sin(ph + c * 1.05) * amp, scaleY: 1 + Math.sin(ph + c * 1.05) * .018,
+              duration: dur, ease: "sine.inOut" }, t + c * dur);
+          }
+        });
+      };
+      // suv to'lqinlari
+      const waves = (p, y, n, w, z, op) => {
+        const out = [];
+        for (let k = 0; k < n; k++)
+          out.push(mk(p, "wband", "left:" + (-200 + k * 90) + "px;top:" + (y + (k % 3) * 26) +
+            "px;width:" + w + "px;height:" + (34 + (k % 4) * 10) + "px;z-index:" + z +
+            ";opacity:" + op + ";background:rgba(" + (150 + (k % 3) * 30) + ",220,255,.30)"));
+        return out;
+      };
+      const bob2 = (el, t0, amp, n, dur, ph) =>
+        tl.fromTo(el, { y: -amp * (ph || 0) }, { y: amp, duration: dur, yoyo: true, repeat: n,
+          ease: "sine.inOut", immediateRender: false }, t0);
+
+      // ================= TUSH OLAMI =================
+      const mush = (p, x, baseY, sc, z, col) => {
+        const g = mk(p, "", "position:absolute;left:" + x + "px;top:" + baseY + "px;width:0;height:0;z-index:" + z);
+        tl.set(g, { scale: sc, transformOrigin: "50% 100%" }, 0);
+        mk(g, "mtrk", "left:-46px;top:-560px;width:92px;height:560px");
+        mk(g, "mcap", "left:-210px;top:-760px;width:420px;height:260px;background:" + col +
+          ";box-shadow:inset -16px -18px 30px rgba(20,10,50,.38),inset 14px 16px 24px rgba(255,255,255,.40),0 0 70px rgba(" +
+          (col === "#7de3ff" ? "125,227,255" : col === "#ff9ad5" ? "255,154,213" : "190,255,170") + ",.42)");
+        mk(g, "glow", "left:-300px;top:-860px;width:600px;height:460px;background:radial-gradient(ellipse,rgba(" +
+          (col === "#7de3ff" ? "125,227,255" : col === "#ff9ad5" ? "255,154,213" : "190,255,170") +
+          ",.26),rgba(0,0,0,0) 70%)");
+        return g;
+      };
+      const island = (p, x, y, w, z) => {
+        const g = mk(p, "", "position:absolute;left:" + x + "px;top:" + y + "px;width:0;height:0;z-index:" + z);
+        mk(g, "isl", "left:" + (-w / 2) + "px;top:0;width:" + w + "px;height:" + Math.round(w * .62) + "px");
+        mk(g, "igr", "left:" + (-w / 2) + "px;top:-" + Math.round(w * .10) + "px;width:" + w +
+          "px;height:" + Math.round(w * .26) + "px");
+        return g;
+      };
+      const flies = (p, list, z) => list.map((q) =>
+        mk(p, "ffly", "left:" + q[0] + "px;top:" + q[1] + "px;width:" + q[2] + "px;height:" + q[2] + "px;z-index:" + z));
+      const twinkle = (els, t0, t1) => els.forEach((e, i) => {
+        const per = .58 + (i % 5) * .13;
+        tl.fromTo(e, { opacity: .30 }, { opacity: 1, duration: per, yoyo: true,
+          repeat: Math.max(1, Math.round((t1 - t0) / per) - 1), ease: "sine.inOut", immediateRender: false },
+          t0 + (i % 7) * .11);
+      });
+      const ringPass = (p, t, n, z) => {
+        for (let k = 0; k < n; k++) {
+          const hue = [[150, 235, 255], [255, 160, 225], [185, 255, 170], [255, 215, 140],
+                       [190, 175, 255], [255, 195, 120]][k % 6];
+          const c = "rgba(" + hue.join(",") + ",";
+          const r = mk(p, "ring", "left:-520px;top:-520px;width:1040px;height:1040px;z-index:" +
+            (z + (k % 2 ? 24 : 0)) + ";border-width:46px;border-color:" + c + ".80);opacity:0" +
+            ";box-shadow:0 0 70px " + c + ".52), inset 0 0 60px " + c + ".44)");
+          const t0 = t + k * .17;
+          tl.set(r, { scale: .14, opacity: 0 }, t0);
+          tl.to(r, { opacity: 1, duration: .24 }, t0);
+          tl.to(r, { scale: 5.4, duration: 1.30, ease: "power2.in" }, t0);
+          tl.to(r, { opacity: 0, duration: .40 }, t0 + .92);
+        }
+      };
+      const lanterns = (p, list, z) => list.map((q) =>
+        mk(p, q[3] ? "lanb" : "lan", "left:" + q[0] + "px;top:" + q[1] + "px;width:" + q[2] +
+          "px;height:" + Math.round(q[2] * (q[3] ? 1.22 : 1)) + "px;z-index:" + z));

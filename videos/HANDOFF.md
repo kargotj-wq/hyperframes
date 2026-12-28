@@ -726,3 +726,56 @@ siljiydi (`semi=-1`) — minorga og'ish. Qishda musiqa 0.44 ga tushadi va faqat
 musiqa qutisining uch notasi qoladi. Bahor qaytganda **qushlar qaytadi** —
 eng kuchli audio lahza. `k = 3.4`, `data-volume = 1.0` →
 **−14.0 LUFS / peak −1.0 dBFS / LRA 8.0**. `sfx.py`: 101 cue, 12 lane.
+
+---
+
+## jim-iz — «Jim seriya» 9-qism «IZ» (2026-12-28, shanba uchun)
+
+Birinchi marta BURILISHI bor jim qism. Qor tekisligi, u izlarni topadi, quvadi,
+oxirida izlar o'ziniki ekanini tushunadi.
+
+### Hikoya qurilishi
+| Vaqt | Nima |
+|---|---|
+| 0–3.5 | Yolg'iz turadi. Shamol **qizil ro'molchasini uchiradi** — tomoshabin ko'radi, u ko'rmaydi |
+| 3.5–6 | Izlarni ko'radi. Umid |
+| 6–20 | Quvadi. Tezlashadi. Yuguradi |
+| 20–27 | Qorda qizil narsa. Oladi. **O'z ro'molchasi** |
+| 27.5–30 | Oyog'ini iz yoniga qo'yadi. Mos keladi |
+| 30–34.5 | **TEPADAN KO'RINISH** — mukammal doira, ichida bitta nuqta |
+| 34.5–42 | O'tiradi. Keyin turadi. Ro'molchani o'raydi |
+| 42–46 | **Doiradan chiqadi.** Tepadan: doira va undan chiqib ketgan to'g'ri chiziq |
+
+### Tomoshabin uchun ishora (ikkinchi ko'rishda)
+Ikki tosh + qurigan buta **1200 px oraliqda uch marta** takrorlanadi. Ro'molcha ham
+uch nusxada: 310, 1510, 2710 — ya'ni 520 (boshlanish) dan aynan ikki aylanish.
+13-soniyada u yugurib o'z ro'molchasi yonidan o'tadi va sezmaydi. Geometriya
+izchil: kim tekshirsa, to'g'ri chiqadi.
+
+### Tepadan ko'rinish: zoom markazini qahramonga bog'lash
+Birinchi urinishda `scale 3.9 → 1.0` ni doira markazi atrofida qildim —
+**kadr butunlay bo'sh chiqdi**, chunki scale 2.5 da 400 px radius 1000 px ga
+aylanadi va butun halqa kadrdan tashqarida qoladi.
+
+To'g'risi: `transform-origin` ni **qahramonning halqadagi nuqtasiga** qo'yish va
+`x/y` ni teskari siljitish:
+```js
+const KX = cos(KA)*RADI, KY = sin(KA)*RADI;
+tl.set(TDW, { transformOrigin: KX+"px "+KY+"px", scale: 2.55, x: -KX, y: -KY+20 });
+tl.to(TDW, { scale: 1.0, x: 0, y: 0, duration: 3.30 });
+```
+Shunda qahramon butun zoom davomida kadr markazida qoladi, halqa esa uning
+atrofida ochiladi. Boshida egri chiziq, oxirida to'liq doira.
+
+### Kadr to'ldirish
+Birinchi versiyada `s = 0.78`, `cy = 1400` edi — **kadrning pastki 45% i bo'sh qor**.
+Qoida: yon ko'rinishli sahnada yer chizig'i kadrning **70–75%** ida bo'lsin.
+`cy = GY - 400`, `s = 1.00` shuni beradi. Personaj kadr balandligining 33% ini egallaydi.
+
+### Musiqa: mavzuning o'zi doira
+`MOTIF = A C D F D A` — ko'tariladi va **boshlangan notasiga qaytadi**. Butun film
+davomida shu qaytish takrorlanadi. Oxirida, u doiradan chiqqanda, `FINAL = A C D F G A'`
+— qaytmaydi, yuqoriga ketadi. Hikoyaning butun ma'nosi shu ikki notada.
+`k = 3.2`, `data-volume = 1.0` → **−13.1 LUFS / peak −1.1 dBFS / LRA 7.3**.
+`sfx.py`: 118 cue, 9 lane. Qadamlar tezligi hikoya bilan birga o'zgaradi:
+0.27 → 0.205 → 0.168 s oralig'ida.

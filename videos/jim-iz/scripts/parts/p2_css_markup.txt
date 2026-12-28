@@ -1,0 +1,20 @@
+
+    .skyW { background: linear-gradient(180deg, #9fb3c8 0%, #c3d3e2 46%, #e2ecf4 100%); }
+    .skyW2 { background: linear-gradient(180deg, #8ea7c0 0%, #b2c6d8 48%, #d8e6f1 100%); opacity: 0; }
+    .gndW { background: linear-gradient(180deg, #f4f9fd 0%, #e2ecf6 26%, #d2e0ee 100%); }
+    .hlW1 { background: linear-gradient(180deg, #e6eff8, #d2e0ec); }
+    .hlW2 { background: linear-gradient(180deg, #f0f6fc, #dfeaf4); }
+    .tdW  { background: radial-gradient(ellipse 72% 54% at 50% 48%, #f6fbff 0%, #e4edf6 54%, #cfdeec 100%); }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+    <div id="shake">
+      <div class="stage" id="stA"><div class="cam" id="camA"></div></div>
+      <div class="stage" id="stB"><div class="cam" id="camB"></div></div>
+      <div id="cold"></div>
+      <div id="vig"></div>
+      <div id="white"></div>
+      <div id="flashW"></div>
+      <div id="dip"></div>
+    </div>
+  </div>
